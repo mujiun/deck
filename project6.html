@@ -1363,7 +1363,7 @@
             <div class="split-text">
               <h2 class="content-slidesection">2 • Finding</h2>
               <p class="content-title">Partners cannot track and support their clients when they get stuck</p>
-              <p class="content-desc">Partners can't fully track clients on their own platform — finding where a client is blocked is a high-effort process, often ending in a call or a Meta support request.</p>
+              <p class="content-desc">Tracked and supported where a client is blocked is a high-effort process, often ending in a call or a Meta support request.</p>
             </div>
             <div class="split-img"><div class="slide-img"><img src="img_project/15/02.png" alt=""></div></div>
           </div>
@@ -1955,6 +1955,7 @@
     }
 
     // ── Restore position from URL hash on load ──
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if (location.hash) {
       main.style.visibility = 'hidden';
       setTimeout(() => {
@@ -2273,6 +2274,7 @@
             var el = document.getElementById(focus);
             if (el) { main.scrollTop = el.offsetTop; return; }
           }
+          if (location.hash) return; // hash target wins — no second jump
           var v = localStorage.getItem(SKEY);
           if (v !== null) main.scrollTop = parseFloat(v);
         }, 300);
