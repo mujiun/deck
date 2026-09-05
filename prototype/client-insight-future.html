@@ -505,6 +505,10 @@
     .tc-cta { margin-top: 12px; }
     .tbtn2.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .tbtn2.primary:hover { background: #1466CC; }
+    /* smooth tab switches — panes fade in instead of flashing */
+    @keyframes tabfade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .ppane, #msg-new, #msg-ext, .pchart { animation: tabfade .28s ease; }
+    .att-row { animation: tabfade .22s ease; }
   </style>
 </head>
 <body>
