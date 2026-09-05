@@ -1263,6 +1263,17 @@
     .embed-open:hover .embed-open-tag { text-decoration: underline; }
     #slide-8 .embed-frame, #slide-8a .embed-frame, #slide-9 .embed-frame, #slide-9a .embed-frame, #slide-10 .embed-frame, #slide-10a .embed-frame,
     #slide-11 .embed-frame, #slide-12 .embed-frame, #slide-15 .embed-frame, #slide-16 .embed-frame, #slide-21 .embed-frame, #slide-22 .embed-frame { width: 117.647%; height: 117.647%; transform: scale(0.85); transform-origin: top left; }
+
+
+
+    /* explore 4-grid (ported from project8) */
+    #slide-5a .four-cards { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; width: 100%; height: 100%; }
+    #slide-5a .ex-card { position: relative; overflow: hidden; border: 1px solid #E7E7E7; border-radius: 20px; background: var(--surface); min-height: 0; }
+    #slide-5a .ex-bg { position: absolute; inset: 0; }
+    #slide-5a .ex-bg img { width: 100%; height: 100%; object-fit: cover; object-position: top right; display: block; margin-left: 20px; }
+    #slide-5a .ex-text { position: absolute; top: 0; left: 0; z-index: 2; padding: 28px; max-width: 32%; }
+    #slide-5a .ex-name { font-size: 18px; font-weight: 600; color: var(--ink); padding-bottom: 6px; padding-top: 12px; }
+    #slide-5a .ex-sub { font-size: 14px; color: var(--ink4); line-height: 1.35; }
   </style>
 </head>
 <body>
@@ -1337,11 +1348,8 @@
         </div>
       </section>
 
-<section class="panel" id="ctx-divider" data-group="context">
-        <div class="panel-inner divider-page">
-          <p class="divider-title">Context</p>
-          <p class="divider-desc">Why partners needed visibility into their clients</p>
-        </div>
+      <section class="panel" id="ctx-divider" data-group="context">
+        <div class="panel-inner divider-page"><p class="divider-title">Partners drive the revenue — but couldn’t see where clients were stuck.</p></div>
       </section>
 
 <section class="panel" id="slide-2" data-group="context" data-nav="slide-2">
@@ -1376,30 +1384,11 @@
         </div>
       </section>
 
-<section class="panel" id="design-divider" data-group="design">
-        <div class="panel-inner divider-page">
-          <p class="divider-title">Design Exploration</p>
-          <p class="divider-desc">Deciding what to show, where to place it, and which structure to ship</p>
-        </div>
+      <section class="panel" id="design-divider" data-group="design">
+        <div class="panel-inner divider-page"><p class="divider-title">How I pivoted the scope and explored my way to one table.</p></div>
       </section>
 
 <section class="panel" id="slide-4" data-group="design" data-nav="slide-4">
-        <div class="panel-inner">
-          <div class="split-top">
-            <div class="split-text">
-              <h2 class="content-slidesection">4 • Exploration</h2>
-              <p class="content-title">Aligned with Engineering on exactly what data to surface</p>
-              <p class="content-desc"><b class="desc-label">Five areas to track:</b> onboarding, account status, payment, activation (service message or broadcast), and verification.</p>
-              <p class="content-desc"><b class="desc-label">For each:</b> the current status plus the next step to resolve it.</p>
-            </div>
-            <div class="split-img">
-              <div class="slide-img"><img src="img_project/15/06.png" alt=""></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-<section class="panel" id="slide-4a" data-group="design" data-nav="slide-4a">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
@@ -1415,22 +1404,73 @@
       </section>
 
       <section class="panel" id="slide-5" data-group="design" data-nav="slide-5">
+        <div class="panel-inner"><div class="split-top-img">
+          <div class="split-text"><h2 class="content-slidesection">5 • Design process</h2><p class="content-title">Pivoted, explored, and decided</p></div>
+          <div class="split-img"><div class="slide-img"><img src="img_project/15/05.png" alt=""></div></div>
+        </div></div>
+      </section>
+
+      <section class="panel" id="slide-5a" data-group="design" data-nav="slide-5a">
+        <div class="panel-inner"><div class="split-top-img">
+          <div class="split-text"><h2 class="content-slidesection">5 • Explore</h2><p class="content-title">Explored four directions for the insight table</p></div>
+          <div class="split-img"><div class="four-cards"><div class="ex-card"><div class="ex-bg"><img src="img_project/15/7-1.png" alt=""></div><div class="ex-text"><p class="ex-name">Two Tabs</p><p class="ex-sub">Fast to add; splits the single-account case.</p></div></div><div class="ex-card"><div class="ex-bg"><img src="img_project/15/7-2.png" alt=""></div><div class="ex-text"><p class="ex-name">Grouped Table</p><p class="ex-sub">Onboarding first; no flex for other tasks.</p></div></div><div class="ex-card"><div class="ex-bg"><img src="img_project/15/7-3.png" alt=""></div><div class="ex-text"><p class="ex-name">Flat List</p><p class="ex-sub">All four statuses in one view.</p></div></div><div class="ex-card"><div class="ex-bg"><img src="img_project/15/7-4.png" alt=""></div><div class="ex-text"><p class="ex-name">Final</p><p class="ex-sub">Flat list with 4 default columns.</p></div></div></div></div>
+        </div></div>
+      </section>
+
+      <section class="panel" id="slide-6" data-group="design" data-nav="slide-6">
         <div class="panel-inner">
-          <div class="split-top-img">
+          <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection">5 • Design process</h2>
-              <p class="content-title">Pivoted, explored, and decided</p>
+              <h2 class="content-slidesection">6 • Initial scope</h2>
+              <p class="content-title">The ask was one status — partners manage four tasks</p>
+              <p class="content-desc"><b class="desc-label-header">Initial ask</b></p>
+              <ul><li class="content-subtitle">Dashboard for onboarding status</li><li class="content-subtitle">View stats only</li></ul>
+              <p class="content-desc"><b class="desc-label-header">What partners track</b></p>
+              <ul><li class="content-subtitle">2 account assets</li><li class="content-subtitle">4 product-usage tasks</li></ul>
             </div>
-            <div class="split-img"><div class="slide-img"><img src="img_project/15/05.png" alt=""></div></div>
+            <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;gap:20px">
+              <div style="display:flex;flex-direction:column;gap:16px;align-items:stretch;">
+              <table style="width:auto;max-width:760px;margin:auto;border-collapse:collapse;background:#fff;border:1px solid #E7E7E7;border-radius:12px;overflow:hidden;font-size:16px;color:var(--ink);white-space:nowrap;">
+                <tr>
+                  <th style="border-right:1px solid #E7E7E7;text-align:left;padding:14px 24px;border-bottom:1px solid #E7E7E7;background:#F1F1F1;font-weight:600;">&nbsp;</th>
+                  <th style="border-right:1px solid #E7E7E7;text-align:left;padding:14px 24px;border-bottom:1px solid #E7E7E7;background:#F1F1F1;font-weight:600;">Onboarding</th>
+                  <th style="border-right:1px solid #E7E7E7;text-align:left;padding:14px 24px;border-bottom:1px solid #E7E7E7;background:#F1F1F1;font-weight:600;padding-right:44px;">Payment</th>
+                  <th style="border-right:1px solid #E7E7E7;text-align:left;padding:14px 24px;border-bottom:1px solid #E7E7E7;background:#F1F1F1;font-weight:600;">Business verification</th>
+                  <th style="text-align:left;padding:14px 24px;border-bottom:1px solid #E7E7E7;background:#F1F1F1;font-weight:600;padding-right:44px;">Message sent</th>
+                </tr>
+                <tr>
+                  <td style="border-right:1px solid #E7E7E7;padding:14px 24px;border-bottom:1px solid #F0F0F0;font-weight:600;background:#F1F1F1;">Status</td>
+                  <td style="border-right:1px solid #E7E7E7;padding:14px 24px;border-bottom:1px solid #F0F0F0;">Multiple</td>
+                  <td style="border-right:1px solid #E7E7E7;padding:14px 24px;border-bottom:1px solid #F0F0F0;">Yes/No</td>
+                  <td style="border-right:1px solid #E7E7E7;padding:14px 24px;border-bottom:1px solid #F0F0F0;">Yes/No</td>
+                  <td style="padding:14px 24px;border-bottom:1px solid #F0F0F0;">XX/1000</td>
+                </tr>
+                <tr>
+                  <td style="border-right:1px solid #E7E7E7;padding:14px 24px;border-bottom:1px solid #F0F0F0;font-weight:600;background:#F1F1F1;">Actions</td>
+                  <td style="border-right:1px solid #E7E7E7;padding:14px 24px;border-bottom:1px solid #F0F0F0;">Address issues</td>
+                  <td style="border-right:1px solid #E7E7E7;padding:14px 24px;border-bottom:1px solid #F0F0F0;">N/A</td>
+                  <td style="border-right:1px solid #E7E7E7;padding:14px 24px;border-bottom:1px solid #F0F0F0;">Verify</td>
+                  <td style="padding:14px 24px;border-bottom:1px solid #F0F0F0;">N/A</td>
+                </tr>
+                <tr>
+                  <td style="border-right:1px solid #E7E7E7;padding:14px 24px;font-weight:600;background:#F1F1F1;">Completion</td>
+                  <td style="border-right:1px solid #E7E7E7;padding:14px 24px;">59%</td>
+                  <td style="border-right:1px solid #E7E7E7;padding:14px 24px;">30%</td>
+                  <td style="border-right:1px solid #E7E7E7;padding:14px 24px;">18%</td>
+                  <td style="padding:14px 24px;">12%</td>
+                </tr>
+              </table>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="panel journey-slide" id="slide-6" data-group="design" data-nav="slide-6">
+<section class="panel journey-slide" id="slide-7" data-group="design" data-nav="slide-7">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection">6 • Pivot</h2>
+              <h2 class="content-slidesection">7 • Strategy pivot</h2>
               <p class="content-title">Systems thinking to scope pivot</p>
               <p class="content-desc"><b class="desc-label-header">What I did</b></p>
               <ul><li class="content-subtitle">Asked questions</li><li class="content-subtitle">Mapped full user journey</li><li class="content-subtitle">Mapped different use cases</li></ul>
@@ -1485,11 +1525,11 @@
         </div>
       </section>
 
-      <section class="panel journey-slide" id="slide-6a" data-group="design" data-nav="slide-6a">
+<section class="panel journey-slide" id="slide-7a" data-group="design" data-nav="slide-7a">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection">6 • Pivot</h2>
+              <h2 class="content-slidesection">7 • Strategy pivot</h2>
               <p class="content-title">Systems thinking to scope pivot</p>
               <p class="content-desc"><b class="desc-label-header">What I did</b></p>
               <ul><li class="content-subtitle">Asked questions</li><li class="content-subtitle">Mapped full user journey</li><li class="content-subtitle">Mapped different use cases</li></ul>
@@ -1544,109 +1584,64 @@
         </div>
       </section>
 
-<section class="panel" id="slide-8" data-group="design" data-nav="slide-8">
+      <section class="panel" id="slide-8" data-group="design" data-nav="slide-8">
         <div class="panel-inner">
           <div class="split-top">
-            <div class="split-text">
+            <div class="split-text" style="padding-top:0;">
               <h2 class="content-slidesection">8 • Idea #1</h2>
-              <p class="content-title">Flat table paired with a summary card</p>
-              <p class="content-desc">Adds an at-a-glance insight summary and quick action items alongside the flat table.</p>
+              <p class="content-title">Two tabs</p>
+              <div style="background:#f6f6f6;border-radius:12px;margin:12px 0 0;"><div style="padding:20px 16px 10px;"><p style="font-size:17px;font-weight:700;color:var(--ink);margin:0 0 14px;">Two tabs for existing vs. new insights</p><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Entity mapping</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Build efficiency</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Team goal</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Mid</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Scalability</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Low</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Usability</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Low</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;"><span style="font-size:14px;color:var(--ink);">Adoption</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);">High</span></div></div></div><div style="background:rgba(0,99,135,0.07);border-radius:12px;margin:8px 0 0;"><div style="padding:14px 16px;"><span style="font-size:15px;color:var(--ink);line-height:1.45;display:block;"><b>Data:</b> 95% of end users have one account and one number, so splitting them adds friction</span></div></div>
             </div>
-            <div class="split-img">
-              <div class="slide-img"><img src="img_project/15/7-1.png" alt=""></div>
-            </div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight-5.html#embed" title="Two tabs"></iframe></div></div></div>
           </div>
         </div>
       </section>
 
-      <section class="panel" id="slide-8a" data-group="design" data-nav="slide-8a">
+      <section class="panel" id="slide-9" data-group="design" data-nav="slide-9">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text" style="padding-top:0;">
-              <div style="background:#f6f6f6;border-radius:12px;margin:0;"><div style="padding:20px 16px 10px;"><p style="font-size:17px;font-weight:700;color:var(--ink);margin:0 0 14px;">Two tabs for existing vs. new insights</p><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Entity mapping</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Build efficiency</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Team goal</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Mid</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Scalability</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Low</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Usability</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Low</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;"><span style="font-size:14px;color:var(--ink);">Adoption</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);">High</span></div></div></div><div style="background:rgba(0,99,135,0.07);border-radius:12px;margin:8px 0 0;"><div style="padding:14px 16px;"><span style="font-size:15px;color:var(--ink);line-height:1.45;display:block;"><b>Data:</b> 95% of end users have one account and one number, so splitting them adds friction</span></div></div>
-            </div>
-            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight-5.html#embed" title="Client insight table"></iframe></div></div></div>
-          </div>
-        </div>
-      </section>
-
-<section class="panel" id="slide-9" data-group="design" data-nav="slide-9">
-        <div class="panel-inner">
-          <div class="split-top">
-            <div class="split-text">
               <h2 class="content-slidesection">9 • Idea #2</h2>
-              <p class="content-title">Table grouped by onboarding status</p>
-              <p class="content-desc">Makes onboarding easy to manage, but the table also serves other purposes — grouping this way doesn't scale.</p>
+              <p class="content-title">Grouped table</p>
+              <div style="background:#f6f6f6;border-radius:12px;margin:12px 0 0;"><div style="padding:20px 16px 10px;"><p style="font-size:17px;font-weight:700;color:var(--ink);margin:0 0 14px;">Grouped by onboarding status</p><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Entity mapping</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Mid</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Build efficiency</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Low</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Team goal</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Scalability</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Low</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Usability</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Mid</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;"><span style="font-size:14px;color:var(--ink);">Adoption</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Low</span></div></div></div><div style="background:rgba(0,99,135,0.07);border-radius:12px;margin:8px 0 0;"><div style="padding:14px 16px;"><span style="font-size:15px;color:var(--ink);line-height:1.45;display:block;"><b>Data:</b> other tasks have lower completion rate.</span></div></div>
             </div>
-            <div class="split-img">
-              <div class="slide-img"><img src="img_project/15/7-2.png" alt=""></div>
-            </div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight-2.html#embed" title="Grouped table"></iframe></div></div></div>
           </div>
         </div>
       </section>
 
-      <section class="panel" id="slide-9a" data-group="design" data-nav="slide-9a">
+      <section class="panel" id="slide-10" data-group="design" data-nav="slide-10">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text" style="padding-top:0;">
-              <div style="background:rgba(0,99,135,0.07);border-radius:12px;margin:0;"><div style="padding:14px 16px;"><span style="font-size:15px;color:var(--ink);line-height:1.45;display:block;"><b>Data:</b> other tasks have lower completion rate.</span></div></div>
-            </div>
-            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight-2.html#embed" title="Client insight grouped"></iframe></div></div></div>
-          </div>
-        </div>
-      </section>
-
-<section class="panel" id="slide-10" data-group="design" data-nav="slide-10">
-        <div class="panel-inner">
-          <div class="split-top">
-            <div class="split-text">
               <h2 class="content-slidesection">10 • Idea #3</h2>
-              <p class="content-title">All-in-one insight table with a flat structure</p>
-              <p class="content-desc">The most scalable option for future growth, and flexible enough to serve different role needs.</p>
+              <p class="content-title">Flat list</p>
+              <div style="background:#f6f6f6;border-radius:12px;margin:12px 0 0;"><div style="padding:20px 16px 10px;"><p style="font-size:17px;font-weight:700;color:var(--ink);margin:0 0 14px;">Flat list across the full lifecycle</p><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Entity mapping</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Build efficiency</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Team goal</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Scalability</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Usability</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;"><span style="font-size:14px;color:var(--ink);">Adoption</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);">High</span></div></div></div><div style="background:rgba(0,99,135,0.07);border-radius:12px;margin:8px 0 0;"><div style="padding:14px 16px;"><span style="font-size:15px;color:var(--ink);line-height:1.45;display:block;"><b>Chose this.</b></span></div></div>
             </div>
-            <div class="split-img">
-              <div class="slide-img"><img src="img_project/15/7-3.png" alt=""></div>
-            </div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight-3.html#embed" title="Flat list"></iframe></div></div></div>
           </div>
         </div>
       </section>
 
-      <section class="panel" id="slide-10a" data-group="design" data-nav="slide-10a">
-        <div class="panel-inner">
-          <div class="split-top">
-            <div class="split-text" style="padding-top:0;">
-              <div style="background:rgba(0,99,135,0.07);border-radius:12px;margin:0;"><div style="padding:14px 16px;"><span style="font-size:15px;color:var(--ink);line-height:1.45;display:block;"><b>Chose this.</b></span></div></div>
-            </div>
-            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight-3.html#embed" title="Client insight flat"></iframe></div></div></div>
-          </div>
-        </div>
+            <section class="panel" id="slide-11" data-group="design" data-nav="slide-11">
+        <div class="panel-inner"><div class="split-top">
+          <div class="split-text"><h2 class="content-slidesection">11 • Idea #3 Alt</h2><p class="content-title">Column explorations: dates and phone numbers</p><p class="content-desc"><b class="desc-label-header">Why discarded</b></p><ul><li class="content-subtitle">Registered date under phone number</li><li class="content-subtitle">Multiple numbers in one column got overwhelming</li></ul></div>
+          <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight-4.html#embed" title="Column explorations: dates and phone numbers"></iframe></div></div></div>
+        </div></div>
       </section>
 
-      <section class="panel" id="slide-11" data-group="design" data-nav="slide-11">
-        <div class="panel-inner">
-          <div class="split-top-img">
-            <div class="split-text">
-              <h2 class="content-slidesection">11 • Idea #3 Alt</h2>
-              <p class="content-title">Column explorations for the flat table</p>
-            </div>
-            <div class="split-img"><div class="slide-img"><img src="img_project/15/11.png" alt=""></div></div>
-          </div>
-        </div>
+            <section class="panel" id="slide-12" data-group="design" data-nav="slide-12">
+        <div class="panel-inner"><div class="split-top">
+          <div class="split-text"><h2 class="content-slidesection">12 • Idea #3 Alt</h2><p class="content-title">Nested phone numbers under account</p><p class="content-desc"><b class="desc-label-header">Why discarded</b></p><ul><li class="content-subtitle">Added friction</li><li class="content-subtitle">Unnecessary for the 95% with a single account and number</li></ul></div>
+          <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight-6.html#embed" title="Nested phone numbers under account"></iframe></div></div></div>
+        </div></div>
       </section>
 
-      <section class="panel" id="slide-12" data-group="design" data-nav="slide-12">
-        <div class="panel-inner">
-          <div class="split-top-img">
-            <div class="split-text">
-              <h2 class="content-slidesection">12 • Idea #3 Alt</h2>
-              <p class="content-title">Testing column variations against partner workflows</p>
-            </div>
-            <div class="split-img"><div class="slide-img"><img src="img_project/15/12.png" alt=""></div></div>
-          </div>
-        </div>
+      <section class="panel" id="iter-divider" data-group="final">
+        <div class="panel-inner divider-page"><p class="divider-title">Iterated the details and shipped a handoff-ready table.</p></div>
       </section>
 
-<section class="panel" id="slide-13" data-group="design" data-nav="slide-13">
+<section class="panel" id="slide-13" data-group="final" data-nav="slide-13">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
@@ -1661,7 +1656,7 @@
         </div>
       </section>
 
-<section class="panel" id="slide-14" data-group="design" data-nav="slide-14">
+<section class="panel" id="slide-14" data-group="final" data-nav="slide-14">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
@@ -1676,59 +1671,43 @@
         </div>
       </section>
 
-<section class="panel" id="final-divider" data-group="final">
-        <div class="panel-inner divider-page">
-          <p class="divider-title">Final</p>
-          <p class="divider-desc">Refining the flat table into the shipped experience</p>
-        </div>
-      </section>
-
-<section class="panel" id="slide-15" data-group="final" data-nav="slide-15">
-        <div class="panel-inner">
-          <div class="split-top">
-            <div class="split-text">
-              <h2 class="content-slidesection">15 • Final</h2>
-              <p class="content-title">Default view keeps onboarding status front and center</p>
-              <p class="content-desc"><b class="desc-label">Iteration:</b> Refined the flat structure — grouped the action buttons and surfaced verified status.</p>
-              <p class="content-desc">Show the onboarding status column by default, with verification listed beneath each business account.</p>
-              <p class="content-desc">Regrouped action items by row, since partners act on one client at a time.</p>
-            </div>
-            <div class="split-img">
-              <div class="slide-img"><img src="img_project/15/16.png" alt=""></div>
-            </div>
-          </div>
-        </div>
+      <section class="panel" id="slide-15" data-group="final" data-nav="slide-15">
+        <div class="panel-inner"><div class="split-top">
+          <div class="split-text"><h2 class="content-slidesection">15 • Final</h2><p class="content-title">Default view keeps onboarding status front and center</p><p class="content-desc"><b class="desc-label-header">4 default columns</b></p><ul><li class="content-subtitle">Business + Verification stays visible — keeps the existing mental model</li><li class="content-subtitle">Phone number + Onboarding status leads — where clients get stuck and need support fastest</li></ul></div>
+          <div class="split-img"><div class="slide-img"><img src="img_project/15/16.png" alt=""></div></div>
+        </div></div>
       </section>
 
       <section class="panel" id="slide-16" data-group="final" data-nav="slide-16">
-        <div class="panel-inner">
-          <div class="split-top-img">
-            <div class="split-text">
-              <h2 class="content-slidesection">16 • Final</h2>
-              <p class="content-title">Supported the full workflow — view, filter, and act in one table</p>
-            </div>
-            <div class="split-img"><div class="slide-img"><img src="img_project/15/17.png" alt=""></div></div>
-          </div>
-        </div>
+        <div class="panel-inner"><div class="split-top">
+          <div class="split-text"><h2 class="content-slidesection">16 • Final</h2><p class="content-title">Supported the full workflow</p><p class="content-desc"><b class="desc-label-header">Track · Diagnose · Act</b></p><ul><li class="content-subtitle">Track — one default view to start; filter and sort to focus</li><li class="content-subtitle">Diagnose — status pills show the overview, hover for details</li><li class="content-subtitle">Act — action items to address each issue</li></ul></div>
+          <div class="split-img"><div class="slide-img"><img src="img_project/15/17.png" alt=""></div></div>
+        </div></div>
       </section>
 
       <section class="panel" id="slide-17" data-group="final" data-nav="slide-17">
-        <div class="panel-inner">
-          <div class="split-top-img">
-            <div class="split-text">
-              <h2 class="content-slidesection">17 • Hand-off</h2>
-              <p class="content-title">Handed off with full specs and edge cases documented</p>
-            </div>
-            <div class="split-img"><div class="slide-img"><img src="img_project/15/18.png" alt=""></div></div>
-          </div>
-        </div>
+        <div class="panel-inner"><div class="split-top">
+          <div class="split-text"><h2 class="content-slidesection">17 • Hand-off</h2><p class="content-title">Handed off four changes with specs and edge cases</p><p class="content-desc"><b class="desc-label-header">Changes</b></p><ul><li class="content-subtitle">Remove Resources card</li><li class="content-subtitle">Relocate search bar</li><li class="content-subtitle">Add column controls</li><li class="content-subtitle">Add 4 new columns</li></ul><p class="content-desc">Delivered the table design and an HTML component library. Claude Code cut the process from <b>3 months to 1 month</b>.</p></div>
+          <div class="split-img"><div class="slide-img"><img src="img_project/15/18.png" alt=""></div></div>
+        </div></div>
+      </section>
+
+      <section class="panel" id="impact-divider" data-group="final">
+        <div class="panel-inner divider-page"><p class="divider-title">What we measured, learned, and planned for the future.</p></div>
+      </section>
+
+      <section class="panel" id="slide-17a" data-group="final" data-nav="slide-17a">
+        <div class="panel-inner"><div class="split-top">
+          <div class="split-text"><h2 class="content-slidesection">18 • Impact</h2><p class="content-title">One table, four teams, one month</p><p class="content-desc"><b class="desc-label-header">Impact</b></p><ul><li class="content-subtitle">800+ partners track and support clients from onboarding to spending in one place</li><li class="content-subtitle">4 teams co-build on one tool instead of four separate ones</li><li class="content-subtitle">Design-to-handoff shrank from 3 months to 1 month</li></ul></div>
+          
+        </div></div>
       </section>
 
 <section class="panel" id="slide-18" data-group="final" data-nav="slide-18">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection">18 • Future idea</h2>
+              <h2 class="content-slidesection">19 • Future idea</h2>
               <p class="content-title">Features for future consideration</p>
               <ul style="list-style:disc;padding-left:18px;margin-top:8px;">
                 <li class="content-desc" style="margin:0 0 4px;">Send nudges to users</li>
@@ -1743,7 +1722,7 @@
         </div>
       </section>
 
-      <section class="panel" id="slide-21" data-group="final" data-nav="slide-21">
+<section class="panel" id="slide-21" data-group="final" data-nav="slide-21">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
