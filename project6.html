@@ -1792,11 +1792,11 @@
       if (e.key === 'ArrowDown' && idx < visiblePanels.length - 1) {
         const target = visiblePanels[idx + 1];
         if (fixedLayerPanels[target.id]) setFixedLayer(target.id, 0);
-        const beh = (cur.id === 'cover' || target.id === 'cover') ? 'smooth' : 'instant';
+        const beh = (isDiv(cur) || isDiv(target)) ? 'smooth' : 'instant';
         main.scrollTo({ top: target.offsetTop, behavior: beh });
       } else if (e.key === 'ArrowUp' && idx > 0) {
         const target = visiblePanels[idx - 1];
-        const beh = (cur.id === 'cover' || target.id === 'cover') ? 'smooth' : 'instant';
+        const beh = (isDiv(cur) || isDiv(target)) ? 'smooth' : 'instant';
         main.scrollTo({ top: target.offsetTop, behavior: beh });
       }
     });
