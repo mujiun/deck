@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Manager — Setup guidance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300..800&display=block" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #FFFFFF;
+      --page-bg: #F0F2F5;
+      --surface: #F5F6F7;
+      --ink: #1C2B33;
+      --ink2: #465A69;
+      --ink3: #6B7A85;
+      --accent: #1877F2;
+      --border: #E4E6EB;
+      --border-light: #ECEEF0;
+      --wa-green: #117D1A;
+      --check-green: #117D1A;
+      --red: #D70000;
+      --title: 'Commissioner', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--title);
+      background: var(--page-bg);
+      background-image: url('bg.jpg');
+      background-size: cover;
+      background-attachment: fixed;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      font-size: 13px;
+      line-height: 1.5;
+      letter-spacing: 0.1px;
+    }
+    body {
+      padding-left: 64px;
+    }
+
+    /* ══ LEFT SYSTEM SIDEBAR ══ */
+    .sys-sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 64px;
+      background: var(--bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 0 14px;
+      gap: 6px;
+      z-index: 90;
+    }
+
+    .sys-logo { margin-bottom: 10px; }
+    .sys-logo svg { width: 30px; height: 30px; }
+
+    .sys-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--ink2);
+      transition: background 0.12s;
+    }
+    .sys-icon:hover { background: var(--surface); }
+
+    .sys-icon svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+
+    .sys-icon.active {
+      background: #1C2B33;
+      color: #fff;
+    }
+    .sys-icon.active .p-badge {
+      font-family: var(--title);
+      font-weight: 700;
+      font-size: 17px;
+      color: #fff;
+    }
+
+    .sys-spacer { flex: 1; }
+
+    /* ══ MAIN ══ */
+    .main {
+      margin: 0 auto;
+      padding: 40px 48px 80px;
+      max-width: 1280px;
+    }
+
+    .page-title {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+    .page-title .crumb-sep {
+      color: var(--ink3);
+      font-weight: 400;
+      font-size: 18px;
+    }
+    .page-title .dim { color: var(--ink); }
+
+    /* ══ CARDS ══ */
+    .card {
+      background: var(--bg);
+      border-radius: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 6px 20px rgba(0,0,0,0.03);
+      margin-bottom: 20px;
+    }
+
+    /* Info card */
+    .info-card {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+      padding: 20px 27px;
+    }
+    .info-phone {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .info-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .info-avatar .phone-ic { color: var(--ink2); }
+    .info-avatar .wa-dot {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #25D366;
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .info-avatar .wa-dot svg { width: 12px; height: 12px; fill: #fff; }
+    .info-phone-num { font-size: 18px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+    .info-country { font-size: 13px; color: var(--ink2); display: flex; align-items: center; gap: 6px; }
+    .info-field .lbl { font-size: 12px; color: var(--ink3); margin-bottom: 3px; }
+    .info-field .val { font-size: 15px; font-weight: 700; color: var(--ink); }
+
+    /* Main setup card */
+    .setup-card { padding: 26px 27px 8px; }
+    .setup-title { font-size: 19px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+    .setup-sub { font-size: 14px; color: var(--ink2); margin-bottom: 16px; }
+
+    .progress-track {
+      height: 9px;
+      border-radius: 999px;
+      background: #EDEFF1;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 16.6%;
+      border-radius: 999px;
+      background: var(--wa-green);
+    }
+    .progress-label { font-size: 13px; color: var(--ink3); margin: 11px 0 4px; }
+
+    /* Task list */
+    .task {
+      border-top: 1px solid var(--border-light);
+    }
+    .task-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 20px 4px;
+      cursor: pointer;
+    }
+    .task--static .task-header { cursor: default; }
+
+    .task-ic {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .task-ic .circle-empty {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #C6CDD2;
+    }
+    .task-ic .circle-check {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--check-green);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .task-ic .circle-check svg { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 2.4; }
+    .task-ic .circle-alert {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--red);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: 16px;
+    }
+
+    .task-main { flex: 1; min-width: 0; }
+    .task-name { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .task-name--green { color: var(--check-green); }
+    .task-meta { font-size: 13px; color: var(--ink3); margin-top: 2px; }
+
+    .task-chevron {
+      flex-shrink: 0;
+      width: 22px; height: 22px;
+      stroke: var(--ink3);
+      fill: none; stroke-width: 2;
+      transition: transform 0.22s ease;
+    }
+    .task.open .task-chevron { transform: rotate(180deg); }
+
+    /* Task detail */
+    .task-detail {
+      display: none;
+      padding: 0 4px 24px 55px;
+    }
+    .task.open .task-detail { display: flex; gap: 30px; align-items: flex-start; }
+
+    .detail-text { flex: 1; min-width: 0; font-size: 14px; color: var(--ink2); line-height: 1.55; }
+    .detail-text b { color: var(--ink); font-weight: 700; }
+    .detail-text ol { margin: 0; padding-left: 18px; }
+    .detail-text ol li { margin-bottom: 8px; }
+    .detail-text ul { margin: 8px 0 0; padding-left: 18px; }
+    .detail-text ul li { margin-bottom: 4px; }
+
+    .detail-btn {
+      display: inline-block;
+      margin-top: 16px;
+      font-family: var(--title);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid #C6CDD2;
+      border-radius: 7px;
+      padding: 9px 16px;
+      cursor: pointer;
+    }
+    .detail-btn:hover { background: var(--surface); }
+
+    .detail-media { width: 340px; flex-shrink: 0; }
+    .media-box {
+      background: #F3EEE6;
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 150px;
+    }
+    .media-box--plain { background: var(--surface); }
+    .media-caption { text-align: center; font-size: 13px; color: var(--ink3); margin-top: 10px; }
+
+    /* QR */
+    .qr {
+      width: 130px; height: 130px;
+      background: #fff;
+      border-radius: 6px;
+      padding: 8px;
+    }
+    .qr svg { width: 100%; height: 100%; }
+
+    /* WA chat bubbles */
+    .wa-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #1FA855; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .wa-avatar svg { width: 22px; height: 22px; fill: #fff; }
+    .bubble-row { display: flex; gap: 12px; align-items: flex-end; width: 100%; }
+    .bubbles { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .bubble-out {
+      align-self: flex-end;
+      background: #D9FDD3;
+      border-radius: 12px 12px 3px 12px;
+      height: 26px; width: 96px;
+      display: flex; align-items: center; gap: 6px; padding: 0 10px;
+    }
+    .bubble-out .bar { height: 7px; border-radius: 4px; background: #9DE29A; }
+    .bubble-in {
+      align-self: flex-start;
+      background: #fff;
+      border-radius: 12px 12px 12px 3px;
+      padding: 10px 12px;
+      font-size: 13px; color: var(--ink);
+      max-width: 200px;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+    }
+    .bubble-in .time { display: block; text-align: right; font-size: 10px; color: var(--ink3); margin-top: 3px; }
+
+    /* Template card */
+    .tmpl-card {
+      background: #fff;
+      border-radius: 10px;
+      width: 210px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .tmpl-img {
+      height: 96px;
+      background: linear-gradient(135deg, #E8443B, #C0271F);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 40px;
+    }
+    .tmpl-body { padding: 10px 12px; }
+    .tmpl-body .txt { font-size: 12px; color: var(--ink); line-height: 1.35; }
+    .tmpl-body .time { float: right; font-size: 10px; color: var(--ink3); }
+    .tmpl-cta {
+      border-top: 1px solid var(--border-light);
+      text-align: center;
+      color: #1FA855;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 0;
+      margin-top: 8px;
+    }
+
+    /* Phone mock */
+    .phone-mock {
+      width: 176px;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      overflow: hidden;
+    }
+    .phone-status {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px 4px; font-size: 11px; font-weight: 700; color: var(--ink);
+    }
+    .phone-topbar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-bottom: 1px solid var(--border-light);
+    }
+    .phone-topbar .back { color: var(--ink3); font-size: 14px; }
+    .phone-topbar .p-av { width: 22px; height: 22px; border-radius: 50%; background: #1FA855; display:flex; align-items:center; justify-content:center; }
+    .phone-topbar .p-av svg { width: 12px; height: 12px; fill: #fff; }
+    .phone-topbar .p-name { font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.1; }
+    .phone-topbar .p-name small { display: block; font-size: 9px; font-weight: 400; color: var(--ink3); }
+    .phone-chat {
+      background: #ECE5DD;
+      padding: 10px;
+      min-height: 92px;
+    }
+    .phone-chat .day { text-align: center; font-size: 9px; color: var(--ink3); margin-bottom: 8px; }
+    .phone-chat .p-img {
+      height: 54px; border-radius: 8px;
+      background: linear-gradient(135deg, #E8443B, #C0271F);
+      display: flex; align-items: center; justify-content: center; font-size: 26px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ LEFT SYSTEM SIDEBAR ══ -->
+  <div class="sys-sidebar">
+    <div class="sys-logo">
+      <svg viewBox="0 0 40 40" fill="none"><path d="M6 27c0-8 3-14 8-14 4 0 6 4 8 9 2-5 4-9 8-9 5 0 8 6 8 14" stroke="#1877F2" stroke-width="3.4" stroke-linecap="round"/></svg>
+    </div>
+    <div class="sys-icon"><svg viewBox="0 0 22 22"><path d="M3 6h16M3 11h16M3 16h16" stroke-linecap="round"/></svg></div>
+    <div class="sys-icon active"><span class="p-badge">P</span></div>
+    <div class="sys-icon"><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="8"/><path d="M11 5l2.5 5.5L11 17l-2.5-6.5z" fill="currentColor" stroke="none"/></svg></div>
+    <div class="sys-icon"><svg viewBox="0 0 22 22"><circle cx="8" cy="8" r="3"/><circle cx="15" cy="9" r="2.4"/><path d="M2.5 18c0-3 2.5-5 5.5-5s5.5 2 5.5 5M14 13c2.5 0 4.5 2 4.5 4.5" stroke-linecap="round"/></svg></div>
+    <div class="sys-icon"><svg viewBox="0 0 22 22"><rect x="4" y="3" width="14" height="16" rx="2"/><path d="M7 7h8M7 11h8M7 15h5" stroke-linecap="round"/></svg></div>
+    <div class="sys-icon"><svg viewBox="0 0 22 22"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M3 7l3-3h6l3 3" stroke-linejoin="round"/></svg></div>
+    <div class="sys-icon"><svg viewBox="0 0 22 22"><circle cx="11" cy="5" r="2.4"/><circle cx="5" cy="16" r="2.4"/><circle cx="17" cy="16" r="2.4"/><path d="M11 7.5v3M11 10.5l-5 3.5M11 10.5l5 3.5" stroke-linecap="round"/></svg></div>
+    <div class="sys-spacer"></div>
+    <div class="sys-icon"><svg viewBox="0 0 22 22"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L19 19" stroke-linecap="round"/></svg></div>
+    <div class="sys-icon"><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="3"/><path d="M11 3v2M11 17v2M3 11h2M17 11h2M5 5l1.5 1.5M15.5 15.5L17 17M17 5l-1.5 1.5M6.5 15.5L5 17" stroke-linecap="round"/></svg></div>
+    <div class="sys-icon"><svg viewBox="0 0 22 22"><path d="M11 3a4 4 0 014 4c0 2.5-1.5 3.5-1.5 6h-5C8.5 10.5 7 9.5 7 7a4 4 0 014-4zM9 17h4" stroke-linecap="round"/></svg></div>
+    <div class="sys-icon"><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="8"/><path d="M9 8.5a2 2 0 113 1.7c-.7.4-1 .8-1 1.8M11 15.5v.01" stroke-linecap="round"/></svg></div>
+  </div>
+
+  <!-- ══ MAIN ══ -->
+  <div class="main">
+    <div class="page-title">
+      <span>WhatsApp Manager</span>
+      <span class="crumb-sep">›</span>
+      <span>Overview</span>
+      <span class="crumb-sep">›</span>
+      <span class="dim">Setup guidance</span>
+    </div>
+
+    <!-- Info card -->
+    <div class="card info-card">
+      <div class="info-phone">
+        <div class="info-avatar">
+          <svg class="phone-ic" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3l2 4-1.5 1.5a9 9 0 004 4L12 11l4 2v3a1 1 0 01-1 1A12 12 0 013 5a1 1 0 011-1z" stroke-linejoin="round"/></svg>
+          <span class="wa-dot"><svg viewBox="0 0 16 16"><path d="M8 1.5A6.5 6.5 0 001.7 11L1 14.5l3.6-.9A6.5 6.5 0 108 1.5zm3.2 8.9c-.15.42-.87.8-1.2.83-.31.03-.7.04-1.13-.07a9.4 9.4 0 01-4.13-3.6c-.3-.5-.5-1.06-.5-1.6 0-.55.29-.82.4-.93a.42.42 0 01.3-.14h.22c.07 0 .16-.03.25.19l.36.88c.03.06.05.13.01.21l-.14.24c-.06.08-.13.17-.06.32.28.5.6.83 1.05 1.2.08.06.17.05.24-.02l.4-.44c.09-.11.18-.09.3-.05l.86.4c.12.06.2.09.23.14.03.05.03.3-.12.72z"/></svg></span>
+        </div>
+        <div>
+          <div class="info-phone-num">+1 650-789-1234</div>
+          <div class="info-country">🇺🇸 United States of America</div>
+        </div>
+      </div>
+      <div class="info-field">
+        <div class="lbl">Integration</div>
+        <div class="val">AiSensy</div>
+      </div>
+      <div class="info-field">
+        <div class="lbl">Display name</div>
+        <div class="val">DWR_Palo_Alto</div>
+      </div>
+      <div class="info-field">
+        <div class="lbl">Business-initiated conversations</div>
+        <div class="val">0 of 250 used</div>
+      </div>
+    </div>
+
+    <!-- Setup card -->
+    <div class="card setup-card">
+      <div class="setup-title">Get started with WhatsApp Business features</div>
+      <div class="setup-sub">Complete all tasks to unlock features and access to more WhatsApp Business has offering.</div>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+      <div class="progress-label">1 of 6 tasks completed</div>
+
+      <!-- Task 1: completed -->
+      <div class="task task--static">
+        <div class="task-header">
+          <div class="task-ic"><div class="circle-check"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+          <div class="task-main">
+            <div class="task-name">Account connected with AiSensy</div>
+            <div class="task-meta">Completed in Jul 13, 2025</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 2: account issues -->
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-header">
+          <div class="task-ic"><div class="circle-alert">!</div></div>
+          <div class="task-main">
+            <div class="task-name">Resolve your account issues</div>
+            <div class="task-meta">About 15 minutes to complete this task</div>
+          </div>
+          <svg class="task-chevron" viewBox="0 0 22 22"><path d="M6 8.5l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="task-detail">
+          <div class="detail-text">
+            Your <b>DWR_Palo_Alto</b> account has been disabled and some message features are not avaialble.
+            <br><button class="detail-btn">Resolve issues</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 3: QR code -->
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-header">
+          <div class="task-ic"><div class="circle-empty"></div></div>
+          <div class="task-main">
+            <div class="task-name">Scan the QR code to get your account updates and setup tips</div>
+            <div class="task-meta">About 5 minutes to complete this task</div>
+          </div>
+          <svg class="task-chevron" viewBox="0 0 22 22"><path d="M6 8.5l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="task-detail">
+          <div class="detail-text">
+            You will receive messages from <b>WhatsApp Business Platform</b> channel to help manage your account.
+          </div>
+          <div class="detail-media">
+            <div class="media-box media-box--plain">
+              <div class="qr">
+                <svg viewBox="0 0 29 29" shape-rendering="crispEdges">
+                  <rect width="29" height="29" fill="#fff"/>
+                  <g fill="#111">
+                    <path d="M0 0h7v7h-7z M1 1v5h5v-5z M2 2h3v3h-3z"/>
+                    <path d="M22 0h7v7h-7z M23 1v5h5v-5z M24 2h3v3h-3z"/>
+                    <path d="M0 22h7v7h-7z M1 23v5h5v-5z M2 24h3v3h-3z"/>
+                    <rect x="9" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="2"/><rect x="13" y="0" width="1" height="1"/><rect x="15" y="1" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/>
+                    <rect x="9" y="3" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="19" y="3" width="1" height="1"/>
+                    <rect x="8" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="14" y="8" width="1" height="1"/><rect x="16" y="9" width="1" height="1"/><rect x="18" y="8" width="1" height="1"/><rect x="20" y="9" width="1" height="1"/><rect x="22" y="8" width="1" height="1"/><rect x="24" y="9" width="1" height="1"/><rect x="26" y="8" width="1" height="1"/><rect x="28" y="9" width="1" height="1"/>
+                    <rect x="9" y="11" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="21" y="11" width="1" height="1"/><rect x="23" y="12" width="1" height="1"/><rect x="25" y="11" width="1" height="1"/><rect x="27" y="12" width="1" height="1"/>
+                    <rect x="8" y="14" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/><rect x="12" y="14" width="1" height="1"/><rect x="14" y="15" width="1" height="1"/><rect x="16" y="14" width="1" height="1"/><rect x="18" y="15" width="1" height="1"/><rect x="20" y="14" width="1" height="1"/><rect x="22" y="15" width="1" height="1"/><rect x="24" y="14" width="1" height="1"/><rect x="26" y="15" width="1" height="1"/><rect x="28" y="14" width="1" height="1"/>
+                    <rect x="9" y="17" width="1" height="1"/><rect x="11" y="18" width="1" height="1"/><rect x="13" y="17" width="1" height="1"/><rect x="15" y="18" width="1" height="1"/><rect x="17" y="17" width="1" height="1"/><rect x="19" y="18" width="1" height="1"/><rect x="21" y="17" width="1" height="1"/><rect x="23" y="18" width="1" height="1"/><rect x="25" y="17" width="1" height="1"/>
+                    <rect x="10" y="20" width="1" height="1"/><rect x="12" y="21" width="1" height="1"/><rect x="14" y="20" width="1" height="1"/><rect x="16" y="21" width="1" height="1"/><rect x="18" y="20" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="22" y="20" width="1" height="1"/><rect x="24" y="21" width="1" height="1"/><rect x="26" y="20" width="1" height="1"/><rect x="28" y="21" width="1" height="1"/>
+                    <rect x="9" y="23" width="1" height="1"/><rect x="11" y="24" width="1" height="1"/><rect x="13" y="23" width="1" height="1"/><rect x="15" y="24" width="1" height="1"/><rect x="17" y="23" width="1" height="1"/><rect x="19" y="24" width="1" height="1"/><rect x="21" y="23" width="1" height="1"/><rect x="23" y="24" width="1" height="1"/><rect x="25" y="23" width="1" height="1"/><rect x="27" y="24" width="1" height="1"/>
+                    <rect x="10" y="26" width="1" height="1"/><rect x="12" y="27" width="1" height="1"/><rect x="14" y="26" width="1" height="1"/><rect x="16" y="27" width="1" height="1"/><rect x="18" y="26" width="1" height="1"/><rect x="20" y="27" width="1" height="1"/><rect x="22" y="26" width="1" height="1"/><rect x="24" y="27" width="1" height="1"/><rect x="26" y="26" width="1" height="1"/><rect x="28" y="27" width="1" height="1"/>
+                  </g>
+                  <circle cx="14.5" cy="14.5" r="2.4" fill="#25D366"/>
+                  <path d="M14.5 12.8a1.7 1.7 0 00-1.6 2.5l-.2.7.72-.18a1.7 1.7 0 10 1.08-3.02z" fill="#fff"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 4: first message -->
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-header">
+          <div class="task-ic"><div class="circle-empty"></div></div>
+          <div class="task-main">
+            <div class="task-name">Learn how to easily send first message</div>
+            <div class="task-meta">About 5 minutes to complete this task</div>
+          </div>
+          <svg class="task-chevron" viewBox="0 0 22 22"><path d="M6 8.5l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="task-detail">
+          <div class="detail-text">
+            <ol>
+              <li>Go to <b>AiSensy</b> and find <b>Live Chat</b>.</li>
+              <li>Reply to any messages in your <b>Live Chat</b>. If there are no messages, send a message to <b>+1 650-789-1234</b> from a personal phone, then reply to the message.</li>
+            </ol>
+            <button class="detail-btn">Open AiSensy</button>
+          </div>
+          <div class="detail-media">
+            <div class="media-box">
+              <div class="bubble-row">
+                <div class="wa-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="none"/><path d="M12 4v8M12 12a4 4 0 104 4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+                <div class="bubbles">
+                  <div class="bubble-out"><span class="bar" style="width:26px"></span><span class="bar" style="width:20px"></span></div>
+                  <div class="bubble-in">Welcome to Square Market! What can we help you with today?<span class="time">09:32</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="media-caption">Sample message reply</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 5: template message -->
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-header">
+          <div class="task-ic"><div class="circle-empty"></div></div>
+          <div class="task-main">
+            <div class="task-name">Learn how to send template message</div>
+            <div class="task-meta">About 15 minutes to complete this task</div>
+          </div>
+          <svg class="task-chevron" viewBox="0 0 22 22"><path d="M6 8.5l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="task-detail">
+          <div class="detail-text">
+            <ol>
+              <li>On AiSensy, find the <b>template creation</b> section and use a pre-made template. Submit template for approval.</li>
+              <li>Create a <b>Campaign</b> using the approved templates and send to your contacts.</li>
+            </ol>
+            <button class="detail-btn">Open AiSensy</button>
+          </div>
+          <div class="detail-media">
+            <div class="media-box">
+              <div class="bubble-row">
+                <div class="wa-avatar"><svg viewBox="0 0 24 24"><path d="M12 4v8M12 12a4 4 0 104 4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+                <div class="tmpl-card">
+                  <div class="tmpl-img">🍓</div>
+                  <div class="tmpl-body">
+                    <span class="time">09:32</span>
+                    <div class="txt">Fresh strawberries are 20% off! Get them now</div>
+                  </div>
+                  <div class="tmpl-cta">Shop now</div>
+                </div>
+              </div>
+            </div>
+            <div class="media-caption">Sample template message</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 6: verify business -->
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-header">
+          <div class="task-ic"><div class="circle-empty"></div></div>
+          <div class="task-main">
+            <div class="task-name">Verify your business to build trust with customers</div>
+            <div class="task-meta">About 15 minutes to complete this task</div>
+          </div>
+          <svg class="task-chevron" viewBox="0 0 22 22"><path d="M6 8.5l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="task-detail">
+          <div class="detail-text">
+            Business verification confirms the legitimacy of your business and unlock additional WhatsApp benefits. You'll be able to:
+            <ul>
+              <li>Show your display name in chats.</li>
+              <li>Increase message limit.</li>
+              <li>Register up to 20 phone numbers.</li>
+            </ul>
+            <button class="detail-btn">Verify your business</button>
+          </div>
+          <div class="detail-media">
+            <div class="media-box">
+              <div class="phone-mock">
+                <div class="phone-status"><span>12:34</span><span>▪▪▪ ⌃ ▮</span></div>
+                <div class="phone-topbar">
+                  <span class="back">‹</span>
+                  <span class="p-av"><svg viewBox="0 0 24 24"><path d="M12 4v8M12 12a4 4 0 104 4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+                  <span class="p-name">Kento Foods<small>Business account</small></span>
+                </div>
+                <div class="phone-chat">
+                  <div class="day">Tue, May 6</div>
+                  <div class="p-img">🍓</div>
+                </div>
+              </div>
+            </div>
+            <div class="media-caption">Sample display name in chat</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function toggleTask(el) {
+      el.classList.toggle('open');
+    }
+  </script>
+
+</body>
+</html>

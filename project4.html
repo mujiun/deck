@@ -1,0 +1,2961 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <link rel="icon" type="image/png" href="../portfolio/projects/favicons/mu.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System &amp; Onboarding Framework — Mu Jiun Shie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    /* ── MAIN CONTENT ── */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+    }
+
+    .page-paginator {
+      position: fixed;
+      top: 32px;
+      left: calc(var(--nav-w) + 64px);
+      z-index: 50;
+    }
+    .page-paginator .page-counter {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--ink2);
+    }
+
+    /* ── FIXED LAYER: reusable pattern for split panels where image stays fixed and text transitions ── */
+    .fixed-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      -webkit-font-smoothing: antialiased;
+      backface-visibility: hidden;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .fixed-layer.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .challenge-img-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .challenge-img-layer.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ── PANEL: exactly one screen ── */
+    .panel {
+      height: 100vh;
+      scroll-snap-align: start;
+      padding: 32px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .panel-inner {
+      width: 100%;
+      max-width: 1140px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    /* ── Overview panel fade-in ── */
+    .panel-fade .overview-left,
+    .panel-fade .single-col,
+    .panel-fade .split-top-img {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .panel-fade.in-view .overview-left,
+    .panel-fade.in-view .single-col,
+    .panel-fade.in-view .split-top-img {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── OVERVIEW: 2-col layout ── */
+    .overview-header {
+      margin-bottom: 20px;
+    }
+
+    .overview-company {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .overview-title {
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .overview-subtitle {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink4);
+      line-height: 1.5;
+    }
+
+    #cover .overview-title {
+      font-size: 40px;
+      line-height: 1.15;
+    }
+
+    #cover .cover-kv {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 20px;
+      row-gap: 8px;
+      align-items: baseline;
+      padding-bottom: 24px;
+    }
+    #cover .cover-kv .kv-l { font-size: 15px; font-weight: 600; color: var(--ink4); white-space: nowrap; }
+    #cover .cover-kv .kv-v { font-size: 15px; font-weight: 400; color: var(--ink4); line-height: 1.4; }
+
+    #cover .overview-left li { color: var(--ink1) !important; font-size: 16px !important; }
+    #cover .overview-left li .desc-label {
+      color: var(--ink3) !important;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 11px;
+      margin-bottom: 8px !important;
+      letter-spacing: 0.05em;
+    }
+
+    .overview-body {
+      display: grid;
+      grid-template-columns: 3fr 6fr;
+      grid-template-rows: minmax(0, 1fr);
+      gap: 40px;
+      height: 80%;
+      margin: auto 0;
+      min-height: 0;
+    }
+
+    .overview-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .kbd-hint {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 2px;
+    }
+    .kbd-keys { display: inline-flex; gap: 4px; }
+    .kbd-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border: 1px solid var(--border);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--ink4);
+    }
+    .kbd-hint-text {
+      font-size: 12px;
+      color: var(--ink3);
+      letter-spacing: 0.01em;
+    }
+
+    .overview-right {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .overview-right .slide-img {
+      margin: 0;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+
+    .overview-right .slide-img img {
+      width: auto;
+      height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .overview-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .overview-layer.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Staggered children animation */
+    .overview-layer.active > *:nth-child(1) { transition-delay: 0s; }
+    .overview-layer.active > *:nth-child(2) { transition-delay: 0.05s; }
+
+    .overview-layer .meta-block {
+      padding: 16px 0;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .overview-layer.active .meta-block {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .overview-layer.active .meta-block:nth-child(1) { transition-delay: 0.1s; }
+    .overview-layer.active .meta-block:nth-child(2) { transition-delay: 0.2s; }
+    .overview-layer.active .meta-block:nth-child(3) { transition-delay: 0.3s; }
+
+
+    /* ── Highlight animation: starts as normal text, then bold + bg + thin underline ── */
+    .highlight {
+      font-weight: 400;
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: font-weight 0.3s ease, color 0.3s ease, text-decoration-color 0.5s ease;
+    }
+
+    .overview-layer.active .highlight {
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+      transition-delay: 0.6s;
+    }
+
+    /* ── Checkmark list ── */
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 6px 0 12px;
+    }
+
+    .check-list li {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.4;
+      padding-left: 28px;
+      position: relative;
+    }
+
+    .check-icon {
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .check-icon::after {
+      content: '';
+      width: 10px;
+      height: 5px;
+      border-left: 2px solid transparent;
+      border-bottom: 2px solid transparent;
+      transform: rotate(-45deg);
+      transition: border-color 0.3s ease;
+    }
+
+    .overview-layer.active .check-icon::after {
+      border-left-color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .overview-layer.active li:nth-child(1) .check-icon { transition-delay: 0.2s; }
+    .overview-layer.active li:nth-child(1) .check-icon::after { transition-delay: 0.2s; }
+    .overview-layer.active li:nth-child(2) .check-icon { transition-delay: 0.35s; }
+    .overview-layer.active li:nth-child(2) .check-icon::after { transition-delay: 0.35s; }
+    .overview-layer.active li:nth-child(3) .check-icon { transition-delay: 0.5s; }
+    .overview-layer.active li:nth-child(3) .check-icon::after { transition-delay: 0.5s; }
+
+    /* ── Role timeline ── */
+    .role-timeline {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 8px 0;
+    }
+
+    .role-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0s;
+    }
+
+    .overview-layer.active .role-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .role-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+      width: 20px;
+      text-align: center;
+    }
+
+    .role-text {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .role-group {
+      display: flex;
+      gap: 0;
+      padding-left: 9px;
+      list-style: none;
+    }
+
+    .role-line {
+      width: 2px;
+      background: var(--border);
+      flex-shrink: 0;
+      border-radius: 1px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .overview-layer.active .role-line {
+      opacity: 1;
+    }
+
+    .role-sub {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      padding-left: 10px;
+    }
+
+    .css-check {
+      position: relative;
+    }
+
+    .css-check::after {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 2px;
+      width: 8px;
+      height: 4px;
+      border-left: 1.5px solid var(--ink3);
+      border-bottom: 1.5px solid var(--ink3);
+      transform: rotate(-45deg);
+      transition: border-color 0.3s ease;
+    }
+
+    .overview-layer.active .css-check::after {
+      border-left-color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .overview-layer.active .role-indent .role-item:nth-child(1) .css-check::after { transition-delay: 0.2s; }
+    .overview-layer.active .role-indent .role-item:nth-child(2) .css-check::after { transition-delay: 0.3s; }
+    .overview-layer.active .role-indent .role-item:nth-child(3) .css-check::after { transition-delay: 0.4s; }
+
+    .role-sub .role-icon {
+      color: var(--ink2);
+      font-size: 14px;
+    }
+
+    .role-sub .role-text {
+      font-size: 16px;
+    }
+
+    /* Staggered entrance */
+    .overview-layer.active .role-timeline > .role-item:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.1s; }
+    .role-divider {
+      width: 1.5px;
+      height: 0;
+      background: var(--ink3);
+      opacity: 0;
+      margin: 0 0 0 9px;
+      list-style: none;
+      transition: opacity 0.4s ease, height 0.4s ease, margin 0.4s ease;
+    }
+
+    .overview-layer.active .role-divider {
+      opacity: 0.3;
+      height: 16px;
+      margin: 2px 0 2px 9px;
+    }
+
+    .role-indent {
+      display: block;
+      padding-left: 0;
+      list-style: none;
+      opacity: 0;
+      max-height: 0;
+      overflow: visible;
+      transform: translateY(8px);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), max-height 0.5s ease;
+    }
+
+    .overview-layer.active .role-indent {
+      opacity: 1;
+      max-height: 200px;
+      transform: translateY(0);
+    }
+
+    .role-indent-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-left: -14px;
+    }
+
+    .role-indent-header {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink3);
+      margin-bottom: 4px;
+    }
+
+    .role-indent-list .role-item {
+      padding: 0;
+    }
+
+    .role-indent-list .role-text {
+      font-size: 16px;
+    }
+
+    .role-indent-list .role-icon {
+      font-size: 14px;
+    }
+
+    /* Staggered entrance: 6 main items show immediately */
+    .overview-layer.active .role-timeline > .role-item:nth-child(1) { transition-delay: 0.1s; }
+    .overview-layer.active .role-timeline > .role-item:nth-child(2) { transition-delay: 0.15s; }
+    .overview-layer.active .role-timeline > .role-item:nth-child(3) { transition-delay: 0.2s; }
+    .overview-layer.active .role-timeline > .role-item:nth-child(7) { transition-delay: 0.25s; }
+    .overview-layer.active .role-timeline > .role-item:nth-child(8) { transition-delay: 0.3s; }
+    .overview-layer.active .role-timeline > .role-item:nth-child(9) { transition-delay: 0.35s; }
+    /* 2s delay then dividers + box appear */
+    .overview-layer.active .role-timeline > .role-divider:nth-child(4) { transition-delay: 2.0s; }
+    .overview-layer.active .role-timeline > .role-divider:nth-child(6) { transition-delay: 2.0s; }
+    .overview-layer.active .role-timeline > .role-indent { transition-delay: 2.2s; }
+    /* Indent items stagger after box appears */
+    .overview-layer.active .role-indent .role-item:nth-child(1) { transition-delay: 2.4s; }
+    .overview-layer.active .role-indent .role-item:nth-child(2) { transition-delay: 2.6s; }
+    .overview-layer.active .role-indent .role-item:nth-child(3) { transition-delay: 2.8s; }
+
+    /* ── Stat numbers ── */
+    .stat-number {
+      font-size: 48px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+      opacity: 0;
+      transform: translateY(8px) scale(0.95);
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .overview-layer.active .stat-number {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .overview-layer.active .stat-card:nth-child(1) .stat-number { transition-delay: 0.15s; }
+    .overview-layer.active .stat-card:nth-child(2) .stat-number { transition-delay: 0.3s; }
+    .overview-layer.active .stat-card:nth-child(3) .stat-number { transition-delay: 0.45s; }
+
+    .stat-desc {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    /* Impact grid */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .stat-card {
+      padding: 0;
+      background: transparent;
+      border-radius: var(--radius);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .overview-layer.active .stat-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .overview-layer.active .stat-card:nth-child(1) { transition-delay: 0.15s; }
+    .overview-layer.active .stat-card:nth-child(2) { transition-delay: 0.25s; }
+    .overview-layer.active .stat-card:nth-child(3) { transition-delay: 0.35s; }
+
+    .stat-card .stat-number {
+      font-size: 56px;
+      margin-bottom: 6px;
+    }
+
+    .stat-card .stat-desc {
+      font-size: 16px;
+    }
+
+    /* ── CONTENT ELEMENTS ── */
+    .slide-img {
+      width: 100%;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin: 16px 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .slide-img img {
+      width: 100%;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .slide-video {
+      height: 100%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-video video {
+      height: 100%;
+      display: block;
+      border-radius: var(--radius);
+    }
+
+    .click-swap {
+      cursor: pointer;
+      position: relative;
+    }
+
+    .click-swap .swap-a,
+    .click-swap .swap-b {
+      transition: opacity 0.5s ease;
+    }
+
+    .click-swap .swap-b {
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+    }
+
+    .click-swap.swapped .swap-a { opacity: 0; }
+    .click-swap.swapped .swap-b { opacity: 1; }
+
+    /* ── Image Carousel ── */
+    .slide-carousel {
+      width: 100%;
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      margin: 16px 0;
+    }
+
+    .slide-carousel .carousel-track {
+      position: relative;
+      width: 100%;
+    }
+
+    .slide-carousel .carousel-track img {
+      width: 100%;
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .slide-carousel .carousel-track img.active {
+      opacity: 1;
+      position: relative;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 0;
+    }
+
+    .carousel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .carousel-dot.active {
+      background: var(--ink3);
+    }
+
+    /* ── Divider slide ── */
+    .divider-page {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .divider-title {
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .divider-desc {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--ink2);
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+
+    .section-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .content-slidesection {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 24px 0 12px;
+    }
+
+    .content-slidesection:first-child { margin-top: 0; }
+
+    .content-title {
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.35;
+      max-width: 720px;
+    }
+
+    .content-subtitle {
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--ink3);
+      line-height: 1.4;
+      padding-top: 4px;
+      letter-spacing: 0.01em;
+    }
+
+    .content-subtitle b {
+      font-weight: 600;
+    }
+
+    .single-col .content-subtitle,
+    .context-layer .content-subtitle {
+      padding-top: 4px;
+    }
+
+    .split-text .content-subtitle {
+      padding-top: 10px;
+    }
+
+    .content-title em {
+      font-style: italic;
+      color: var(--ink3);
+      font-size: 13px;
+    }
+
+    .content-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 6px 0 12px;
+    }
+
+    .content-list li {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.4;
+      padding-left: 24px;
+      position: relative;
+    }
+
+    .content-list li::before {
+      content: '\2192';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .meta-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin: 16px 0;
+    }
+
+    .meta-block-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    /* ── TABLE ── */
+    .compare-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 12px 0;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      text-align: left;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .compare-table tr:last-child td { border-bottom: none; }
+
+    .compare-table th {
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .compare-table td { color: var(--ink); line-height: 1.5; }
+
+    .compare-table tbody tr:hover { background: rgba(0,0,0,0.015); }
+
+    .compare-table .check { color: var(--accent); font-weight: 600; }
+
+    /* ── INSIGHT LIST ── */
+    .insight-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 8px 0;
+      max-width: 720px;
+    }
+
+    .insight-list li {
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 1.6;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .insight-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .insight-list li strong { font-weight: 600; }
+
+    /* ── 2-COL PANEL LAYOUT ── */
+    .split {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: 40px;
+      height: 100%;
+      align-items: center;
+    }
+
+    .split-text { display: flex; flex-direction: column; justify-content: center; }
+
+    /* ── Focus list (stepped 2-col) ── */
+    .focus-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 22px; }
+    .focus-item .fi-title {
+      font-weight: 400;
+      font-size: clamp(18px, 1.6vw, 28px);
+      color: var(--ink);
+      line-height: 1.35;
+      opacity: 0.28;
+      margin: 0;
+      transition: opacity 0.4s ease, font-weight 0.4s ease;
+    }
+    .focus-item .fi-sub {
+      font-size: clamp(14px, 1.1vw, 20px);
+      color: var(--ink2);
+      line-height: 1.35;
+      margin: 0;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.4s ease, margin 0.4s ease;
+    }
+    .focus-item.active .fi-title { opacity: 1; font-weight: 700; }
+    .focus-item.active .fi-sub { margin: 8px 0 0; max-height: 140px; opacity: 1; }
+
+    /* ── 1-col layout ── */
+    .single-col {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: center;
+      gap: 24px;
+      padding-top: 48px;
+    }
+
+    /* ── Funnel Diagram ── */
+    .funnel-diagram {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .funnel-step {
+      background: var(--ink2);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 500;
+      text-align: center;
+      padding: 14px 48px;
+      border-radius: 10px;
+      width: 320px;
+    }
+
+    .funnel-step.clickable {
+      cursor: pointer;
+      transition: background 0.5s ease, opacity 0.2s ease;
+    }
+
+    .funnel-step.clickable:hover {
+      opacity: 0.85;
+    }
+
+    .funnel-step.accent {
+      background: var(--accent);
+    }
+
+    .funnel-arrow {
+      color: var(--ink2);
+      font-size: 20px;
+      padding: 8px 0;
+      line-height: 1;
+      transition: color 0.5s ease;
+    }
+
+    .funnel-arrow.accent {
+      color: var(--accent);
+    }
+
+    .funnel-group {
+      background: rgba(0,0,0,0.04);
+      border-radius: 16px;
+      padding: 16px;
+      width: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 0;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      padding-top: 0;
+      padding-bottom: 0;
+      transition: opacity 0.5s ease, max-height 0.6s cubic-bezier(0.16, 1, 0.3, 1), padding 0.5s ease, margin 0.5s ease;
+    }
+
+    .funnel-card {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Funnel group reveal on click */
+    .funnel-diagram.open .funnel-group {
+      opacity: 1;
+      max-height: 300px;
+      padding: 16px;
+      margin-top: 8px;
+    }
+
+    .funnel-diagram.open .funnel-group .funnel-card:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.2s; }
+    .funnel-diagram.open .funnel-group .funnel-card:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.35s; }
+    .funnel-diagram.open .funnel-group .funnel-card:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.5s; }
+    .funnel-diagram.open .funnel-group .funnel-card:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.65s; }
+    .funnel-diagram.open .funnel-group .funnel-card:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 0.8s; }
+
+
+    /* Goals diagram: independent group toggles */
+    #goalsGroupOnboard.open,
+    #goalsGroupActivate.open,
+    #pathGroupOnboard.open,
+    #pathGroupActivate.open {
+      opacity: 1;
+      max-height: 300px;
+      padding: 16px;
+      margin-top: 8px;
+    }
+
+    #goalsGroupOnboard.open .funnel-card:nth-child(1),
+    #goalsGroupActivate.open .funnel-card:nth-child(1),
+    #pathGroupOnboard.open .funnel-card:nth-child(1),
+    #pathGroupActivate.open .funnel-card:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.2s; }
+    #goalsGroupOnboard.open .funnel-card:nth-child(2),
+    #goalsGroupActivate.open .funnel-card:nth-child(2),
+    #pathGroupOnboard.open .funnel-card:nth-child(2),
+    #pathGroupActivate.open .funnel-card:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.35s; }
+    #goalsGroupOnboard.open .funnel-card:nth-child(3),
+    #goalsGroupActivate.open .funnel-card:nth-child(3),
+    #pathGroupOnboard.open .funnel-card:nth-child(3),
+    #pathGroupActivate.open .funnel-card:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.5s; }
+    #goalsGroupOnboard.open .funnel-card:nth-child(4),
+    #goalsGroupActivate.open .funnel-card:nth-child(4),
+    #pathGroupOnboard.open .funnel-card:nth-child(4),
+    #pathGroupActivate.open .funnel-card:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.65s; }
+
+    /* ── Findings Diagram (slide 14) ── */
+    .findings-diagram {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 320px;
+      transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .findings-diagram .funnel-step {
+      width: 320px;
+      transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .findings-diagram .funnel-group {
+      width: 320px;
+      cursor: pointer;
+      padding: 0;
+      margin: 0;
+      gap: 0;
+      background: transparent;
+      border-radius: 0;
+      transition: width 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.4s ease, max-height 0.6s ease, padding 0.5s ease, margin 0.5s ease, gap 0.5s ease, background 0.3s ease;
+    }
+
+    .findings-diagram .funnel-group:hover { opacity: 0.95; }
+
+    /* f-item: grid row with label + tasks */
+    .findings-diagram .f-item {
+      display: grid;
+      grid-template-columns: 288px;
+      gap: 0;
+      align-items: stretch;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .findings-diagram .f-arrow {
+      color: var(--ink2);
+      font-size: 18px;
+      text-align: center;
+      padding: 4px 0;
+      line-height: 1;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Step 1: auto-animate group items in progressively */
+    /* Children order: f-item(1), f-arrow(2), f-item(3), f-arrow(4), f-item(5) */
+    .findings-diagram.step1 .funnel-group { opacity: 1; max-height: 600px; padding: 16px; margin-top: 8px; gap: 10px; background: rgba(0,0,0,0.04); border-radius: 16px; }
+    .findings-diagram.step1 .funnel-group > :nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.2s; }
+    .findings-diagram.step1 .funnel-group > :nth-child(2) { opacity: 1; transition-delay: 0.5s; }
+    .findings-diagram.step1 .funnel-group > :nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.7s; }
+    .findings-diagram.step1 .funnel-group > :nth-child(4) { opacity: 1; transition-delay: 1.0s; }
+    .findings-diagram.step1 .funnel-group > :nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 1.2s; }
+
+    /* Step 2: widen and show tasks next to group items */
+    .findings-diagram.step2 { width: auto; }
+    .findings-diagram.step2 .funnel-step { width: 100%; }
+    .findings-diagram.step2 .funnel-group { width: auto; }
+    .findings-diagram.step2 .f-item,
+    .findings-diagram.step2 .f-arrow { opacity: 1; transform: none; transition-delay: 0s; }
+
+    .findings-diagram.step2 .f-item {
+      grid-template-columns: 288px 1fr;
+      gap: 8px;
+    }
+
+    .f-item-label {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 288px;
+      min-height: 48px;
+      transition: min-height 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* item 1: 3 tasks, item 3: 2 tasks, item 5: 1 task */
+    .findings-diagram.step2 .funnel-group > :nth-child(1) .f-item-label { min-height: 120px; }
+    .findings-diagram.step2 .funnel-group > :nth-child(3) .f-item-label { min-height: 82px; }
+    .findings-diagram.step2 .funnel-group > :nth-child(5) .f-item-label { min-height: 48px; }
+
+    .f-item-tasks {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      justify-content: center;
+      max-height: 0;
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), max-width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.4s ease 0.2s;
+    }
+
+    .findings-diagram.step2 .f-item-tasks {
+      max-height: 200px;
+      max-width: 200px;
+      opacity: 1;
+    }
+
+    .f-task {
+      background: var(--bg);
+      color: var(--ink2);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      white-space: nowrap;
+    }
+
+    .findings-diagram.step2 .funnel-group > :nth-child(5) .f-task { flex: 1; display: flex; align-items: center; justify-content: center; }
+
+    .single-col .content-title {
+      max-width: none;
+    }
+
+    .single-col .slide-img {
+      margin: 0;
+      height: 60%;
+      min-height: 0;
+      flex: none;
+    }
+    .single-col .findings-row {
+      height: 60%;
+      flex: none;
+    }
+    .single-col .findings-row .slide-img {
+      height: 100%;
+      flex: 1;
+    }
+
+    .single-col .slide-img img {
+      width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    /* ── Dissolve crossfade for clarify-path panel ── */
+    .dissolve-text {
+      position: relative;
+    }
+    .dissolve-text .fixed-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .dissolve-text .fixed-layer:first-child {
+      position: relative;
+    }
+    .dissolve-img-stack {
+      position: relative;
+      width: 100%;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .dissolve-img-stack img {
+      width: 100%;
+      display: block;
+      transition: opacity 0.6s ease;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+    }
+    .dissolve-img-stack img:first-child {
+      position: relative;
+      top: auto;
+      left: auto;
+      transform: none;
+      opacity: 1;
+    }
+    .dissolve-img-stack[data-active-img="1"] img { opacity: 0; }
+    .dissolve-img-stack[data-active-img="1"] img:nth-child(2) { opacity: 1; }
+    .dissolve-img-stack[data-active-img="2"] img { opacity: 0; }
+    .dissolve-img-stack[data-active-img="2"] img:nth-child(3) { opacity: 1; }
+    .dissolve-img-stack:not([data-active-img]) img:first-child,
+    .dissolve-img-stack[data-active-img="0"] img:first-child { opacity: 1; }
+    .dissolve-img-stack:not([data-active-img]) img:not(:first-child),
+    .dissolve-img-stack[data-active-img="0"] img:not(:first-child) { opacity: 0; }
+
+    /* ── Context layers (messaging/partners toggle) ── */
+    .context-layer-wrap {
+      display: grid;
+    }
+    .context-layer {
+      grid-area: 1 / 1;
+      align-self: end;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .context-layer.active {
+      opacity: 1;
+    }
+
+    /* ── Impact Grid (slide 27) ── */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .impact-stats {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 32px;
+      border: none;
+      display: grid;
+      grid-template-columns: auto auto;
+      gap: 12px 40px;
+      justify-content: start;
+      align-content: center;
+    }
+
+    .impact-number {
+      font-size: 55px;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .impact-label {
+      font-size: 14px;
+      color: var(--ink2);
+      margin-top: 6px;
+    }
+
+    .impact-quotes {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 28px 32px;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .impact-quote + .impact-quote {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+
+    .quote-text {
+      font-size: 17px;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .quote-author {
+      font-size: 14px;
+      color: var(--ink2);
+      margin-top: 6px;
+    }
+
+    /* ── Wireframe Compare (hub vs linear) ── */
+    .wireframe-compare {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .wireframe-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .wireframe-label {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ink);
+      margin-top: 12px;
+      letter-spacing: -0.01em;
+      text-align: center;
+    }
+
+    .wireframe-arrow {
+      font-size: 24px;
+      color: var(--ink);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Browser wireframe */
+    .wf-browser {
+      border: 1.5px solid rgba(0,0,0,0.15);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg);
+      width: 100%;
+    }
+
+    .wf-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border-bottom: 1.5px solid rgba(0,0,0,0.15);
+    }
+
+    .wf-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.3);
+    }
+
+    .wf-url {
+      height: 10px;
+      flex: 1;
+      background: var(--bg);
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+
+    .wf-body {
+      display: flex;
+      height: 220px;
+    }
+
+    .wf-sidebar {
+      width: 48px;
+      padding: 10px 8px;
+      border-right: 1.5px solid rgba(0,0,0,0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wf-sb-line {
+      height: 4px;
+      background: rgba(0,0,0,0.22);
+      border-radius: 2px;
+    }
+
+    .wf-content {
+      flex: 1;
+      padding: 14px;
+    }
+
+    .wf-line {
+      height: 5px;
+      background: rgba(0,0,0,0.25);
+      border-radius: 2px;
+      margin-bottom: 4px;
+    }
+
+    .w30 { width: 30%; } .w40 { width: 40%; } .w45 { width: 45%; }
+    .w50 { width: 50%; } .w55 { width: 55%; } .w60 { width: 60%; }
+    .w65 { width: 65%; } .w70 { width: 70%; }
+
+    /* Hub cards */
+    .wf-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .wf-card {
+      border: 1.5px solid rgba(0,0,0,0.15);
+      border-radius: 6px;
+      padding: 10px 6px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wf-card-icon {
+      width: 20px;
+      height: 20px;
+      background: rgba(0,0,0,0.15);
+      border-radius: 4px;
+    }
+
+    .wf-card .wf-line { width: 80%; margin: 0; }
+
+    /* Linear tasks */
+    .wf-progress {
+      height: 3px;
+      background: var(--surface);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .wf-progress-fill {
+      width: 16%;
+      height: 100%;
+      background: #1B9C42;
+      border-radius: 2px;
+    }
+
+    .wf-tasks {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .wf-task {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 0;
+      border-top: 1px solid var(--border2);
+    }
+
+    .wf-circle {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(0,0,0,0.25);
+      flex-shrink: 0;
+    }
+
+    .wf-circle.done {
+      background: #1B9C42;
+      border-color: #1B9C42;
+    }
+
+    .wf-task .wf-line { margin: 0; }
+
+    .split-img { display: flex; align-items: center; height: 75%; }
+
+    .split-img .slide-img {
+      margin: 0;
+      height: 100%;
+    }
+
+    .split-img .slide-img img {
+      object-fit: contain;
+    }
+
+    .split-img .slide-carousel {
+      margin: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .split-img .slide-carousel .carousel-track {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .split-img .slide-carousel .carousel-track img {
+      object-fit: contain;
+    }
+
+    .split-img .slide-carousel .carousel-track img.active {
+      position: relative;
+    }
+
+    /* ── TABS ── */
+    .tab-card {
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      max-height: 90vh;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-bar .tab-btn {
+      padding: 12px 24px;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink2);
+      background: none;
+      border: none;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+
+    .tab-bar .tab-btn.active {
+      color: var(--accent);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+
+    .tab-bar .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-content {
+      display: none;
+      flex: 1;
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tab-content.active {
+      display: flex;
+    }
+
+    .tab-content img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    /* ── Clarify Problems section ── */
+    .lens-row {
+      display: flex;
+      gap: 12px;
+      align-items: stretch;
+      margin-top: 20px;
+    }
+    .lens-card {
+      flex: 1;
+      min-width: 0;
+      padding: 30px 22px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+    }
+    .lens-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      margin: 0;
+      line-height: 1;
+    }
+    .lens-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 6px 0 4px;
+      line-height: 1.25;
+    }
+    .lens-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+      margin: 0;
+    }
+    .xfn-note {
+      padding: 30px 22px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+    }
+    .xfn-note .lens-label { color: var(--accent); }
+    .findings-row {
+      display: flex;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .finding-card {
+      flex: 1;
+      min-width: 0;
+      padding: 30px 26px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .finding-card .label {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--ink3);
+      margin: 0;
+    }
+    .finding-card .title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+    .finding-card .tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 4px 8px;
+      border-radius: 4px;
+      margin-top: 4px;
+      align-self: flex-start;
+    }
+    .compare-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 4px;
+    }
+    .compare-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .compare-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 0;
+    }
+    .compare-col.before .compare-label { color: var(--ink3); }
+    .compare-col.after .compare-label { color: var(--accent); }
+    .compare-headline {
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--ink);
+      margin: 0;
+    }
+    .compare-visual {
+      height: 40vh;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .compare-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .journey-diagram {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      width: 100%;
+    }
+    .journey-head {
+      background: var(--ink2);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      padding: 10px 16px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+    }
+    .journey-row {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 6px;
+      align-items: stretch;
+    }
+    .journey-step {
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      line-height: 1.3;
+    }
+    .journey-tasks {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      justify-content: center;
+    }
+    .journey-task {
+      background: #fff;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink2);
+      text-align: center;
+    }
+    .journey-arrow {
+      color: var(--accent);
+      font-size: 14px;
+      text-align: center;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .challenge-expand {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s ease, opacity 0.3s ease;
+    }
+    .challenge-expand.show {
+      max-height: 300px;
+      opacity: 1;
+      margin-top: 8px;
+    }
+
+    /* Overview comparison diagram */
+    .diag-label {
+      color: var(--ink3);
+      font-size: 12px;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .diag-text { color: var(--ink); font-size: 13px; line-height: 1.35; }
+
+    /* Journey flow diagram (ds-approach tab) */
+    .jrn { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 32px; }
+    .jrn-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .jrn-start { background: #684722; color: #fff; font-size: 13px; font-weight: 600; padding: 16px 18px; border-radius: 8px; white-space: nowrap; }
+    .jrn-rows { display: grid; grid-template-columns: 140px 28px 140px 28px 140px 28px 140px; column-gap: 8px; row-gap: 16px; align-items: center; }
+    .jrn-step { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 14px; font-weight: 500; color: var(--ink); white-space: normal; text-align: center; line-height: 1.3; }
+    .jrn-arrow { color: var(--ink3); font-size: 15px; text-align: center; }
+
+  </style>
+</head>
+<body>
+
+  <div class="shell">
+
+    <!-- ── LEFT NAV ── -->
+    <nav class="side">
+      <div class="side-section" style="margin-bottom: 20px;">
+        <div class="dropdown" id="pageDropdown">
+          <div class="dropdown-toggle" onclick="this.parentElement.classList.toggle('open')">Frameworks</div>
+          <div class="dropdown-menu">
+            <a class="dropdown-option" href="overview.html">Overview</a>
+            <a class="dropdown-option current" href="project9.html">Frameworks</a>
+            <a class="dropdown-option" href="project6.html">Insight Table</a>
+            <a class="dropdown-option" href="project7.html">Developer Tool</a>
+            <a class="dropdown-option" href="project8.html">Business Tool</a>
+          </div>
+        </div>
+      </div>
+      <div class="side-section">
+
+        <a class="nav-item active" data-target="cover">Overview</a>
+        <a class="nav-item" data-target="ecosystem">Ecosystem</a>
+        <a class="nav-item" data-target="funnel">Funnel Gaps</a>
+
+        <a class="nav-item" data-target="designsystem-divider">Design System</a>
+        <div class="nav-sub" data-parent="designsystem" style="max-height: 0px;">
+          <a class="nav-item" data-target="ds-problem">Problems</a>
+          <a class="nav-item" data-target="ds-approach">Research</a>
+          <a class="nav-item" data-target="ds-solution">Solution</a>
+          <a class="nav-item" data-target="ds-components">7 Cards</a>
+          <a class="nav-item" data-target="ds-launch">Launch</a>
+          <a class="nav-item" data-target="ds-measurement">Impact</a>
+          <a class="nav-item" data-target="ds-deliverables">Documentation</a>
+          <a class="nav-item" data-target="ds-scale">Scale</a>
+        </div>
+
+        <a class="nav-item" data-target="adoption-divider">Onboarding Framework</a>
+        <div class="nav-sub" data-parent="adoption" style="max-height: 0px;">
+          <a class="nav-item" data-target="ad-problem">Problems</a>
+          <a class="nav-item" data-target="ad-approach">Research</a>
+          <a class="nav-item" data-target="ad-framework">Framework</a>
+          <a class="nav-item" data-target="ad-measurement">Launch</a>
+          <a class="nav-item" data-target="ad-validation">Impact</a>
+          <a class="nav-item" data-target="ad-scale">Scale</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ── MAIN CONTENT ── -->
+    <div class="main" id="main">
+
+      <div class="page-paginator">
+        <span class="page-counter" id="pageCounter">1 / 20</span>
+      </div>
+
+      <!-- ═══ COVER ═══ -->
+      <section class="panel panel-fade in-view" id="cover" data-group="overview">
+        <div class="panel-inner">
+          <div class="overview-body">
+            <div class="overview-left">
+              <div class="overview-header">
+                <p class="overview-company">Business Growth</p>
+                <h1 class="overview-title">UX frameworks for tool adoption and expansion</h1>
+              </div>
+              <div class="cover-kv">
+                <div class="kv-l">Team</div><div class="kv-v">5 partner teams</div>
+                <div class="kv-l">Challenges</div><div class="kv-v">Ecosystem complexity, split ownership</div>
+                <div class="kv-l">Delivered</div><div class="kv-v">Framework for tools and onboarding</div>
+                <div class="kv-l">Impact</div><div class="kv-v">75% cost saved, 20% revenue growth</div>
+              </div>
+            </div>
+            <div class="overview-right">
+              <div class="slide-img"><img src="img_project/12/1.jpg" alt="Overview" style="height:100%;width:auto;max-width:100%;object-fit:contain;display:block;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ ECOSYSTEM ═══ -->
+      <section class="panel" id="ecosystem" data-group="ecosystem" data-nav="ecosystem">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text">
+              <h2 class="content-slidesection" style="margin-top:0">Ecosystem</h2>
+              <p class="content-title">Different tools to send WhatsApp business messages</p>
+              <p class="content-subtitle"><b class="desc-label">Meta-owned tools:</b> Meta offers a free inbox and broadcast tools for business messaging.</p>
+              <p class="content-subtitle"><b class="desc-label">Partner platforms:</b> 800+ third-party tools offer advanced features, driving 70% of revenue.</p>
+            </div>
+
+            <div class="split-img" style="background:var(--surface);border-radius:var(--radius);padding:24px">
+              <div class="slide-img" id="ecosystem-slideshow" style="display: flex; align-items: center; justify-content: center; height: 100%; position: relative;"><img src="img_project/12/2-1.jpg" alt="Partner Platforms" style="position: absolute; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; transition: opacity 0.6s; opacity: 0;"><img src="img_project/12/2-2.jpg" alt="Partner Platforms" style="position: absolute; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; transition: opacity 0.6s; opacity: 0;"><img src="img_project/12/2-3.jpg" alt="Partner Platforms" style="position: absolute; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; transition: opacity 0.6s; opacity: 0;"><img src="img_project/12/2-4.jpg" alt="Partner Platforms" style="position: absolute; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; transition: opacity 0.6s; opacity: 1;"></div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ OVERVIEW ═══ -->
+      <section class="panel" id="funnel" data-group="funnelgaps">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text">
+              <h2 class="content-slidesection" style="margin-top:0">Funnel Gaps</h2>
+              <p class="content-title">Two ecosystems, different problems — same systems mindset</p>
+              <p class="content-subtitle">I was the project lead who spotted the opportunity, led research and scoping, built frameworks with XFN, gained strong results and scaled.</p>
+            </div>
+
+            <div class="split-img" style="align-items:center;background:var(--surface);border-radius:var(--radius);padding:24px">
+              <div class="slide-img" style="display:flex;align-items:center;justify-content:center;height:100%"><img src="img_project/12/2-5.jpg" alt="Overview" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:8px"></div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ DESIGN SYSTEM ═══ -->
+      <section class="panel" id="designsystem-divider" data-group="designsystem">
+        <div class="panel-inner divider-page">
+          <p class="divider-title">Design System</p>
+          <p class="divider-desc">Scales the interface — shared building blocks for a consistent experience</p>
+        </div>
+      </section>
+
+      <section class="panel" id="ds-problem" data-group="designsystem">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text">
+              <h2 class="content-slidesection" style="margin-top:0">Problems</h2>
+              <p class="content-title">A fast-growing tool, held back by inconsistency</p>
+              <p class="content-subtitle"><b class="desc-label">Expansion gap:</b> WhatsApp's message builder grew to 7 message types, but inconsistency hindered adoption and build — every type needed a relearn and custom solution.</p>
+              <p class="content-subtitle"><b class="desc-label">So I built a design system:</b> unified page IA that made building and adopting new message types easier.</p>
+            </div>
+            <div class="split-img">
+              <div class="slide-img"><img src="img_project/12/3.jpg" alt="Context"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="ds-approach" data-group="designsystem">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text">
+              <h2 class="content-slidesection" style="margin-top:0">Research</h2>
+              <p class="content-title">Two audits to understand what to consider</p>
+              <p class="content-desc"><b class="desc-label">7 config pages:</b> to capture all use cases and configuration needs.</p>
+              <p class="content-desc"><b class="desc-label">System and journey:</b> to capture how might we improve the end-to-end flow and holistic system experiences.</p>
+            </div>
+            <div class="split-img" style="background:var(--surface);border-radius:var(--radius);padding:24px">
+              <div class="slide-img"><img src="img_project/12/4.jpg" alt="Scope"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="ds-solution" data-group="designsystem">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text">
+              <h2 class="content-slidesection" style="margin-top:0">Solution</h2>
+              <p class="content-title">Defined 7 cards with a sequence, changed layout to support modular cards</p>
+              <p class="content-subtitle"><b class="desc-label">7 cards, one sequence:</b> consistent page IA and configuration flow across every offer.</p>
+              <p class="content-subtitle"><b class="desc-label">Card-based layout:</b> modular structure that improved hierarchy and scaled with the system.</p>
+            </div>
+            <div class="split-img">
+              <div class="slide-img"><img src="img_project/12/5.jpg" alt="Framework"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="ds-components" data-group="designsystem">
+        <div class="panel-inner">
+          <div class="split-top-img split-top-tab" style="height:90%;">
+            <div class="split-text">
+              <h2 class="content-slidesection" style="margin-top:0">7 Cards</h2>
+              <p class="content-title">Systemized 7 cards for 4 different considerations</p>
+            </div>
+            <div class="split-img" id="ds-components-slides">
+              <div class="split-tab-bar">
+                <button class="split-tab-btn active" onclick="switchSplitTab(this, 0)">Overview</button>
+                <button class="split-tab-btn" onclick="switchSplitTab(this, 1)">Shared</button>
+                <button class="split-tab-btn" onclick="switchSplitTab(this, 2)">Repositioned</button>
+                <button class="split-tab-btn" onclick="switchSplitTab(this, 3)">Custom</button>
+                <button class="split-tab-btn" onclick="switchSplitTab(this, 4)">Reusable</button>
+              </div>
+              <div class="split-tab-pane active"><img src="img_project/12/14.jpg" alt="Overview"></div>
+              <div class="split-tab-pane"><img src="img_project/12/9.jpg" alt="System-Shared"></div>
+              <div class="split-tab-pane"><img src="img_project/12/10.jpg" alt="Repositioned"></div>
+              <div class="split-tab-pane"><img src="img_project/12/11.jpg" alt="Custom"></div>
+              <div class="split-tab-pane"><img src="img_project/12/12.jpg" alt="Reusable"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="ds-launch" data-group="designsystem">
+        <div class="panel-inner">
+          <div class="split-top-img" style="height:90%;">
+            <div class="split-img" style="padding:0;background:transparent;align-items:stretch">
+              <div class="slide-img" style="width:100%;max-width:100%;height:100%;display:block;border-radius:var(--radius);overflow:hidden"><video src="img_project/12/wam2.mp4" autoplay="" loop="" muted="" playsinline="" style="width:100%;height:100%;object-fit:cover;display:block"></video></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="ds-measurement" data-group="designsystem">
+        <div class="panel-inner">
+          <div class="split-top-img">
+            <div class="split-text">
+              <h2 class="content-slidesection" style="margin-top:0">Impact</h2>
+              <p class="content-title">Huge lift for submission rate and work efficiency</p>
+            </div>
+            <div class="split-img" style="padding:0px 24px 0px 0px;">
+            <div class="impact-grid" style="grid-template-columns:5fr 5fr;align-items:stretch;width:100%;gap:40px;">
+              <div class="slide-img" style="height:100%;border-radius:12px;overflow:hidden"><img src="img_project/11/1.jpg" alt="Impact" style="width:100%;object-fit:contain;border-radius:12px"></div>
+              <div style="background:var(--surface);border-radius:12px;padding:8px 8px 24px 8px;display:flex;flex-direction:column;justify-content:center;">
+                <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:end;gap:16px;padding:16px 0 14px;border-bottom:1px solid var(--border);">
+                  <p style="font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.6px;text-transform:uppercase;color:var(--ink3);margin:0;">Measurement</p>
+                  <p style="font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.6px;text-transform:uppercase;color:var(--ink3);margin:0;text-align:right;">Baseline</p>
+                  <p style="font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.6px;text-transform:uppercase;color:var(--ink2);margin:0;text-align:right;">Result</p>
+                </div>
+                <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--border);">
+                  <p style="font-size:17px;color:var(--ink);margin:0;"><b>Template Submission Rate</b></p>
+                  <p style="font-size:34px;font-weight:600;color:var(--ink3);margin:0;text-align:right;letter-spacing:-0.02em;">60%</p>
+                  <p style="font-size:34px;font-weight:600;color:var(--ink2);margin:0;text-align:right;letter-spacing:-0.02em;">96%</p>
+                </div>
+                <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--border);">
+                  <p style="font-size:17px;color:var(--ink);margin:0;"><b>Cost Reduced</b></p>
+                  <p style="font-size:34px;font-weight:600;color:var(--ink3);margin:0;text-align:right;letter-spacing:-0.02em;white-space:nowrap;">4 teams</p>
+                  <p style="font-size:34px;font-weight:600;color:var(--ink2);margin:0;text-align:right;letter-spacing:-0.02em;white-space:nowrap;">1 team</p>
+                </div>
+                <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:start;gap:16px;padding:16px 0;">
+                  <p style="font-size:17px;color:var(--ink);margin:0;line-height:34px;"><b>Template Types Scaled</b></p>
+                  <p style="font-size:34px;font-weight:600;color:var(--ink3);margin:0;text-align:right;letter-spacing:-0.02em;line-height:1;">7</p>
+                  <div style="text-align:right;">
+                    <p style="font-size:34px;font-weight:600;color:var(--ink2);margin:0;letter-spacing:-0.02em;line-height:1;">10</p>
+                    <p style="font-size:13px;color:var(--ink3);margin:4px 0 0;">in 2 years</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="ds-deliverables" data-group="designsystem">
+        <div class="panel-inner">
+          <div class="split-top-img">
+            <div class="split-text">
+              <h2 class="content-slidesection" style="margin-top:0">Documentation</h2>
+              <p class="content-title">Design system documentation shared across 4 teams</p>
+            </div>
+            <div class="split-img" style="background:none;padding:0">
+              <div style="position:relative;width:100%;height:100%;border-radius:8px;overflow:hidden;border:1px solid rgba(0,0,0,0.1)">
+                <a href="designsystem.html#principles" target="_blank" rel="noopener" style="position:absolute;top:12px;right:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;background:#fff;border:1px solid rgba(0,0,0,0.12);border-radius:8px;font-size:13px;font-weight:600;color:#1c1c1e;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,0.12)">Open link <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                <iframe src="designsystem.html#principles" style="width:125%;height:125%;border:0;display:block;transform:scale(0.8);transform-origin:0 0"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="ds-scale" data-group="designsystem">
+        <div class="panel-inner">
+          <div class="split-top-img split-top-tab">
+            <div class="split-text">
+              <h2 class="content-slidesection" style="margin-top:0">Scale</h2>
+              <p class="content-title">Built design system for Instagram messaging tools</p>
+            </div>
+            <div class="split-img" id="ds-scale-slides">
+              <div class="split-tab-bar">
+                <button class="split-tab-btn active" onclick="switchSplitTab(this, 0)">Before</button>
+                <button class="split-tab-btn" onclick="switchSplitTab(this, 1)">After</button>
+              </div>
+              <div class="split-tab-pane active" style="padding:32px"><img src="img_project/12/15.jpg" alt="Before" style="transform:scale(1.1)"></div>
+              <div class="split-tab-pane" style="padding:32px"><img src="img_project/12/16.jpg" alt="After" style="transform:scale(1.1)"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ ADOPTION JOURNEY ═══ -->
+      <section class="panel" id="adoption-divider" data-group="adoption">
+        <div class="panel-inner divider-page">
+          <p class="divider-title">Onboarding Framework</p>
+          <p class="divider-desc">Scales the journey — a guided path that helps teams put the system to work</p>
+        </div>
+      </section>
+
+      <section class="panel" id="ad-problem" data-group="adoption">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text">
+              <h2 class="content-slidesection" style="margin-top:0">Problems</h2>
+              <p class="content-title">A high-revenue channel, held back by poor onboarding</p>
+              <p class="content-subtitle"><b class="desc-label">Adoption gap:</b> 800+ partners drive 70% of WhatsApp revenue but see only 9% retention — most users can't find value during onboarding, costing Meta revenue in lost conversions.</p>
+              <p class="content-subtitle"><b class="desc-label">So I revamped onboarding:</b> defined the tasks and built linear guidance that scaled across 800+ partners — turning onboarding into a path to adoption.</p>
+            </div>
+            <div class="split-img" style="background:var(--surface);border-radius:var(--radius);padding:24px">
+              <div class="slide-img"><img src="img_project/12/20.jpg" alt="Partner Platforms"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="ad-approach" data-group="adoption">
+        <div class="panel-inner">
+          <div class="split-top split-top-tab">
+            <div class="split-text">
+              <h2 class="content-slidesection" style="margin-top:0">Research</h2>
+              <p class="content-title">Clarified what success looks like through deep research</p>
+              <p class="content-desc"><b class="desc-label">Go broad:</b> audited the top 10 partner platforms (90% of revenue) — captured every journey and pain point, but not which ones mattered.</p>
+              <p class="content-desc"><b class="desc-label">Go focused:</b> validated hypotheses with 12 users to clarify successful paths and define the focus.</p>
+            </div>
+            <div class="split-img" id="ad-approach-slides">
+              <div class="split-tab-pane active"><img src="img_project/12/21.jpg" alt="Audit"></div>
+              <div class="split-tab-pane"><img src="img_project/12/22.jpg" alt="Focus"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="ad-framework" data-group="adoption">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text">
+              <h2 class="content-slidesection" style="margin-top:0">Framework</h2>
+              <p class="content-title">Scaled the success path through two levers</p>
+              <p class="content-desc">Aligned task sequence internally to avoid competing priorities; Meta to build the onboarding guidance so all users can access it from 800+ partner platforms.</p>
+            </div>
+            <div class="split-img" style="background:var(--surface);border-radius:var(--radius);padding:24px">
+              <div class="slide-img"><img src="img_project/12/23.jpg" alt="Framework"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="ad-measurement" data-group="adoption">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text">
+              <h2 class="content-slidesection" style="margin-top:0">Launch</h2>
+              <p class="content-title">Quick launch with 2 decisions: 6 key tasks, built on Meta surface</p>
+              <p class="content-subtitle">Team launched it in 2 months vs. built on partner platforms required 6-12 months.</p>
+            </div>
+            <div class="split-img" id="ad-measurement-slides" style="background:var(--surface);border-radius:var(--radius);padding:24px">
+              <div class="split-tab-pane active"><img src="img_project/12/25.jpg" alt="Launch"></div>
+              <div class="split-tab-pane"><img src="img_project/12/24.jpg" alt="Impact"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="ad-validation" data-group="adoption">
+        <div class="panel-inner">
+          <div class="split-top-img">
+            <div class="split-text">
+              <h2 class="content-slidesection" style="margin-top:0">Impact</h2>
+              <p class="content-title">Exceeded goals, secured more funding to scale</p>
+            </div>
+            <div class="split-img" style="padding:0px 24px 0px 0px;">
+            <div class="impact-grid" style="grid-template-columns:5fr 5fr;align-items:stretch;width:100%;gap:40px;">
+            <div class="slide-img" style="height:100%;border-radius:12px;overflow:hidden"><img src="img_project/10/1.jpg" alt="Impact" style="width:100%;object-fit:contain;border-radius:12px"></div>
+            <div style="background:var(--surface);border-radius:12px;padding:8px 8px 24px 8px;display:flex;flex-direction:column;justify-content:center;">
+              <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:end;gap:16px;padding:16px 0 14px;border-bottom:1px solid var(--border);">
+                <p style="font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.6px;text-transform:uppercase;color:var(--ink3);margin:0;">Measurement</p>
+                <p style="font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.6px;text-transform:uppercase;color:var(--ink3);margin:0;text-align:right;">Goal</p>
+                <p style="font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.6px;text-transform:uppercase;color:var(--ink2);margin:0;text-align:right;">Result</p>
+              </div>
+              <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--border);">
+                <p style="font-size:17px;color:var(--ink);margin:0;"><b>Guidance Adoption</b></p>
+                <p style="font-size:34px;font-weight:600;color:var(--ink3);margin:0;text-align:right;letter-spacing:-0.02em;">5%</p>
+                <p style="font-size:34px;font-weight:600;color:var(--ink2);margin:0;text-align:right;letter-spacing:-0.02em;">40%</p>
+              </div>
+              <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--border);">
+                <p style="font-size:17px;color:var(--ink);margin:0;"><b>Paid Product Adoption</b></p>
+                <p style="font-size:34px;font-weight:600;color:var(--ink3);margin:0;text-align:right;letter-spacing:-0.02em;">2%</p>
+                <p style="font-size:34px;font-weight:600;color:var(--ink2);margin:0;text-align:right;letter-spacing:-0.02em;">9%</p>
+              </div>
+              <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center;gap:16px;padding:16px 0 8px;">
+                <p style="font-size:17px;color:var(--ink);margin:0;"><b>Revenue Growth</b></p>
+                <p style="font-size:34px;font-weight:600;color:var(--ink3);margin:0;text-align:right;letter-spacing:-0.02em;">5%</p>
+                <div style="text-align:right;">
+                  <p style="font-size:34px;font-weight:600;color:var(--ink2);margin:16px 0 0;letter-spacing:-0.02em;">19.7%</p>
+                  <p style="font-size:13px;color:var(--ink3);margin:2px 0 0;">$43M–$107M/year</p>
+                </div>
+              </div>
+              <p style="font-size:14px;line-height:1.4em;color:var(--ink2);margin:16px 0 0;padding-top:16px;border-top:1px solid var(--border);"><b>Learnings:</b> conversion of 5 entry points, completion rate of 6 tasks</p>
+            </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="ad-scale" data-group="adoption" data-fixed-layers="">
+        <div class="panel-inner" style="position:relative;justify-content:flex-start;">
+          <div class="fixed-layer active" data-layer="0">
+            <div class="split-top-img" style="height:90%">
+              <div class="split-text">
+                <h2 class="content-slidesection" style="margin-top:0">Scale</h2>
+                <p class="content-title">Developers got lost when landing the setup page and lack tools for quick test</p>
+              </div>
+              <div class="split-img" id="dev-before-slides" style="background:var(--surface);border-radius:16px;overflow:hidden;align-items:flex-start;justify-content:center;padding:24px 24px 0;">
+                <div class="split-tab-pane active" style="align-items:flex-start;justify-content:center;">
+                  <img src="prototype/before/landing-page.png" alt="Before" style="width:100%;display:block;border-radius:12px 12px 0 0;box-shadow:0 4px 24px rgba(0,0,0,0.10);transform:scale(0.8);transform-origin:top center;">
+                </div>
+                <div class="split-tab-pane" style="align-items:flex-start;justify-content:center;">
+                  <img src="prototype/before/api-setup.png" alt="Before" style="width:100%;display:block;border-radius:12px 12px 0 0;box-shadow:0 4px 24px rgba(0,0,0,0.10);transform:scale(0.8);transform-origin:top center;">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="fixed-layer" data-layer="1">
+            <div class="split-top-img" style="height:90%">
+              <div class="split-text">
+                <h2 class="content-slidesection" style="margin-top:0">Scale</h2>
+                <p class="content-title">Developers landed with linear guidance and quickly found value with test tool</p>
+              </div>
+              <div class="split-img" id="dev-after-slides" style="background:var(--surface);border-radius:16px;overflow:hidden;align-items:stretch;justify-content:center;padding:24px 24px 0;">
+                <div class="split-tab-pane active" style="align-items:stretch;justify-content:center;height:100%;">
+                  <div style="width:90%;height:100%;overflow:hidden;border-radius:12px 12px 0 0;box-shadow:0 4px 24px rgba(0,0,0,0.10);">
+                    <iframe src="prototype/developer.html" scrolling="yes" style="width:142.857%;height:142.857%;border:none;display:block;transform:scale(0.7);transform-origin:top left;"></iframe>
+                  </div>
+                </div>
+                <div class="split-tab-pane" style="align-items:stretch;justify-content:center;height:100%;">
+                  <div style="width:90%;height:100%;overflow:hidden;border-radius:12px 12px 0 0;box-shadow:0 4px 24px rgba(0,0,0,0.10);">
+                    <iframe src="prototype/developer-step2.html" scrolling="yes" style="width:142.857%;height:142.857%;border:none;display:block;transform:scale(0.7);transform-origin:top left;"></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function switchSplitTab(btn, idx) {
+      const container = btn.closest('.split-img');
+      if (!container) return;
+      container.querySelectorAll('.split-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      container.querySelectorAll('.split-tab-pane').forEach((p, i) => p.classList.toggle('active', i === idx));
+    }
+
+    function switchTab(slide, tab) {
+      const card = event.target.closest('.tab-card');
+      if (card) {
+        card.querySelectorAll('.tab-bar .tab-btn').forEach(btn => btn.classList.remove('active'));
+        card.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+      }
+      event.target.classList.add('active');
+      document.getElementById('tab-' + slide + '-' + tab).classList.add('active');
+    }
+
+    const main = document.getElementById('main');
+    const panels = document.querySelectorAll('.panel');
+    const parentNavItems = document.querySelectorAll('.side-section > .nav-item');
+    const allNavItems = document.querySelectorAll('.nav-item');
+    const navSubs = document.querySelectorAll('.nav-sub');
+
+
+
+    // ── Fixed-layer system: reusable for any panel with [data-fixed-layers] ──
+    const fixedLayerPanels = {};
+    document.querySelectorAll('[data-fixed-layers]').forEach(panel => {
+      const layers = panel.querySelectorAll('.fixed-layer');
+      fixedLayerPanels[panel.id] = { idx: 0, layers, count: layers.length };
+    });
+
+    // Map fixed-layer indices to URL hashes
+    const fixedLayerHashes = {
+      'ad-scale': ['dev-before', 'dev-after']
+    };
+    // Reverse map: hash -> { panelId, idx }
+    const hashToLayer = {};
+    Object.entries(fixedLayerHashes).forEach(([panelId, hashes]) => {
+      hashes.forEach((h, i) => { hashToLayer[h] = { panelId, idx: i }; });
+    });
+
+    // Map hashes to nav targets when they don't match directly
+    const hashNavOverride = {};
+
+    function setFixedLayer(panelId, idx) {
+      const p = fixedLayerPanels[panelId];
+      if (!p) return;
+      p.idx = idx;
+      p.layers.forEach((el, i) => el.classList.toggle('active', i === idx));
+      // Update URL hash and nav highlight
+      const hashes = fixedLayerHashes[panelId];
+      if (hashes && hashes[idx]) {
+        history.replaceState(null, '', '#' + hashes[idx]);
+        // Update sub-nav highlights
+        const hashTarget = hashes[idx];
+        const navTarget = hashNavOverride[hashTarget] || (Array.from(allNavItems).some(si => si.dataset.target === hashTarget) ? hashTarget : ((document.getElementById(panelId) && document.getElementById(panelId).dataset.nav) || panelId));
+        navSubs.forEach(sub => {
+          if (sub.dataset.parent !== 'overview') {
+            sub.querySelectorAll('.nav-item').forEach(si => {
+              si.classList.toggle('active', si.dataset.target === navTarget);
+            });
+          }
+        });
+      }
+      // Dissolve image stack for clarify-path
+      if (panelId === 'clarify-path') {
+        const stack = document.getElementById('clarifyImgStack');
+        if (stack) stack.classList.toggle('show-second', idx >= 1);
+      }
+      updatePageCounter();
+    }
+
+    function resetFixedLayers(exceptId) {
+      Object.keys(fixedLayerPanels).forEach(id => {
+        if (id !== exceptId && fixedLayerPanels[id].idx !== 0) setFixedLayer(id, 0);
+      });
+    }
+
+    function getFixedLayerExtra(panelIdx) {
+      let extra = 0;
+      Object.keys(fixedLayerPanels).forEach(id => {
+        const pi = visiblePanels.findIndex(p => p.id === id);
+        if (pi < 0) return;
+        if (panelIdx === pi) extra += fixedLayerPanels[id].idx;
+        else if (panelIdx > pi) extra += fixedLayerPanels[id].count - 1;
+      });
+      return extra;
+    }
+
+
+
+    // ── Click nav item → scroll to panel or swap overview layer ──
+    allNavItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const target = item.dataset.target;
+        // Handle fixed-layer hash targets
+        if (hashToLayer[target]) {
+          const { panelId, idx } = hashToLayer[target];
+          const el = document.getElementById(panelId);
+          if (el) main.scrollTo({ top: el.offsetTop });
+          setFixedLayer(panelId, idx);
+          return;
+        }
+        const el = document.getElementById(target);
+        if (el) {
+          main.scrollTo({ top: el.offsetTop });
+        }
+      });
+    });
+
+
+    // ── Wheel handler for fixed-layer panels ──
+    let fixedWheelCooldown = false;
+    document.querySelectorAll('[data-fixed-layers]').forEach(panel => {
+      panel.addEventListener('wheel', (e) => {
+        if (fixedWheelCooldown) return;
+        const rect = panel.getBoundingClientRect();
+        const mainRect = main.getBoundingClientRect();
+        const isVisible = rect.top >= mainRect.top - 10 && rect.top <= mainRect.top + 10;
+        if (!isVisible) return;
+        const fl = fixedLayerPanels[panel.id];
+        if (!fl) return;
+        if (e.deltaY > 0 && fl.idx < fl.count - 1) {
+          e.preventDefault();
+          fixedWheelCooldown = true;
+          setTimeout(() => fixedWheelCooldown = false, 600);
+          setFixedLayer(panel.id, fl.idx + 1);
+        } else if (e.deltaY < 0 && fl.idx > 0) {
+          e.preventDefault();
+          fixedWheelCooldown = true;
+          setTimeout(() => fixedWheelCooldown = false, 600);
+          setFixedLayer(panel.id, fl.idx - 1);
+        }
+      }, { passive: false });
+    });
+
+    // ── Keyboard arrow keys ──
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'r' || e.key === 'R') {
+        main.scrollTo({ top: visiblePanels[0].offsetTop, behavior: 'smooth' });
+        return;
+      }
+
+      // ── Left/Right arrows cycle a panel's card images when in view ──
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        const curPanel = visiblePanels[currentVisiblePanelIdx];
+        let slideScope = null;
+        if (curPanel && (curPanel.id === 'ds-components' || curPanel.id === 'ad-approach' || curPanel.id === 'ds-scale' || curPanel.id === 'ad-measurement')) {
+          slideScope = curPanel;
+        } else if (curPanel && curPanel.id === 'ad-scale') {
+          slideScope = curPanel.querySelector('.fixed-layer.active');
+        }
+        if (slideScope) {
+          const slides = slideScope.querySelectorAll('.split-tab-pane');
+          if (slides.length) {
+            e.preventDefault();
+            let active = 0;
+            slides.forEach((s, i) => { if (s.classList.contains('active')) active = i; });
+            const next = e.key === 'ArrowRight'
+              ? (active + 1) % slides.length
+              : (active - 1 + slides.length) % slides.length;
+            slides[active].classList.remove('active');
+            slides[next].classList.add('active');
+          }
+          return;
+        }
+      }
+
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+
+      e.preventDefault();
+      const idx = currentVisiblePanelIdx;
+      const curPanel = visiblePanels[idx];
+
+      // Fixed-layer toggle (generic)
+      if (curPanel && fixedLayerPanels[curPanel.id]) {
+        const fl = fixedLayerPanels[curPanel.id];
+        if (e.key === 'ArrowDown' && fl.idx < fl.count - 1) {
+          setFixedLayer(curPanel.id, fl.idx + 1);
+          return;
+        } else if (e.key === 'ArrowUp' && fl.idx > 0) {
+          setFixedLayer(curPanel.id, fl.idx - 1);
+          return;
+        }
+      }
+
+      if (e.key === 'ArrowDown' && idx < visiblePanels.length - 1) {
+        const nextId = visiblePanels[idx + 1].id;
+        const curId = visiblePanels[idx].id;
+        const overviewIds = ['cover', 'funnel', 'beyond', 'context', 'problem', 'solution', 'component-1a', 'component-1b', 'component-2a', 'component-2b', 'component-3a', 'component-3b', 'component-4a', 'component-4b', 'component-5a'];
+        const scrollBehavior = (overviewIds.includes(curId) && overviewIds.includes(nextId)) ? 'instant' : 'smooth';
+        main.scrollTo({ top: visiblePanels[idx + 1].offsetTop, behavior: scrollBehavior });
+      } else if (e.key === 'ArrowUp' && idx > 0) {
+        const prevId = visiblePanels[idx - 1].id;
+        const curId = visiblePanels[idx].id;
+        const overviewIds = ['cover', 'funnel', 'beyond', 'context', 'problem', 'solution', 'component-1a', 'component-1b', 'component-2a', 'component-2b', 'component-3a', 'component-3b', 'component-4a', 'component-4b', 'component-5a'];
+        const scrollBehavior = (overviewIds.includes(curId) && overviewIds.includes(prevId)) ? 'instant' : 'smooth';
+        main.scrollTo({ top: visiblePanels[idx - 1].offsetTop, behavior: scrollBehavior });
+      }
+    });
+
+    // ── Click parent nav → toggle sub-nav ──
+    parentNavItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const target = item.dataset.target;
+        const el = document.getElementById(target);
+        if (el) main.scrollTo({ top: el.offsetTop });
+      });
+    });
+
+    // ── Scroll spy ──
+    let activeGroup = 'overview';
+    let scrollSpyReady = false;
+    setTimeout(() => { scrollSpyReady = true; }, 200);
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const panel = entry.target;
+          const id = panel.id;
+          const group = panel.dataset.group;
+
+          // Update active group
+          activeGroup = group;
+
+          // Update page counter
+          const prevIdx = currentVisiblePanelIdx;
+          const newIdx = visiblePanels.indexOf(panel);
+          currentVisiblePanelIdx = newIdx;
+          // If entering a fixed-layer panel from below, show last layer
+          if (fixedLayerPanels[id] && prevIdx > newIdx) {
+            setFixedLayer(id, fixedLayerPanels[id].count - 1);
+          }
+          // Reset fixed layers when navigating away
+          resetFixedLayers(id);
+          updatePageCounter();
+
+          // Update URL hash
+          let hashId;
+          if (fixedLayerHashes[id]) {
+            const fl = fixedLayerPanels[id];
+            hashId = fixedLayerHashes[id][fl ? fl.idx : 0];
+          } else {
+            hashId = id;
+          }
+          if (scrollSpyReady && location.hash !== '#' + hashId) {
+            history.replaceState(null, '', '#' + hashId);
+          }
+
+          // Highlight parent nav items
+          parentNavItems.forEach(n => {
+            const nPanel = document.getElementById(n.dataset.target);
+            const nGroup = nPanel ? nPanel.dataset.group : null;
+            n.classList.toggle('active', nGroup === group);
+          });
+
+          // Show/hide sub-navs
+          navSubs.forEach(sub => {
+            const isActive = sub.dataset.parent === group;
+            if (isActive) {
+              sub.classList.add('open');
+              sub.style.maxHeight = sub.scrollHeight + 'px';
+            } else {
+              sub.classList.remove('open');
+              sub.style.maxHeight = '0';
+            }
+          });
+
+          // Highlight active sub-item
+          navSubs.forEach(sub => {
+            let navId = panel.dataset.nav || id;
+            // Check fixed-layer hash override
+            const fl = fixedLayerPanels[id];
+            if (fl) {
+              const hashes = fixedLayerHashes[id];
+              const currentHash = hashes && hashes[fl.idx];
+              if (currentHash && hashNavOverride[currentHash]) {
+                navId = hashNavOverride[currentHash];
+              } else if (currentHash && Array.from(allNavItems).some(si => si.dataset.target === currentHash)) {
+                navId = currentHash;
+              }
+            }
+            sub.querySelectorAll('.nav-item').forEach(si => {
+              si.classList.toggle('active', si.dataset.target === navId);
+            });
+          });
+        }
+      });
+    }, {
+      root: main,
+      threshold: 0.5
+    });
+
+    panels.forEach(p => observer.observe(p));
+
+    // ── Close dropdown on outside click ──
+    document.addEventListener('click', e => {
+      const dd = document.getElementById('pageDropdown');
+      if (dd && !dd.contains(e.target)) dd.classList.remove('open');
+    });
+
+    // ── Count-up animation for stat numbers ──
+    function animateCount(el, delay) {
+      const target = parseFloat(el.dataset.countTo);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const decimals = parseInt(el.dataset.decimals) || 0;
+      const duration = 1000;
+      let startTime = null;
+
+      // Reset to 0
+      el.textContent = prefix + '0' + suffix;
+
+      setTimeout(() => {
+        function step(timestamp) {
+          if (!startTime) startTime = timestamp;
+          const progress = Math.min((timestamp - startTime) / duration, 1);
+          // Ease out cubic
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = eased * target;
+          el.textContent = prefix + current.toFixed(decimals) + suffix;
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = prefix + target.toFixed(decimals) + suffix;
+          }
+        }
+        requestAnimationFrame(step);
+      }, delay);
+    }
+
+    // ── Page counter ──
+    const pageCounter = document.getElementById('pageCounter');
+    const visiblePanels = Array.from(panels).filter(p => p.style.display !== 'none');
+    const fixedLayerExtraTotal = Object.values(fixedLayerPanels).reduce((sum, fl) => sum + fl.count - 1, 0);
+    const totalPages = visiblePanels.length + fixedLayerExtraTotal;
+
+    let currentVisiblePanelIdx = 0;
+
+    function updatePageCounter() {
+      const idx = currentVisiblePanelIdx;
+      const page = idx + 1 + getFixedLayerExtra(idx);
+      pageCounter.textContent = page + ' / ' + totalPages;
+    }
+
+    // ── Restore position from URL hash on load ──
+    if (location.hash) {
+      main.style.visibility = 'hidden';
+      setTimeout(() => {
+        const hash = location.hash.slice(1);
+        if (hashToLayer[hash]) {
+          const { panelId, idx } = hashToLayer[hash];
+          const el = document.getElementById(panelId);
+          if (el) main.scrollTo({ top: el.offsetTop });
+          setFixedLayer(panelId, idx);
+        } else {
+          const el = document.getElementById(hash);
+          if (el) main.scrollTo({ top: el.offsetTop });
+        }
+        main.style.visibility = '';
+      }, 100);
+    }
+
+    // ── Funnel diagram click to reveal ──
+    // funnelTrigger removed — funnel diagram no longer in findings
+    // ── Findings diagram: auto-animate step1 on scroll, click for step2 ──
+    const findingsDiagram = document.getElementById('findingsDiagram');
+    const findingsPanel = document.getElementById('finding-1');
+    if (findingsDiagram && findingsPanel) {
+      const findingsObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            findingsDiagram.classList.add('step1');
+          } else {
+            findingsDiagram.classList.remove('step1', 'step2');
+          }
+        });
+      }, { root: main, threshold: 0.5 });
+      findingsObserver.observe(findingsPanel);
+    }
+
+    var findingsTrigger = document.getElementById('findingsTrigger');
+    if (findingsTrigger && findingsDiagram) {
+      findingsTrigger.addEventListener('click', () => {
+        findingsDiagram.classList.toggle('step2');
+      });
+    }
+
+
+    // ── Divider page description fade-in ──
+    const dividerObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        } else {
+          entry.target.classList.remove('visible');
+        }
+      });
+    });
+
+    // ── Image Carousels ──
+    document.querySelectorAll('.slide-carousel').forEach(carousel => {
+      const imgs = carousel.querySelectorAll('.carousel-track img');
+      const dots = carousel.querySelectorAll('.carousel-dot');
+      const delay = parseInt(carousel.dataset.autoplay) || 4000;
+      let current = 0;
+      let timer;
+
+      function goTo(idx) {
+        imgs[current].classList.remove('active');
+        if (dots[current]) dots[current].classList.remove('active');
+        current = idx % imgs.length;
+        imgs[current].classList.add('active');
+        if (dots[current]) dots[current].classList.add('active');
+      }
+
+      function startAutoplay() {
+        timer = setInterval(() => goTo(current + 1), delay);
+      }
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+          clearInterval(timer);
+          goTo(i);
+          startAutoplay();
+        });
+      });
+
+      startAutoplay();
+    });
+
+    // ── Ecosystem slideshows (auto-switching carousels) ──
+    [
+      { id: 'ecosystem-slideshow', srcs: ['img_project/12/2-1.jpg', 'img_project/12/2-2.jpg', 'img_project/12/2-3.jpg', 'img_project/12/2-4.jpg'] }
+    ].forEach(function(cfg) {
+      const srcs = cfg.srcs;
+      let current = 0;
+      const container = document.getElementById(cfg.id);
+      if (!container) return;
+      const existing = container.querySelector('img');
+      existing.remove();
+      container.style.position = 'relative';
+      const els = srcs.map((src, i) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = 'Partner Platforms';
+        img.style.cssText = 'position:absolute;max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;transition:opacity 0.6s ease;opacity:' + (i === 0 ? '1' : '0');
+        container.appendChild(img);
+        return img;
+      });
+      setInterval(() => {
+        els[current].style.opacity = 0;
+        current = (current + 1) % srcs.length;
+        els[current].style.opacity = 1;
+      }, 3000);
+    });
+
+  </script>
+
+  <script>
+    const fadePanels = document.querySelectorAll('.panel-fade');
+    const fadeObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in-view');
+        } else {
+          e.target.classList.remove('in-view');
+        }
+      });
+    }, { threshold: 0.5 });
+    fadePanels.forEach(p => fadeObs.observe(p));
+  </script>
+  <!-- ── IN-BROWSER EDIT MODE (local edit server only) ── -->
+  <script id="__editModeScript__">
+  (function () {
+    var editing = false;
+    var isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+    // Editor (toolbar + autosave + sync) only runs on the local edit server.
+    // Hidden on file:// and any published/deployed host.
+    var isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    if (!isLocal) return;
+    var myMtime = null;
+    async function getMtime() {
+      try { var r = await fetch('/__mtime?f=' + encodeURIComponent(location.pathname.split('/').pop() || 'project5.html') + '&ts=' + Date.now()); var j = await r.json(); return j.mtime; }
+      catch (e) { return null; }
+    }
+
+    // ── Toolbar (uniform height, thin text, one border/text color, no shadow, Commissioner) ──
+    var UIFONT = "'Commissioner', system-ui, -apple-system, sans-serif";
+    var NEUTRAL = '#666';
+    var BTN = 'height:30px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;font-family:' + UIFONT + ';font-size:12px;font-weight:400;letter-spacing:0.01em;border:1px solid ' + NEUTRAL + ';border-radius:6px;background:#fff;color:' + NEUTRAL + ';cursor:pointer;';
+
+    var bar = document.createElement('div');
+    bar.id = '__editUI__';
+    bar.setAttribute('contenteditable', 'false');
+    bar.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:99999;display:flex;gap:6px;align-items:center;font-family:' + UIFONT + ';';
+
+    var status = document.createElement('span');
+    status.style.cssText = BTN + 'cursor:default;';
+    status.textContent = 'Edit: Off';
+
+    function mkBtn(label, title) {
+      var b = document.createElement('button');
+      b.style.cssText = BTN;
+      b.textContent = label;
+      if (title) b.title = title;
+      return b;
+    }
+    var editBtn = mkBtn('Edit');
+    var addBtn = mkBtn('Add', 'Add a new page after the current one');
+    var delBtn = mkBtn('Delete', 'Delete the current page');
+    var saveBtn = mkBtn('Save');
+
+    [status, editBtn, addBtn, delBtn, saveBtn].forEach(function (el) { bar.appendChild(el); });
+    document.body.appendChild(bar);
+
+    function setEditing(on) {
+      editing = on;
+      document.designMode = on ? 'on' : 'off';
+      status.textContent = on ? 'Edit: On' : 'Edit: Off';
+      editBtn.textContent = on ? 'Done' : 'Edit';
+    }
+    editBtn.addEventListener('click', function (e) { e.preventDefault(); setEditing(!editing); });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'e' || e.key === 'E') {
+        var t = e.target;
+        var typing = editing || (t && (t.isContentEditable || t.tagName === 'INPUT' || t.tagName === 'TEXTAREA'));
+        if (!typing && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); setEditing(true); }
+      }
+    });
+
+    // Paste as plain text — strip source formatting, inherit the page's styles
+    document.addEventListener('paste', function (e) {
+      if (!editing) return;
+      e.preventDefault();
+      var text = (e.clipboardData || window.clipboardData).getData('text/plain');
+      text = text.replace(/\r/g, '').replace(/\n{2,}/g, '\n').replace(/\n/g, ' ').trim();
+      document.execCommand('insertText', false, text);
+    });
+
+    // ── Serialize a clean copy (drop editor UI + any browser-extension junk) ──
+    function buildHTML() {
+      var clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll('#__editUI__, plasmo-csui, [id^="plasmo"], [data-extension-id], [id*="give-freely"], [class*="give-freely"], script[src^="chrome-extension"], link[href^="chrome-extension"], style:empty').forEach(function (n) { n.remove(); });
+      return '<!DOCTYPE html>\n' + clone.outerHTML;
+    }
+
+    function flash(msg, ok) {
+      var prev = status.textContent;
+      status.textContent = msg;
+      status.style.color = ok ? '#1a7f37' : '#b00020';        // only saving turns green
+      status.style.borderColor = ok ? '#1a7f37' : '#b00020';
+      setTimeout(function () { status.textContent = prev; status.style.color = NEUTRAL; status.style.borderColor = NEUTRAL; }, 1500);
+    }
+
+    function targetName() { return location.pathname.split('/').pop() || 'project5.html'; }
+
+    async function postSave(html) {
+      var res = await fetch('/__save', { method: 'POST', headers: { 'Content-Type': 'text/html', 'X-Filename': targetName() }, body: html });
+      if (res.ok) { try { myMtime = await getMtime(); } catch (e) {} }   // don't self-trigger the reload watcher
+      return res.ok;
+    }
+
+    // ── Autosave (debounced) when served by edit-server.py ──
+    var autosaveTimer = null;
+    function scheduleAutosave() {
+      if (!isHttp) return;
+      if (autosaveTimer) clearTimeout(autosaveTimer);
+      status.textContent = 'Editing…';
+      autosaveTimer = setTimeout(async function () {
+        try { status.textContent = 'Saving…'; var ok = await postSave(buildHTML()); flash(ok ? 'Saved ✓' : 'Save failed', ok); }
+        catch (err) { flash('Save failed', false); }
+      }, 1000);
+    }
+    document.addEventListener('input', function () { if (editing) scheduleAutosave(); });
+
+    // ── Manual Save button ──
+    saveBtn.addEventListener('click', async function (e) {
+      e.preventDefault();
+      if (editing) setEditing(false);
+      var html = buildHTML();
+      if (isHttp) {
+        try {
+          if (await postSave(html)) { flash('Saved ✓', true); return; }
+          flash('Save failed', false); return;
+        } catch (err) { /* server off — fall through */ }
+      }
+      // Fallbacks for file:// use
+      if (window.showSaveFilePicker) {
+        try {
+          if (!saveBtn._h) saveBtn._h = await window.showSaveFilePicker({ suggestedName: 'project5.html', types: [{ description: 'HTML', accept: { 'text/html': ['.html'] } }] });
+          var w = await saveBtn._h.createWritable(); await w.write(html); await w.close(); flash('Saved ✓', true); return;
+        } catch (err) { if (err && err.name === 'AbortError') return; }
+      }
+      var blob = new Blob([html], { type: 'text/html' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'project5.html';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      flash('Downloaded ↓', true);
+    });
+
+    // ── Current page detection ──
+    function currentPanel() {
+      var panels = document.querySelectorAll('.panel');
+      if (location.hash.length > 1) {
+        var el = document.querySelector(location.hash);
+        if (el && el.classList && el.classList.contains('panel')) return el;
+      }
+      var best = null, bestDist = Infinity;
+      panels.forEach(function (p) { var d = Math.abs(p.getBoundingClientRect().top); if (d < bestDist) { bestDist = d; best = p; } });
+      return best;
+    }
+
+    async function persistAndReload(focusId) {
+      try { if (isHttp) await postSave(buildHTML()); } catch (err) {}
+      if (focusId) sessionStorage.setItem('__deckFocus__', focusId);
+      location.reload();
+    }
+
+    // ── Add page (.split-top layout) + matching left-nav item ──
+    addBtn.addEventListener('click', async function (e) {
+      e.preventDefault();
+      if (!isHttp) { alert('Start edit-server.py first — Add/Delete need the server to save changes.'); return; }
+      var cur = currentPanel();
+      var group = cur ? (cur.getAttribute('data-group') || '') : '';
+      var id = 'page-' + Date.now();
+
+      var sec = document.createElement('section');
+      sec.className = 'panel';
+      sec.id = id;
+      if (group) { sec.setAttribute('data-group', group); sec.setAttribute('data-nav', id); }
+      sec.innerHTML =
+        '<div class="panel-inner">' +
+          '<div class="split-top">' +
+            '<div class="split-text">' +
+              '<h2 class="content-slidesection">Section</h2>' +
+              '<p class="content-title">New page title</p>' +
+              '<p class="content-desc"><b class="desc-label">Label:</b> add your text here.</p>' +
+            '</div>' +
+            '<div class="split-img"><div class="slide-img" style="min-height:220px;"></div></div>' +
+          '</div>' +
+        '</div>';
+      if (cur) cur.insertAdjacentElement('afterend', sec); else document.getElementById('main').appendChild(sec);
+
+      // Add a nav item in the same group, right after the current page's nav item
+      var sub = document.querySelector('.nav-sub[data-parent="' + group + '"]');
+      if (sub) {
+        var a = document.createElement('a');
+        a.className = 'nav-item'; a.setAttribute('data-target', id); a.textContent = 'New page';
+        var afterKey = cur ? (cur.getAttribute('data-nav') || cur.id) : null;
+        var ref = afterKey ? sub.querySelector('.nav-item[data-target="' + afterKey + '"]') : null;
+        if (ref) ref.insertAdjacentElement('afterend', a); else sub.appendChild(a);
+      }
+      await persistAndReload(id);
+    });
+
+    // ── Delete page + its orphaned nav item ──
+    delBtn.addEventListener('click', async function (e) {
+      e.preventDefault();
+      if (!isHttp) { alert('Start edit-server.py first — Add/Delete need the server to save changes.'); return; }
+      var cur = currentPanel();
+      if (!cur) { alert('Could not detect the current page.'); return; }
+      var t = cur.querySelector('.content-title, .divider-title, .overview-title, .content-slidesection');
+      var label = t ? t.textContent.trim().slice(0, 50) : cur.id;
+      if (!confirm('Delete this page?\n\n"' + label + '"')) return;
+      var neighbor = (cur.previousElementSibling && cur.previousElementSibling.classList.contains('panel'))
+        ? cur.previousElementSibling
+        : ((cur.nextElementSibling && cur.nextElementSibling.classList.contains('panel')) ? cur.nextElementSibling : null);
+      var navKey = cur.getAttribute('data-nav') || cur.id;
+      cur.remove();
+      // If no remaining panel uses this nav key, remove the nav item(s) pointing to it
+      var stillUsed = Array.prototype.some.call(document.querySelectorAll('.panel'), function (p) {
+        return p.id === navKey || p.getAttribute('data-nav') === navKey;
+      });
+      if (!stillUsed) {
+        document.querySelectorAll('.nav-sub .nav-item[data-target="' + navKey + '"]').forEach(function (n) { n.remove(); });
+      }
+      await persistAndReload(neighbor ? neighbor.id : null);
+    });
+
+    // ── Keep scroll position across refresh ──
+    var main = document.getElementById('main');
+    if (main) {
+      var SKEY = '__deckScroll__:' + location.pathname;
+      var saveT;
+      main.addEventListener('scroll', function () {
+        clearTimeout(saveT);
+        saveT = setTimeout(function () { try { localStorage.setItem(SKEY, main.scrollTop); } catch (e) {} }, 150);
+      });
+      window.addEventListener('beforeunload', function () { try { localStorage.setItem(SKEY, main.scrollTop); } catch (e) {} });
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          var focus = sessionStorage.getItem('__deckFocus__');
+          if (focus) {
+            sessionStorage.removeItem('__deckFocus__');
+            var el = document.getElementById(focus);
+            if (el) { main.scrollTop = el.offsetTop; return; }
+          }
+          var v = localStorage.getItem(SKEY);
+          if (v !== null) main.scrollTop = parseFloat(v);
+        }, 300);
+      });
+    }
+
+    // ── Stay in sync with the file on disk ──
+    // If the file changes outside this tab (e.g. an edit lands on disk), reload so this
+    // tab's copy never overwrites those changes on its next autosave.
+    if (isHttp) {
+      getMtime().then(function (m) { if (m) myMtime = m; });
+      setInterval(async function () {
+        if (editing) return;                       // never yank the page mid-edit
+        var m = await getMtime();
+        if (m == null) return;
+        if (myMtime == null) { myMtime = m; return; }
+        if (m > myMtime + 0.0005) { myMtime = m; location.reload(); }
+      }, 2000);
+    }
+  })();
+  </script>
+
+
+
+</body></html>
