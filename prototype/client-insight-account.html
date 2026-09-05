@@ -377,6 +377,9 @@
     .modal-foot { display: flex; justify-content: flex-end; margin-top: 8px; }
     .modal-done { height: 34px; padding: 0 18px; border-radius: 4px; border: 1px solid #AEB6C2; background: var(--bg); font-family: var(--title); font-size: 14px; font-weight: 500; color: var(--ink); cursor: pointer; }
     .modal-done:hover { background: var(--surface); }
+    /* smooth cross-fade between Account/Dashboard pages */
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
   </style>
 </head>
 <body>

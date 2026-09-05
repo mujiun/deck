@@ -509,6 +509,9 @@
     @keyframes tabfade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
     .ppane, #msg-new, #msg-ext, .pchart { animation: tabfade .28s ease; }
     .att-row { animation: tabfade .22s ease; }
+    /* smooth cross-fade between Account/Dashboard pages */
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
   </style>
 </head>
 <body>
