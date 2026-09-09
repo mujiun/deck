@@ -444,7 +444,7 @@
             </div>
           </div>
           <div class="dd" id="ddView">
-            <button class="tbtn2" onclick="toggleDD('ddView')">View (4) <svg viewBox="0 0 12 12"><path d="M3.8 4.8 L8.2 4.8 Q10.2 4.8 9 6.4 L7 8.5 Q6 9.8 5 8.5 L3 6.4 Q1.8 4.8 3.8 4.8 Z"/></svg></button>
+            <button class="tbtn2" onclick="toggleDD('ddView')">View (<span id="viewCount">4</span>) <svg viewBox="0 0 12 12"><path d="M3.8 4.8 L8.2 4.8 Q10.2 4.8 9 6.4 L7 8.5 Q6 9.8 5 8.5 L3 6.4 Q1.8 4.8 3.8 4.8 Z"/></svg></button>
             <div class="dd-menu">
               <div class="dd-opt sel" style="pointer-events:none;opacity:0.55;">Account <svg class="dd-check" viewBox="0 0 18 18"><path d="M4 9.5l3.2 3.2L14 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
               <div class="dd-opt sel" style="pointer-events:none;opacity:0.55;">Phone number <svg class="dd-check" viewBox="0 0 18 18"><path d="M4 9.5l3.2 3.2L14 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -892,6 +892,11 @@
       if (t.indexOf('Verification') === 0) card.classList.toggle('col-ver', on);
       if (t.indexOf('Messages') === 0) card.classList.toggle('col-msg', on);
       applyCols();
+      updateViewCount();
+    }
+    function updateViewCount() {
+      var vc = document.getElementById('viewCount');
+      if (vc) vc.textContent = document.querySelectorAll('#ddView .dd-opt.sel').length;
     }
     function buildMsgColumn() {
       var thead = document.querySelector('.thead');
@@ -1199,6 +1204,6 @@
     verifyMultiNumberRows();
   </script>
 
-<script>(function(){var h=location.hash;if(h.indexOf("embed")>-1){var n=document.querySelector(".wa-nav");if(n){n.classList.add("collapsed","txt-hide");}}if(h.indexOf("allcols")>-1){var c=document.querySelector(".table-card");if(c){c.classList.add("col-pay","col-ver","col-msg");if(typeof applyCols==="function")applyCols();}document.querySelectorAll("#ddView .dd-opt").forEach(function(o){o.classList.add("sel");});}})();</script>
+<script>(function(){var h=location.hash;if(h.indexOf("embed")>-1){var n=document.querySelector(".wa-nav");if(n){n.classList.add("collapsed","txt-hide");}}if(h.indexOf("allcols")>-1){var c=document.querySelector(".table-card");if(c){c.classList.add("col-pay","col-ver","col-msg");if(typeof applyCols==="function")applyCols();}document.querySelectorAll("#ddView .dd-opt").forEach(function(o){o.classList.add("sel");});if(typeof updateViewCount==="function")updateViewCount();}})();</script>
 </body>
 </html>
