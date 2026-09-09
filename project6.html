@@ -1517,18 +1517,11 @@
                   <section class="panel" id="slide-7" data-group="design" data-nav="slide-7">
         <div class="panel-inner"><div class="split-top-img">
           <div class="split-text"><h2 class="content-slidesection">7 • Pivot</h2><p class="content-title">Pivoted strategy to match the partner workflow</p></div>
-          <div class="split-img"><div class="slide-img" style="height:100%;overflow:hidden;"><img src="img_project/15/05a.png" alt="" style="width:100%;height:100%;object-fit:cover;object-position:left center;"></div></div>
+          <div class="split-img"><div class="slide-img" style="height:100%;overflow:hidden;"><img id="pivotPan" src="img_project/15/05a.png" alt="" style="width:100%;height:100%;object-fit:cover;object-position:left center;transition:object-position 0.7s ease;"></div></div>
         </div></div>
       </section>
 
-      <section class="panel" id="slide-7a" data-group="design" data-nav="slide-7a">
-        <div class="panel-inner"><div class="split-top-img">
-          <div class="split-text"><h2 class="content-slidesection">7 • Pivot</h2><p class="content-title">Pivoted strategy to match the partner workflow</p></div>
-          <div class="split-img"><div class="slide-img" style="height:100%;overflow:hidden;"><img src="img_project/15/05a.png" alt="" style="width:100%;height:100%;object-fit:cover;object-position:right center;"></div></div>
-        </div></div>
-      </section>
-
-      <section class="panel" id="slide-7b" data-group="design">
+            <section class="panel" id="slide-7b" data-group="design">
         <div class="panel-inner divider-page"><p class="divider-title">How I explored three directions and made the call.</p></div>
       </section>
 
@@ -1778,31 +1771,26 @@
       const idx = currentVisiblePanelIdx;
       const cur = visiblePanels[idx];
       const isDiv = p => p.querySelector('.divider-page') !== null || p.id === 'cover';
-      const isPair = (a, b) => (a.id === 'slide-7' && b.id === 'slide-7a') || (a.id === 'slide-7a' && b.id === 'slide-7');
       if (e.key === 'ArrowDown' && idx < visiblePanels.length - 1) {
         const target = visiblePanels[idx + 1];
         if (fixedLayerPanels[target.id]) setFixedLayer(target.id, 0);
-        const beh = (isDiv(cur) || isDiv(target) || isPair(cur, target)) ? 'smooth' : 'instant';
+        const beh = (isDiv(cur) || isDiv(target)) ? 'smooth' : 'instant';
         main.scrollTo({ top: target.offsetTop, behavior: beh });
       } else if (e.key === 'ArrowUp' && idx > 0) {
         const target = visiblePanels[idx - 1];
-        const beh = (isDiv(cur) || isDiv(target) || isPair(cur, target)) ? 'smooth' : 'instant';
+        const beh = (isDiv(cur) || isDiv(target)) ? 'smooth' : 'instant';
         main.scrollTo({ top: target.offsetTop, behavior: beh });
       }
     });
 
-    // ── Left/Right: switch between paired crops (slide-7 <-> slide-7a) ──
-    const lrPairs = { 'slide-7': { right: 'slide-7a' }, 'slide-7a': { left: 'slide-7' } };
+    // ── Left/Right on slide-7: pan the wide image in place ──
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       const cur = visiblePanels[currentVisiblePanelIdx];
-      const pair = cur && lrPairs[cur.id];
-      if (!pair) return;
-      const tid = e.key === 'ArrowRight' ? pair.right : pair.left;
-      if (!tid) return;
+      if (!cur || cur.id !== 'slide-7') return;
       e.preventDefault();
-      const el = document.getElementById(tid);
-      if (el) main.scrollTo({ top: el.offsetTop, behavior: 'smooth' });
+      const img = document.getElementById('pivotPan');
+      if (img) img.style.objectPosition = (e.key === 'ArrowRight' ? 'right' : 'left') + ' center';
     });
 
     // ── Page counter ──
