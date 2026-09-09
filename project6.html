@@ -1251,8 +1251,8 @@
     .split-top .slide-img img, .split-top-img .slide-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
     #slide-1 .slide-img img, #slide-7 .slide-img img { width: 90%; height: auto; max-height: 100%; margin: auto; }
     #slide-7 .slide-img img { width: 95%; }
-    #slide-9 .slide-img--stack { display: flex; flex-direction: column; gap: 14px; justify-content: center; }
-    #slide-9 .slide-img--stack img { width: 100%; height: auto; max-height: 48%; object-fit: contain; }
+    #slide-11 .slide-img--stack { display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+    #slide-11 .slide-img--stack img { width: 100%; height: auto; max-height: 48%; object-fit: contain; }
     /* hide left nav */
     .side { display: none; }
     #slide-3 .split-text { align-self: stretch; }
@@ -1262,21 +1262,21 @@
     .embed-open { position: absolute; top: 16px; right: 16px; z-index: 5; cursor: pointer; text-decoration: none; }
     .embed-open-tag { font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink3); }
     .embed-open:hover .embed-open-tag { text-decoration: underline; }
-    #slide-3 .embed-frame, #slide-5 .embed-frame, #slide-8 .embed-frame, #slide-8a .embed-frame, #slide-9 .embed-frame, #slide-9a .embed-frame, #slide-10 .embed-frame, #slide-10a .embed-frame,
-    #slide-11 .embed-frame, #slide-12 .embed-frame, #slide-15 .embed-frame, #slide-16 .embed-frame { width: 117.647%; height: 117.647%; transform: scale(0.85); transform-origin: top left; }
-    #slide-21 .embed-frame, #slide-22 .embed-frame { width: 100%; height: 100%; transform: none; }
+    #slide-3 .embed-frame, #slide-5 .embed-frame, #slide-10 .embed-frame, #slide-10a .embed-frame, #slide-11 .embed-frame, #slide-11a .embed-frame, #slide-12 .embed-frame, #slide-12a .embed-frame,
+    #slide-13 .embed-frame, #slide-14 .embed-frame, #slide-17 .embed-frame, #slide-18 .embed-frame { width: 117.647%; height: 117.647%; transform: scale(0.85); transform-origin: top left; }
+    #slide-23 .embed-frame, #slide-24 .embed-frame { width: 100%; height: 100%; transform: none; }
 
 
 
     /* explore 4-grid (ported from project8) */
-    #slide-13 .four-cards { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; width: 100%; height: 100%; }
-    #slide-13 .ex-card { position: relative; overflow: hidden; border: 1px solid #E7E7E7; border-radius: 20px; background: var(--surface); min-height: 0; }
-    #slide-13 .ex-bg { position: absolute; inset: 0; }
-    #slide-13 .ex-bg img { width: 100%; height: 100%; object-fit: cover; object-position: top right; display: block; margin-left: 20px; }
-    #slide-13 .ex-text { position: absolute; top: 0; left: 0; z-index: 2; padding: 28px; max-width: 32%; }
-    #slide-13 .ex-name { font-size: 18px; font-weight: 600; color: var(--ink); padding-bottom: 6px; padding-top: 12px; }
-    #slide-13 .ex-sub { font-size: 14px; color: var(--ink4); line-height: 1.35; }
-    #slide-21 .embed-box, #slide-22 .embed-box { border: 1px solid #E7E7E7; }
+    #slide-9 .four-cards, #slide-15 .four-cards { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; width: 100%; height: 100%; }
+    #slide-9 .ex-card, #slide-15 .ex-card { position: relative; overflow: hidden; border: 1px solid #E7E7E7; border-radius: 20px; background: var(--surface); min-height: 0; }
+    #slide-9 .ex-bg, #slide-15 .ex-bg { position: absolute; inset: 0; }
+    #slide-9 .ex-bg img, #slide-15 .ex-bg img { width: 100%; height: 100%; object-fit: cover; object-position: top right; display: block; margin-left: 20px; }
+    #slide-9 .ex-text, #slide-15 .ex-text { position: absolute; top: 0; left: 0; z-index: 2; padding: 28px; max-width: 32%; }
+    #slide-9 .ex-name, #slide-15 .ex-name { font-size: 18px; font-weight: 600; color: var(--ink); padding-bottom: 6px; padding-top: 12px; }
+    #slide-9 .ex-sub, #slide-15 .ex-sub { font-size: 14px; color: var(--ink4); line-height: 1.35; }
+    #slide-23 .embed-box, #slide-24 .embed-box { border: 1px solid #E7E7E7; }
   </style>
 </head>
 <body>
@@ -1311,20 +1311,20 @@
           <a class="nav-item" data-target="slide-5">Design process</a>
           <a class="nav-item" data-target="slide-6">Initial scope</a>
           <a class="nav-item" data-target="slide-7">Strategy pivot</a>
-          <a class="nav-item" data-target="slide-8">Idea #1</a>
-          <a class="nav-item" data-target="slide-9">Idea #2</a>
-          <a class="nav-item" data-target="slide-10">Idea #3</a>
-          <a class="nav-item" data-target="slide-11">Idea #3 Alt</a>
-          <a class="nav-item" data-target="slide-12">Idea #3 Alt</a>
+          <a class="nav-item" data-target="slide-10">Idea #1</a>
+          <a class="nav-item" data-target="slide-11">Idea #2</a>
+          <a class="nav-item" data-target="slide-12">Idea #3</a>
+          <a class="nav-item" data-target="slide-13">Idea #3 Alt</a>
+          <a class="nav-item" data-target="slide-14">Idea #3 Alt</a>
         </div>
 
-        <a class="nav-item" data-target="slide-13">Iteration</a>
+        <a class="nav-item" data-target="slide-15">Iteration</a>
         <div class="nav-sub" data-parent="final" style="max-height: 0px;">
-          <a class="nav-item" data-target="slide-14">Iteration</a>
-          <a class="nav-item" data-target="slide-15">Final</a>
-          <a class="nav-item" data-target="slide-16">Final</a>
-          <a class="nav-item" data-target="slide-17">Hand-off</a>
-          <a class="nav-item" data-target="slide-18">Future idea</a>
+          <a class="nav-item" data-target="slide-16">Iteration</a>
+          <a class="nav-item" data-target="slide-17">Final</a>
+          <a class="nav-item" data-target="slide-18">Final</a>
+          <a class="nav-item" data-target="slide-19">Hand-off</a>
+          <a class="nav-item" data-target="slide-20">Future idea</a>
         </div>
       </div>
 
@@ -1521,19 +1521,19 @@
         </div></div>
       </section>
 
-            <section class="panel" id="slide-7b" data-group="design">
+            <section class="panel" id="slide-8" data-group="design">
         <div class="panel-inner divider-page"><p class="divider-title">How I explored three directions and made the call.</p></div>
       </section>
 
-      <section class="panel" id="slide-7c" data-group="design" data-nav="slide-7c">
+      <section class="panel" id="slide-9" data-group="design" data-nav="slide-9">
         <div class="panel-inner"><div class="split-top-img">
-          <div class="split-text"><h2 class="content-slidesection">13 • Summary</h2><p class="content-title">Explored 3 ideas and landed on the flat list approach for scalability and usability</p></div>
+          <div class="split-text"><h2 class="content-slidesection">9 • Summary</h2><p class="content-title">Explored 3 ideas and landed on the flat list approach for scalability and usability</p></div>
           <div class="split-img"><div class="four-cards"><div class="ex-card" style="border:1.5px solid var(--ink);"><div class="ex-bg"><img src="img_project/15/7-1.png" alt=""></div><div class="ex-text"><p class="ex-name">Existing Table</p><p class="ex-sub">Showed two columns.</p></div></div><div class="ex-card"><div class="ex-bg"><img src="img_project/15/7-3.png" alt=""></div><div class="ex-text"><p class="ex-name">Two Tabs</p><p class="ex-sub">Easier to build, usability risk.</p></div></div><div class="ex-card"><div class="ex-bg"><img src="img_project/15/7-2.png" alt=""></div><div class="ex-text"><p class="ex-name">Grouped Table</p><p class="ex-sub">Prioritized onboarding, scalability risk.</p></div></div><div class="ex-card"><div class="ex-bg"><img src="img_project/15/7-4.png" alt=""></div><div class="ex-text"><p class="ex-name">Flat List</p><p class="ex-sub">Strong usability and scalability.</p></div></div>
       </section>
 
 
 
-<section class="panel" id="slide-8" data-group="design" data-nav="slide-8">
+<section class="panel" id="slide-10" data-group="design" data-nav="slide-10">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text" style="padding-top:0;">
@@ -1544,7 +1544,7 @@
         </div>
       </section>
 
-<section class="panel" id="slide-8a" data-group="design" data-nav="slide-8a">
+<section class="panel" id="slide-10a" data-group="design" data-nav="slide-10a">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text" style="padding-top:0;">
@@ -1555,7 +1555,7 @@
         </div>
       </section>
 
-<section class="panel" id="slide-9" data-group="design" data-nav="slide-9">
+<section class="panel" id="slide-11" data-group="design" data-nav="slide-11">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text" style="padding-top:0;">
@@ -1566,7 +1566,7 @@
         </div>
       </section>
 
-<section class="panel" id="slide-9a" data-group="design" data-nav="slide-9a">
+<section class="panel" id="slide-11a" data-group="design" data-nav="slide-11a">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text" style="padding-top:0;">
@@ -1577,7 +1577,7 @@
         </div>
       </section>
 
-<section class="panel" id="slide-10" data-group="design" data-nav="slide-10">
+<section class="panel" id="slide-12" data-group="design" data-nav="slide-12">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text" style="padding-top:0;">
@@ -1588,7 +1588,7 @@
         </div>
       </section>
 
-<section class="panel" id="slide-10a" data-group="design" data-nav="slide-10a">
+<section class="panel" id="slide-12a" data-group="design" data-nav="slide-12a">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text" style="padding-top:0;">
@@ -1599,7 +1599,7 @@
         </div>
       </section>
 
-<section class="panel" id="slide-11" data-group="design" data-nav="slide-11">
+<section class="panel" id="slide-13" data-group="design" data-nav="slide-13">
         <div class="panel-inner"><div class="split-top">
           <div class="split-text" style="padding-top:0;">
               <div style="background:#f6f6f6;border-radius:12px;margin:0;"><div style="padding:20px 16px 16px;"><p style="font-size:17px;font-weight:700;color:var(--ink);margin:0 0 8px;">Flat list, variant 1</p><p style="font-size:14px;color:var(--ink5);line-height:1.5;margin:0;">Mirrors the entity mapping, but makes UI cluttered.</p></div></div></div>
@@ -1607,7 +1607,7 @@
         </div></div>
       </section>
 
-<section class="panel" id="slide-12" data-group="design" data-nav="slide-12">
+<section class="panel" id="slide-14" data-group="design" data-nav="slide-14">
         <div class="panel-inner"><div class="split-top">
           <div class="split-text" style="padding-top:0;">
               <div style="background:#f6f6f6;border-radius:12px;margin:0;"><div style="padding:20px 16px 16px;"><p style="font-size:17px;font-weight:700;color:var(--ink);margin:0 0 8px;">Flat list, variant 2</p><p style="font-size:14px;color:var(--ink5);line-height:1.5;margin:0;">Mirrors the entity mapping, but adds user friction on account management.</p></div></div></div>
@@ -1615,35 +1615,35 @@
         </div></div>
       </section>
 
-<section class="panel" id="slide-13" data-group="design" data-nav="slide-13">
+<section class="panel" id="slide-15" data-group="design" data-nav="slide-15">
         <div class="panel-inner"><div class="split-top-img">
-          <div class="split-text"><h2 class="content-slidesection">13 • Summary</h2><p class="content-title">Explored 3 ideas and landed on the flat list approach for scalability and usability</p></div>
+          <div class="split-text"><h2 class="content-slidesection">15 • Summary</h2><p class="content-title">Explored 3 ideas and landed on the flat list approach for scalability and usability</p></div>
           <div class="split-img"><div class="four-cards"><div class="ex-card"><div class="ex-bg"><img src="img_project/15/7-1.png" alt=""></div><div class="ex-text"><p class="ex-name">Existing Table</p><p class="ex-sub">Showed two columns.</p></div></div><div class="ex-card"><div class="ex-bg"><img src="img_project/15/7-3.png" alt=""></div><div class="ex-text"><p class="ex-name">Two Tabs</p><p class="ex-sub">Easier to build, usability risk.</p></div></div><div class="ex-card"><div class="ex-bg"><img src="img_project/15/7-2.png" alt=""></div><div class="ex-text"><p class="ex-name">Grouped Table</p><p class="ex-sub">Prioritized onboarding, scalability risk.</p></div></div><div class="ex-card" style="border:1.5px solid var(--ink);"><div class="ex-bg"><img src="img_project/15/7-4.png" alt=""></div><div class="ex-text"><p class="ex-name">Flat List</p><p class="ex-sub">Strong usability and scalability.</p></div></div>
       </section>
 
-<section class="panel" id="slide-14" data-group="final">
+<section class="panel" id="slide-16" data-group="final">
         <div class="panel-inner divider-page"><p class="divider-title">How I iterated on design, drove outcomes, and handed off to build.</p></div>
       </section>
 
-<section class="panel" id="slide-15" data-group="final" data-nav="slide-15">
-        <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">15 • Landing</h2><p class="content-title">Default view shows four columns</p><ul><li class="content-subtitle"><b class="desc-label">Two existing:</b> so returning users won’t get lost.</li><li class="content-subtitle"><b class="desc-label">Two new:</b> for task urgency and adoption of new use cases.</li></ul></div>
-          <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight.html#embed" title="Client insight table"></iframe></div></div></div>
-        </div></div>
-      </section>
-
-<section class="panel" id="slide-16" data-group="final" data-nav="slide-16">
-        <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">16 • User Flow</h2><p class="content-title">A table for tracking and taking actions</p><ul><li class="content-subtitle"><b class="desc-label">Track:</b> column controls for diverse operational needs.</li><li class="content-subtitle"><b class="desc-label">Diagnose:</b> status pills for the overview, hover cards for detail.</li><li class="content-subtitle"><b class="desc-label">Act:</b> action items for account issues and next steps.</li></ul></div>
-          <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight.html#embed" title="Client insight table"></iframe></div></div></div>
-        </div></div>
-      </section>
-
 <section class="panel" id="slide-17" data-group="final" data-nav="slide-17">
+        <div class="panel-inner"><div class="split-top">
+          <div class="split-text"><h2 class="content-slidesection">17 • Landing</h2><p class="content-title">Default view shows four columns</p><ul><li class="content-subtitle"><b class="desc-label">Two existing:</b> so returning users won’t get lost.</li><li class="content-subtitle"><b class="desc-label">Two new:</b> for task urgency and adoption of new use cases.</li></ul></div>
+          <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight.html#embed" title="Client insight table"></iframe></div></div></div>
+        </div></div>
+      </section>
+
+<section class="panel" id="slide-18" data-group="final" data-nav="slide-18">
+        <div class="panel-inner"><div class="split-top">
+          <div class="split-text"><h2 class="content-slidesection">18 • User Flow</h2><p class="content-title">A table for tracking and taking actions</p><ul><li class="content-subtitle"><b class="desc-label">Track:</b> column controls for diverse operational needs.</li><li class="content-subtitle"><b class="desc-label">Diagnose:</b> status pills for the overview, hover cards for detail.</li><li class="content-subtitle"><b class="desc-label">Act:</b> action items for account issues and next steps.</li></ul></div>
+          <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight.html#embed" title="Client insight table"></iframe></div></div></div>
+        </div></div>
+      </section>
+
+<section class="panel" id="slide-19" data-group="final" data-nav="slide-19">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
-              <h2 class="content-slidesection">17 • Impact</h2>
+              <h2 class="content-slidesection">19 • Impact</h2>
               <p class="content-title">The scope with the higher build efficiency and broader impact</p>
             </div>
             <div class="split-img" style="background:transparent;border:none;box-shadow:none;padding:0;"><div style="display:flex;gap:12px;width:100%;height:100%;">
@@ -1664,11 +1664,11 @@
         </div>
       </section>
 
-<section class="panel" id="slide-18" data-group="final" data-nav="slide-18">
+<section class="panel" id="slide-20" data-group="final" data-nav="slide-20">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection">18 • Hand-off</h2>
+              <h2 class="content-slidesection">20 • Hand-off</h2>
               <p class="content-title">Showed before and after</p>
               <p class="content-desc">Highlighted every change side by side, so Eng could see exactly what to adjust.</p>
             </div>
@@ -1681,11 +1681,11 @@
 
 
 
-<section class="panel" id="slide-19" data-group="final" data-nav="slide-19">
+<section class="panel" id="slide-21" data-group="final" data-nav="slide-21">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection">19 • Hand-off</h2>
+              <h2 class="content-slidesection">21 • Hand-off</h2>
               <p class="content-title">Delivered HTML and component pages</p>
               <p class="content-desc">I built this with Claude Code, so Eng got working HTML files covering every build variant.</p>
             </div>
@@ -1694,7 +1694,7 @@
         </div>
       </section>
 
-<section class="panel" id="slide-20" data-group="final">
+<section class="panel" id="slide-22" data-group="final">
         <div class="panel-inner divider-page"><p class="divider-title">...and what’s next.</p></div>
       </section>
 
@@ -1702,13 +1702,13 @@
 
 
 
-<section class="panel" id="slide-21" data-group="final" data-nav="slide-21">
+<section class="panel" id="slide-23" data-group="final" data-nav="slide-23">
         <div class="panel-inner">
           <div class="split-img embed-fill" style="width:100%;flex:1;"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight-1.html#embed" title="Client insight cards"></iframe></div></div></div>
         </div>
       </section>
 
-<section class="panel" id="slide-22" data-group="final" data-nav="slide-22">
+<section class="panel" id="slide-24" data-group="final" data-nav="slide-24">
         <div class="panel-inner">
           <div class="split-img embed-fill" style="width:100%;flex:1;"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight-future.html#embed" title="Client insight future"></iframe></div></div></div>
         </div>
