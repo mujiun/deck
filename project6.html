@@ -1784,6 +1784,20 @@
       }
     });
 
+    // ── Left/Right: switch between paired crops (slide-7 <-> slide-7a) ──
+    const lrPairs = { 'slide-7': { right: 'slide-7a' }, 'slide-7a': { left: 'slide-7' } };
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const cur = visiblePanels[currentVisiblePanelIdx];
+      const pair = cur && lrPairs[cur.id];
+      if (!pair) return;
+      const tid = e.key === 'ArrowRight' ? pair.right : pair.left;
+      if (!tid) return;
+      e.preventDefault();
+      const el = document.getElementById(tid);
+      if (el) main.scrollTo({ top: el.offsetTop, behavior: 'instant' });
+    });
+
     // ── Page counter ──
     const pageCounter = document.getElementById('pageCounter');
     const visiblePanels = Array.from(panels).filter(p => p.style.display !== 'none');
