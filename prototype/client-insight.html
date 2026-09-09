@@ -246,6 +246,7 @@
     .col-pay .h-pay, .col-pay .cell-pay { display: flex; align-items: center; }
     .col-ver .h-ver, .col-ver .cell-ver { display: flex; align-items: center; gap: 8px; }
     .col-msg .h-msg, .col-msg .cell-msg { display: flex; align-items: center; gap: 4px; }
+    .table-card.no-onb .thead > div:has(#ddStatus), .table-card.no-onb .status-cell { display: none !important; }
     .cell-msg { font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
     .cell-msg .msg-lim { color: var(--ink3); }
     .pay-pill { display: inline-flex; align-items: center; padding: 1px 9px; border-radius: 999px; font-size: 12.6px; font-weight: 600; border: 1px solid transparent; }
@@ -875,7 +876,8 @@
     });
     function applyCols() {
       var card = document.querySelector('.table-card');
-      var cols = ['2.2fr', '1.5fr', '1.7fr'];
+      var cols = ['2.2fr', '1.5fr'];
+      if (!card.classList.contains('no-onb')) cols.push('1.7fr');
       if (card.classList.contains('col-pay')) cols.push('0.85fr');
       if (card.classList.contains('col-ver')) cols.push('150px');
       if (card.classList.contains('col-msg')) cols.push('140px');
@@ -884,10 +886,10 @@
     }
     function pickView(opt) {
       var t = opt.textContent.trim();
-      if (t.indexOf('Onboarding') === 0) return; // always shown
       opt.classList.toggle('sel');
       var on = opt.classList.contains('sel');
       var card = document.querySelector('.table-card');
+      if (t.indexOf('Onboarding') === 0) card.classList.toggle('no-onb', !on);
       if (t.indexOf('Payment') === 0) card.classList.toggle('col-pay', on);
       if (t.indexOf('Verification') === 0) card.classList.toggle('col-ver', on);
       if (t.indexOf('Messages') === 0) card.classList.toggle('col-msg', on);
