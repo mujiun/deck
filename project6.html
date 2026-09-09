@@ -1778,14 +1778,15 @@
       const idx = currentVisiblePanelIdx;
       const cur = visiblePanels[idx];
       const isDiv = p => p.querySelector('.divider-page') !== null || p.id === 'cover';
+      const isPair = (a, b) => (a.id === 'slide-7' && b.id === 'slide-7a') || (a.id === 'slide-7a' && b.id === 'slide-7');
       if (e.key === 'ArrowDown' && idx < visiblePanels.length - 1) {
         const target = visiblePanels[idx + 1];
         if (fixedLayerPanels[target.id]) setFixedLayer(target.id, 0);
-        const beh = (isDiv(cur) || isDiv(target)) ? 'smooth' : 'instant';
+        const beh = (isDiv(cur) || isDiv(target) || isPair(cur, target)) ? 'smooth' : 'instant';
         main.scrollTo({ top: target.offsetTop, behavior: beh });
       } else if (e.key === 'ArrowUp' && idx > 0) {
         const target = visiblePanels[idx - 1];
-        const beh = (isDiv(cur) || isDiv(target)) ? 'smooth' : 'instant';
+        const beh = (isDiv(cur) || isDiv(target) || isPair(cur, target)) ? 'smooth' : 'instant';
         main.scrollTo({ top: target.offsetTop, behavior: beh });
       }
     });
@@ -1801,7 +1802,7 @@
       if (!tid) return;
       e.preventDefault();
       const el = document.getElementById(tid);
-      if (el) main.scrollTo({ top: el.offsetTop, behavior: 'instant' });
+      if (el) main.scrollTo({ top: el.offsetTop, behavior: 'smooth' });
     });
 
     // ── Page counter ──
