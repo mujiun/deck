@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview Narrative — Mu Jiun Shie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&family=IBM+Plex+Mono:wght@400;500;600;700&display=block" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #F6F6F6;
+      --ink: #1a1a1a;
+      --ink3: #8a8a8a;
+      --ink4: #555;
+      --border: #E7E7E7;
+      --accent: #006387;
+      --mono: "IBM Plex Mono", monospace;
+      --sans: "Commissioner", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.55; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 64px 32px 120px; }
+    h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .meta { font-family: var(--mono); font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink3); margin-bottom: 8px; }
+    .hint { font-size: 13px; color: var(--ink3); margin-bottom: 48px; }
+    .card { background: var(--surface); border-radius: 16px; padding: 24px 28px; margin-bottom: 16px; }
+    .slide-label { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+    .slide-title { font-size: 15px; font-weight: 600; color: var(--ink4); margin-bottom: 12px; }
+    .narrative { font-size: 16px; color: var(--ink); outline: none; }
+    .narrative :is(p:not(.note), div, li, h1, h2, h3, span:not(.kw):not(.beat)) { font-size: 16px !important; font-family: var(--sans) !important; line-height: 1.55 !important; }
+    .narrative p + p { margin-top: 10px; }
+    .narrative:focus { background: #fff; border-radius: 8px; box-shadow: 0 0 0 2px rgba(0,99,135,0.25); padding: 8px 10px; margin: -8px -10px; }
+    .narrative b, .narrative strong { font-weight: 700; }
+    #boldBar { position: absolute; z-index: 200; transform: translateX(-50%); display: none; }
+    #boldBar.show { display: block; }
+    #boldBar button { font-family: var(--sans); font-weight: 800; font-size: 13px; width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.2); background: #1d1d1f; color: #fff; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.22); line-height: 1; }
+    #boldBar button:hover { background: #000; }
+    .beat { display: inline-block; font-family: var(--mono); font-size: 11px; color: var(--accent); background: rgba(0,99,135,0.1); border-radius: 6px; padding: 1px 8px; margin-right: 4px; vertical-align: 1px; }
+    .time { float: right; font-family: var(--mono); font-size: 11px; color: var(--ink3); }
+    .divider { font-family: var(--mono); font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink3); margin: 40px 0 16px; }
+    .tabbar { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+    .tabbtn { font-family: var(--sans); font-size: 14px; font-weight: 500; color: var(--ink3); background: none; border: none; cursor: pointer; padding: 10px 20px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .tabbtn.active { color: var(--accent); font-weight: 600; border-bottom-color: var(--accent); }
+    .tabbtn:hover { color: var(--ink); }
+    .note { font-size: 13px; color: var(--ink3); font-style: italic; margin-top: 10px; }
+    .kw { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--accent); background: rgba(0,99,135,0.1); border-radius: 6px; padding: 1px 8px; margin-right: 2px; vertical-align: 1px; }
+    .collapsible { padding: 12px 24px; margin-bottom: 8px; }
+    .collapsible.open { padding: 20px 28px; }
+    .collapsible .card-head { cursor: pointer; position: relative; user-select: none; display: flex; align-items: baseline; gap: 12px; padding-right: 24px; }
+    .collapsible .card-head .slide-label { margin-bottom: 0; white-space: nowrap; }
+    .collapsible .card-head .slide-title { font-size: 14px; font-weight: 500; }
+    .collapsible .card-head::after { content: '▾'; position: absolute; right: 0; top: 50%; transform: translateY(-50%) rotate(-90deg); font-size: 13px; color: var(--ink3); transition: transform 0.2s ease; }
+    .collapsible.open .card-head::after { transform: translateY(-50%) rotate(0deg); }
+    .collapsible .narrative { display: none; }
+    .collapsible.open .narrative { display: block; margin-top: 12px; }
+    .collapsible .slide-title { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div style="position:fixed;top:16px;right:16px;z-index:100;display:flex;gap:8px;align-items:center;background:rgba(255,255,255,0.9);padding:4px;border-radius:10px;">
+      <span id="saveState" style="font-family:var(--mono);font-size:10px;color:var(--ink3);"></span>
+      <button id="dlBtn" style="font-family:var(--mono);font-size:10px;letter-spacing:0.5px;text-transform:uppercase;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer;">Download</button>
+      <button id="resetBtn" style="font-family:var(--mono);font-size:10px;letter-spacing:0.5px;text-transform:uppercase;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--ink3);cursor:pointer;">Reset</button>
+    </div>
+
+    <div class="tabbar">
+      <button class="tabbtn active" data-tab="tab-narrative">Narrative</button>
+      <button class="tabbtn" data-tab="tab-narrative1">Narrative 1</button>
+      <button class="tabbtn" data-tab="tab-paid">Paid Adoption</button>
+      <button class="tabbtn" data-tab="tab-bq">BQ</button>
+    </div>
+
+    <div id="tab-narrative">
+
+    <div class="divider">Opening · ~1.5 min</div>
+
+    <div class="card">
+      <p class="slide-label">Cover <span class="time">10 sec</span></p>
+      <p class="slide-title">Portfolio Review</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b0">
+        <p>I'll give you a high-level overview of my background, design process, and the work I did at Meta.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slide 1 · Intro <span class="time">20 sec</span></p>
+      <p class="slide-title">A bit about me</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b1">
+        <p>I'm Mu — a product designer with 8 years of experience, specializing in growth strategy, business tools, and AI-powered experiences. Previously I worked at Google and Meta, where I built simple, scalable solutions for complex, enterprise-scale ecosystems.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slide 2 · Intro <span class="time">20 sec</span></p>
+      <p class="slide-title">Build products with AI</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b2">
+        <p>This year, I turned into an AI-native product builder — I use AI agents and my front-end skills to build products for both work and life. Recently I built and launched this piano practice app on the App Store, and it's become the tool I use every day for piano practice.</p>
+      </div>
+    </div>
+
+    <div class="divider">The work at a glance · ~1.5 min</div>
+
+    <div class="card">
+      <p class="slide-label">Slide 3 · Work at Meta <span class="time">20 sec</span></p>
+      <p class="slide-title">Built tools used by millions</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b3">
+        <p>At Meta, I built tools used by millions of users — an <b>account tool</b>, a <b>developer tool</b>, a <b>bulk reply tool</b>, and a <b>broadcast tool</b>.</p>
+        <p class="note">CoreAI: add — “I'll spend more time on the developer tool and the agent work later.”</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slide 4 · Process &amp; Ownership <span class="time">30 sec</span></p>
+      <p class="slide-title">Led end-to-end</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b4">
+        <p><b>I position myself as a product owner</b> — I own the work end to end: shaping product direction and driving progress from goals to launch.</p>
+        <p>At Meta I also established the AI workflow for my team to speed up the process and make alignment easier — and my own design workflow runs on coding agents: the prototype is the spec.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slide 5 · Systems Thinking <span class="time">30 sec</span></p>
+      <p class="slide-title">Strategies that scaled and beat targets</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b5">
+        <p><b>Systems thinking is my biggest strength</b> — at Meta, I shaped strategy that scaled across the ecosystem and delivered exceeding results.</p>
+        <p>My most successful strategy was the <b>paid adoption framework</b>: the MVP landed 20% revenue growth and has scaled across 3 systems. I also initiated <b>unification efforts</b> for two fast-growing tools, cutting build cost while raising the quality bar.</p>
+      </div>
+    </div>
+
+    <div class="divider">Paid adoption framework · ~2 min</div>
+
+    <div class="card">
+      <p class="slide-label">Slide 6 · Divider <span class="time">5 sec</span></p>
+      <p class="slide-title">Paid Adoption Framework</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="n-d6">
+        <p>One breath: “Let me start with the strategy work — the paid adoption framework.”</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slide 7 · Growth Framework <span class="time">30 sec</span></p>
+      <p class="slide-title">Paid adoption journey that scaled</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b6">
+        <p>The paid adoption framework aimed to define a clear priority for our tools — when we show tons of options, users get overwhelmed and don't know what to do. I defined the <b>Day-1 customer journey</b>: 4 tasks to complete on day 1, turned that into the adoption framework, and scaled it to 3 systems — driving a strong lift in paid adoption and revenue.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slide 8 · Business Tool <span class="time">25 sec</span></p>
+      <p class="slide-title">Day 1 adoption guide</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b7">
+        <p>For businesses onboarding to partner platforms, they get the guidance we built, so we can guide them through the 4-task completion. This was the MVP we launched first to validate the framework, and we used <b>A/B testing</b> to measure the impact — <b>40% usage against a 5% goal</b>.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slide 9 · Partner Tool <span class="time">15 sec</span></p>
+      <p class="slide-title">Account &amp; insight table</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b8">
+        <p>And for partners, we built the account &amp; insight table so they can monitor the 4-task completion — it lifted tool adoption by 36%.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slide 10 · Developer Tool <span class="time">30 sec</span></p>
+      <p class="slide-title">API setup flow revamp</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b9">
+        <p>For developers, I revamped the <b>information architecture</b> and added new pages and tools to guide the 4-task completion. This is how it looked before — poor architecture, information overload. My redesign focused on clarity and efficiency, driving <b>3x whole-flow completion</b> and <b>+46% on our primary task</b>.</p>
+        <p>And this framework scaled to the <b>AI agent</b> — let me show you.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slide 11 · AI Agent <span class="time">30 sec</span></p>
+      <p class="slide-title">Framework on AI agent</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="n-agent">
+        <p>An agent is not just putting a chatbot there — I started from the <b>developer journey and the successful path</b>, so the agent can streamline steps and land outcomes.</p>
+        <p>I defined the <b>agent entry points</b>, designed the <b>conversation flows</b>, and set the interaction patterns — when the agent executes, when it assists, and when it guides. And trust is designed in: preview before action, reversible steps — so developers can delegate with confidence.</p>
+      </div>
+    </div>
+
+    <div class="divider">0→1 tools &amp; systems · ~1.5 min</div>
+
+    <div class="card">
+      <p class="slide-label">Slide 12 · Divider <span class="time">5 sec</span></p>
+      <p class="slide-title">0-1 tool</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="n-d12">
+        <p>Transition: “Next — two tools I built from zero to one.”</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slide 13 · Business Tool <span class="time">25 sec</span></p>
+      <p class="slide-title">Bulk reply tool</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b10">
+        <p>There are 2 tools I built 0→1 that exceeded their adoption goals.</p>
+        <p>One is the bulk reply tool, to increase messaging efficiency. I pushed the team to build the solution with <b>AI and data</b> — targeted upsell, audience grouping, and message prefill — all saving user effort on adoption.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slide 14 · Business Tool <span class="time">15 sec</span></p>
+      <p class="slide-title">Broadcast tool</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b11">
+        <p>The other 0→1 tool is broadcast, which supports multiple message formats for WhatsApp paid messaging. Beyond building the tool, I also built the <b>modular system</b> behind it.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slide 15 · Divider <span class="time">5 sec</span></p>
+      <p class="slide-title">Unification</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="n-d15">
+        <p>Transition: “And the systems work behind these tools.”</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slides 16–17 · Modular System <span class="time">30 sec</span></p>
+      <p class="slide-title">Unified 7 config pages · 4 IG tools</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b12">
+        <p>The modular system includes a shared IA and 7 components — <b>patterns, documentation, and governance</b> — which scaled across all setting pages to keep flows consistent and save build effort.</p>
+        <p>I also drove cross-org collaboration, <b>contributing patterns to the IG org's design system</b> to unify 4 tools — this is the before and after.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Close <span class="time">10 sec</span></p>
+      <p class="slide-title">Transition to deep dive</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b13">
+        <p>That's the overview — a product owner and systems thinker who ships. Happy to deep-dive into any of these; which one would be most useful?</p>
+      </div>
+    </div>
+
+    </div><!-- /tab-narrative -->
+
+    <div id="tab-narrative1" style="display:none;">
+
+    <div class="divider">Opening · ~1 min</div>
+
+    <div class="card">
+      <p class="slide-label">Cover <span class="time">10 sec</span></p>
+      <p class="slide-title">Portfolio Review</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="n1-cover">
+        <p>I'll give a high-level overview of my background, how I work, and the product impact I owned at Meta — then go deep wherever's most useful to you.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slide 1 · Intro <span class="time">20 sec</span></p>
+      <p class="slide-title">I'm Mu, a product designer in tech</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="n1-s1">
+        <p>I'm Mu — a product designer with <b>8 years</b> at <b>Google</b> and <b>Meta</b>, focused on growth strategy, business tools, and AI-powered experiences. I operate as a <b>product owner</b>: I take ambiguous, cross-team problems and drive them from strategy to launch. My work at Meta landed the <b>#1 product impact for the API space in 2025</b>.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slide 2 · Intro <span class="time">20 sec</span></p>
+      <p class="slide-title">Product builder with AI &amp; front-end skills</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="n1-s2">
+        <p>This year I became an <b>AI-native builder</b>. I pair AI agents with my front-end skills to ship end to end — at Meta I established the <b>AI workflow for my team</b>, and my own process runs on coding agents where <b>the prototype is the spec</b>. Outside work, I built and launched a piano app <b>0→1 to the App Store</b>, which I use every day.</p>
+      </div>
+    </div>
+
+    <div class="divider">How I work · ~1 min</div>
+
+    <div class="card">
+      <p class="slide-label">Slide 3 · Skills <span class="time">55 sec</span></p>
+      <p class="slide-title">I drove product impact through these skills</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="n1-s3">
+        <p>There are four skills I've excelled at to help teams win in product growth — <b>clarify ambiguity</b>, <b>systems thinking</b>, <b>rapid ideation</b>, and <b>experiment-driven iteration</b>.</p>
+        <p><b>Clarify ambiguity</b> — I'm drawn to complex, ambiguous problems. At Meta I led the research that clarified a user journey <b>no one had owned in 4 years</b>, and turned those findings into a new product direction that landed real, measurable impact.</p>
+        <p><b>Systems thinking</b> — Google and Meta sharpened this. I don't just build UI that scales; I define the <b>frameworks and modular systems</b> behind the experience, so the whole ecosystem stays consistent and cheaper to build.</p>
+        <p><b>Rapid ideation</b> — I explore breadth fast, using AI to generate many variants and interactive prototypes, so the team decides on something concrete instead of debating in the abstract.</p>
+        <p><b>Experiment-driven iteration</b> — I'm rigorous about validation: I scope the MVP, define success metrics and guardrails up front, and run A/B tests, so every launch is evidence, not opinion.</p>
+      </div>
+    </div>
+
+    <div class="divider">The work — business tools · ~1.5 min</div>
+
+    <div class="card">
+      <p class="slide-label">Slide 4 · Business Tools <span class="time">25 sec</span></p>
+      <p class="slide-title">Account tool</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="n1-s4">
+        <p>At Meta I built tools used by millions. The <b>account tool</b> is a good example of product judgment: the original ask was a visualized dashboard, but I <b>pivoted the team to build an action-oriented account tool</b> instead — because for partners, acting on the client lifecycle matters far more than just viewing the data. It gave <b>800+ partners</b> one place to manage the full lifecycle, and I aligned <b>4 teams</b> around that one shared workflow, end to end.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slide 5 · Business Tools <span class="time">20 sec</span></p>
+      <p class="slide-title">Developer tool</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="n1-s5">
+        <p>On the <b>developer tool</b>, rather than patch the existing flow I made the call to <b>rebuild the information architecture</b> around developer goals — and brought <b>eng along</b> to add the tooling that made it real. Whole-flow completion grew <b>3× — from 3.5% to 12%</b> — and the framework later scaled to an AI agent.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slide 6 · Business Tools <span class="time">20 sec</span></p>
+      <p class="slide-title">Inbox tool</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="n1-s6">
+        <p>The <b>inbox tool</b> I led <b>0→1</b>. I <b>pushed the team to bet on AI and data</b> — targeted upsell, audience grouping, message prefill — instead of a conventional setup screen. A harder build, but the right call: it removed adoption friction and landed <b>2.7× the goal</b>.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slide 7 · Business Tools <span class="time">15 sec</span></p>
+      <p class="slide-title">Broadcast tool</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="n1-s7">
+        <p>And the <b>broadcast tool</b>, also <b>0→1</b>. I <b>argued for investing in the modular system</b> behind it — a bigger upfront cost — because it would pay off across every tool after. It reached a <b>96% submission rate</b>.</p>
+      </div>
+    </div>
+
+    <div class="divider">The systems behind them · ~40 sec</div>
+
+    <div class="card">
+      <p class="slide-label">Slide 8 · Modular System <span class="time">25 sec</span></p>
+      <p class="slide-title">Desktop tool</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="n1-s8">
+        <p>That systems work is a throughline. On desktop I unified <b>7 configuration flows</b> into a shared IA with reusable components, documentation, and <b>governance</b> — keeping flows consistent across teams and cutting build cost by <b>75%</b>.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slide 9 · Modular System <span class="time">15 sec</span></p>
+      <p class="slide-title">Mobile tool</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="n1-s9">
+        <p>On mobile I drove <b>cross-org collaboration</b>, contributing patterns into the <b>IG org's design system</b> to unify <b>4 messaging tools</b> — raising the quality bar while cutting build cost <b>50%</b>.</p>
+      </div>
+    </div>
+
+    <div class="divider">Today's focus · ~20 sec</div>
+
+    <div class="card">
+      <p class="slide-label">Slides 10–12 · Today's Focus <span class="time">20 sec</span></p>
+      <p class="slide-title">Case studies to deep-dive</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="n1-focus">
+        <p>Those are the highlights. I can go deep on whichever is most relevant — the <b>paid adoption framework</b> that grew revenue <b>~20%</b> and scaled to <b>3 systems</b>, the <b>WhatsApp API setup flow</b>, the <b>account tool with insight</b>, the <b>broadcast tool &amp; modular system</b>, or the <b>bulk reply tool</b>.</p>
+        <p>That's the overview — a <b>product owner</b> and <b>systems thinker</b> who ships. I'll let you steer; which would be most useful to walk through?</p>
+      </div>
+    </div>
+
+    </div><!-- /tab-narrative1 -->
+
+    <div id="tab-bq" style="display:none;">
+
+    <div class="card collapsible">
+      <div class="card-head">
+      <p class="slide-label">Intro</p>
+      <p class="slide-title">Tell me about yourself</p>
+      </div>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b-intro">
+        <p>I'm Mu — a product designer with 8 years at Google and Meta, specializing in growth strategy, business tools, and AI-powered experiences.</p>
+        <p>I operate as a <b>product owner</b> and <b>systems thinker</b> — my paid adoption framework grew revenue ~20% and scaled across 3 systems.</p>
+        <p>This year I became an <b>AI-native builder</b> — I shipped a piano practice app 0 → 1 to the App Store. I'm looking for a team where I can own hard, ambiguous problems and ship fast.</p>
+      </div>
+    </div>
+
+    <div class="card collapsible">
+      <div class="card-head">
+      <p class="slide-label">BQ 1 · Conflict</p>
+      </div>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b14">
+        <p>Most conflicts I've had were about <b>solutions, not goals</b> — my job is to bring the conversation back to something we can evaluate together. I use three moves: <span class="kw">Show</span><span class="kw">Prove</span><span class="kw">Align</span></p>
+        <p><b>Show</b> — AI-built HTML prototypes make the build scope and user clicks concrete; my proposal usually turns out both more user-friendly and easier to build. <b>Prove</b> — user feedback or data, so the direction is validated, not opinion. <b>Align</b> — echo it back to the goals we committed to: adoption, revenue, timeline.</p>
+        <p>With PM, it's usually <b>scope and priority</b>: on the Day 1 guide, the PM wanted business verification first. I pushed back with research, we launched my sequence, and the data proved it — only 5% of users clicked verification.</p>
+      </div>
+    </div>
+
+    <div class="card collapsible">
+      <div class="card-head">
+      <p class="slide-label">BQ 2 · Achievement, ambiguity, research to solution</p>
+      </div>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b18">
+        <p>The <b>paid adoption framework</b>. It resolved a 4-year ambiguity about how businesses adopt the paid product — a question nobody owned because it cut across teams.</p>
+        <p>I led the research that identified problems in 3 layers, aligned 5 teams on one shared goal, shaped the strategy, and defined the MVP scope and measurement. The MVP was the Day 1 adoption guide, which landed <b>+9% paid adoption and ~20% revenue growth</b> — the #1 impact in 2025 for the API space — and the framework scaled to 3 systems, including the partner and developer tools I built on top of it.</p>
+        <p>I'm proud of it because it's not one launch — it's a strategy that keeps producing outcomes after me.</p>
+      </div>
+    </div>
+
+    <div class="card collapsible">
+      <div class="card-head">
+      <p class="slide-label">BQ 3 · Failure, redo</p>
+      </div>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b15">
+        <p><b>The failed one:</b> on an IG messaging tool, we added an advanced feature — auto-reply with an image. It drove 10% more adoption, but we didn't launch it: it caused a regression in ad revenue. I've hit the same pattern in other experiments at Meta — when the free tool gets more powerful, ads regress.</p>
+        <p><b>My learning:</b> it's a pricing-model problem, not a feature problem. A subscription could offer powerful foundation tools without the revenue loss — and now I flag monetization guardrails at scoping time, not after the readout.</p>
+        <p><b>How I design experiments</b> (the Day 1 guide, for contrast): 50/50 control vs. test, with excluded audiences — returning users and certain partners — to avoid diluting results. Within the test group I measured multiple entry points to find the best performer, but kept a single version of the page itself to protect statistical power (~20k audience, 28 days). It landed 40% engagement against a 5% goal, +9% adoption, +19.7% revenue (~$107M annualized).</p>
+        <p><b>Why it worked:</b> research and funnel data showed businesses had strong intent but didn't know how to start. The demand existed — the gap was clarity. The biggest gains come from bridging stages in the journey, not adding features.</p>
+      </div>
+    </div>
+
+    <div class="card collapsible">
+      <div class="card-head">
+      <p class="slide-label">BQ 4 · Quality</p>
+      </div>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b16">
+        <p>I raise quality in two ways — and pair it with efficiency.</p>
+        <p><b>First, unification:</b> I worked with partner teams to define a shared modular framework and design guidelines, applied it to 2 of our fast-growing tools, and successfully unified the experience — completion rate up, build cost down.</p>
+        <p><b>Second, information architecture:</b> as business tools grow, users get overwhelmed by features. My strength is bringing a fresh eye and redesigning the architecture around user needs, not system constraints — that's what the developer portal revamp was.</p>
+        <p><b>Beyond quality, efficiency drives adoption:</b> I initiated targeted upsell efforts, working with Eng to leverage data and AI for targeted upsell and smart defaulting.</p>
+      </div>
+    </div>
+
+    <div class="card collapsible">
+      <div class="card-head">
+      <p class="slide-label">BQ 5 · Process</p>
+      </div>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b17">
+        <p>Same as my slide-4 diagram — six phases: <span class="kw">Goals</span><span class="kw">Understand</span><span class="kw">Define</span><span class="kw">Design / Craft</span><span class="kw">Measure</span><span class="kw">Launch / Pivot</span></p>
+        <p>I start from the business goal — adoption or revenue. I build understanding through data, research, and audits. I define the problem, strategy, MVP scope, and the PRD with milestones. Then design and craft — end-to-end flows, 0 → 1 tools, modular systems — about a month, accelerated with AI tools. Measurement is defined up front: success metrics, learning goals, audience, guardrails, A/B tests. Then we launch — or pivot — based on what we learn.</p>
+        <p>What makes it mine: I own the whole chain as one person — the goal, the PRD, the prototype, and the readout — so nothing gets lost in handoffs.</p>
+      </div>
+    </div>
+
+    <div class="card collapsible">
+      <div class="card-head">
+      <p class="slide-label">BQ 6 · AI daily</p>
+      </div>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b19">
+        <p><b>Understand:</b> I write questions to AI and have it generate a visualized HTML analysis report, then create a PRD capturing the key findings — and connect agents to share updates with the team.</p>
+        <p><b>Design:</b> I use Claude Code to prototype in HTML, plus my own front-end skills to fix UI issues. It makes content generation and interaction much easier to manage.</p>
+        <p><b>Ship:</b> with AI I can ship product 100% myself — I've shipped my portfolio site and my app to the App Store. At work I've also delivered code to production, with Eng review.</p>
+      </div>
+    </div>
+
+    <div class="card collapsible">
+      <div class="card-head">
+      <p class="slide-label">BQ 7 · AI + agents</p>
+      </div>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b20">
+        <p><b>What AI does best:</b> analysis, PRD drafting, formatting information, and building interactive prototypes with fast iteration.</p>
+        <p><b>Where AI needs more direction:</b> exploration. Open-ended tool and concept exploration still needs me to set the direction, constraints, and the quality bar.</p>
+        <p><b>How we co-work:</b> I act as the owner, the agent as the builder — I set the goal and the taste, it executes, and I review its work like a teammate's while keeping the judgment calls.</p>
+      </div>
+    </div>
+
+    <div class="card collapsible">
+      <div class="card-head">
+      <p class="slide-label">BQ 8 · AI features</p>
+      </div>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b21">
+        <p><b>POV:</b> users don't care whether it's AI or an agent — they want outcomes. So I design from the user journey, and use AI to bridge user intent and outcome.</p>
+        <p><b>AI-powered functions — where AI already wins:</b> personalization, landing and onboarding experiences, targeted upsell, and smart defaulting. We used AI to build and train models on how product-experience personalization evolves — on the bulk reply tool that meant targeted upsell, audience grouping, and use-case defaults instead of blank setup screens. It drove 2.7x the adoption goal. The lesson: removing setup friction beats adding capabilities.</p>
+        <p><b>AI agents — not just putting a chatbot there:</b> the foundation is understanding the use case and the successful path. Only when you know the user journey can the agent streamline the steps and actually land outcomes — otherwise it's just a chat window showing help-center articles.</p>
+        <p><b>Fit the agent to the workflow:</b> not every workflow is efficient as an agent. Some work is visual — monitoring a dashboard to see change — so the dashboard stays the main working surface, and the agent's role shifts to suggesting, highlighting actions, and guiding product usage. Sometimes the agent executes; sometimes it assists. Matching that role to the journey is the design decision.</p>
+        <p><b>Trust &amp; scale:</b> delegation is earned by design — preview before anything sends, reversible actions, scoped permissions — measured by approval and undo rates, not just engagement. And I'd codify these agent patterns into the design system, like my modular-system work, so every team ships trustworthy AI consistently.</p>
+      </div>
+    </div>
+
+    <div class="card collapsible">
+      <div class="card-head">
+      <p class="slide-label">BQ 9 · Break the patterns</p>
+      </div>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b-bq9">
+        <p>The bulk reply tool was new territory for our business inbox — no existing pattern solved the problem, and we had one month to ship. My approach: <b>break the pattern, but contain the risk</b>.</p>
+        <p><b>Design the experiment first</b> — we found the core use case to narrow the build scope, exposed only a target segment, and defined the metrics that would drive the launch decision — so the new pattern was a test, not a bet.</p>
+        <p><b>Make the entry reversible</b> — we launched through an upsell, which we could remove cleanly if the data said no.</p>
+        <p><b>Stay anchored in the design language</b> — type, spacing, and interaction basics stayed consistent, so the new pattern still felt familiar and was easy to adopt.</p>
+        <p>We shipped in 1 month and hit 2.7x the adoption goal — and the new pattern earned its place in the system.</p>
+      </div>
+    </div>
+
+    <div class="card collapsible">
+      <div class="card-head">
+      <p class="slide-label">BQ 10 · User &amp; business</p>
+      </div>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b-bq10">
+        <p>When I build products, I start with what users need — not with how we can build it.</p>
+        <p>When there are competing goals — company goals versus user goals — it's critical to <b>align on priorities first</b>. I've found the key is building shared empathy across the team: I use data, research insights, or audit workshops to align everyone on what users actually need.</p>
+        <p>Then we shape solutions and define metrics to validate them. That way we don't just measure impact — I also <b>build credibility that a user-first approach drives business outcomes</b>.</p>
+      </div>
+    </div>
+
+    <div class="card collapsible">
+      <div class="card-head">
+      <p class="slide-label">Prep gaps</p>
+      <p class="slide-title">Questions worth preparing</p>
+      </div>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="b22">
+        <p>• <b>Influence without authority</b> — you have a strong story: aligning 5 teams / 30 people on one framework without being their manager.</p>
+        <p>• <b>A time you received hard feedback</b> — interviewers pair this with the conflict question.</p>
+        <p>• <b>A decision you'd make differently now</b> — can reuse the failed-scope story from a different angle.</p>
+        <p>• <b>Why this company / why now</b> — tailor per interview.</p>
+      </div>
+    </div>
+
+    </div><!-- /tab-bq -->
+
+    <div id="tab-paid" style="display:none;">
+
+    <div class="divider">Context · ~1.5 min</div>
+
+    <div class="card">
+      <p class="slide-label">Cover · Slide 1 <span class="time">25 sec</span></p>
+      <p class="slide-title">What I did</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="p2-intro">
+        <p>This is my most impactful project at Meta — the <b>paid adoption framework</b>. I led it as both <b>PM and designer</b>, working with Eng, UXR, and 5 teams, and owned it end to end: the <b>problem, solution, MVP, roadmap, and metrics</b> — then delivered designs for <b>3 products</b> on top of the framework. The complexity and impact were <b>L6-level</b>, driving roughly <b>$43M/year</b> in incremental revenue.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slides 2–4 · Context <span class="time">35 sec</span></p>
+      <p class="slide-title">The monetization gap</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="p2-context">
+        <p>WhatsApp Business is a huge ecosystem — <b>$1.5B</b> in 2025 revenue — but the gap was this: the <b>ecosystem grew while paid adoption fell</b>. And most of that revenue flows through <b>partners</b>. So the question nobody owned was — why aren't businesses adopting the paid product, and how do we turn it around?</p>
+      </div>
+    </div>
+
+    <div class="divider">From ambiguity to clarity · ~2 min</div>
+
+    <div class="card">
+      <p class="slide-label">Slides 5–6 · Study → Finding <span class="time">40 sec</span></p>
+      <p class="slide-title">User journey map</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="p2-journey">
+        <p>This was a <b>4-year ambiguity no one owned</b>, because it cut across teams. I started by consolidating findings with <b>5 teams</b> into a hypothesis journey map — pulling in the data and research, and auditing <b>10 partners with Eng</b>. The gap was clear: teams had shipped plenty of tools, but <b>no one owned the adoption path</b>.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slides 7 · Study → Finding <span class="time">30 sec</span></p>
+      <p class="slide-title">User study</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="p2-study">
+        <p>So I <b>pushed for a dedicated user study</b> to understand what actually made users convert to paid versus drop off. The finding: <b>Day 1 and two key use cases</b> drive paid adoption — and the conversion blockers were a couple of account tasks and the wrong first tools.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slide 8 · Framework <span class="time">40 sec</span></p>
+      <p class="slide-title">The Day 1 adoption framework</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="p2-framework">
+        <p>From the study, I defined a framework that <b>prioritizes the journey over features</b> — a <b>Day 1 adoption path</b>. It combined learnings from the successful and unsuccessful paths, sequenced by user needs and dependencies. And it created value for every stakeholder: businesses get a clear setup path, <b>partners</b> get client growth, <b>teams</b> get clear priorities, and <b>Meta</b> gets revenue growth.</p>
+      </div>
+    </div>
+
+    <div class="divider">From strategy to roadmap · ~30 sec</div>
+
+    <div class="card">
+      <p class="slide-label">Slides 9–11 · Strategy → Roadmap <span class="time">30 sec</span></p>
+      <p class="slide-title">Two MVPs, one roadmap</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="p2-roadmap">
+        <p>To validate the framework, I scoped <b>two MVPs</b>. I defined the <b>roadmap by impact</b> and aligned <b>XFN on the milestones</b> — so we could ship, measure, and scale with the whole org behind it.</p>
+      </div>
+    </div>
+
+    <div class="divider">MVP — Day 1 adoption guide · ~2 min</div>
+
+    <div class="card">
+      <p class="slide-label">Slides 12–14 · 0→1 Product <span class="time">30 sec</span></p>
+      <p class="slide-title">Day 1 adoption guide</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="p2-guide">
+        <p>The first MVP was the <b>Day 1 adoption guide</b>. Before, partners faced overwhelming tools with <b>no linear guidance</b>. I designed a <b>linear guide</b> for completing the 4 key tasks on Day 1 — a 0→1 product.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slides 15–16 · Craft <span class="time">30 sec</span></p>
+      <p class="slide-title">Clarity &amp; efficiency</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="p2-craft">
+        <p>Two design principles carried it: <b>clarity</b> — within each task, one action at a time, with dynamic copy guiding the next step; and <b>efficiency</b> — progressive disclosure and familiar patterns across the journey, so users move faster.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slides 17–19 · Scale &amp; Results <span class="time">35 sec</span></p>
+      <p class="slide-title">Shipped, measured, scaled</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="p2-results">
+        <p>I built it on <b>Meta's existing surface</b> to ship fast and scale, and connected it to <b>4 entry points</b> to drive awareness — and to run clean A/B tests.</p>
+        <p>The result: <b>40% engagement against a 5% goal</b>, <b>+9% paid adoption</b>, and <b>~20% revenue growth</b> — the <b>#1 product impact for the API space in 2025</b>.</p>
+      </div>
+    </div>
+
+    <div class="divider">Scaling the framework · ~1.5 min</div>
+
+    <div class="card">
+      <p class="slide-label">Slides 20–22 · Partner Tool <span class="time">30 sec</span></p>
+      <p class="slide-title">Account table with insight</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="p2-account">
+        <p>Then I scaled the framework to two more products. For <b>partners</b>, I enhanced the account table from supporting <b>one task to all 4</b> — so partners can monitor and act on the full adoption journey. It lifted tool adoption by <b>36%</b>.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="slide-label">Slides 24–27a · Developer + AI <span class="time">40 sec</span></p>
+      <p class="slide-title">Developer portal &amp; AI agent</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="p2-dev">
+        <p>For <b>developers</b>, I revamped the API setup flow — before, it was overwhelming options with no clarity; I rebuilt it around <b>user goals, clarity, and efficiency</b>, driving <b>3× completion</b>. And the framework scaled even further — to an <b>AI agent</b> that streamlines the setup journey and lands the outcome.</p>
+      </div>
+    </div>
+
+    <div class="divider">Takeaways · ~30 sec</div>
+
+    <div class="card">
+      <p class="slide-label">Slides 28–30 · Takeaways <span class="time">30 sec</span></p>
+      <p class="slide-title">What I'd carry forward</p>
+      <div class="narrative" contenteditable="true" spellcheck="false" data-id="p2-takeaway">
+        <p>My biggest takeaway: <b>correlation isn't causation</b> — the win came from finding the <b>hidden driver</b> behind the data, not the surface metric. And through this I proved <b>two approaches that reliably drive adoption</b>: bridging stages in the journey, and removing friction with clarity and smart defaults. It's not one launch — it's a strategy that keeps producing outcomes.</p>
+      </div>
+    </div>
+
+    </div><!-- /tab-paid -->
+
+  </div>
+  <script>
+    (function () {
+      var KEY = 'overview-narrative-v7';
+      var LEGACY = 'overview-narrative-v6';
+      var blocks = Array.prototype.slice.call(document.querySelectorAll('.narrative'));
+      var state = document.getElementById('saveState');
+
+      // Stable ids: intro has data-id in HTML; all other blocks get b0..bN in DOM order
+      var n = 0;
+      blocks.forEach(function (el) {
+        if (!el.dataset.id) el.dataset.id = 'b' + (n++);
+      });
+
+      // Capture the file's original text per block (before any restore)
+      var originals = {};
+      blocks.forEach(function (el) { originals[el.dataset.id] = el.innerHTML; });
+
+      // Restore saved edits on load (v3 keyed by id; migrate old v2 index array once)
+      var saved = null;
+      try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+      if (!saved) {
+        // one-time carry-over from older snapshots: keep only real user edits
+        // (entries that differ from the file's text), so stale copies of
+        // unedited blocks stop shadowing file updates
+        var legacy = null;
+        ['overview-narrative-v6', 'overview-narrative-v5'].some(function (k) {
+          try { legacy = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) {}
+          return !!legacy;
+        });
+        if (legacy && typeof legacy === 'object') {
+          saved = {};
+          Object.keys(legacy).forEach(function (id) {
+            if (legacy[id] != null && originals[id] != null && legacy[id] !== originals[id]) saved[id] = legacy[id];
+          });
+        }
+      }
+      if (saved) {
+        blocks.forEach(function (el) {
+          if (saved[el.dataset.id] != null) el.innerHTML = saved[el.dataset.id];
+        });
+        var at = null;
+        try { at = localStorage.getItem('ovn-saved-at'); } catch (e) {}
+        if (state) state.textContent = at ? 'last saved ' + at : 'restored saved edits';
+      }
+
+      // Autosave on every input (debounced). Merge into the stored set and only
+      // write blocks touched in THIS tab — a full rewrite here let a stale tab's
+      // unload-save erase edits made in another tab.
+      var t = null;
+      var touched = {};
+      function save() {
+        try {
+          var obj = {};
+          try { obj = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e2) {}
+          blocks.forEach(function (el) {
+            var id = el.dataset.id;
+            if (el.innerHTML !== originals[id]) obj[id] = el.innerHTML;
+            else if (touched[id]) delete obj[id];
+          });
+          localStorage.setItem(KEY, JSON.stringify(obj));
+          var ts = new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+          localStorage.setItem('ovn-saved-at', ts);
+          if (state) state.textContent = 'saved ' + ts;
+        } catch (e) {
+          if (state) state.textContent = 'save failed';
+        }
+      }
+      blocks.forEach(function (el) {
+        el.addEventListener('input', function () {
+          touched[el.dataset.id] = 1;
+          clearTimeout(t);
+          t = setTimeout(save, 300);
+        });
+        el.addEventListener('blur', save);
+      });
+      window.addEventListener('beforeunload', save);
+
+      // ── Bold: select text in a narrative block → click B, or press ⌘B / Ctrl+B ──
+      var boldBar = document.createElement('div');
+      boldBar.id = 'boldBar';
+      boldBar.innerHTML = '<button type="button" id="boldBtn" title="Bold (⌘B)">B</button>';
+      document.body.appendChild(boldBar);
+
+      function narrativeOfSelection() {
+        var sel = window.getSelection();
+        if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return null;
+        var node = sel.anchorNode;
+        while (node && node !== document.body) {
+          if (node.nodeType === 1 && node.classList && node.classList.contains('narrative')) return node;
+          node = node.parentNode;
+        }
+        return null;
+      }
+
+      function positionBoldBar() {
+        var host = narrativeOfSelection();
+        if (!host) { boldBar.classList.remove('show'); return; }
+        var rect = window.getSelection().getRangeAt(0).getBoundingClientRect();
+        if (!rect || (!rect.width && !rect.height)) { boldBar.classList.remove('show'); return; }
+        boldBar.style.top = (window.scrollY + rect.top - 40) + 'px';
+        boldBar.style.left = (window.scrollX + rect.left + rect.width / 2) + 'px';
+        boldBar.classList.add('show');
+      }
+
+      function applyBold(host) {
+        host = host || narrativeOfSelection();
+        if (!host) return;
+        document.execCommand('bold', false, null);
+        touched[host.dataset.id] = 1;
+        clearTimeout(t);
+        t = setTimeout(save, 200);
+      }
+
+      document.addEventListener('selectionchange', function () {
+        if (narrativeOfSelection()) positionBoldBar(); else boldBar.classList.remove('show');
+      });
+      window.addEventListener('scroll', function () {
+        if (boldBar.classList.contains('show')) positionBoldBar();
+      }, true);
+
+      document.getElementById('boldBtn').addEventListener('mousedown', function (e) {
+        e.preventDefault(); // keep the text selection
+        applyBold();
+        setTimeout(positionBoldBar, 0);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if ((e.metaKey || e.ctrlKey) && (e.key === 'b' || e.key === 'B')) {
+          var active = document.activeElement;
+          var host = narrativeOfSelection() ||
+            (active && active.classList && active.classList.contains('narrative') ? active : null);
+          if (host) { e.preventDefault(); applyBold(host); }
+        }
+      });
+
+      // Download current state as a standalone HTML file (edits baked in)
+      document.getElementById('dlBtn').addEventListener('click', function () {
+        save();
+        var doc = document.documentElement.cloneNode(true);
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + doc.outerHTML], { type: 'text/html' }));
+        a.download = 'overview-narrative.html';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      // Reset to the file's original text
+      document.getElementById('resetBtn').addEventListener('click', function () {
+        if (!confirm('Discard your saved edits and restore the original text?')) return;
+        ['overview-narrative-v2','overview-narrative-v3','overview-narrative-v4','overview-narrative-v5','overview-narrative-v6','overview-narrative-v7'].forEach(function (k) { localStorage.removeItem(k); });
+        location.reload();
+      });
+
+      // Tabs
+      var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tabbtn'));
+      function showTab(id) {
+        tabBtns.forEach(function (b) { b.classList.toggle('active', b.dataset.tab === id); });
+        ['tab-narrative', 'tab-narrative1', 'tab-paid', 'tab-bq'].forEach(function (t) {
+          document.getElementById(t).style.display = (t === id) ? '' : 'none';
+        });
+        try { localStorage.setItem('ovn-tab', id); } catch (e) {}
+      }
+      tabBtns.forEach(function (b) {
+        b.addEventListener('click', function () { showTab(b.dataset.tab); });
+      });
+      var lastTab = null;
+      try { lastTab = localStorage.getItem('ovn-tab'); } catch (e) {}
+      if (lastTab && document.getElementById(lastTab)) showTab(lastTab);
+
+      // Collapse/expand BQ cards (default collapsed)
+      Array.prototype.slice.call(document.querySelectorAll('.collapsible .card-head')).forEach(function (head) {
+        head.addEventListener('click', function () {
+          head.parentElement.classList.toggle('open');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

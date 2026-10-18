@@ -39,7 +39,7 @@
     .ds-eyebrow {
       font-family: var(--mono);
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 500;
       letter-spacing: 0.5px;
       text-transform: uppercase;
       color: var(--accent);
@@ -75,7 +75,7 @@
     .ds-overview-meta .ds-meta-label {
       font-family: var(--mono);
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 500;
       letter-spacing: 0.6px;
       text-transform: uppercase;
       color: var(--ink4);
@@ -102,7 +102,7 @@
     .ds-section-label {
       font-family: var(--mono);
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 500;
       letter-spacing: 0.5px;
       text-transform: uppercase;
       color: var(--accent);
@@ -129,7 +129,7 @@
 
     .ds-block-title {
       font-size: 18px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--ink);
       letter-spacing: -0.01em;
       margin: 48px 0 16px;
@@ -197,13 +197,13 @@
     .ds-card-num {
       font-family: var(--mono);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--accent);
       margin-bottom: 12px;
     }
     .ds-card-title {
       font-size: 22px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--ink);
       letter-spacing: -0.01em;
       margin-bottom: 10px;
@@ -234,7 +234,7 @@
     .ds-row-index {
       font-family: var(--mono);
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--accent);
       padding-top: 2px;
     }
@@ -251,7 +251,7 @@
     }
     .ds-row-title {
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--ink);
       letter-spacing: -0.01em;
     }
@@ -260,7 +260,7 @@
       display: inline-block;
       font-family: var(--mono);
       font-size: 10px;
-      font-weight: 600;
+      font-weight: 500;
       letter-spacing: 0.4px;
       text-transform: uppercase;
       padding: 4px 10px;
@@ -334,7 +334,7 @@
     }
     .comp-list-item:hover { background: var(--surface); }
     .comp-list-item.active { background: var(--surface); border-color: var(--border); }
-    .comp-list-name { font-size: 15px; font-weight: 600; color: var(--ink); }
+    .comp-list-name { font-size: 15px; font-weight: 500; color: var(--ink); }
     .comp-list-item.active .comp-list-name { color: var(--accent); }
     .comp-list-count { font-family: var(--mono); font-size: 11px; color: var(--ink4); }
     .comp-detail { display: none; }
@@ -387,10 +387,10 @@
       transform: scale(0.75);
       transform-origin: top left;
     }
-    .comp-ov-num { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); padding: 0 6px; }
+    .comp-ov-num { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--accent); padding: 0 6px; }
     .comp-ov-card .comp-ov-name { padding: 0 6px; }
     .comp-ov-card .comp-ov-desc { padding: 0 6px; }
-    .comp-ov-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+    .comp-ov-name { font-size: 17px; font-weight: 500; color: var(--ink); letter-spacing: -0.01em; }
     .comp-ov-desc { font-size: 13px; color: var(--ink4); line-height: 1.4; }
     @media (max-width: 768px) {
       .comp-overview-grid { grid-template-columns: 1fr; }
@@ -463,7 +463,7 @@
     }
     .nav-subnum::after { content: ' •'; }
     .nav-subitem:hover { color: var(--ink); background: var(--surface); }
-    .nav-subitem.active { color: #745839; background: var(--surface); font-weight: 600; }
+    .nav-subitem.active { color: #745839; background: var(--surface); font-weight: 500; }
     .nav-subitem.active .nav-subnum { color: #745839; }
 
     /* ── COMPONENT SECTION + DESIGN/CODE TABS ── */
@@ -487,13 +487,24 @@
       margin-bottom: -1px;
       font-family: var(--font);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--ink4);
       cursor: pointer;
       margin-right: 16px;
     }
     .comp-tab:hover { color: var(--ink); }
     .comp-tab.active { color: var(--ink); border-bottom-color: var(--accent); }
+    .a11y { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 64px; padding-top: 6px; }
+    .a11y-h { font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink3); margin: 0 0 4px; }
+    .a11y-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--border); font-size: 14px; }
+    .a11y-item svg { width: 16px; height: 16px; flex: 0 0 auto; color: #2DA44E; }
+    .a11y-k { color: var(--ink); }
+    .a11y-v { margin-left: auto; font-family: var(--mono); font-size: 11.5px; font-weight: 500; color: var(--ink4); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; white-space: nowrap; }
+    .a11y-right { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+    .a11y-ratio { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--ink); margin-right: 2px; }
+    .a11y-lv { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.3px; border-radius: 5px; padding: 2px 6px; border: 1px solid; }
+    .a11y-lv.on { color: #2DA44E; border-color: rgba(45,164,78,0.35); background: rgba(45,164,78,0.1); }
+    .a11y-lv.off { color: var(--ink3); border-color: var(--border); background: transparent; opacity: 0.55; }
     .comp-panel { display: none; padding: 28px; }
     .comp-panel.active { display: block; }
     .comp-panels { display: grid; }
@@ -512,13 +523,13 @@
     .comp-code-empty { font-size: 14px; color: var(--ink4); font-family: var(--mono); }
 
     /* ── TEMPLATE NAME COMPONENT (coded) ── */
-    .tn-card { background: #fff; border: 1px solid #E3E3E6; border-radius: 12px; padding: 24px; font-family: var(--font); }
-    .tn-card-title { font-size: 18px; font-weight: 700; color: #1c1c1e; margin-bottom: 20px; }
-    .tn-fields { display: grid; grid-template-columns: 1fr 220px; gap: 20px; align-items: end; }
-    .tn-label { display: block; font-size: 14px; font-weight: 600; color: #1c1c1e; margin-bottom: 8px; }
+    .tn-card { background: #fff; border: 1px solid #E3E3E6; border-radius: 4px; padding: 24px; font-family: var(--font); }
+    .tn-card-title { font-size: 18px; font-weight: 600; color: #1c1c1e; margin-bottom: 20px; }
+    .tn-fields { display: grid; grid-template-columns: 1fr 220px; gap: 8px; align-items: end; }
+    .tn-label { display: block; font-size: 14px; font-weight: 500; color: #1c1c1e; margin-bottom: 8px; }
     .tn-input {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      border: 1px solid #C9D0D8; border-radius: 8px; padding: 12px 14px; background: #fff;
+      border: 1px solid #C9D0D8; border-radius: 4px; padding: 8px 14px; background: #fff;
     }
     .tn-input.focused { border-color: #1f6fd6; box-shadow: 0 0 0 3px rgba(31,111,214,0.12); }
     .tn-placeholder { font-size: 15px; color: #8a8f98; }
@@ -526,7 +537,7 @@
     .tn-count { font-size: 13px; color: #8a8f98; flex-shrink: 0; }
     .tn-select {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      border: 1px solid #C9D0D8; border-radius: 8px; padding: 12px 14px; background: #fff;
+      border: 1px solid #C9D0D8; border-radius: 4px; padding: 8px 14px; background: #fff;
       font-size: 15px; color: #1c1c1e;
     }
     .tn-select svg { color: #5a5f68; flex-shrink: 0; }
@@ -534,13 +545,13 @@
 
     /* ── CONTENT: MEDIA DROPDOWN (coded) ── */
     .ct-field { font-family: var(--font); max-width: 300px; }
-    .ct-label { display: block; font-size: 14px; font-weight: 700; color: #1c1c1e; margin-bottom: 8px; }
+    .ct-label { display: block; font-size: 14px; font-weight: 500; color: #1c1c1e; margin-bottom: 8px; }
     .ct-optional { font-weight: 400; color: #9aa0a8; }
     .ct-optional::before { content: '·'; margin: 0 6px; }
     .ct-select {
       display: flex; align-items: center; justify-content: space-between;
-      border: 1px solid #C9D0D8; border-radius: 8px; padding: 11px 14px;
-      background: #fff; font-size: 15px; color: #1c1c1e;
+      border: 1px solid #C9D0D8; border-radius: 4px; padding: 8px 14px;
+      background: #fff; font-size: 14px; color: #1c1c1e;
     }
     .ct-select svg { color: #303E45; flex-shrink: 0; }
     .ct-menu {
@@ -557,120 +568,119 @@
       width: 18px; height: 18px; flex-shrink: 0; border-radius: 50%;
       border: 2px solid #C9D0D8; background: #fff; position: relative;
     }
-    .ct-radio.checked { border-color: #1f6fd6; }
+    .ct-radio.checked { border-color: #3b6fb5; }
     .ct-radio.checked::after {
       content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
-      width: 8px; height: 8px; border-radius: 50%; background: #1f6fd6;
+      width: 8px; height: 8px; border-radius: 50%; background: #3b6fb5;
     }
     .ct-icon {
       width: 22px; height: 22px; flex-shrink: 0; color: #2d3340;
       display: flex; align-items: center; justify-content: center;
     }
     .ct-opt-label { font-weight: 400; }
-    .ct-card { background: #fff; border: 1px solid #E3E3E6; border-radius: 12px; padding: 24px; font-family: var(--font); width: 100%; }
+    .ct-card { background: #fff; border: 1px solid #E3E3E6; border-radius: 4px; padding: 24px; font-family: var(--font); width: 100%; }
     .ct-dropdown { position: relative; width: 220px; }
     .ct-dropdown .ct-menu { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 6px); margin-top: 0; z-index: 20; }
     .ct-dropdown.open .ct-menu { display: block; }
     .ct-select { cursor: pointer; }
-    .ct-card-title { font-size: 18px; font-weight: 700; color: #1c1c1e; margin-bottom: 8px; }
+    .ct-card-title { font-size: 18px; font-weight: 600; color: #1c1c1e; margin-bottom: 8px; }
     .ct-card-desc { font-size: 14px; color: #1C2B33; line-height: 1.5; margin-bottom: 22px; }
     .ct-link { color: #1f6fd6; cursor: pointer; }
     .ct-block { margin-bottom: 20px; }
     .ct-block:last-child { margin-bottom: 0; }
     .ct-select-sm { width: 220px; }
-    .ct-input { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid #C9D0D8; border-radius: 8px; padding: 11px 14px; background: #fff; }
+    .ct-input { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid #C9D0D8; border-radius: 4px; padding: 8px 14px; background: #fff; }
     .ct-input .ct-placeholder { font-size: 14px; color: #8a8f98; }
     .ct-count { font-size: 13px; color: #8a8f98; flex-shrink: 0; }
-    .ct-textarea { position: relative; border: 1px solid #C9D0D8; border-radius: 8px; padding: 12px 14px; min-height: 100px; background: #fff; }
+    .ct-textarea { position: relative; border: 1px solid #C9D0D8; border-radius: 4px; padding: 12px 14px; min-height: 100px; background: #fff; }
     .ct-textarea .ct-value { font-size: 14px; color: #1c1c1e; }
     .ct-count-tr { position: absolute; top: 12px; right: 14px; }
     .ct-meta-row { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 8px; }
-    .ct-add-var { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: #1c1c1e; cursor: pointer; }
-    .ct-info { width: 15px; height: 15px; border-radius: 50%; background: #2d3340; color: #fff; font-family: Georgia, 'Times New Roman', serif; font-size: 9.5px; font-style: italic; font-weight: 700; line-height: 1; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ct-add-var { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 500; color: #1c1c1e; cursor: pointer; }
+    .ct-info { width: 15px; height: 15px; border-radius: 50%; background: #2d3340; color: #fff; font-family: Georgia, 'Times New Roman', serif; font-size: 9.5px; font-style: italic; font-weight: 500; line-height: 1; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .ct-toolbar { display: inline-flex; align-items: center; gap: 12px; color: #3a3f48; }
     .ct-toolbar svg { width: 16px; height: 16px; }
     .ct-toolbar b, .ct-toolbar i, .ct-toolbar s { font-size: 16px; line-height: 1; }
     .ct-code-icon { font-family: var(--mono); font-size: 14px; line-height: 1; }
     .ct-var-panel { background: #F6F6F6; border-radius: 10px; padding: 20px 22px; margin-top: 18px; }
-    .ct-var-title { font-size: 16px; font-weight: 700; color: #1c1c1e; margin-bottom: 8px; }
+    .ct-var-title { font-size: 16px; font-weight: 500; color: #1c1c1e; margin-bottom: 8px; }
     .ct-var-desc { font-size: 13.5px; color: #5a5f68; line-height: 1.5; margin-bottom: 16px; }
-    .ct-var-label { font-size: 14px; font-weight: 700; color: #1c1c1e; margin-bottom: 10px; }
+    .ct-var-label { font-size: 14px; font-weight: 500; color: #1c1c1e; margin-bottom: 10px; }
     .ct-var-row { display: flex; gap: 14px; }
-    .ct-var-key { width: 150px; flex-shrink: 0; background: #ECEFF3; border: 1px solid #E3E3E6; border-radius: 8px; padding: 12px 14px; font-size: 14px; color: #5a5f68; }
-    .ct-var-val { flex: 1; background: #fff; border: 1px solid #C9D0D8; border-radius: 8px; padding: 12px 14px; font-size: 14px; color: #1c1c1e; }
+    .ct-var-key { width: 150px; flex-shrink: 0; background: #ECEFF3; border: 1px solid #E3E3E6; border-radius: 4px; padding: 12px 14px; font-size: 14px; color: #5a5f68; }
+    .ct-var-val { flex: 1; background: #fff; border: 1px solid #C9D0D8; border-radius: 4px; padding: 12px 14px; font-size: 14px; color: #1c1c1e; }
 
     /* ── ADDITIONAL SETUP: VALIDITY PERIOD (coded) ── */
-    .as-card { background: #fff; border: 1px solid #E3E3E6; border-radius: 12px; padding: 22px 24px; font-family: var(--font); }
-    .as-title { font-size: 18px; font-weight: 700; color: #1c1c1e; margin-bottom: 8px; }
+    .as-card { background: #fff; border: 1px solid #E3E3E6; border-radius: 4px; padding: 22px 24px; font-family: var(--font); }
+    .as-title { font-size: 18px; font-weight: 600; color: #1c1c1e; margin-bottom: 8px; }
     .as-desc { font-size: 14px; color: #1C2B33; line-height: 1.5; margin-bottom: 18px; }
     .as-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
-    .as-row-title { font-size: 14px; font-weight: 700; color: #1c1c1e; margin-bottom: 4px; }
-    .as-row-sub { font-size: 13px; color: #9aa0a8; line-height: 1.5; max-width: 520px; }
+    .as-row-title { font-size: 14px; font-weight: 500; color: #1c1c1e; margin-bottom: 4px; }
+    .as-row-sub { font-size: 13px; color: #5b6770; line-height: 1.5; max-width: 520px; }
     .as-toggle {
       flex-shrink: 0; width: 40px; height: 22px; border-radius: 11px;
-      background: #C9D0D8; position: relative; margin-top: 2px; transition: background 0.15s;
+      background: #fff; border: 1px solid #d1d5db; position: relative; margin-top: 2px; transition: background 0.15s, border-color 0.15s;
     }
     .as-toggle::after {
       content: ''; position: absolute; top: 2px; left: 2px;
-      width: 18px; height: 18px; border-radius: 50%; background: #fff;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.2); transition: left 0.15s;
+      width: 16px; height: 16px; border-radius: 50%; background: #1C2B33;
+      transition: left 0.15s, background 0.15s;
     }
-    .as-toggle.on { background: #1f7a5a; }
-    .as-toggle.on::after { left: 20px; }
-    .as-field { margin-top: 18px; }
-    .as-field-label { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: #1c1c1e; margin-bottom: 8px; }
+    .as-toggle.on { background: #E7F0FD; border-color: #d1d5db; }
+    .as-toggle.on::after { left: 20px; background: #0A78BE; }
+    .as-field { margin-top: 8px; }
+    .as-field-label { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: #1c1c1e; margin-bottom: 8px; }
     .as-field-label .ct-info { width: 15px; height: 15px; }
     .as-select {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 14px; border: 1px solid #E3E3E6; border-radius: 8px;
+      padding: 8px 14px; border: 1px solid #E3E3E6; border-radius: 4px;
       font-size: 14px; color: #1c1c1e; background: #fff; cursor: pointer;
     }
     .as-select svg { width: 12px; height: 12px; color: #303E45; flex-shrink: 0; }
 
     /* ── CONDITIONAL SETUP (coded) ── */
-    .cs-card { background: #fff; border: 1px solid #E3E3E6; border-radius: 12px; padding: 22px 24px; font-family: var(--font); }
-    .cs-title { font-size: 18px; font-weight: 700; color: #1c1c1e; margin-bottom: 8px; }
+    .cs-card { background: #fff; border: 1px solid #E3E3E6; border-radius: 4px; padding: 22px 24px; font-family: var(--font); }
+    .cs-title { font-size: 18px; font-weight: 600; color: #1c1c1e; margin-bottom: 2px; }
     .cs-desc { font-size: 14px; color: #1C2B33; line-height: 1.5; margin-bottom: 20px; max-width: 760px; }
-    .cs-desc a { color: #1f7a9c; text-decoration: none; }
-    .cs-opt { display: flex; gap: 12px; margin-bottom: 20px; }
+    .cs-desc a { color: #0A78BE; text-decoration: none; }
+    .cs-opt { display: flex; gap: 12px; margin-bottom: 16px; }
     .cs-opt:last-child { margin-bottom: 0; }
-    .cs-radio { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #C9D0D8; margin-top: 1px; }
-    .cs-radio.on { border-color: #0a7cff; }
-    .cs-radio.on::after { content: ''; display: block; width: 10px; height: 10px; border-radius: 50%; background: #0a7cff; margin: 3px; }
+    .cs-radio { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; border: 1px solid #C9D0D8; margin-top: 1px; position: relative; }
+    .cs-radio.on::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: #0A78BE; }
     .cs-opt-body { flex: 1; min-width: 0; }
-    .cs-opt-title { display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; color: #1c1c1e; margin-bottom: 4px; }
+    .cs-opt-title { display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 500; color: #1c1c1e; margin-bottom: 4px; }
     .cs-opt-sub { font-size: 13px; color: #5b6770; line-height: 1.5; max-width: 620px; }
     .cs-note { background: #F6F6F6; border-radius: 10px; padding: 18px 20px; display: flex; gap: 14px; margin-top: 14px; }
-    .cs-check { flex-shrink: 0; width: 22px; height: 22px; border-radius: 6px; background: #0a7cff; display: flex; align-items: center; justify-content: center; }
-    .cs-check svg { width: 13px; height: 13px; color: #fff; }
+    .cs-check { flex-shrink: 0; width: 22px; height: 22px; border-radius: 4px; background: #fff; border: 1.5px solid #0A78BE; display: flex; align-items: center; justify-content: center; }
+    .cs-check svg { width: 15px; height: 15px; color: #0A78BE; }
     .cs-note-text { font-size: 13px; color: #1c1c1e; line-height: 1.6; }
-    .cs-note-text a { color: #1f7a9c; text-decoration: none; }
-    .cs-note-link { display: inline-block; margin-top: 10px; color: #1f7a9c; font-size: 13px; text-decoration: none; }
+    .cs-note-text a { color: #0A78BE; text-decoration: none; }
+    .cs-note-link { display: inline-block; margin-top: 10px; color: #0A78BE; font-size: 13px; text-decoration: none; }
     .cs-divider { height: 1px; background: #E3E3E6; margin: 24px -24px; }
-    .cs-app-title { font-size: 18px; font-weight: 700; color: #1c1c1e; margin-bottom: 6px; }
+    .cs-app-title { font-size: 18px; font-weight: 600; color: #1c1c1e; margin-bottom: 6px; }
     .cs-app-desc { font-size: 14px; color: #1C2B33; margin-bottom: 16px; }
-    .cs-grid { display: flex; gap: 16px; }
+    .cs-grid { display: flex; gap: 8px; }
     .cs-field { flex: 1; min-width: 0; }
-    .cs-field-label { font-size: 14px; font-weight: 700; color: #1c1c1e; margin-bottom: 8px; }
-    .cs-input { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 1px solid #E3E3E6; border-radius: 8px; font-size: 14px; color: #1c1c1e; }
+    .cs-field-label { font-size: 14px; font-weight: 500; color: #1c1c1e; margin-bottom: 8px; }
+    .cs-input { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px; border: 1px solid #E3E3E6; border-radius: 4px; font-size: 14px; color: #1c1c1e; }
     .cs-input .cs-count { color: #9aa0a8; font-size: 13px; flex-shrink: 0; }
-    .cs-add-app { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #C9D0D8; border-radius: 8px; padding: 11px 16px; font-size: 14px; font-weight: 600; color: #1c1c1e; cursor: pointer; margin-top: 16px; }
-    .cs-btn { display: inline-flex; align-items: center; background: #3b6fb5; color: #fff; border-radius: 8px; padding: 12px 22px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 12px; }
-    .cs-stack { display: flex; flex-direction: column; gap: 16px; }
+    .cs-add-app { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #C9D0D8; border-radius: 4px; padding: 11px 16px; font-size: 14px; font-weight: 500; color: #1c1c1e; cursor: pointer; margin-top: 16px; }
+    .cs-btn { display: inline-flex; align-items: center; background: #0A78BE; color: #fff; border-radius: 4px; padding: 10px 16px; font-size: 14px; font-weight: 500; cursor: pointer; margin-top: 12px; }
+    .cs-stack { display: flex; flex-direction: column; gap: 8px; }
     .cs-guide { background: #EEF4FB; border: 1px solid #D3E2F2; border-radius: 10px; padding: 16px 18px; margin-bottom: 24px; }
-    .cs-guide-title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .cs-guide-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
     .cs-guide-text { font-size: 13px; color: #1C2B33; line-height: 1.6; }
 
     /* ── BUTTON (coded) ── */
-    .bt-wrap { background: #fff; border: 1px solid #E3E3E6; border-radius: 12px; padding: 24px; font-family: var(--font); }
-    .bt-wrap-title { font-size: 18px; font-weight: 700; color: #1c1c1e; margin-bottom: 8px; }
+    .bt-wrap { background: #fff; border: 1px solid #E3E3E6; border-radius: 4px; padding: 24px; font-family: var(--font); }
+    .bt-wrap-title { font-size: 18px; font-weight: 600; color: #1c1c1e; margin-bottom: 8px; }
     .bt-wrap-title .bt-opt { font-size: 14px; font-weight: 400; color: #1C2B33A6; }
     .bt-wrap-title .bt-opt::before { content: '·'; margin: 0 8px; }
     .bt-wrap-desc { font-size: 14px; color: #1C2B33; line-height: 1.5; margin-bottom: 18px; max-width: 760px; }
-    .bt-add { display: inline-flex; align-items: center; gap: 10px; border: 1px solid #C9D0D8; border-radius: 8px; padding: 11px 16px; font-size: 14px; font-weight: 600; color: #1c1c1e; cursor: pointer; margin-bottom: 26px; }
+    .bt-add { display: inline-flex; align-items: center; gap: 10px; border: 1px solid #C9D0D8; border-radius: 4px; padding: 11px 16px; font-size: 14px; font-weight: 500; color: #1c1c1e; cursor: pointer; margin-bottom: 8px; }
     .bt-add svg { width: 14px; height: 14px; flex-shrink: 0; }
     .bt-add .bt-add-caret { width: 11px; height: 11px; color: #303E45; }
-    .bt-add-wrap { position: relative; display: inline-block; margin-bottom: 26px; }
+    .bt-add-wrap { position: relative; display: inline-block; margin-bottom: 8px; }
     .bt-add-wrap .bt-add { margin-bottom: 0; }
     .bt-add-menu { display: none; position: absolute; top: calc(100% + 6px); left: 0; min-width: 250px; background: #fff; border: 1px solid #E3E3E6; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); padding: 8px; z-index: 30; }
     .bt-add-wrap.open .bt-add-menu { display: block; }
@@ -678,19 +688,19 @@
     .bt-add-opt:hover { background: #F6F6F6; }
     .bt-add-opt svg { width: 20px; height: 20px; flex-shrink: 0; color: #2d3340; }
     .bt-add-opt-txt { display: flex; flex-direction: column; line-height: 1.3; }
-    .bt-add-opt-sub { font-size: 13px; color: #9aa0a8; margin-top: 2px; }
+    .bt-add-opt-sub { font-size: 13px; color: #5b6770; margin-top: 2px; }
     .bt-add-opt.disabled { color: #9aa0a8; cursor: default; }
     .bt-add-opt.disabled:hover { background: transparent; }
     .bt-add-opt.disabled svg { color: #9aa0a8; }
     .bt-section { margin-bottom: 28px; }
     .bt-section:last-child { margin-bottom: 0; }
-    .bt-section-label { font-size: 15px; font-weight: 700; color: #1c1c1e; margin-bottom: 10px; }
+    .bt-section-label { font-size: 15px; font-weight: 500; color: #1c1c1e; margin-bottom: 10px; }
     .bt-section-label .bt-opt { font-weight: 400; color: #9aa0a8; }
     .bt-section-label .bt-opt::before { content: '·'; margin: 0 6px; }
-    .bt-card { background: #F6F6F6; border: 1px solid #E3E3E6; border-radius: 12px; padding: 18px; font-family: var(--font); }
-    .bt-row { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid #E3E3E6; border-radius: 10px; padding: 18px 20px; }
+    .bt-card { background: #F6F6F6; border: none; border-radius: 4px; padding: 18px; font-family: var(--font); }
+    .bt-row { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: none; border-radius: 4px; padding: 18px 20px; }
     .bt-row + .bt-row { margin-top: 16px; }
-    .bt-handle { display: grid; grid-template-columns: repeat(2, 3px); gap: 3px; padding-top: 38px; flex-shrink: 0; }
+    .bt-handle { display: grid; grid-template-columns: repeat(2, 3px); gap: 3px; align-self: center; flex-shrink: 0; cursor: grab; }
     .bt-handle i { width: 3px; height: 3px; border-radius: 50%; background: #C9D0D8; }
     .bt-main { flex: 1; min-width: 0; }
     .bt-fields { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -698,8 +708,8 @@
     .bt-field--grow { flex: 1; min-width: 190px; }
     .bt-field--type { flex: 0 0 200px; width: 200px; min-width: 200px; }
     .bt-field--narrow { flex: 0 0 110px; width: 110px; min-width: 110px; }
-    .bt-field-label { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: #1c1c1e; }
-    .bt-select, .bt-input { display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid #C9D0D8; border-radius: 8px; padding: 11px 13px; background: #fff; font-size: 14px; color: #1c1c1e; }
+    .bt-field-label { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: #1c1c1e; }
+    .bt-select, .bt-input { display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid #C9D0D8; border-radius: 4px; padding: 8px 13px; background: #fff; font-size: 14px; color: #1c1c1e; }
     .bt-select { cursor: pointer; }
     .bt-select svg { width: 12px; height: 12px; color: #303E45; flex-shrink: 0; }
     .bt-input .bt-count { font-size: 13px; color: #8a8f98; flex-shrink: 0; }
@@ -707,12 +717,14 @@
     .bt-input.bt-disabled { background: #F2F4F7; color: #8a8f98; }
     .bt-input.bt-error { border-color: #c4314b; }
     .bt-block { width: 16px; height: 16px; color: #c4314b; flex-shrink: 0; }
-    .bt-close { padding-top: 38px; cursor: pointer; color: #1c1c1e; flex-shrink: 0; }
+    .bt-close { align-self: center; cursor: pointer; color: #1c1c1e; flex-shrink: 0; }
     .bt-close svg { width: 18px; height: 18px; }
     .bt-error-msg { font-size: 12.5px; color: #c4314b; line-height: 1.4; margin-top: 6px; }
     .bt-check { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 14px; color: #5a5f68; }
-    .bt-checkbox { width: 18px; height: 18px; border: 1.5px solid #C9D0D8; border-radius: 4px; flex-shrink: 0; }
-    .bt-info-box { display: flex; gap: 10px; background: #F2F4F7; border-radius: 8px; padding: 14px 16px; margin-top: 14px; font-size: 13.5px; color: #1c1c1e; line-height: 1.5; }
+    .bt-checkbox { width: 18px; height: 18px; border: 1.5px solid #C9D0D8; border-radius: 4px; flex-shrink: 0; background: #fff; display: flex; align-items: center; justify-content: center; }
+    .bt-checkbox.checked { border-color: #3b6fb5; }
+    .bt-checkbox.checked::after { content: ''; width: 5px; height: 10px; border: solid #3b6fb5; border-width: 0 1.5px 1.5px 0; transform: translateY(-1px) rotate(45deg); }
+    .bt-info-box { display: flex; gap: 10px; background: #F5F6F7; border-radius: 4px; padding: 14px 16px; margin-top: 14px; font-size: 13.5px; color: #1c1c1e; line-height: 1.5; }
     .bt-info-box svg { width: 18px; height: 18px; flex-shrink: 0; color: #2d3340; margin-top: 1px; }
     .bt-info-box a { color: #1f6fd6; }
 
@@ -725,7 +737,7 @@
       gap: 14px;
       background: #fff;
       border: 1px solid #E3E3E6;
-      border-radius: 12px;
+      border-radius: 4px;
       padding: 18px 20px;
       font-family: var(--font);
       flex-wrap: wrap;
@@ -734,21 +746,22 @@
       width: 44px;
       height: 44px;
       flex-shrink: 0;
-      background: #1f7a5a;
-      border-radius: 8px;
+      border-radius: 4px;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
     }
+    .oc-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .oc-text { flex: 1; min-width: 180px; }
-    .oc-title { font-size: 16px; font-weight: 700; color: #1c1c1e; letter-spacing: -0.01em; }
+    .oc-title { font-size: 16px; font-weight: 600; color: #1c1c1e; letter-spacing: -0.01em; }
     .oc-sub { font-size: 13px; color: #6b6b70; margin-top: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .oc-badge {
       display: inline-block;
       background: #E3F3E8;
       color: #1f7a4d;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 500;
       padding: 2px 8px;
       border-radius: 6px;
     }
@@ -759,11 +772,11 @@
       gap: 6px;
       background: #fff;
       border: 1px solid #D2D2D7;
-      border-radius: 8px;
+      border-radius: 4px;
       padding: 9px 14px;
       font-family: var(--font);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 500;
       color: #1c1c1e;
       cursor: pointer;
       white-space: nowrap;
@@ -777,7 +790,7 @@
       justify-content: center;
       background: #fff;
       border: 1px solid #D2D2D7;
-      border-radius: 8px;
+      border-radius: 4px;
       cursor: pointer;
       color: #1c1c1e;
       font-size: 16px;
@@ -787,7 +800,7 @@
       align-items: center;
       gap: 8px;
       border: 1px solid #D2D2D7;
-      border-radius: 8px;
+      border-radius: 4px;
       padding: 9px 12px;
       font-size: 13px;
       color: #1c1c1e;
@@ -799,7 +812,7 @@
     .pv-card {
       background: #fff;
       border: 1px solid #E3E3E6;
-      border-radius: 12px;
+      border-radius: 4px;
       overflow: hidden;
       font-family: var(--font);
       margin-bottom: 10px;
@@ -807,7 +820,7 @@
     .pv-head {
       padding: 16px 18px;
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 500;
       color: #1c1c1e;
       border-bottom: 1px solid #ECECEE;
     }
@@ -865,7 +878,7 @@
     .ds-comp-meta { padding: 16px 18px; }
     .ds-comp-name {
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--ink);
       margin-bottom: 4px;
     }
@@ -903,7 +916,7 @@
     .ds-template-visual img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
     .ds-template-cap {
       font-size: 17px;
-      font-weight: 700;
+      font-weight: 500;
       letter-spacing: -0.01em;
       color: var(--ink);
       padding: 0 6px;
@@ -919,7 +932,7 @@
       border-radius: 8px;
       background: #fff;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--ink);
       text-decoration: none;
       transition: border-color 0.15s ease;
@@ -944,7 +957,7 @@
     .ds-decision-col.new { background: var(--surface); }
     .ds-decision-head {
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--ink);
       letter-spacing: -0.01em;
       margin-bottom: 12px;
@@ -982,7 +995,7 @@
       background: var(--accent);
       color: #fff;
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 500;
       text-decoration: none;
       border-radius: 8px;
       transition: background 0.15s ease;
@@ -1016,7 +1029,7 @@
     .ds-oh-card .ds-oh-form { flex-direction: column; gap: 6px; margin-bottom: 0; }
     .ds-oh-card .ds-oh-field { min-width: 0; }
     .ds-oh-poc { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
-    .ds-oh-poc-label { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink4); margin-bottom: 6px; }
+    .ds-oh-poc-label { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink4); margin-bottom: 6px; }
     .ds-oh-poc-name { font-size: 14px; font-weight: 500; color: var(--ink); }
     .ds-oh-poc-sub { font-size: 13px; color: var(--ink4); margin-top: 2px; }
     @media (max-width: 720px) { .ds-gov-grid { grid-template-columns: 1fr; } }
@@ -1042,7 +1055,7 @@
     .ds-link:hover { padding-left: 10px; color: var(--accent); }
     .ds-link-name {
       font-size: 17px;
-      font-weight: 600;
+      font-weight: 500;
       letter-spacing: -0.01em;
     }
     .ds-link svg {
@@ -1129,8 +1142,27 @@
         <!-- ═══ PRINCIPLES ═══ -->
         <section class="page" id="principles">
           <h2 class="ds-h2">Principles</h2>
-          <p class="ds-section-desc">These rules keep the experience usable across offerings, while speeding growth and lowering cost</p>
+          <p class="ds-section-desc">These rules keep the experience learnable across offerings, while speeding growth and lowering cost</p>
           <div class="ds-cards">
+            <div class="ds-card">
+              <div class="ds-card-visual">
+                <svg viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M44 96 C 96 96, 110 56, 196 48" stroke="#D56C00" stroke-width="3" stroke-linecap="round" opacity="0.3" fill="none"/>
+                  <circle cx="44" cy="96" r="12" fill="#D56C00"/>
+                  <path d="M38.5 96l4 4 7-7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="120" cy="70" r="12" fill="#D56C00"/>
+                  <path d="M114.5 70l4 4 7-7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="196" cy="48" r="12" fill="#D56C00"/>
+                  <path d="M190.5 48l4 4 7-7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <p class="ds-card-title">Learnability</p>
+              <p class="ds-card-body">A predictable structure and clear hierarchy make building a message easy to learn and quick to complete</p>
+              <div class="ds-card-stat">
+                <span class="ds-card-stat-num">60% &rarr; 96%</span>
+                <span class="ds-card-stat-label">submission rate</span>
+              </div>
+            </div>
             <div class="ds-card">
               <div class="ds-card-visual">
                 <svg viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1162,25 +1194,6 @@
               <div class="ds-card-stat">
                 <span class="ds-card-stat-num">7 &rarr; 1</span>
                 <span class="ds-card-stat-label">experiences unified into one</span>
-              </div>
-            </div>
-            <div class="ds-card">
-              <div class="ds-card-visual">
-                <svg viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M44 96 C 96 96, 110 56, 196 48" stroke="#D56C00" stroke-width="3" stroke-linecap="round" opacity="0.3" fill="none"/>
-                  <circle cx="44" cy="96" r="12" fill="#D56C00"/>
-                  <path d="M38.5 96l4 4 7-7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="120" cy="70" r="12" fill="#D56C00"/>
-                  <path d="M114.5 70l4 4 7-7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="196" cy="48" r="12" fill="#D56C00"/>
-                  <path d="M190.5 48l4 4 7-7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <p class="ds-card-title">Usability</p>
-              <p class="ds-card-body">A predictable structure and clear hierarchy make building a message easy to learn and quick to complete</p>
-              <div class="ds-card-stat">
-                <span class="ds-card-stat-num">60% &rarr; 96%</span>
-                <span class="ds-card-stat-label">submission rate</span>
               </div>
             </div>
             <div class="ds-card">
@@ -1274,7 +1287,7 @@
           <p class="ds-section-desc" id="comp-lead">The page is built from these 7 components. Select one to see its design and code</p>
           <div class="comp-overview-grid" id="comp-overview-grid">
             <a class="comp-ov-card" href="#components-overview">
-              <div class="comp-ov-visual"><div class="comp-ov-mini comp-ov-mini--mid"><div class="oc-card"><div class="oc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div><div class="oc-text"><p class="oc-title">marketing_template_1 · English</p><p class="oc-sub">Marketing · Default</p></div></div></div></div>
+              <div class="comp-ov-visual"><div class="comp-ov-mini comp-ov-mini--mid"><div class="oc-card"><div class="oc-icon"><img src="prototype/broadcast/images/marketing.png" alt="Marketing" /></div><div class="oc-text"><p class="oc-title">marketing_template_1 · English</p><p class="oc-sub">Marketing · Default</p></div></div></div></div>
               <p class="comp-ov-name">Overview</p><p class="comp-ov-desc">Preview of template name and category — a shared component across multiple tool pages</p>
             </a>
             <a class="comp-ov-card" href="#components-template-name">
@@ -1309,6 +1322,7 @@
                 <div class="comp-tabs">
                   <button class="comp-tab active" data-tab="design">Design</button>
                   <button class="comp-tab" data-tab="code">Code</button>
+                  <button class="comp-tab" data-tab="accessibility">Accessibility</button>
                 </div>
                 <div class="comp-panel active" data-panel="design">
                   <div class="comp-variant-stack">
@@ -1316,7 +1330,7 @@
                       <p class="comp-variant-cap">Default</p>
                       <div class="oc-card">
                         <div class="oc-icon">
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+                          <img src="prototype/broadcast/images/marketing.png" alt="Marketing" />
                         </div>
                         <div class="oc-text">
                           <p class="oc-title">marketing_template_1 · English</p>
@@ -1329,7 +1343,7 @@
                       <p class="comp-variant-cap">Edit template</p>
                       <div class="oc-card">
                         <div class="oc-icon">
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+                          <img src="prototype/broadcast/images/marketing.png" alt="Marketing" />
                         </div>
                         <div class="oc-text">
                           <p class="oc-title">marketing_template_1 · English</p>
@@ -1344,7 +1358,7 @@
                       <p class="comp-variant-cap">Template insights</p>
                       <div class="oc-card">
                         <div class="oc-icon">
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+                          <img src="prototype/broadcast/images/marketing.png" alt="Marketing" />
                         </div>
                         <div class="oc-text">
                           <p class="oc-title">marketing_template · English</p>
@@ -1372,6 +1386,21 @@
   &lt;!-- optional: .oc-actions with Delete / Edit / date / ⋯ --&gt;
 &lt;/div&gt;</code></pre>
                 </div>
+                <div class="comp-panel" data-panel="accessibility">
+                  <div class="a11y">
+                    <div class="a11y-col">
+                      <p class="a11y-h">Contrast</p>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Icon</span><span class="a11y-right"><span class="a11y-ratio">6.8</span><span class="a11y-lv on">AA</span><span class="a11y-lv off">AAA</span></span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Title</span><span class="a11y-right"><span class="a11y-ratio">8.9</span><span class="a11y-lv on">AA</span><span class="a11y-lv on">AAA</span></span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Subtext</span><span class="a11y-right"><span class="a11y-ratio">5.4</span><span class="a11y-lv on">AA</span><span class="a11y-lv off">AAA</span></span></div>
+                    </div>                    <div class="a11y-col">
+                      <p class="a11y-h">Focus / Keyboard</p>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Focus ring</span><span class="a11y-v">Visible</span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Tab order</span><span class="a11y-v">Logical</span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Activation</span><span class="a11y-v">Enter / Space</span></div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -1380,6 +1409,7 @@
                 <div class="comp-tabs">
                   <button class="comp-tab active" data-tab="design">Design</button>
                   <button class="comp-tab" data-tab="code">Code</button>
+                  <button class="comp-tab" data-tab="accessibility">Accessibility</button>
                 </div>
                 <div class="comp-panel active" data-panel="design">
                   <div class="comp-variant-stack">
@@ -1448,6 +1478,22 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
                 </div>
+                <div class="comp-panel" data-panel="accessibility">
+                  <div class="a11y">
+                    <div class="a11y-col">
+                      <p class="a11y-h">Contrast</p>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Field label</span><span class="a11y-right"><span class="a11y-ratio">9.2</span><span class="a11y-lv on">AA</span><span class="a11y-lv on">AAA</span></span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Input text</span><span class="a11y-right"><span class="a11y-ratio">8.1</span><span class="a11y-lv on">AA</span><span class="a11y-lv on">AAA</span></span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Placeholder</span><span class="a11y-right"><span class="a11y-ratio">4.6</span><span class="a11y-lv on">AA</span><span class="a11y-lv off">AAA</span></span></div>
+                    </div>
+                    <div class="a11y-col">
+                      <p class="a11y-h">Focus / Keyboard</p>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Focus ring</span><span class="a11y-v">Visible</span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Tab order</span><span class="a11y-v">Logical</span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Activation</span><span class="a11y-v">Click / Enter</span></div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -1456,6 +1502,7 @@
                 <div class="comp-tabs">
                   <button class="comp-tab active" data-tab="design">Design</button>
                   <button class="comp-tab" data-tab="code">Code</button>
+                  <button class="comp-tab" data-tab="accessibility">Accessibility</button>
                 </div>
                 <div class="comp-panel active" data-panel="design">
                   <div class="cs-guide">
@@ -1497,7 +1544,7 @@
                           <div class="cs-opt-body">
                             <p class="cs-opt-title">Connect a flow</p>
                             <p class="cs-opt-sub">Link an existing flow you've already published to attach it to this template.</p>
-                            <div class="cs-btn">Connect Flow</div>
+                            <div class="cs-btn">Use existing</div>
                           </div>
                         </div>
                         <div class="cs-opt">
@@ -1505,6 +1552,7 @@
                           <div class="cs-opt-body">
                             <p class="cs-opt-title">Build a new flow</p>
                             <p class="cs-opt-sub">Create a flow from scratch in the Flow builder, then return to attach it to this template.</p>
+                            <div class="cs-btn">Create new</div>
                           </div>
                         </div>
                       </div>
@@ -1521,7 +1569,7 @@
                             <p class="cs-opt-title">Zero-tap autofill <span class="ct-info">i</span></p>
                             <p class="cs-opt-sub">This is recommended as the easiest option for your customers. Zero-tap will automatically send code without requiring your customer to tap a button. An autofill or copy code message will be sent if zero-tap and autofill aren't possible.</p>
                             <div class="cs-note">
-                              <span class="cs-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                              <span class="cs-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
                               <div class="cs-note-text">By selecting zero-tap, I understand that Coon Buffet's use of zero-tap authentication is subject to the <a href="#">WhatsApp Business Terms of Service</a>. It's Coon Buffet's responsibility to ensure its customers expect that the code will be automatically filled-in on their behalf when they choose to receive the zero-tap code through WhatsApp.<a class="cs-note-link" href="#">Learn more and review best practices.</a></div>
                             </div>
                           </div>
@@ -1572,6 +1620,22 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
                 </div>
+                <div class="comp-panel" data-panel="accessibility">
+                  <div class="a11y">
+                    <div class="a11y-col">
+                      <p class="a11y-h">Contrast</p>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Option label</span><span class="a11y-right"><span class="a11y-ratio">8.9</span><span class="a11y-lv on">AA</span><span class="a11y-lv on">AAA</span></span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Helper note</span><span class="a11y-right"><span class="a11y-ratio">5.1</span><span class="a11y-lv on">AA</span><span class="a11y-lv off">AAA</span></span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Link</span><span class="a11y-right"><span class="a11y-ratio">4.8</span><span class="a11y-lv on">AA</span><span class="a11y-lv off">AAA</span></span></div>
+                    </div>
+                    <div class="a11y-col">
+                      <p class="a11y-h">Focus / Keyboard</p>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Focus ring</span><span class="a11y-v">Visible</span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Tab order</span><span class="a11y-v">Logical</span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Activation</span><span class="a11y-v">Space / Enter</span></div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -1580,6 +1644,7 @@
                 <div class="comp-tabs">
                   <button class="comp-tab active" data-tab="design">Design</button>
                   <button class="comp-tab" data-tab="code">Code</button>
+                  <button class="comp-tab" data-tab="accessibility">Accessibility</button>
                 </div>
                 <div class="comp-panel active" data-panel="design">
                   <div class="comp-variant-stack">
@@ -1736,6 +1801,23 @@
   &lt;div class="ct-block"&gt;… Footer (ct-input) …&lt;/div&gt;
 &lt;/div&gt;</code></pre>
                 </div>
+                <div class="comp-panel" data-panel="accessibility">
+                  <div class="a11y">
+                    <div class="a11y-col">
+                      <p class="a11y-h">Contrast</p>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Field label</span><span class="a11y-right"><span class="a11y-ratio">9.0</span><span class="a11y-lv on">AA</span><span class="a11y-lv on">AAA</span></span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Body text</span><span class="a11y-right"><span class="a11y-ratio">8.3</span><span class="a11y-lv on">AA</span><span class="a11y-lv on">AAA</span></span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Variable chip</span><span class="a11y-right"><span class="a11y-ratio">5.6</span><span class="a11y-lv on">AA</span><span class="a11y-lv off">AAA</span></span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Char counter</span><span class="a11y-right"><span class="a11y-ratio">4.7</span><span class="a11y-lv on">AA</span><span class="a11y-lv off">AAA</span></span></div>
+                    </div>
+                    <div class="a11y-col">
+                      <p class="a11y-h">Focus / Keyboard</p>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Focus ring</span><span class="a11y-v">Visible</span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Tab order</span><span class="a11y-v">Logical</span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Activation</span><span class="a11y-v">Click / Enter</span></div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -1744,6 +1826,7 @@
                 <div class="comp-tabs">
                   <button class="comp-tab active" data-tab="design">Design</button>
                   <button class="comp-tab" data-tab="code">Code</button>
+                  <button class="comp-tab" data-tab="accessibility">Accessibility</button>
                 </div>
                 <div class="comp-panel active" data-panel="design">
                   <div class="comp-variant-stack">
@@ -1788,7 +1871,7 @@
                             <div class="bt-field bt-field--narrow"><label class="bt-field-label">URL Type</label><div class="bt-select"><span>Static</span><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2.2 4h7.6a.6.6 0 0 1 .46 1L6.46 9.2a.6.6 0 0 1-.92 0L1.74 5A.6.6 0 0 1 2.2 4z"/></svg></div></div>
                             <div class="bt-field bt-field--grow"><label class="bt-field-label">Website URL</label><div class="bt-input"><span class="bt-ph">https://www.example</span><span class="bt-count">0/2000</span></div></div>
                           </div>
-                          <div class="bt-check"><span class="bt-checkbox"></span>Track app conversions (Marketing Messages API for WhatsApp only) <span class="ct-info">i</span></div>
+                          <div class="bt-check"><span class="bt-checkbox checked"></span>Track app conversions (Marketing Messages API for WhatsApp only) <span class="ct-info">i</span></div>
                         </div>
                         <div class="bt-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
                       </div>
@@ -1799,7 +1882,7 @@
                             <div class="bt-field bt-field--type"><label class="bt-field-label">Type of Action</label><div class="bt-select"><span>Call on WhatsApp</span><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2.2 4h7.6a.6.6 0 0 1 .46 1L6.46 9.2a.6.6 0 0 1-.92 0L1.74 5A.6.6 0 0 1 2.2 4z"/></svg></div></div>
                             <div class="bt-field bt-field--grow"><label class="bt-field-label">Active for <span class="ct-info">i</span></label><div class="bt-select"><span>7 days</span><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2.2 4h7.6a.6.6 0 0 1 .46 1L6.46 9.2a.6.6 0 0 1-.92 0L1.74 5A.6.6 0 0 1 2.2 4z"/></svg></div></div>
                           </div>
-                          <div class="bt-info-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Turn on calling in the <a>WhatsApp Manager portal</a>. Alternatively, you can use the Phone Number Settings API.<br><a>About calling on WhatsApp</a></span></div>
+                          <div class="bt-info-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Turn on calling in the <a>WhatsApp Manager portal</a>. Alternatively, you can use the Phone Number Settings API.<br><a>About calling on WhatsApp</a></span></div>
                         </div>
                         <div class="bt-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
                       </div>
@@ -1856,6 +1939,22 @@
   &lt;!-- .bt-add-menu: Visit website · Call on WhatsApp · Call phone number · Copy offer code · Complete flow --&gt;
 &lt;/div&gt;</code></pre>
                 </div>
+                <div class="comp-panel" data-panel="accessibility">
+                  <div class="a11y">
+                    <div class="a11y-col">
+                      <p class="a11y-h">Contrast</p>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Primary label</span><span class="a11y-right"><span class="a11y-ratio">7.4</span><span class="a11y-lv on">AA</span><span class="a11y-lv on">AAA</span></span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Secondary label</span><span class="a11y-right"><span class="a11y-ratio">8.5</span><span class="a11y-lv on">AA</span><span class="a11y-lv on">AAA</span></span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Icon</span><span class="a11y-right"><span class="a11y-ratio">4.9</span><span class="a11y-lv on">AA</span><span class="a11y-lv off">AAA</span></span></div>
+                    </div>
+                    <div class="a11y-col">
+                      <p class="a11y-h">Focus / Keyboard</p>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Focus ring</span><span class="a11y-v">Visible</span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Tab order</span><span class="a11y-v">Logical</span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Activation</span><span class="a11y-v">Enter / Space</span></div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -1864,6 +1963,7 @@
                 <div class="comp-tabs">
                   <button class="comp-tab active" data-tab="design">Design</button>
                   <button class="comp-tab" data-tab="code">Code</button>
+                  <button class="comp-tab" data-tab="accessibility">Accessibility</button>
                 </div>
                 <div class="comp-panel active" data-panel="design">
                   <div class="cs-guide">
@@ -1918,6 +2018,22 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
                 </div>
+                <div class="comp-panel" data-panel="accessibility">
+                  <div class="a11y">
+                    <div class="a11y-col">
+                      <p class="a11y-h">Contrast</p>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Field label</span><span class="a11y-right"><span class="a11y-ratio">9.1</span><span class="a11y-lv on">AA</span><span class="a11y-lv on">AAA</span></span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Helper text</span><span class="a11y-right"><span class="a11y-ratio">5.3</span><span class="a11y-lv on">AA</span><span class="a11y-lv off">AAA</span></span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Link</span><span class="a11y-right"><span class="a11y-ratio">4.8</span><span class="a11y-lv on">AA</span><span class="a11y-lv off">AAA</span></span></div>
+                    </div>
+                    <div class="a11y-col">
+                      <p class="a11y-h">Focus / Keyboard</p>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Focus ring</span><span class="a11y-v">Visible</span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Tab order</span><span class="a11y-v">Logical</span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Activation</span><span class="a11y-v">Space / Enter</span></div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -1926,6 +2042,7 @@
                 <div class="comp-tabs">
                   <button class="comp-tab active" data-tab="design">Design</button>
                   <button class="comp-tab" data-tab="code">Code</button>
+                  <button class="comp-tab" data-tab="accessibility">Accessibility</button>
                 </div>
                 <div class="comp-panel active" data-panel="design">
                   <div class="comp-variant-grid comp-variant-grid--3">
@@ -2032,6 +2149,22 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+                </div>
+                <div class="comp-panel" data-panel="accessibility">
+                  <div class="a11y">
+                    <div class="a11y-col">
+                      <p class="a11y-h">Contrast</p>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Message text</span><span class="a11y-right"><span class="a11y-ratio">10.2</span><span class="a11y-lv on">AA</span><span class="a11y-lv on">AAA</span></span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Timestamp</span><span class="a11y-right"><span class="a11y-ratio">4.6</span><span class="a11y-lv on">AA</span><span class="a11y-lv off">AAA</span></span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Action link</span><span class="a11y-right"><span class="a11y-ratio">5.9</span><span class="a11y-lv on">AA</span><span class="a11y-lv off">AAA</span></span></div>
+                    </div>
+                    <div class="a11y-col">
+                      <p class="a11y-h">Focus / Keyboard</p>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Focus ring</span><span class="a11y-v">Visible</span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Tab order</span><span class="a11y-v">Logical</span></div>
+                      <div class="a11y-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="a11y-k">Activation</span><span class="a11y-v">Enter</span></div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

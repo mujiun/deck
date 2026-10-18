@@ -1237,7 +1237,9 @@
     #cover.panel { padding: 80px 64px 48px 64px; background: #132F3A; overflow: hidden; position: relative; }
     #cover .cvr-inner { position: relative; padding: 0; display: block; height: 100%; }
     #cover .cvr-eyebrow { font-family: var(--mono); font-size: 14px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 24px; }
-    #cover .cvr-title { font-size: 88px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; color: #fff; max-width: 800px; }
+    #cover .cvr-title { font-size: 120px; font-weight: 600; line-height: 1; letter-spacing: -0.025em; }
+    #cover .cvr-title .w { color: #FFFFFF; display: block; }
+    #cover .cvr-title .g { color: #7C8A90; display: block; }
     #cover .cvr-sub { margin-top: 24px; max-width: 620px; font-size: 18px; line-height: 1.5; color: rgba(255,255,255,0.7); }
     #cover .cvr-meta { position: absolute; left: 0; bottom: 0; font-family: var(--mono); font-size: 15px; letter-spacing: 0.3px; color: rgba(255,255,255,1); margin-bottom: 16px; }
     #cover .cvr-open { position: absolute; right: 0; bottom: 0; font-family: var(--mono); font-size: 15px; letter-spacing: 0.3px; color: rgba(255,255,255,1); opacity: 0.5; margin-bottom: 16px; text-decoration: none; }
@@ -1337,11 +1339,10 @@
 
       <section class="panel panel-fade no-snap" id="cover" data-group="overview">
         <div class="panel-inner cvr-inner">
-          <p class="cvr-eyebrow">Partner Tool</p>
-          <h1 class="cvr-title">Client Account &amp; Insight Table</h1>
+          <h1 class="cvr-title"><span class="w">Account Table</span><span class="g">with Insight</span></h1>
           <p class="cvr-sub">One table for operational efficiency — partners manage client accounts and track four statuses, from onboarding to product usage.</p>
           <p class="cvr-meta">1 PD, 3 Eng, 1 PM&nbsp;•&nbsp;Apr - May 2026</p>
-          <a class="cvr-open" href="prototype/client-insight.html" target="_blank" rel="noopener">Open HTML</a>
+          <a class="cvr-open" href="prototype/client-insight/client-insight.html" target="_blank" rel="noopener">Open HTML</a>
         </div>
       </section>
 
@@ -1364,7 +1365,7 @@
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection">2 • Problem</h2>
+              <h2 class="content-slidesection">2 • Given Problem</h2>
               <p class="content-title">Partners cannot track and support their clients when they get stuck</p>
               <p class="content-desc">Tracked and supported where a client is blocked is a high-effort process, often ending in a call or a Meta support request.</p>
             </div>
@@ -1378,13 +1379,13 @@
           <div class="split-top">
             <div class="split-text">
               <h2 class="content-slidesection">3 • Solution</h2>
-              <p class="content-title">A table to track and support all partner operational needs</p>
-              <p class="content-desc"><b class="desc-label-header">2 assets</b></p>
-              <ul><li class="content-subtitle">Account</li><li class="content-subtitle">Phone number</li></ul>
-              <p class="content-desc"><b class="desc-label-header">4 task tracking</b></p>
-              <ul><li class="content-subtitle">Onboarding</li><li class="content-subtitle">Business Verification</li><li class="content-subtitle">Payment</li><li class="content-subtitle">Message Sent</li></ul>
+              <p class="content-title">A unified table to track the full client lifecycle</p>
+              <p class="content-desc"><b class="desc-label-header">What I did</b></p>
+              <ul><li class="content-subtitle">Reframed problem</li><li class="content-subtitle">Pivoted scope</li><li class="content-subtitle">Aligned 4 teams</li></ul>
+              <p class="content-desc gap-top"><b class="desc-label-header">What we landed</b></p>
+              <ul><li class="content-subtitle">Tracked 4 tasks</li><li class="content-subtitle">MVP built in one month</li><li class="content-subtitle">+36% partner adoption</li></ul>
             </div>
-            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight.html#embed" title="Client insight table"></iframe></div></div></div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight/client-insight-account.html#embed" title="Client insight account"></iframe></div></div></div>
           </div>
         </div>
       </section>
@@ -1397,13 +1398,15 @@
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection">5 • Initial Scope</h2>
+              <h2 class="content-slidesection">5 • Eng&#39;s Proposal</h2>
               <p class="content-title">A dashboard to track onboarding status</p>
               <p class="content-desc"><b class="desc-label-header">Why scoped for it</b></p>
               <ul><li class="content-subtitle">Team's top goal</li><li class="content-subtitle">Partner asked for it</li><li class="content-subtitle">Lack data visibility</li></ul>
+              <p class="content-desc gap-top"><b class="desc-label-header">Why we pivoted</b></p>
+              <ul><li class="content-subtitle">Too narrow in scope</li><li class="content-subtitle">Didn't lead to the outcome</li></ul>
               
             </div>
-            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight-dashboard.html#embed" title="Dashboard"></iframe></div></div></div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight/client-insight-dashboard.html#embed" title="Dashboard"></iframe></div></div></div>
           </div>
         </div>
       </section>
@@ -1469,6 +1472,8 @@
               <p class="content-title">Realigned team on the partner workflow</p>
               <p class="content-desc"><b class="desc-label-header">Partner needs</b></p>
               <ul><li class="content-subtitle"><b class="desc-label">Track:</b> 4 tasks across the client lifecycle</li><li class="content-subtitle"><b class="desc-label">Act:</b> 2 actions at the account level</li></ul>
+              <p class="content-desc gap-top"><b class="desc-label-header">Scope expand</b></p>
+              <ul><li class="content-subtitle">From team's goal to cover full end-to-end, owned by 4 teams</li></ul>
             </div>
             <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;gap:20px">
               <div style="display:flex;flex-direction:column;align-items:stretch;position:relative;width:max-content;max-width:100%;">
@@ -1522,7 +1527,7 @@
       </section>
 
             <section class="panel" id="slide-8" data-group="design">
-        <div class="panel-inner divider-page"><p class="divider-title">How I explored three table designs and made the call.</p></div>
+        <div class="panel-inner divider-page"><p class="divider-title">How I explored different table IA and made the call.</p></div>
       </section>
 
       <section class="panel" id="slide-9" data-group="design" data-nav="slide-9">
@@ -1539,7 +1544,7 @@
             <div class="split-text" style="padding-top:0;">
               <div style="background:#f6f6f6;border-radius:12px;margin:0;"><div style="padding:20px 16px 10px;"><p style="font-size:17px;font-weight:700;color:var(--ink);margin:0 0 14px;">Two tabs for existing vs. new insights</p><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Entity mapping</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Build efficiency</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Team goal</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Mid</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Scalability</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Low</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Usability</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Low</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;"><span style="font-size:14px;color:var(--ink);">Adoption</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink);">High</span></div></div></div>
             </div>
-            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight-5.html#embed" title="Two tabs"></iframe></div></div></div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight/client-insight-5.html#embed" title="Two tabs"></iframe></div></div></div>
           </div>
         </div>
       </section>
@@ -1550,7 +1555,7 @@
             <div class="split-text" style="padding-top:0;">
               <div style="background:#f6f6f6;border-radius:12px;margin:0;"><div style="padding:20px 16px 10px;"><p style="font-size:17px;font-weight:700;color:var(--ink);margin:0 0 14px;">Two tabs for existing vs. new insights</p><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Entity mapping</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Build efficiency</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Team goal</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Mid</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Scalability</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Low</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Usability</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Low</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;"><span style="font-size:14px;color:var(--ink);">Adoption</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink);">High</span></div></div></div><div style="background:rgba(0,99,135,0.07);border-radius:12px;margin:8px 0 0;"><div style="padding:14px 16px;"><span style="font-size:13px;color:var(--ink);line-height:1.45;display:block;"><b>Data:</b> 95% of end users have one account and one number, so splitting them adds friction.</span></div></div>
             </div>
-            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight-5.html#embed" title="Two tabs"></iframe></div></div></div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight/client-insight-5.html#embed" title="Two tabs"></iframe></div></div></div>
           </div>
         </div>
       </section>
@@ -1561,7 +1566,7 @@
             <div class="split-text" style="padding-top:0;">
               <div style="background:#f6f6f6;border-radius:12px;margin:0;"><div style="padding:20px 16px 10px;"><p style="font-size:17px;font-weight:700;color:var(--ink);margin:0 0 14px;">Grouped by onboarding status</p><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Entity mapping</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Mid</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Build efficiency</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Low</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Team goal</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Scalability</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Low</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Usability</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Mid</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;"><span style="font-size:14px;color:var(--ink);">Adoption</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Low</span></div></div></div>
             </div>
-            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight-2.html#embed" title="Grouped table"></iframe></div></div></div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight/client-insight-2.html#embed" title="Grouped table"></iframe></div></div></div>
           </div>
         </div>
       </section>
@@ -1572,7 +1577,7 @@
             <div class="split-text" style="padding-top:0;">
               <div style="background:#f6f6f6;border-radius:12px;margin:0;"><div style="padding:20px 16px 10px;"><p style="font-size:17px;font-weight:700;color:var(--ink);margin:0 0 14px;">Grouped by onboarding status</p><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Entity mapping</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Mid</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Build efficiency</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Low</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Team goal</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Scalability</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Low</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Usability</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Mid</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;"><span style="font-size:14px;color:var(--ink);">Adoption</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Low</span></div></div></div><div style="background:rgba(0,99,135,0.07);border-radius:12px;margin:8px 0 0;"><div style="padding:14px 16px;"><span style="font-size:13px;color:var(--ink);line-height:1.45;display:block;"><b>Data:</b> other tasks have lower completion rate.</span></div></div>
             </div>
-            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight-2.html#embed" title="Grouped table"></iframe></div></div></div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight/client-insight-2.html#embed" title="Grouped table"></iframe></div></div></div>
           </div>
         </div>
       </section>
@@ -1583,7 +1588,7 @@
             <div class="split-text" style="padding-top:0;">
               <div style="background:#f6f6f6;border-radius:12px;margin:0;"><div style="padding:20px 16px 10px;"><p style="font-size:17px;font-weight:700;color:var(--ink);margin:0 0 14px;">Flat list with 6 columns</p><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Entity mapping</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Low</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Build efficiency</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Team goal</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Mid</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Scalability</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Usability</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;"><span style="font-size:14px;color:var(--ink);">Adoption</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink);">High</span></div></div></div>
             </div>
-            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight-6col.html#embed" title="Flat list"></iframe></div></div></div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight/client-insight-6col.html#embed" title="Flat list"></iframe></div></div></div>
           </div>
         </div>
       </section>
@@ -1594,7 +1599,7 @@
             <div class="split-text" style="padding-top:0;">
               <div style="background:#f6f6f6;border-radius:12px;margin:0;"><div style="padding:20px 16px 10px;"><p style="font-size:17px;font-weight:700;color:var(--ink);margin:0 0 14px;">Flat list with 6 columns</p><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Entity mapping</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Low</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Build efficiency</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Team goal</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink4);opacity:0.5;">Mid</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Scalability</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;border-bottom:1px solid #F0F0F0;"><span style="font-size:14px;color:var(--ink);">Usability</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink);">High</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 0;line-height:18px;height:35px;box-sizing:border-box;"><span style="font-size:14px;color:var(--ink);">Adoption</span><span style="font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink);">High</span></div></div></div><div style="background:rgba(0,99,135,0.07);border-radius:12px;margin:8px 0 0;"><div style="padding:14px 16px;"><span style="font-size:13px;color:var(--ink);line-height:1.45;display:block;"><b>Chose this.</b></span></div></div>
             </div>
-            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight-6col.html#embed" title="Flat list"></iframe></div></div></div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight/client-insight-6col.html#embed" title="Flat list"></iframe></div></div></div>
           </div>
         </div>
       </section>
@@ -1603,7 +1608,7 @@
         <div class="panel-inner"><div class="split-top">
           <div class="split-text" style="padding-top:0;">
               <div style="background:#f6f6f6;border-radius:12px;margin:0;"><div style="padding:20px 16px 16px;"><p style="font-size:17px;font-weight:700;color:var(--ink);margin:0 0 8px;">Flat list, variant 1</p><p style="font-size:14px;color:var(--ink5);line-height:1.5;margin:0;">Mirrors the entity mapping, but makes UI cluttered.</p></div></div></div>
-          <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight-3.html#embed" title="Column explorations: dates and phone numbers"></iframe></div></div></div>
+          <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight/client-insight-3.html#embed" title="Column explorations: dates and phone numbers"></iframe></div></div></div>
         </div></div>
       </section>
 
@@ -1611,7 +1616,7 @@
         <div class="panel-inner"><div class="split-top">
           <div class="split-text" style="padding-top:0;">
               <div style="background:#f6f6f6;border-radius:12px;margin:0;"><div style="padding:20px 16px 16px;"><p style="font-size:17px;font-weight:700;color:var(--ink);margin:0 0 8px;">Flat list, variant 2</p><p style="font-size:14px;color:var(--ink5);line-height:1.5;margin:0;">Mirrors the entity mapping, but adds user friction on account management.</p></div></div></div>
-          <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight-6.html#embed" title="Nested phone numbers under account"></iframe></div></div></div>
+          <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight/client-insight-6.html#embed" title="Nested phone numbers under account"></iframe></div></div></div>
         </div></div>
       </section>
 
@@ -1622,20 +1627,20 @@
       </section>
 
 <section class="panel" id="slide-16" data-group="final">
-        <div class="panel-inner divider-page"><p class="divider-title">How I iterated on design, drove outcomes, and handed off to build.</p></div>
+        <div class="panel-inner divider-page"><p class="divider-title">How I iterated on design for usability and handed off to build.</p></div>
       </section>
 
 <section class="panel" id="slide-17" data-group="final" data-nav="slide-17">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">17 • Landing</h2><p class="content-title">Default view shows four columns</p><ul><li class="content-subtitle"><b class="desc-label">Two existing:</b> so returning users won’t get lost.</li><li class="content-subtitle"><b class="desc-label">Two new:</b> for task urgency and adoption of new use cases.</li></ul></div>
-          <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight.html#embed" title="Client insight table"></iframe></div></div></div>
+          <div class="split-text"><h2 class="content-slidesection">17 • Landing</h2><p class="content-title">Defaulted the landing to 4 columns to reduce cognitive load</p><ul><li class="content-subtitle"><b class="desc-label">Two existing:</b> so returning users won’t get lost.</li><li class="content-subtitle"><b class="desc-label">Two new:</b> for task urgency and adoption of new use cases.</li></ul></div>
+          <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight/client-insight.html#embed" title="Client insight table"></iframe></div></div></div>
         </div></div>
       </section>
 
 <section class="panel" id="slide-18" data-group="final" data-nav="slide-18">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">18 • User Flow</h2><p class="content-title">A table for tracking and taking actions</p><ul><li class="content-subtitle"><b class="desc-label">Track:</b> column controls for diverse operational needs.</li><li class="content-subtitle"><b class="desc-label">Diagnose:</b> status pills for the overview, hover cards for detail.</li><li class="content-subtitle"><b class="desc-label">Act:</b> action items for account issues and next steps.</li></ul></div>
-          <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight.html#embed" title="Client insight table"></iframe></div></div></div>
+          <div class="split-text"><h2 class="content-slidesection">18 • User Flow</h2><p class="content-title">Built a seamless flow from insight tracking to action</p><ul><li class="content-subtitle"><b class="desc-label">Track:</b> column controls for diverse operational needs.</li><li class="content-subtitle"><b class="desc-label">Diagnose:</b> status pills for the overview, hover cards for detail.</li><li class="content-subtitle"><b class="desc-label">Act:</b> action items for account issues and next steps.</li></ul></div>
+          <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight/client-insight.html#embed" title="Client insight table"></iframe></div></div></div>
         </div></div>
       </section>
 
@@ -1704,13 +1709,13 @@
 
 <section class="panel" id="slide-23" data-group="final" data-nav="slide-23">
         <div class="panel-inner">
-          <div class="split-img embed-fill" style="width:100%;flex:1;"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight-1.html#embed" title="Client insight cards"></iframe></div></div></div>
+          <div class="split-img embed-fill" style="width:100%;flex:1;"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight/client-insight-1.html#embed" title="Client insight cards"></iframe></div></div></div>
         </div>
       </section>
 
 <section class="panel" id="slide-24" data-group="final" data-nav="slide-24">
         <div class="panel-inner">
-          <div class="split-img embed-fill" style="width:100%;flex:1;"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight-future.html#embed" title="Client insight future"></iframe></div></div></div>
+          <div class="split-img embed-fill" style="width:100%;flex:1;"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight/client-insight-future.html#embed" title="Client insight future"></iframe></div></div></div>
         </div>
       </section>
 
@@ -2325,6 +2330,40 @@
     window.addEventListener('load',adjLi);
     window.addEventListener('resize',adjLi);
     if(document.readyState==='complete') adjLi();
+  })();
+  </script>
+
+  <style>
+    .edge-nav-zone { position: fixed; left: 0; top: 0; bottom: 0; width: 28px; z-index: 120; }
+    .edge-nav { position: fixed; left: 0; top: 0; bottom: 0; width: 300px; background: #fff; border-right: 1px solid var(--border); transform: translateX(-100%); transition: transform 0.25s cubic-bezier(0.16,1,0.3,1); z-index: 121; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px; padding: 48px 0 24px; overflow-y: auto; }
+    .edge-nav-zone:hover + .edge-nav, .edge-nav:hover { transform: translateX(0); box-shadow: 8px 0 30px rgba(0,0,0,0.08); }
+    .edge-nav { scrollbar-width: none; -ms-overflow-style: none; }
+    .edge-nav::-webkit-scrollbar { display: none; }
+    .edge-nav a { display: block; flex-shrink: 0; padding: 7px 24px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink3); text-decoration: none; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .edge-nav a:hover { color: var(--accent); background: rgba(0,99,135,0.06); }
+  </style>
+  <div class="edge-nav-zone"></div>
+  <nav class="edge-nav" id="edgeNav"></nav>
+  <script>
+  (function () {
+    var nav = document.getElementById('edgeNav');
+    var mainEl = document.getElementById('main');
+    var edgeN = 0;
+    document.querySelectorAll('.panel').forEach(function (sec) {
+      var isCover = sec.id === 'cover';
+      if (!isCover) edgeN++;
+      var h = sec.querySelector('.content-slidesection');
+      var t = sec.querySelector('.divider-title') || sec.querySelector('.content-title');
+      var fp = sec.querySelector('p');
+      var text = h ? h.textContent.replace(/^\s*\d+\s*\u2022\s*/, '') : (t ? t.textContent : (fp ? fp.textContent.trim() : sec.id));
+      var label = isCover ? 'Cover' : (edgeN + ' \u2022 ' + text);
+      var a = document.createElement('a');
+      a.textContent = label;
+      a.addEventListener('click', function () {
+        mainEl.scrollTo({ top: sec.offsetTop, behavior: 'instant' });
+      });
+      nav.appendChild(a);
+    });
   })();
   </script>
 </body></html>

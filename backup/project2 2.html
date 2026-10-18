@@ -1,0 +1,2618 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <link rel="icon" type="image/png" href="../portfolio/projects/favicons/mu.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Growth Strategy — Mu Jiun Shie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    :root { --ink5: rgba(53, 54, 58, 0.6); }
+    /* ── MAIN CONTENT ── */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      scroll-snap-type: none;
+    }
+
+    .project-title {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 32px 64px 0;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--ink2);
+      pointer-events: none;
+      height: 0;
+      overflow: visible;
+    }
+
+    .page-counter {
+      font-weight: 400;
+      letter-spacing: 0;
+      color: var(--ink2);
+    }
+
+    /* ── PANEL: exactly one screen ── */
+    .fixed-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .fixed-layer.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ── Overview panel fade-in ── */
+    .panel-fade .overview-left,
+    .panel-fade .single-col {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .panel-fade.in-view .overview-left,
+    .panel-fade.in-view .single-col {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .panel {
+      height: 100vh;
+      padding: 32px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .panel-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin: 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* ── OVERVIEW: 2-col layout ── */
+    .overview-header {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    .overview-company {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .overview-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .overview-subtitle {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink4);
+      line-height: 1.5;
+    }
+
+    #cover .overview-subtitle {
+      padding-left: 2px;
+    }
+
+    #cover .overview-title {
+      font-size: 40px;
+      line-height: 1.15;
+    }
+
+    #cover .cover-kv {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 20px;
+      row-gap: 8px;
+      align-items: baseline;
+      padding-bottom: 24px;
+    }
+    #cover .cover-kv .kv-l {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink4);
+      white-space: nowrap;
+    }
+    #cover .cover-kv .kv-v {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink4);
+      line-height: 1.4;
+    }
+
+    #cover .overview-left li { color: var(--ink1) !important; font-size: 16px !important; }
+    #cover .overview-left li .desc-label {
+      color: var(--ink3) !important;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 11px;
+      margin-bottom: 8px !important;
+      letter-spacing: 0.05em;
+    }
+
+    .kbd-hint {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 2px;
+    }
+    .kbd-keys { display: inline-flex; gap: 4px; }
+    .kbd-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border: 1px solid var(--border);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--ink4);
+    }
+    .kbd-hint-text {
+      font-size: 12px;
+      color: var(--ink3);
+      letter-spacing: 0.01em;
+    }
+
+    .overview-body {
+      display: grid;
+      grid-template-columns: 3fr 6fr;
+      gap: 40px;
+      height: 80%;
+      margin: auto 0;
+      min-height: 0;
+    }
+
+    .overview-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .overview-right {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .overview-right .slide-img {
+      margin: 0;
+      height: 100%;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .overview-right .slide-img img,
+    .overview-right .slide-img video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left top;
+      border-radius: var(--radius);
+    }
+
+    /* ── Overview layers ── */
+    .overview-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .overview-layer.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .overview-layer .meta-block {
+      padding: 16px 0;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .overview-layer.active .meta-block {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .overview-layer.active .meta-block:nth-child(1) { transition-delay: 0.1s; }
+    .overview-layer.active .meta-block:nth-child(2) { transition-delay: 0.2s; }
+    .overview-layer.active .meta-block:nth-child(3) { transition-delay: 0.3s; }
+
+    /* ── Role timeline ── */
+    .role-timeline {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 8px 0;
+    }
+
+    .role-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 0;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0s;
+    }
+
+    .overview-layer.active .role-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .role-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+      width: 20px;
+      text-align: center;
+    }
+
+    .role-text {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .overview-layer.active .role-timeline > .role-item:nth-child(1) { transition-delay: 0.1s; }
+    .overview-layer.active .role-timeline > .role-item:nth-child(2) { transition-delay: 0.15s; }
+    .overview-layer.active .role-timeline > .role-item:nth-child(3) { transition-delay: 0.2s; }
+    .overview-layer.active .role-timeline > .role-item:nth-child(4) { transition-delay: 0.25s; }
+    .overview-layer.active .role-timeline > .role-item:nth-child(5) { transition-delay: 0.3s; }
+
+    /* ── Stat numbers ── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      row-gap: 24px;
+    }
+
+    .stat-card {
+      padding: 0;
+      background: transparent;
+      border-radius: var(--radius);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .overview-layer.active .stat-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .overview-layer.active .stat-card:nth-child(1) { transition-delay: 0.15s; }
+    .overview-layer.active .stat-card:nth-child(2) { transition-delay: 0.25s; }
+    .overview-layer.active .stat-card:nth-child(3) { transition-delay: 0.35s; }
+
+    .stat-number {
+      font-size: 56px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-desc {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .meta-block-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      /* margin-bottom: 6px; */
+    }
+
+    /* ── CONTENT ELEMENTS ── */
+    .slide-img {
+      width: 100%;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin: 16px 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .slide-img img,
+    .slide-img video {
+      width: 100%;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* ── Divider slide ── */
+    .divider-page {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .divider-title {
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .divider-desc {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--ink4);
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s;
+    }
+
+    .focus-bar.revealed .focus-bar-label { display: none !important; }
+    .focus-bar.revealed .focus-bar-detail { display: block !important; }
+
+    /* ── Focus bar staggered entrance ── */
+    .focus-bar-row {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .inbox-growth-focused .focus-bar-row { opacity: 1; transform: translateY(0); }
+    .inbox-growth-focused .focus-bar-row:nth-child(1) { transition-delay: 0.1s; }
+    .inbox-growth-focused .focus-bar-row:nth-child(2) { transition-delay: 0.25s; }
+    .inbox-growth-focused .focus-bar-row:nth-child(3) { transition-delay: 0.4s; }
+
+    /* ── Inbox focuses revealed state ── */
+    .inbox-growth-focused .inbox-step-card { padding: 20px !important; }
+    .inbox-growth-focused .inbox-step-title { font-size: 20px !important; }
+    .inbox-growth-focused .inbox-focuses-area {
+      max-height: 400px !important;
+      opacity: 1 !important;
+    }
+
+    .divider-page.visible .divider-desc {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* slide-8a banner reveal — banner appears with the headline, then expands to unfold the funnel */
+    .reveal-banner {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.45s cubic-bezier(0.22,1,0.36,1), transform 0.45s cubic-bezier(0.22,1,0.36,1);
+    }
+    #slide-8a.banner-shown .reveal-banner,
+    #slide-8b.banner-shown .reveal-banner { opacity: 1; transform: translateY(0); }
+    .reveal-banner .funnel-wrap {
+      max-height: 0;
+      opacity: 0;
+      margin-top: 0 !important;
+      overflow: hidden;
+      transition: max-height 0.6s cubic-bezier(0.22,1,0.36,1), opacity 0.4s ease, margin-top 0.6s cubic-bezier(0.22,1,0.36,1);
+    }
+    #slide-8b.banner-shown .reveal-banner .funnel-wrap {
+      max-height: 220px;
+      opacity: 1;
+      margin-top: 22px !important;
+      transition-delay: 0.15s;
+    }
+
+    /* slide-11 roadmap reveal */
+    #slide-11 .rm-time, #slide-11 .rm-phasebar, #slide-11 .rm-tasks > div {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1), transform 0.5s cubic-bezier(0.22,1,0.36,1);
+    }
+    #slide-11.rm-in .rm-time { opacity: 1; transform: translateY(0); transition-delay: 0.05s; }
+    #slide-11.rm-in .rm-phasebar { opacity: 1; transform: translateY(0); transition-delay: 0.18s; }
+    #slide-11.rm-in .rm-tasks > div { opacity: 1; transform: translateY(0); }
+    #slide-11.rm-in .rm-tasks > div:nth-child(1) { transition-delay: 0.32s; }
+    #slide-11.rm-in .rm-tasks > div:nth-child(2) { transition-delay: 0.42s; }
+    #slide-11.rm-in .rm-tasks > div:nth-child(3) { transition-delay: 0.52s; }
+    #slide-11.rm-in .rm-tasks > div:nth-child(4) { transition-delay: 0.62s; }
+
+    /* slide-10 → 10a: banner expands to full width, right tool reveals */
+    #slide-10 .s10-banner-box, #slide-10a .s10-banner-box, #slide-10b .s10-banner-box { width: 100%; }
+    #slide-10 .s10-imgs, #slide-10a .s10-imgs, #slide-10b .s10-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    .s10-ph { aspect-ratio: 1270 / 872; background: #fff; border: 1px solid #E7E7E7; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+
+    .section-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .content-slidesection {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 24px 0 12px;
+    }
+
+    .content-slidesection:first-child { margin-top: 0; }
+
+    /* Page counter fixed at top-left of content, above content-slidesection */
+    .page-paginator {
+      position: fixed;
+      top: 32px;
+      left: calc(var(--nav-w) + 64px);
+      z-index: 50;
+    }
+    .page-paginator .page-counter {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--ink2);
+    }
+
+
+    .content-title {
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.35;
+      max-width: 720px;
+    }
+
+    .single-col .content-desc {
+      padding-top: 4px;
+    }
+
+    /* ── 2-COL PANEL LAYOUT ── */
+    .split-text { display: flex; flex-direction: column; justify-content: center; }
+
+    .split-img { display: flex; align-items: center; height: 75%; }
+
+    .split-img .slide-img {
+      margin: 0;
+      height: 100%;
+    }
+
+    .split-img .slide-img img,
+    .split-img .slide-img video {
+      object-fit: contain;
+    }
+
+    /* Empty-container reset: prevent grey-on-grey nesting (container inside container) */
+    .main .split-img:has(> .slide-img):not(.embed-fill) { background: var(--surface) !important; border: 1px solid #E7E7E7 !important; border-radius: 20px !important; overflow: hidden; }
+    .main .split-img > .slide-img { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+
+    /* ── Overview hero: dedicated layout (image cropped on the right) ── */
+    .overview-hero {
+      display: grid;
+      grid-template-columns: 2fr 3fr;   /* content : image, matches #cover */
+      grid-template-rows: 1fr;
+      gap: 40px;
+      flex: 1;
+      align-items: flex-start;
+      min-height: 0;
+      box-sizing: border-box;
+    }
+    .overview-hero .overview-hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-self: stretch;
+      min-height: 0;
+    }
+    .overview-hero .overview-hero-text > .content-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      max-width: none;
+      padding-bottom: 16px;
+    }
+    .overview-hero .overview-hero-text .content-desc {
+      color: var(--ink1);
+      font-size: 20px;
+      padding-top: 8px;
+      line-height: 1.4;
+    }
+    .overview-hero .overview-hero-media {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+    .overview-hero .overview-hero-media .slide-img {
+      margin: 0;
+      height: 75%;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+    .overview-hero .overview-hero-media .slide-img img {
+      object-fit: cover;
+      border-radius: var(--radius);
+    }
+    /* Top-aligned split layouts (.split-top / .split-top-img) now live in shared.css */
+
+    /* ── 1-col layout ── */
+    .single-col {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: center;
+      gap: 36px;
+    }
+    .single-col:has(.tab-card) {
+      gap: 16px;
+    }
+
+
+    /* ── Process Diagram ── */
+    .process-diagram {
+      width: 100%;
+    }
+    .process-steps {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+    }
+    .process-step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .process-step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .process-step-header { background: rgba(213,108,0,0.08); }
+    .process-step-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+    }
+    .process-step-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .process-arrow {
+      font-size: 20px;
+      color: var(--ink3);
+      flex-shrink: 0;
+      padding: 0 12px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .process-tasks {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0 4px;
+    }
+    .process-task {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px 12px;
+      background: #fff;
+      border-radius: 6px;
+    }
+    .process-task-text {
+      font-size: 13px;
+      font-weight: 450;
+      color: var(--ink);
+    }
+    .process-task-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .process-tool {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      width: fit-content;
+      flex-shrink: 0;
+    }
+    .process-tool img {
+      width: 12px;
+      height: 12px;
+      object-fit: contain;
+    }
+
+    .process-fullbar {
+      margin-top: 12px;
+      width: 100%;
+    }
+    .process-fullbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+    }
+    .process-fullbar-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .process-fullbar-inner:hover {
+      background: rgba(213,108,0,0.06);
+      border-color: var(--accent);
+    }
+    .process-fullbar-tools {
+      display: flex;
+      gap: 6px;
+    }
+
+    .single-col .content-title {
+      max-width: none;
+    }
+
+    .single-col .slide-img {
+      margin: 0;
+    }
+
+    .single-col .slide-img img {
+      width: 100%;
+    }
+
+    /* ── Feedback ── */
+    .feedback {
+      margin-top: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      flex-shrink: 0;
+    }
+    .feedback-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--ink3);
+      margin-bottom: 12px;
+    }
+    .feedback-composer {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .feedback-input {
+      flex: 1;
+      padding: 8px 12px;
+      font-family: var(--sans);
+      font-size: 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      outline: none;
+    }
+    .feedback-input:focus {
+      border-color: var(--ink3);
+    }
+    .feedback-input::placeholder {
+      color: var(--ink2);
+    }
+    .feedback-btn {
+      padding: 8px 16px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--bg);
+      cursor: pointer;
+    }
+    .feedback-btn:hover {
+      opacity: 0.85;
+    }
+    .feedback-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feedback-item {
+      display: flex;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .feedback-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink3);
+    }
+    .feedback-content {
+      flex: 1;
+    }
+    .feedback-author {
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--ink3);
+      margin-bottom: 2px;
+    }
+
+    /* ── Tab Card ── */
+    .page-header {
+      margin-bottom: 12px;
+    }
+    .page-header:has(+ .tab-card) .page-title {
+      margin-bottom: 0;
+    }
+    .page-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      /* margin-bottom: 0; */
+    }
+    .page-desc {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ink2);
+      line-height: 1.4;
+      padding-top: 4px;
+    }
+    .tab-card {
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .tab-bar {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      padding: 12px 24px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink4);
+      background: none;
+      border: none;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+    .tab-content {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+    }
+    .tab-content.active {
+      display: flex;
+    }
+    .tab-content img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .tab-placeholder {
+      font-size: 14px;
+      color: var(--ink2);
+    }
+
+    /* ── Step badges (flow descriptions) ── */
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(213, 108, 0, 0.12);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    .step-arrow {
+      color: var(--ink3);
+      margin: 0 6px;
+      font-size: 14px;
+      vertical-align: middle;
+    }
+    .step-text {
+      vertical-align: middle;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+    .step-text b {
+      font-weight: 500;
+    }
+    .proto-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      background: var(--accent-light);
+      border-radius: 6px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    .proto-link:hover { background: #F9E8D4; }
+    .proto-link svg { flex-shrink: 0; }
+    #ai-workflow .proto-link {
+      align-self: center;
+      margin-left: 0;
+      margin-top: 0;
+    }
+
+    /* AI Workflow process diagram (.proc-*) now lives in shared.css */
+
+    /* journey slides (6a/6b): accent-blue headers, no wrapping */
+    .journey-slide .proc-step-header { background: var(--accent); }
+    .journey-slide .proc-step-name { white-space: nowrap; }
+    .journey-slide .proc-task-label { display: block; font-size: 10.5px; font-weight: 500; color: #8A8A8E; margin-bottom: 1px; }
+    .journey-slide .proc-step { flex: 1 0 auto; min-width: 180px; } /* wide columns; headers never squeezed (flex-basis: content) */
+    .journey-slide .proc-wrap { padding: 0; background: transparent; } /* panel already provides the surface — padding made the banner look wider than the table */
+    .journey-slide .proc-arrow { height: 45px; } /* matches header-stack height → arrow centers on the header */
+    .journey-slide .proc-step-name { font-size: 17px; font-weight: 500; }
+    .journey-slide .proc-task-text { font-size: 16px; font-weight: 500; }
+    .journey-slide .proc-steps { gap: 14px; }
+    .journey-slide .proc-tasks { gap: 8px; }
+    #slide-6 .proc-step-name { font-size: 22px; }
+    #slide-6 .proc-task-text { font-size: 20px; }
+    #slide-6 .proc-task-label { font-size: 20px !important; }
+    .journey-slide .proc-task-label { font-size: 11.5px; }
+
+    /* ── Journey card ── */
+    .journey-card {
+      background: #ffffff;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+    .journey-card.highlighted {
+      background: var(--accent-light);
+      border: 1px solid var(--accent);
+    }
+    .journey-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      color: #fff;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 99px;
+      padding: 2px 8px;
+      margin-left: 6px;
+    }
+
+    /* ── Impact grid ── */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 6fr 4fr;
+      width: 100%;
+    }
+    .impact-stats {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 32px;
+      border: none;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 0.9fr;
+      gap: 12px 32px;
+      justify-content: stretch;
+      align-content: center;
+    }
+    .impact-stat {
+      text-align: left;
+    }
+    .impact-number {
+      font-size: 55px;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .impact-label {
+      font-size: 14px;
+      color: var(--ink2);
+      margin-top: 6px;
+    }
+    .impact-quotes {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 28px 32px;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+    .impact-quote + .impact-quote {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+    .quote-text {
+      font-size: 17px;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .quote-author {
+      font-size: 14px;
+      color: var(--ink2);
+      margin-top: 6px;
+    }
+
+    .panel[id^="shape-"] .single-col,
+    .panel[id^="mvp-"] .single-col,
+    #smart-defaults .single-col,
+    .panel[id^="wrapup-"] .single-col {
+      height: 100%;
+    }
+    .panel[id^="shape-"] .tab-card,
+    .panel[id^="mvp-"] .tab-card {
+      max-height: 80%;
+    }
+    #mvp-final .tab-card {
+      max-height: none;
+    }
+    #mvp-final .split-top-img {
+      height: 90%;
+      margin: auto 0;
+    }
+    .split-top-img .split-img {
+      padding: 0;
+    }
+    .split-top-img .slide-img {
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 100%;
+    }
+    .split-top-img .slide-img img {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: cover;
+    }
+    #mvp-final .split-top-img .split-img {
+      padding: 0;
+      border: 1px solid var(--border);
+    }
+    #mvp-scope .split-top-img .split-img {
+      padding: 0;
+      background: transparent;
+    }
+    #mvp-scope .proc-wrap {
+      height: 100%;
+    }
+    #wrapup-learning .split-top-img .split-img {
+      padding: 48px;
+    }
+    #wrapup-impact .split-top-img .split-img {
+      padding: 48px;
+    }
+    #overview .proc-arrow,
+    #mvp-scope .proc-arrow {
+      height: 40px;
+    }
+    #overview .proc-arrow,
+    #mvp-scope .proc-arrow {
+      margin-top: 25px;
+    }
+
+    /* ── One-Pager PRD ── */
+    .prd {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow-y: auto;
+      padding: 40px 0 8px;
+      gap: 0;
+      max-width: 960px;
+    }
+
+    .prd-header {
+      border-bottom: none;
+    }
+
+    .prd-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .prd-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--ink2);
+    }
+
+    .prd-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .prd-meta-label {
+      font-weight: 600;
+      color: var(--ink3);
+      min-width: 60px;
+    }
+
+    .prd-meta-value {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .prd-step {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--ink3);
+      padding: 3px 8px;
+      background: var(--surface);
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .prd-step.active {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .prd-step.done {
+      background: var(--accent);
+      color: #fff;
+      opacity: 0.5;
+    }
+
+    .prd-step-arrow {
+      font-size: 9px;
+      color: var(--ink3);
+    }
+
+    .prd-check {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .prd-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 24px;
+    }
+
+    .prd-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+
+    .prd-section-title {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .prd-text {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.3;
+      padding-bottom: 4px;
+      letter-spacing: 0.003em;
+    }
+
+    .prd-text b {
+      font-weight: 600;
+    }
+
+    .prd-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .prd-metric {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .prd-metric-number {
+      font-size: 40px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .prd-metric-label {
+      font-size: 13px;
+      color: var(--ink2);
+      line-height: 1.4;
+    }
+
+    .prd-target-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .prd-target {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .prd-target-number {
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .prd-target-label {
+      font-size: 13px;
+      color: var(--ink2);
+      line-height: 1.4;
+    }
+
+    /* ── Ecosystem map: uniform task-card height across both columns ── */
+    #ecosystem-map .proc-task { min-height: 52px; justify-content: center; }
+    /* ── Coded cover ── */
+    #cover.panel { padding: 80px 64px 40px 64px; background: #132F3A; overflow: hidden; position: relative; }
+    #cover .cvr-inner { position: relative; padding: 0; display: block; height: 100%; }
+    #cover .cvr-eyebrow { font-family: var(--mono); font-size: 14px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 24px; }
+    #cover .cvr-title { font-size: 120px; font-weight: 600; line-height: 1; letter-spacing: -0.025em; }
+    #cover .cvr-title .w { color: #FFFFFF; display: block; }
+    #cover .cvr-title .g { color: #7C8A90; display: block; }
+    #cover .cvr-sub { margin-top: 28px; max-width: 720px; font-size: 20px; line-height: 1.5; color: rgba(255,255,255,0.7); }
+    #cover .cvr-meta { position: absolute; left: 0; bottom: 8px; font-family: var(--mono); font-size: 18px; letter-spacing: 0.5px; color: rgba(255,255,255,1); }
+    #cover .cvr-open { position: absolute; right: 0; bottom: 0; font-family: var(--mono); font-size: 15px; letter-spacing: 0.3px; color: rgba(255,255,255,1); opacity: 0.5; margin-bottom: 16px; text-decoration: none; }
+    #cover .cvr-open:hover { text-decoration: underline; }
+    /* divider pages (teal, lower-left — img_project/15/divider.jpg) */
+    .divider-page { justify-content: flex-start; padding-top: 40px; }
+    .divider-title { color: var(--accent); font-size: 62px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; max-width: 80%; margin-bottom: 0; }
+    /* slide-5: four cards in image area */
+    .split-top .content-subtitle, .split-top-img .content-subtitle, .split-top .content-desc, .split-top-img .content-desc { font-size: 15px; font-weight: 400; color: var(--ink4); line-height: 1.4; letter-spacing: -0.005em; }
+    #slide-1 .split-text .content-subtitle { padding-top: 0 !important; margin-bottom: 20px !important; }
+    #slide-1 .desc-label-header { margin-bottom: 8px; }
+
+    /* slide-19 exploration floating menu */
+    .s19-menu { height: 40px; align-self: flex-start; margin-top: 6px; display: flex; gap: 2px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 3px; }
+    .s19btn { font-family: var(--title); font-size: 13px; font-weight: 500; color: var(--ink4); background: none; border: none; border-radius: 8px; padding: 5px 15px; cursor: pointer; white-space: nowrap; transition: background 0.12s, color 0.12s; }
+    .s19btn:hover { background: var(--surface); }
+    .s19btn.active { background: var(--accent); color: #fff; }
+
+    /* slide images */
+    .split-top .slide-img { height: 100%; }
+    .split-top .slide-img img, .split-top-img .slide-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    #slide-4 .slide-img img { width: 90%; height: auto; max-height: 100%; margin: auto; }
+    #slide-13 .slide-img { height: auto; }
+    #slide-13 .slide-img img { height: auto; max-height: 100%; }
+    #slide-13a .split-img, #slide-13b .split-img { height: 100%; }
+    #slide-13a .tab-card, #slide-13b .tab-card { border: 1px solid #E7E7E7; }
+    #slide-15 .split-img { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; justify-content: center; align-items: center; }
+    /* hide left nav */
+    .side { display: none; }
+    /* Embeds are clickable — open the full page in a new tab */
+    .slide-img.embed-wrap::after { content: none; }
+    .embed-open { position: absolute; top: 16px; right: 16px; z-index: 5; cursor: pointer; text-decoration: none; }
+    .embed-open-tag { font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink3); }
+    .embed-open:hover .embed-open-tag { text-decoration: underline; }
+    #slide-13 .embed-frame { width: 125%; height: 125%; transform: scale(0.8); transform-origin: top left; }
+    #slide-17 .embed-frame, #slide-18 .embed-frame, #slide-19 .embed-frame { width: 125%; height: 125%; transform: scale(0.8); transform-origin: top left; }
+    #slide-22 .embed-frame { width: 142.857%; height: 142.857%; transform: scale(0.7); transform-origin: top left; }
+    #slide-21 .split-img > .slide-img { border-radius: 20px !important; }
+
+
+
+    .embed-box { border: 1px solid #E7E7E7; }
+
+    #slide-1 .split-text .content-subtitle {
+      padding-top: 0 !important;
+      margin-bottom: 8px !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+
+    <!-- ── LEFT NAV ── -->
+    <nav class="side">
+      <div class="side-section" style="margin-bottom: 20px;">
+        <div class="dropdown" id="pageDropdown">
+          <div class="dropdown-toggle" onclick="this.parentElement.classList.toggle('open')">Growth Strategy</div>
+          <div class="dropdown-menu">
+            <a class="dropdown-option" href="overview.html">Overview</a>
+            <a class="dropdown-option current" href="project2.html">Growth Strategy</a>
+            <a class="dropdown-option" href="project1.html">0–1 Tool</a>
+            <a class="dropdown-option" href="project9.html">Frameworks</a>
+            <a class="dropdown-option" href="project6.html">Insight Table</a>
+            <a class="dropdown-option" href="project7.html">Developer Tool</a>
+            <a class="dropdown-option" href="project8.html">Business Tool</a>
+          </div>
+        </div>
+      </div>
+      <div class="side-section">
+
+                <a class="nav-item active" data-target="cover">Overview</a>
+
+        <div class="nav-sub" data-parent="overview" style="max-height: 0px;">
+          <a class="nav-item" data-target="slide-1">Context</a>
+          <a class="nav-item" data-target="slide-2">Problem</a>
+          <a class="nav-item" data-target="slide-3">Solution</a>
+        </div>
+
+        <a class="nav-item" data-target="slide-4">Exploration</a>
+        <div class="nav-sub" data-parent="design" style="max-height: 0px;">
+          <a class="nav-item" data-target="slide-5">Design process</a>
+          <a class="nav-item" data-target="slide-6">Initial scope</a>
+          <a class="nav-item" data-target="slide-5">Strategy pivot</a>
+          <a class="nav-item" data-target="slide-9">Idea #1</a>
+          <a class="nav-item" data-target="slide-13">Idea #2</a>
+          <a class="nav-item" data-target="slide-10">Idea #3</a>
+          <a class="nav-item" data-target="slide-17">Idea #3 Alt</a>
+          <a class="nav-item" data-target="slide-18">Idea #3 Alt</a>
+        </div>
+
+        <a class="nav-item" data-target="slide-15">Iteration</a>
+        <div class="nav-sub" data-parent="final" style="max-height: 0px;">
+          <a class="nav-item" data-target="slide-16">Iteration</a>
+          <a class="nav-item" data-target="slide-19">Final</a>
+          <a class="nav-item" data-target="slide-20">Final</a>
+          <a class="nav-item" data-target="slide-21">Hand-off</a>
+          <a class="nav-item" data-target="slide-20">Future idea</a>
+        </div>
+      </div>
+
+    </nav>
+
+    <!-- ── MAIN CONTENT ── -->
+    <div class="main" id="main" style="">
+
+      <!-- ═══ OVERVIEW ═══ -->
+
+      <section class="panel panel-fade no-snap" id="cover" data-group="overview">
+        <div class="panel-inner cvr-inner cover-dark">
+          <h1 class="cvr-title"><span class="w">Paid Adoption</span><span class="g">Framework</span></h1>
+          <p class="cvr-sub">Strategy scaled across 3 products to grow paid businesses.</p>
+          <p class="cvr-meta">2025 - 2026</p>
+        </div>
+      </section>
+
+      <!-- ═══ WHAT I DID ═══ -->
+      <section class="panel" id="slide-1" data-group="overview">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text">
+              <h2 class="content-slidesection" style="margin-top:0">What I did</h2>
+              <p class="content-title">Shaped framework that scaled</p>
+              <ul><li class="content-subtitle"><b class="desc-label">Leadership:</b> Led as PM + PD</li><li class="content-subtitle"><b class="desc-label">Collaboration:</b> Eng, UXR, 5 teams</li><li class="content-subtitle"><b class="desc-label">Ambiguity → Clarity:</b> Strategy, MVP, scaled to 3 systems</li><li class="content-subtitle"><b class="desc-label">Impact:</b> User adoption, revenue</li></ul>
+            </div>
+            <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;">
+              <img src="img_project/01/1.jpg" alt="" style="width:100%;height:auto;object-fit:contain;display:block;">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-2" data-group="context">
+        <div class="panel-inner divider-page">
+          <p class="divider-title">Context: The monetization gap in WhatsApp Business</p>
+        </div>
+      </section>
+
+<section class="panel" id="slide-3" data-group="context" data-nav="slide-3">
+        <div class="panel-inner">
+          <div style="width:100%;height:92%;margin:auto 0;background:var(--surface);border:1px solid var(--border);border-radius:20px;display:flex;flex-direction:column;justify-content:center;padding:0px 64px 16px;box-sizing:border-box;">
+            <p style="text-align:center;font-family:var(--title);font-size:32px;font-weight:650;color:var(--ink);letter-spacing:0em;line-height:1.25;margin:0;">WhatsApp Business<span style="color:var(--ink);font-weight:300;margin:0 14px;">&mdash;</span><span style="color:var(--ink);">Ecosystem Grew.</span> <span style="color:var(--accent);">Adoption Fell.</span></p>
+            <div style="display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr;gap:24px;align-items:center;margin-top:80px;">
+                <div style="text-align:center;">
+                  <p style="font-family:var(--mono);font-size:96px;font-weight:400;color:var(--ink);letter-spacing:-0.03em;line-height:1;margin:0;">$1.5B</p>
+                  <p style="font-family:var(--mono);font-size:14px;letter-spacing:0.5px;text-transform:uppercase;color:var(--ink4);margin:20px 0 0;">2025 revenue</p>
+                </div>
+                <div style="width:1px;background:var(--border);align-self:stretch;"></div>
+                <div style="text-align:center;">
+                  <p style="font-family:var(--mono);font-size:96px;font-weight:400;color:var(--ink);letter-spacing:-0.03em;line-height:1;margin:0;">+30%</p>
+                  <p style="font-family:var(--mono);font-size:14px;letter-spacing:0.5px;text-transform:uppercase;color:var(--ink4);margin:20px 0 0;">Business growth YoY</p>
+                </div>
+                <div style="width:1px;background:var(--border);align-self:stretch;"></div>
+                <div style="text-align:center;">
+                  <p style="font-family:var(--mono);font-size:96px;font-weight:400;color:var(--accent);letter-spacing:-0.03em;line-height:1;margin:0;">&minus;18%</p>
+                  <p style="font-family:var(--mono);font-size:14px;letter-spacing:0.5px;text-transform:uppercase;color:var(--ink4);margin:20px 0 0;">Paid businesses · 11% <svg width="17" height="10" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:middle;position:relative;top:-1px;margin:0 2px;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg> 9%</p>
+                </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<section class="panel" id="slide-4" data-group="context" data-nav="slide-4">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text">
+              <h2 class="content-slidesection">The complexity</h2>
+              <p class="content-title">Partners drive most of WhatsApp's Business revenue</p>
+              <ul><li class="content-subtitle"><b class="desc-label">Hard to see</b> — 800+ platforms with different experiences, lack data visibility.</li><li class="content-subtitle"><b class="desc-label">Hard to fix</b> — limited control over partner surfaces, changes took 6–12 months to implement.</li></ul>
+            </div>
+            <div class="split-img" style="background:none;border:none;border-radius:20px;overflow:hidden;padding:0;"><div class="slide-img" id="ecosystem-slideshow" style="display:flex;align-items:center;justify-content:center;height:100%;position:relative;"><img src="img_project/01/2-2.jpg" alt="Partner Platforms" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:20px;transition:opacity 0.5s ease;opacity:1;"><img src="img_project/01/2-3.jpg" alt="" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);max-width:100%;max-height:100%;object-fit:contain;border-radius:20px;transition:opacity 0.5s ease;opacity:0;"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-5" data-group="design">
+        <div class="panel-inner divider-page"><p class="divider-title" style="text-transform:none;">2 studies, 2 findings, 1 framework for product direction</p></div>
+      </section>
+
+      <section class="panel journey-slide" id="slide-6" data-group="design" data-nav="slide-6">
+        <div class="panel-inner">
+          <div class="split-top-img">
+            <div class="split-text">
+              <h2 class="content-slidesection">Journey mapping</h2>
+              <p class="content-title">Aggregated findings with 5 teams, 10 audits, and 12 end businesses</p>
+            </div>
+            <div class="split-img" style="background:transparent;border:none;display:flex;gap:10px;align-items:stretch;">
+              <div style="flex:1;min-width:0;background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:24px;">
+                <svg class="jm" viewBox="0 0 1002 592" style="width:100%;height:auto;display:block;">
+                  <style>.jm text{font-weight:500;fill:var(--ink)}.jm .h{font-size:22px;fill:#fff}.jm .l{font-size:18px}</style>
+                  <defs>
+                    <g id="jm-p1"><rect width="173" height="7" rx="3.5" fill="#E7E7E7"/><rect y="13" width="119" height="7" rx="3.5" fill="#E7E7E7"/></g>
+                    <g id="jm-p2"><rect width="184" height="7" rx="3.5" fill="#E7E7E7"/><rect y="13" width="130" height="7" rx="3.5" fill="#E7E7E7"/></g>
+                    <g id="jm-p3"><rect width="162" height="7" rx="3.5" fill="#E7E7E7"/><rect y="13" width="108" height="7" rx="3.5" fill="#E7E7E7"/></g>
+                    <g id="jm-p4"><rect width="194" height="7" rx="3.5" fill="#E7E7E7"/><rect y="13" width="140" height="7" rx="3.5" fill="#E7E7E7"/></g>
+                    <g id="jm-p5"><rect width="151" height="7" rx="3.5" fill="#E7E7E7"/><rect y="13" width="97" height="7" rx="3.5" fill="#E7E7E7"/></g>
+                    <g id="jm-sh"><rect width="105" height="66" rx="4" fill="#E7E7E7"/><rect x="111" width="105" height="66" rx="4" fill="#E7E7E7"/><rect y="72" width="105" height="66" rx="4" fill="#E7E7E7"/><rect x="111" y="72" width="105" height="66" rx="4" fill="#E7E7E7"/></g>
+                    <g id="jm-hd"><rect width="240" height="50" rx="8" fill="var(--accent)"/></g>
+                    <g id="jm-b1"><rect width="240" height="76" rx="6" fill="#fff"/><rect x="12" y="20" width="119" height="11" rx="4" fill="#DCDCDC"/><use href="#jm-p1" x="12" y="44"/></g>
+                    <g id="jm-b2"><rect width="240" height="76" rx="6" fill="#fff"/><rect x="12" y="20" width="119" height="11" rx="4" fill="#DCDCDC"/><use href="#jm-p2" x="12" y="44"/></g>
+                    <g id="jm-b3"><rect width="240" height="76" rx="6" fill="#fff"/><rect x="12" y="20" width="119" height="11" rx="4" fill="#DCDCDC"/><use href="#jm-p3" x="12" y="44"/></g>
+                    <g id="jm-b4"><rect width="240" height="76" rx="6" fill="#fff"/><rect x="12" y="20" width="119" height="11" rx="4" fill="#DCDCDC"/><use href="#jm-p4" x="12" y="44"/></g>
+                    <g id="jm-bs"><rect width="240" height="194" rx="6" fill="#fff"/><rect x="12" y="20" width="119" height="11" rx="4" fill="#DCDCDC"/><use href="#jm-sh" x="12" y="44"/></g>
+                  </defs>
+                  <g>
+                    <use href="#jm-hd"/><text class="h" x="12" y="33">Discover</text>
+                    <rect y="62" width="240" height="76" rx="6" fill="#fff"/><text class="l" x="12" y="93">Data</text><use href="#jm-p4" x="12" y="106"/>
+                    <rect y="146" width="240" height="76" rx="6" fill="#fff"/><text class="l" x="12" y="177">Research Finding</text><use href="#jm-p1" x="12" y="190"/>
+                    <rect y="230" width="240" height="76" rx="6" fill="#fff"/><text class="l" x="12" y="261">Problems</text><use href="#jm-p2" x="12" y="274"/>
+                    <rect y="314" width="240" height="76" rx="6" fill="#fff"/><text class="l" x="12" y="345">Solutions</text><use href="#jm-p3" x="12" y="358"/>
+                    <rect y="398" width="240" height="194" rx="6" fill="#fff"/><text class="l" x="12" y="429">Screenshots</text><use href="#jm-sh" x="12" y="442"/>
+                  </g>
+                  <g transform="translate(254,0)"><use href="#jm-hd"/><text class="h" x="12" y="33">Onboarding</text><use href="#jm-b1" y="62"/><use href="#jm-b2" y="146"/><use href="#jm-b3" y="230"/><use href="#jm-b4" y="314"/><use href="#jm-bs" y="398"/></g>
+                  <g transform="translate(508,0)"><use href="#jm-hd"/><text class="h" x="12" y="33">Activation</text><use href="#jm-b2" y="62"/><use href="#jm-b3" y="146"/><use href="#jm-b4" y="230"/><use href="#jm-b1" y="314"/><use href="#jm-bs" y="398"/></g>
+                  <g transform="translate(762,0)"><use href="#jm-hd"/><text class="h" x="12" y="33">Spending</text><use href="#jm-b3" y="62"/><use href="#jm-b4" y="146"/><use href="#jm-b1" y="230"/><use href="#jm-b2" y="314"/><use href="#jm-bs" y="398"/></g>
+                </svg>
+              </div>
+              <div style="flex:1;min-width:0;background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:24px;">
+                <svg class="jm" viewBox="0 0 1002 596" style="width:100%;height:auto;display:block;">
+                  <g>
+                    <rect width="1002" height="50" rx="8" fill="var(--accent)"/><text class="h" x="12" y="33">Successful path</text>
+                    <g transform="translate(0,62)"><use href="#jm-hd"/><text class="h" x="12" y="33">Day 1</text><rect y="62" width="240" height="76" rx="6" fill="#fff"/><text class="l" x="12" y="93">Needs</text><use href="#jm-p4" x="12" y="106"/><rect y="146" width="240" height="76" rx="6" fill="#fff"/><text class="l" x="12" y="177">Pain Points</text><use href="#jm-p1" x="12" y="190"/></g>
+                    <g transform="translate(254,62)"><use href="#jm-hd"/><text class="h" x="12" y="33">Day 7</text><use href="#jm-b2" y="62"/><use href="#jm-b3" y="146"/></g>
+                    <g transform="translate(508,62)"><use href="#jm-hd"/><text class="h" x="12" y="33">Day 14</text><use href="#jm-b1" y="62"/><use href="#jm-b4" y="146"/></g>
+                    <g transform="translate(762,62)"><use href="#jm-hd"/><text class="h" x="12" y="33">Day 30</text><use href="#jm-b3" y="62"/><use href="#jm-b2" y="146"/></g>
+                  </g>
+                  <g transform="translate(0,312)">
+                    <rect width="1002" height="50" rx="8" fill="var(--accent)"/><text class="h" x="12" y="33">Unsuccessful path</text>
+                    <g transform="translate(0,62)"><use href="#jm-hd"/><text class="h" x="12" y="33">Day 1</text><rect y="62" width="240" height="76" rx="6" fill="#fff"/><text class="l" x="12" y="93">Needs</text><use href="#jm-p1" x="12" y="106"/><rect y="146" width="240" height="76" rx="6" fill="#fff"/><text class="l" x="12" y="177">Pain Points</text><use href="#jm-p5" x="12" y="190"/></g>
+                    <g transform="translate(254,62)"><use href="#jm-hd"/><text class="h" x="12" y="33">Day 7</text><use href="#jm-b3" y="62"/><use href="#jm-b2" y="146"/></g>
+                    <g transform="translate(508,62)"><use href="#jm-hd"/><text class="h" x="12" y="33">Day 14</text><use href="#jm-b4" y="62"/><use href="#jm-b3" y="146"/></g>
+                    <g transform="translate(762,62)"><use href="#jm-hd"/><text class="h" x="12" y="33">Day 30</text><use href="#jm-b2" y="62"/><use href="#jm-b1" y="146"/></g>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+            <section class="panel" id="slide-8" data-group="design">
+        <div class="panel-inner">
+          <div class="split-top-img">
+            <div class="split-text">
+              <h2 class="content-slidesection">Finding <span style="position:relative;top:-1.5px;">→</span> Framework</h2>
+              <p class="content-title">3 problem layers that drove adoption down</p>
+            </div>
+            <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:48px;">
+              <!-- single source for slides 8/8a/8b — cloned into 8a/8b at load; .reveal-banner shows via banner-shown on 8a/8b only -->
+              <div style="display:flex;flex-direction:column;align-items:center;gap:20px;width:100%;max-width:1040px;">
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;width:100%;align-items:stretch;">
+                  <div style="background:#fff;border-radius:12px;padding:28px 30px;">
+                    <p style="font-family:var(--mono);font-size:12px;letter-spacing:0.8px;text-transform:uppercase;color:var(--ink4);margin:0 0 12px;">Teams</p>
+                    <p style="font-size:20px;font-weight:700;color:var(--ink);margin:0;line-height:1.15;">Friction shifted, not solved</p>
+                    <p style="font-size:15px;color:var(--ink4);margin:10px 0 0;line-height:1.45;">Teams optimized their own stage, pushing frictions to other stages.</p>
+                  </div>
+                  <div style="background:#fff;border-radius:12px;padding:28px 30px;">
+                    <p style="font-family:var(--mono);font-size:12px;letter-spacing:0.8px;text-transform:uppercase;color:var(--ink4);margin:0 0 12px;">End Businesses</p>
+                    <p style="font-size:20px;font-weight:700;color:var(--ink);margin:0;line-height:1.15;">Scattered drop-offs</p>
+                    <p style="font-size:15px;color:var(--ink4);margin:10px 0 0;line-height:1.45;">Users dropped across many steps, so no single fix could lift conversion.</p>
+                  </div>
+                  <div style="background:#fff;border-radius:12px;padding:28px 30px;">
+                    <p style="font-family:var(--mono);font-size:12px;letter-spacing:0.8px;text-transform:uppercase;color:var(--ink4);margin:0 0 12px;">Moment</p>
+                    <p style="font-size:20px;font-weight:700;color:var(--ink);margin:0;line-height:1.15;">Gap after onboarding</p>
+                    <p style="font-size:15px;color:var(--ink4);margin:10px 0 0;line-height:1.45;">Meta&rsquo;s support ended at onboarding, but adoption happened after.</p>
+                  </div>
+                </div>
+                <div class="reveal-banner" style="width:100%;background:var(--accent);border-radius:16px;padding:22px 28px 26px;box-sizing:border-box;">
+                  <p style="text-align:center;font-size:20px;font-weight:400;color:rgba(255,255,255,0.9);margin:0;line-height:1.35;">Defined <b style="font-weight:700;color:#fff;">one path</b> to scale the successful journey</p>
+                  <div class="funnel-wrap" style="display:flex;align-items:center;justify-content:center;gap:14px;">
+                    <div style="background:rgba(255,255,255,0.12);border-radius:8px;padding:12px 14px;font-size:13px;font-weight:500;color:rgba(255,255,255,0.9);white-space:nowrap;flex-shrink:0;">Onboarding</div>
+                    <div style="display:flex;align-items:center;flex-shrink:0;">
+                      <svg width="16" height="10" viewBox="0 0 18 12" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div style="border:1.5px solid rgba(255,255,255,0.5);border-radius:14px;padding:14px 20px;">
+                      <div style="display:flex;align-items:center;justify-content:center;gap:12px;">
+                        <span style="font-family:var(--mono);font-size:12px;letter-spacing:0.7px;text-transform:uppercase;color:#fff;font-weight:600;white-space:nowrap;margin-right:10px;">Day 1</span>
+                        <div style="background:#fff;border-radius:8px;padding:12px 14px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;">Account setup</div>
+                        <svg width="16" height="10" viewBox="0 0 18 12" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <div style="background:#fff;border-radius:8px;padding:12px 14px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;">Tool trial (2 use cases)</div>
+                        <svg width="16" height="10" viewBox="0 0 18 12" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <div style="background:#fff;border-radius:8px;padding:12px 14px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;">Business verification</div>
+                      </div>
+                    </div>
+                    <div style="display:flex;align-items:center;flex-shrink:0;">
+                      <svg width="16" height="10" viewBox="0 0 18 12" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.12);border-radius:8px;padding:12px 14px;font-size:13px;font-weight:500;color:rgba(255,255,255,0.9);white-space:nowrap;flex-shrink:0;">Scaled (other tools)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-8a" data-group="design">
+        <div class="panel-inner">
+          <div class="split-top-img">
+            <div class="split-text">
+              <h2 class="content-slidesection">Finding <span style="position:relative;top:-1.5px;">→</span> Framework</h2>
+              <p class="content-title">3 problem layers that drove adoption down, and one framework to solve it</p>
+            </div>
+            <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:48px;">
+              <!-- content cloned from #slide-8 .split-img at load (see script after #slide-8b) -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-8b" data-group="design">
+        <div class="panel-inner">
+          <div class="split-top-img">
+            <div class="split-text">
+              <h2 class="content-slidesection">Finding <span style="position:relative;top:-1.5px;">→</span> Framework</h2>
+              <p class="content-title">3 problem layers that drove adoption down, and one framework to solve it</p>
+            </div>
+            <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:48px;">
+              <!-- content cloned from #slide-8 .split-img at load (see script below) -->
+            </div>
+          </div>
+        </div>
+      </section>
+      <script>
+        // slides 8/8a/8b share one source: #slide-8 holds the markup; 8a/8b get a copy here.
+        // Existing .reveal-banner CSS + banner-shown observer handle what shows per slide.
+        document.querySelectorAll('#slide-8a .split-img, #slide-8b .split-img').forEach(function (t) {
+          t.innerHTML = document.querySelector('#slide-8 .split-img').innerHTML;
+        });
+      </script>
+
+      <section class="panel journey-slide" id="slide-7" data-group="design" data-nav="slide-7">
+        <div class="panel-inner">
+          <div class="split-top-img">
+            <div class="split-text">
+              <h2 class="content-slidesection">Framework to validate</h2>
+              <p class="content-title">Whether clear guidance + faster time to value converts more businesses to paid</p>
+            </div>
+            <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:40px;">
+              <div style="zoom:0.9;display:flex;flex-direction:column;align-items:center;gap:26px;"><div class="proc-wrap"><div class="proc-steps" style="justify-content:center;"><div class="proc-step" style="flex:0 0 240px;width:240px;min-width:0;"><div class="proc-step-header s2"><span class="proc-step-name">Onboarding</span></div><div class="proc-tasks"><div class="proc-task"><span class="proc-task-text">Account creation</span></div></div></div><div style="display:flex;align-items:center;height:44px;flex-shrink:0;"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="var(--accent)" stroke-width="1.8" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="flex:0 0 240px;width:240px;min-width:0;display:flex;flex-direction:column;"><div class="proc-step" style="outline:1.5px dashed var(--accent);outline-offset:8px;border-radius:6px;"><div class="proc-step-header s3"><span class="proc-step-name">Day 1 Adoption</span></div><div class="proc-tasks"><div class="proc-task"><span class="proc-task-text">Account setup</span></div><div class="proc-task"><span class="proc-task-text">Tool trial (2 use cases)</span></div><div class="proc-task"><span class="proc-task-text">Business verification</span></div></div></div><div style="width:258px;margin:26px -9px 0;background:rgba(0, 99, 135, 0.05);border-radius:16px;padding:20px 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;"><div><p style="font-family:var(--mono);font-size:12px;letter-spacing:0.8px;text-transform:uppercase;color:rgba(0,99,135,0.6);margin:0 0 6px;">Metrics</p><ul style="list-style:disc;padding-left:16px;margin:0;font-size:16px;font-weight:500;color:var(--ink);line-height:1.55;"><li>Guidance page usage</li><li>Task completion</li><li>Turnaround time</li><li>Adoption rate</li><li>Revenue impact</li></ul></div><div><p style="font-family:var(--mono);font-size:12px;letter-spacing:0.8px;text-transform:uppercase;color:rgba(0,99,135,0.6);margin:0 0 6px;">Exclude</p><ul style="list-style:disc;padding-left:16px;margin:0;font-size:16px;font-weight:500;color:var(--ink);line-height:1.55;"><li>A few top partners (Gupshup, Alibaba Cloud)</li><li>Returning users</li></ul></div></div></div><div style="display:flex;align-items:center;height:44px;flex-shrink:0;"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="var(--accent)" stroke-width="1.8" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="proc-step" style="flex:0 0 240px;width:240px;min-width:0;"><div class="proc-step-header s4"><span class="proc-step-name">Scaled</span></div><div class="proc-tasks"><div class="proc-task"><span class="proc-task-text">Add audience</span></div><div class="proc-task"><span class="proc-task-text">Add number</span></div><div class="proc-task"><span class="proc-task-text">Set up chatbot</span></div><div class="proc-task"><span class="proc-task-text">Send broadcast</span></div><div class="proc-task"><span class="proc-task-text">Publish ad</span></div><div class="proc-task"><span class="proc-task-text">Set up group</span></div><div class="proc-task"><span class="proc-task-text">Set up calling</span></div></div></div></div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="panel" id="slide-9" data-group="design">
+        <div class="panel-inner divider-page"><p class="divider-title" style="text-transform:none;">How I defined solutions and set milestones</p></div>
+      </section>
+
+      <section class="panel" id="slide-10" data-group="design" data-nav="slide-10">
+        <div class="panel-inner">
+          <div class="split-top-img">
+            <div class="split-text">
+              <h2 class="content-slidesection">Solutions</h2>
+              <p class="content-title">Two tools for end businesses and partners</p>
+            </div>
+            <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:48px;">
+              <div style="width:100%;max-width:1040px;display:flex;flex-direction:column;gap:16px;">
+                <div class="funnel-wrap" style="display:flex;align-items:center;">
+                  <div class="s10-banner-box" style="background:var(--accent);border-radius:14px;padding:14px 24px 16px;box-sizing:border-box;">
+                    <p style="font-family:var(--mono);font-size:12px;letter-spacing:0.7px;text-transform:uppercase;color:#fff;font-weight:600;margin:0 0 10px;text-align:center;">Day 1 adoption path</p>
+                    <div style="display:flex;align-items:center;gap:14px;">
+                      <div style="flex:1;text-align:center;background:rgba(255,255,255,0.12);border-radius:8px;padding:12px 14px;font-size:13px;font-weight:500;color:rgba(255,255,255,0.9);white-space:nowrap;">Onboarding</div>
+                      <svg width="16" height="10" viewBox="0 0 18 12" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <div style="flex:1;text-align:center;background:#fff;border-radius:8px;padding:12px 14px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;">Account setup</div>
+                      <svg width="16" height="10" viewBox="0 0 18 12" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <div style="flex:1;text-align:center;background:#fff;border-radius:8px;padding:12px 14px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;">Tool trial (2 use cases)</div>
+                      <svg width="16" height="10" viewBox="0 0 18 12" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <div style="flex:1;text-align:center;background:#fff;border-radius:8px;padding:12px 14px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;">Business verification</div>
+                      <svg width="16" height="10" viewBox="0 0 18 12" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <div style="flex:1;text-align:center;background:rgba(255,255,255,0.12);border-radius:8px;padding:12px 14px;font-size:13px;font-weight:500;color:rgba(255,255,255,0.9);white-space:nowrap;">Scaled (other tools)</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="s10-imgs">
+                  <div style="display:flex;flex-direction:column;gap:14px;">
+                    <div class="s10-ph"></div>
+                    <p style="text-align:center;font-family:var(--title);font-size:16px;font-weight:500;margin:0;line-height:1.4;visibility:hidden;">placeholder</p>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:14px;">
+                    <div class="s10-ph"></div>
+                    <p style="text-align:center;font-family:var(--title);font-size:16px;font-weight:500;margin:0;line-height:1.4;visibility:hidden;">placeholder</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-10a" data-group="design">
+        <div class="panel-inner">
+          <div class="split-top-img">
+            <div class="split-text">
+              <h2 class="content-slidesection">Solutions</h2>
+              <p class="content-title">Two tools for end businesses and partners</p>
+            </div>
+            <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:48px;">
+              <div style="width:100%;max-width:1040px;display:flex;flex-direction:column;gap:16px;">
+                <div class="funnel-wrap" style="display:flex;align-items:center;">
+                  <div class="s10-banner-box" style="background:var(--accent);border-radius:14px;padding:14px 24px 16px;box-sizing:border-box;">
+                    <p style="font-family:var(--mono);font-size:12px;letter-spacing:0.7px;text-transform:uppercase;color:#fff;font-weight:600;margin:0 0 10px;text-align:center;">Day 1 adoption path</p>
+                    <div style="display:flex;align-items:center;gap:14px;">
+                      <div style="flex:1;text-align:center;background:rgba(255,255,255,0.12);border-radius:8px;padding:12px 14px;font-size:13px;font-weight:500;color:rgba(255,255,255,0.9);white-space:nowrap;">Onboarding</div>
+                      <svg width="16" height="10" viewBox="0 0 18 12" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <div style="flex:1;text-align:center;background:#fff;border-radius:8px;padding:12px 14px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;">Account setup</div>
+                      <svg width="16" height="10" viewBox="0 0 18 12" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <div style="flex:1;text-align:center;background:#fff;border-radius:8px;padding:12px 14px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;">Tool trial (2 use cases)</div>
+                      <svg width="16" height="10" viewBox="0 0 18 12" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <div style="flex:1;text-align:center;background:#fff;border-radius:8px;padding:12px 14px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;">Business verification</div>
+                      <svg width="16" height="10" viewBox="0 0 18 12" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <div style="flex:1;text-align:center;background:rgba(255,255,255,0.12);border-radius:8px;padding:12px 14px;font-size:13px;font-weight:500;color:rgba(255,255,255,0.9);white-space:nowrap;">Scaled (other tools)</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="s10-imgs">
+                  <div style="display:flex;flex-direction:column;gap:14px;">
+                    <img src="img_project/01/guide-mock.png" alt="Day 1 adoption guide" style="width:100%;height:auto;object-fit:contain;display:block;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);">
+                    <p style="text-align:center;font-family:var(--title);font-size:16px;font-weight:500;color:var(--ink);margin:0;line-height:1.4;">Day 1 adoption guide<span style="color:var(--ink4);">, for end businesses</span></p>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:14px;">
+                    <div class="s10-ph"></div>
+                    <p style="text-align:center;font-family:var(--title);font-size:16px;font-weight:500;margin:0;line-height:1.4;visibility:hidden;">placeholder</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-10b" data-group="design">
+        <div class="panel-inner">
+          <div class="split-top-img">
+            <div class="split-text">
+              <h2 class="content-slidesection">Solutions</h2>
+              <p class="content-title">Two tools for end businesses and partners</p>
+            </div>
+            <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:48px;">
+              <div style="width:100%;max-width:1040px;display:flex;flex-direction:column;gap:16px;">
+                <div class="funnel-wrap" style="display:flex;align-items:center;">
+                  <div class="s10-banner-box" style="background:var(--accent);border-radius:14px;padding:14px 24px 16px;box-sizing:border-box;">
+                    <p style="font-family:var(--mono);font-size:12px;letter-spacing:0.7px;text-transform:uppercase;color:#fff;font-weight:600;margin:0 0 10px;text-align:center;">Day 1 adoption path</p>
+                    <div style="display:flex;align-items:center;gap:14px;">
+                      <div style="flex:1;text-align:center;background:rgba(255,255,255,0.12);border-radius:8px;padding:12px 14px;font-size:13px;font-weight:500;color:rgba(255,255,255,0.9);white-space:nowrap;">Onboarding</div>
+                      <svg width="16" height="10" viewBox="0 0 18 12" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <div style="flex:1;text-align:center;background:#fff;border-radius:8px;padding:12px 14px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;">Account setup</div>
+                      <svg width="16" height="10" viewBox="0 0 18 12" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <div style="flex:1;text-align:center;background:#fff;border-radius:8px;padding:12px 14px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;">Tool trial (2 use cases)</div>
+                      <svg width="16" height="10" viewBox="0 0 18 12" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <div style="flex:1;text-align:center;background:#fff;border-radius:8px;padding:12px 14px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;">Business verification</div>
+                      <svg width="16" height="10" viewBox="0 0 18 12" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <div style="flex:1;text-align:center;background:rgba(255,255,255,0.12);border-radius:8px;padding:12px 14px;font-size:13px;font-weight:500;color:rgba(255,255,255,0.9);white-space:nowrap;">Scaled (other tools)</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="s10-imgs">
+                  <div style="display:flex;flex-direction:column;gap:14px;">
+                    <img src="img_project/01/guide-mock.png" alt="Day 1 adoption guide" style="width:100%;height:auto;object-fit:contain;display:block;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);">
+                    <p style="text-align:center;font-family:var(--title);font-size:16px;font-weight:500;color:var(--ink);margin:0;line-height:1.4;">Day 1 adoption guide<span style="color:var(--ink4);">, for end businesses</span></p>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:14px;">
+                    <img src="img_project/01/table-mock.png" alt="Account table with insight" style="width:100%;height:auto;object-fit:contain;display:block;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);">
+                    <p style="text-align:center;font-family:var(--title);font-size:16px;font-weight:500;color:var(--ink);margin:0;line-height:1.4;">Account table with insight<span style="color:var(--ink4);">, for partners</span></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-11" data-group="design" data-nav="slide-11">
+        <div class="panel-inner">
+          <div class="split-top-img">
+            <div class="split-text">
+              <h2 class="content-slidesection">Milestones</h2>
+              <p class="content-title">Wrote PRD, aligned roadmap and milestones with XFN and 5 teams</p>
+            </div>
+            <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:56px;">
+              <div class="roadmap" style="width:100%;">
+                <div class="rm-time" style="position:relative;height:46px;margin-bottom:22px;"><span style="position:absolute;top:0;left:0;font-family:var(--mono);font-size:15px;font-weight:500;text-transform:uppercase;letter-spacing:0.3px;color:var(--accent);white-space:nowrap;">Q3<span style="margin-left:3px;">25</span></span><span style="position:absolute;top:0;left:24%;font-family:var(--mono);font-size:15px;font-weight:500;text-transform:uppercase;letter-spacing:0.3px;color:var(--accent);white-space:nowrap;">Q4<span style="margin-left:3px;">25</span></span><span style="position:absolute;top:0;left:52%;font-family:var(--mono);font-size:15px;font-weight:500;text-transform:uppercase;letter-spacing:0.3px;color:var(--accent);white-space:nowrap;">Q1<span style="margin-left:3px;">26</span></span><span style="position:absolute;top:0;left:76%;font-family:var(--mono);font-size:15px;font-weight:500;text-transform:uppercase;letter-spacing:0.3px;color:var(--accent);white-space:nowrap;">Q2<span style="margin-left:3px;">26</span></span><div style="position:absolute;top:32px;left:-56px;right:-56px;height:6px;border-radius:3px;background:rgba(0,99,135,0.06);"></div><div style="position:absolute;top:30.5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-left:16px;"></div><div style="position:absolute;top:30.5px;left:24%;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-left:16px;"></div><div style="position:absolute;top:30.5px;left:52%;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-left:16px;"></div><div style="position:absolute;top:30.5px;left:76%;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-left:16px;"></div></div>
+                <div style="display:flex;gap:34px;"><div style="flex:1;min-width:0;"><div class="rm-phasebar" style="background:var(--accent);border-radius:66px;padding:10px 20px;line-height:1.4em;color:#fff;font-family:var(--title);font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;">Day 1 adoption guide<span style="color:rgba(255,255,255,0.6);">, for end businesses</span></div><div class="rm-tasks" style="position:relative;height:168px;margin-top:8px;"><div style="position:absolute;left:0%;top:0px;width:34%;background:rgba(0,99,135,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--title);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Design</div><div style="position:absolute;left:6%;top:58px;width:33%;background:rgba(0,99,135,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--title);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Align</div><div style="position:absolute;left:13%;top:116px;width:36%;background:rgba(0,99,135,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--title);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Build</div><div style="position:absolute;left:53%;top:116px;width:47%;background:rgba(0,99,135,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--title);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Launch &amp; Measure</div></div></div><div style="flex:1;min-width:0;"><div class="rm-phasebar" style="background:var(--accent);border-radius:66px;padding:10px 20px;line-height:1.4em;color:#fff;font-family:var(--title);font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;">Account table with insight<span style="color:rgba(255,255,255,0.6);">, for partners</span></div><div class="rm-tasks" style="position:relative;height:168px;margin-top:8px;"><div style="position:absolute;left:0%;top:0px;width:34%;background:rgba(0,99,135,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--title);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Design</div><div style="position:absolute;left:6%;top:58px;width:33%;background:rgba(0,99,135,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--title);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Align</div><div style="position:absolute;left:13%;top:116px;width:36%;background:rgba(0,99,135,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--title);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Build</div><div style="position:absolute;left:53%;top:116px;width:47%;background:rgba(0,99,135,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--title);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Launch &amp; Measure</div></div></div></div>
+              </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ ACTIVATION GUIDE FOR END BUSINESSES ═══ -->
+      <section class="panel" id="slide-12" data-group="design">
+        <div class="panel-inner divider-page"><p class="divider-title" style="text-transform:none;">Product: Day 1 adoption guide, for end businesses</p></div>
+      </section>
+
+      <section class="panel" id="slide-13" data-group="design" data-nav="slide-13">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text">
+              <h2 class="content-slidesection">0-1 Design</h2>
+              <p class="content-title">6-task setup guidance for day 1 adoption</p>
+              <ul><li class="content-subtitle"><b class="desc-label">Minimum steps</b> — 3 for account setup, 2 for tool trial, 1 for business verification.</li><li class="content-subtitle"><b class="desc-label">Adoption-focused</b> — Pushed back on PM's request to add more tasks, to avoid overload.</li></ul>
+            </div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/activation-guide/activation-guide.html#embed" title="Activation guide"></iframe></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-13a" data-group="design">
+        <div class="panel-inner">
+          <div class="split-top-img">
+            <div class="split-text">
+              <h2 class="content-slidesection">Highlights</h2>
+              <p class="content-title">Design and content decisions to drive adoption goal</p>
+            </div>
+            <div class="split-img"><div class="slide-img"><img src="img_project/01/12.jpg" alt=""></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-13b" data-group="design">
+        <div class="panel-inner">
+          <div class="split-top-img">
+            <div class="split-text">
+              <h2 class="content-slidesection">Highlights</h2>
+              <p class="content-title">Guidance page designed for efficiency and to avoid overload</p>
+            </div>
+            <div class="split-img"><div class="slide-img"><img src="img_project/01/15.jpg" alt=""></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-14" data-group="design">
+        <div class="panel-inner">
+          <div class="split-top-img">
+            <div class="split-text">
+              <h2 class="content-slidesection">Placement</h2>
+              <p class="content-title">Built on Meta's surface to move fast</p>
+            </div>
+            <div class="split-img"><div class="slide-img"><img src="img_project/01/16.jpg" alt=""></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-14-a" data-group="design">
+        <div class="panel-inner">
+          <div class="split-top-img">
+            <div class="split-text">
+              <h2 class="content-slidesection">Placement</h2>
+              <p class="content-title">Directed businesses from 800+ partner platforms and 3 communication channels to one guide</p>
+            </div>
+            <div class="split-img"><div class="slide-img"><img src="img_project/01/17.jpg" alt=""></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-15" data-group="design">
+        <div class="panel-inner">
+          <div style="width:100%;height:92%;margin:auto 0;background:var(--surface);border:1px solid var(--border);border-radius:20px;display:flex;flex-direction:column;justify-content:center;padding:0px 56px 40px;box-sizing:border-box;">
+            <p style="text-align:center;font-family:var(--mono);font-size:18px;font-weight:300;color:var(--ink4);letter-spacing:0.02em;line-height:1.4;text-transform:uppercase;margin:0;">Impact &mdash; exceeded goals + funnel lift</p>
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr) 1px minmax(0,1fr) 1px minmax(0,1fr);gap:24px;align-items:center;margin-top:64px;"><div style="text-align:center;"><p style="font-family:var(--mono);font-size:64px;font-weight:500;color:var(--ink);letter-spacing:-0.03em;line-height:1;margin:0;">40%</p><p style="font-family:var(--mono);font-size:14px;letter-spacing:0.5px;text-transform:uppercase;color:var(--ink4);margin:18px 0 0;white-space:nowrap;">Guidance usage (Goal 5%)</p></div><div style="width:1px;background:var(--border);align-self:stretch;"></div><div style="text-align:center;"><p style="font-family:var(--mono);font-size:64px;font-weight:500;color:var(--ink);letter-spacing:-0.03em;line-height:1;margin:0;">19.7%</p><p style="font-family:var(--mono);font-size:14px;letter-spacing:0.5px;text-transform:uppercase;color:var(--ink4);margin:18px 0 0;white-space:nowrap;">Revenue growth (Goal 5%)</p></div><div style="width:1px;background:var(--border);align-self:stretch;"></div><div style="text-align:center;"><p style="font-family:var(--mono);font-size:64px;font-weight:500;color:var(--ink);letter-spacing:-0.03em;line-height:1;margin:0;">9%</p><p style="font-family:var(--mono);font-size:14px;letter-spacing:0.5px;text-transform:uppercase;color:var(--ink4);margin:18px 0 0;white-space:nowrap;">Paid Adoption</p></div><div style="width:1px;background:var(--border);align-self:stretch;"></div><div style="text-align:center;"><p style="font-family:var(--mono);font-size:64px;font-weight:500;color:var(--ink);letter-spacing:-0.03em;line-height:1;margin:0;">+0.015%</p><p style="font-family:var(--mono);font-size:14px;letter-spacing:0.5px;text-transform:uppercase;color:var(--ink4);margin:18px 0 0;white-space:nowrap;">Meta iRev (~$40M/year)</p></div></div>
+          </div>
+        </div>
+      </section>
+
+<!-- ═══ INSIGHT TABLE FOR PARTNERS ═══ -->
+      <section class="panel" id="slide-16" data-group="design">
+        <div class="panel-inner divider-page"><p class="divider-title" style="text-transform:none;">Product: Account table with insight, for partners</p></div>
+      </section>
+
+      <section class="panel" id="slide-17" data-group="design" data-nav="slide-17">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text">
+              <h2 class="content-slidesection">Before</h2>
+              <p class="content-title">Existing tool only supports one task tracking</p>
+              <p class="content-desc">Partners need a tool to better track the client's full lifecycle and provide immediate support.</p>
+            </div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight/client-insight-existing.html#embed" title="Existing tool"></iframe></div></div></div>
+          </div>
+        </div>
+      </section>
+
+<section class="panel" id="slide-18" data-group="design" data-nav="slide-18">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text" style="align-self:stretch;">
+              <h2 class="content-slidesection">After</h2>
+              <p class="content-title">Track client's full lifecycle in one place</p>
+              <p class="content-desc">All-in-one table to track 2 assets and 4 tasks across the full client lifecycle, and to support clients. <b>+5% revenue.</b></p>
+              <a href="prototype/client-insight/client-insight-account.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-bottom:8px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:0.5px;color:var(--ink4);text-decoration:none;">View HTML <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight/client-insight-account.html#embed" title="Client insight account"></iframe></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-19" data-group="design" data-nav="slide-19">
+        <div class="panel-inner">
+          <div class="split-img embed-fill" style="width:100%;height:92%;position:relative;"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight/client-insight-dashboard.html#embed" title="Exploration"></iframe></div></div></div><div class="s19-menu"><button class="s19btn active" onclick="s19go(this,'client-insight-dashboard.html')">Idea 1</button><button class="s19btn" onclick="s19go(this,'client-insight-5.html')">Idea 2</button><button class="s19btn" onclick="s19go(this,'client-insight-2.html')">Idea 3</button><button class="s19btn" onclick="s19go(this,'client-insight-6.html')">Idea 4</button><button class="s19btn" onclick="s19go(this,'client-insight.html')">Final</button></div>
+        </div>
+      </section>
+
+<!-- ═══ REVAMP PAGES FOR DEVELOPERS ═══ -->
+      <section class="panel" id="slide-20" data-group="design">
+        <div class="panel-inner divider-page"><p class="divider-title" style="text-transform:none;">Product: Developer portal revamp</p></div>
+      </section>
+
+<section class="panel" id="slide-21" data-group="design" data-nav="slide-21">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text">
+              <h2 class="content-slidesection">Before</h2>
+              <p class="content-title">Lack of clarity led to 3.5% completion rate</p>
+              <p class="content-desc">Two integration guides/tools (partner, developer) mixed together; tasks structured on system/process, not user goals.</p>
+            </div>
+            <div class="split-img"><div class="slide-img" style="align-items:flex-start;overflow:hidden;"><img src="img_project/13/11-1.png" alt="" style="cursor:pointer;width:100%;height:auto;border-radius:20px;" onclick="this.dataset.i=((+this.dataset.i||0)+1)%4;this.src='img_project/13/11-'+((+this.dataset.i)+1)+'.png';"></div></div>
+          </div>
+        </div>
+      </section>
+
+<section class="panel" id="slide-22" data-group="design" data-nav="slide-22">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text">
+              <h2 class="content-slidesection">After</h2>
+              <p class="content-title">Restructured pages and tasks, applied adoption framework</p>
+              <p class="content-desc">Redefined the setup journey, page structures, and task grouping — lifting API setup completion from 3.5% to 12%, with key tasks up 20%-46%. <b>+20% revenue.</b></p>
+            </div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/developer/developer.html#embed" title="Developer setup"></iframe></div></div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function s19go(btn, file) {
+      var cont = btn.closest('.panel-inner');
+      cont.querySelectorAll('.s19btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      cont.querySelector('iframe').src = 'prototype/client-insight/' + file + '#embed';
+    }
+    const main = document.getElementById('main');
+    const panels = document.querySelectorAll('.panel');
+    const parentNavItems = document.querySelectorAll('.side-section > .nav-item');
+    const allNavItems = document.querySelectorAll('.nav-item');
+    const navSubs = document.querySelectorAll('.nav-sub');
+
+
+    // ── Click nav item → scroll to panel ──
+    allNavItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const target = item.dataset.target;
+        const el = document.getElementById(target);
+        if (el) {
+          const beh = el.classList.contains('no-snap') ? 'instant' : 'smooth';
+          main.scrollTo({ top: el.offsetTop, behavior: beh });
+        }
+      });
+    });
+
+
+    // ── Keyboard arrow keys ──
+    let keyCooldown = false;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'r' || e.key === 'R') {
+        const el = document.getElementById('cover');
+        if (el) main.scrollTo({ top: el.offsetTop, behavior: 'instant' });
+        return;
+      }
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      if (keyCooldown) return;
+      keyCooldown = true;
+      setTimeout(() => keyCooldown = false, 400);
+
+      const mainRect = main.getBoundingClientRect();
+
+      // Check if a fixed-layer panel is active
+      const currentPanel = visiblePanels[currentVisiblePanelIdx];
+      if (currentPanel && fixedLayerPanels[currentPanel.id]) {
+        const fl = fixedLayerPanels[currentPanel.id];
+        if (e.key === 'ArrowDown' && fl.idx < fl.count - 1) {
+          setFixedLayer(currentPanel.id, fl.idx + 1);
+          return;
+        } else if (e.key === 'ArrowUp' && fl.idx > 0) {
+          setFixedLayer(currentPanel.id, fl.idx - 1);
+          return;
+        }
+      }
+
+      // Generic panel navigation
+      const idx = currentVisiblePanelIdx;
+      const cur = visiblePanels[idx];
+      const isDiv = p => p.querySelector('.divider-page') !== null || p.id === 'cover';
+      if (e.key === 'ArrowDown' && idx < visiblePanels.length - 1) {
+        const target = visiblePanels[idx + 1];
+        if (fixedLayerPanels[target.id]) setFixedLayer(target.id, 0);
+        const beh = (isDiv(cur) || isDiv(target)) ? 'smooth' : 'instant';
+        main.scrollTo({ top: target.offsetTop, behavior: beh });
+      } else if (e.key === 'ArrowUp' && idx > 0) {
+        const target = visiblePanels[idx - 1];
+        const beh = (isDiv(cur) || isDiv(target)) ? 'smooth' : 'instant';
+        main.scrollTo({ top: target.offsetTop, behavior: beh });
+      }
+    });
+
+    // ── Left/Right on slide-5: pan the wide image in place ──
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const cur = visiblePanels[currentVisiblePanelIdx];
+      if (!cur || cur.id !== 'slide-5') return;
+      e.preventDefault();
+      const img = document.getElementById('pivotPan');
+      if (img) img.style.objectPosition = (e.key === 'ArrowRight' ? 'right' : 'left') + ' center';
+    });
+
+    // ── Page counter ──
+    const pageCounter = document.getElementById('pageCounter');
+    const visiblePanels = Array.from(panels).filter(p => p.style.display !== 'none');
+
+    // Each fixed-layer within a panel counts as its own page
+    const panelSlideCount = p => Math.max(1, p.querySelectorAll('.fixed-layer').length);
+    const pageOffsets = [];
+    let runningTotal = 0;
+    visiblePanels.forEach(p => { pageOffsets.push(runningTotal); runningTotal += panelSlideCount(p); });
+    const totalPages = runningTotal;
+
+    let currentVisiblePanelIdx = 0;
+    let activeGroup = 'overview';
+
+    function updatePageCounter() {
+      const panel = visiblePanels[currentVisiblePanelIdx];
+      const fl = panel && fixedLayerPanels[panel.id];
+      const layerIdx = fl ? fl.idx : 0;
+      if (pageCounter) pageCounter.textContent = (pageOffsets[currentVisiblePanelIdx] + layerIdx + 1) + ' / ' + totalPages;
+    }
+
+    // ── Scroll spy ──
+    let scrollSpyReady = false;
+    setTimeout(() => { scrollSpyReady = true; }, 200);
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const panel = entry.target;
+          const id = panel.id;
+          const group = panel.dataset.group;
+
+          const prevIdx = currentVisiblePanelIdx;
+          const newIdx = visiblePanels.indexOf(panel);
+          activeGroup = group;
+          currentVisiblePanelIdx = newIdx;
+          document.body.classList.toggle('cover-active', id === 'cover');
+
+          // If entering a fixed-layer panel from below, show last layer
+          if (fixedLayerPanels[id] && prevIdx > newIdx) {
+            setFixedLayer(id, fixedLayerPanels[id].count - 1);
+          }
+          updatePageCounter();
+
+          // Update URL hash (skip during initial restore)
+          if (scrollSpyReady) {
+            const hashId = id;
+            if (location.hash !== '#' + hashId) {
+              history.replaceState(null, '', '#' + hashId);
+            }
+          }
+
+          // Highlight parent nav items
+          parentNavItems.forEach(n => {
+            const nPanel = document.getElementById(n.dataset.target);
+            const nGroup = nPanel ? nPanel.dataset.group : null;
+            n.classList.toggle('active', nGroup === group);
+          });
+
+          // Show/hide sub-navs
+          navSubs.forEach(sub => {
+            const isActive = sub.dataset.parent === group;
+            if (isActive) {
+              sub.classList.add('open');
+              sub.style.maxHeight = sub.scrollHeight + 'px';
+            } else {
+              sub.classList.remove('open');
+              sub.style.maxHeight = '0';
+            }
+          });
+
+          // Highlight active sub-item
+          navSubs.forEach(sub => {
+            if (sub.dataset.parent === 'overview') {
+              if (group === 'overview') {
+                const activeTarget = id;
+                sub.querySelectorAll('.nav-item').forEach(si => {
+                  si.classList.toggle('active', si.dataset.target === activeTarget);
+                });
+              }
+            } else {
+              const navId = panel.dataset.nav || id;
+              sub.querySelectorAll('.nav-item').forEach(si => {
+                si.classList.toggle('active', si.dataset.target === navId);
+              });
+            }
+          });
+        }
+      });
+    }, {
+      root: main,
+      threshold: 0.5
+    });
+
+    panels.forEach(p => observer.observe(p));
+
+    // ── Close dropdown on outside click ──
+    document.addEventListener('click', e => {
+      const dd = document.getElementById('pageDropdown');
+      if (dd && !dd.contains(e.target)) dd.classList.remove('open');
+    });
+
+    // ── Split-top-tab: switch example panes in the right image container ──
+    function switchSplitTab(btn, idx) {
+      const container = btn.closest('.split-img');
+      if (!container) return;
+      container.querySelectorAll('.split-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      container.querySelectorAll('.split-tab-pane').forEach((p, i) => p.classList.toggle('active', i === idx));
+    }
+
+    // ── Tab switching ──
+    function switchFindingTab(tab, clickedBtn) {
+      const panel = document.getElementById('finding-2');
+      if (!panel) return;
+      panel.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn === clickedBtn);
+      });
+      document.getElementById('finding-tab-ex1').style.display = (tab === 'ex1') ? 'flex' : 'none';
+      document.getElementById('finding-tab-ex2').style.display = (tab === 'ex2') ? 'flex' : 'none';
+    }
+
+    function switchTab(slide, tab, clickedBtn) {
+      const section = document.getElementById('context-' + slide) || document.getElementById(slide);
+      if (!section) return;
+      section.querySelectorAll('.tab-btn').forEach(btn => {
+        if (clickedBtn) {
+          btn.classList.toggle('active', btn === clickedBtn);
+        } else {
+          btn.classList.toggle('active', btn.textContent.toLowerCase().replace(/[\s-]/g, '').includes(tab));
+        }
+      });
+      section.querySelectorAll('.tab-content').forEach(tc => {
+        tc.classList.toggle('active', tc.id === 'tab-' + slide + '-' + tab);
+      });
+    }
+
+    function switchScopePill(btn, containerId, tab) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.querySelectorAll('.scope-pill').forEach(p => {
+        p.classList.remove('active');
+        p.style.background = 'none';
+        p.style.border = '1px solid var(--border)';
+        p.style.color = 'var(--ink2)';
+        p.style.fontWeight = '500';
+      });
+      btn.classList.add('active');
+      btn.style.background = 'var(--accent)';
+      btn.style.border = '1px solid var(--accent)';
+      btn.style.color = '#fff';
+      btn.style.fontWeight = '600';
+      container.querySelectorAll('.tab-content').forEach(tc => {
+        tc.classList.toggle('active', tc.id === 'tab-' + containerId + '-' + tab);
+      });
+    }
+
+    // ── Feedback ──
+    function addFeedback(slideId) {
+      const input = document.getElementById('feedbackInput-' + slideId);
+      const list = document.getElementById('feedbackList-' + slideId);
+      const text = input.value.trim();
+      if (!text) return;
+
+      const item = document.createElement('div');
+      item.className = 'feedback-item';
+      item.innerHTML = `
+        <div class="feedback-avatar">G</div>
+        <div class="feedback-content">
+          <p class="feedback-author">Guest</p>
+          <p>${text}</p>
+        </div>
+      `;
+      list.prepend(item);
+      input.value = '';
+    }
+
+    // ── Restore position from URL hash on load ──
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash) {
+      main.style.visibility = 'hidden';
+      setTimeout(() => {
+        const hash = location.hash.slice(1);
+        if (hashToLayer[hash]) {
+          const { panelId, idx } = hashToLayer[hash];
+          const el = document.getElementById(panelId);
+          if (el) main.scrollTo({ top: el.offsetTop });
+          setFixedLayer(panelId, idx);
+        } else {
+          const el = document.getElementById(hash);
+          if (el) main.scrollTo({ top: el.offsetTop });
+        }
+        main.style.visibility = '';
+      }, 100);
+    }
+
+    // ── Divider page description fade-in ──
+    const dividerObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        } else {
+          entry.target.classList.remove('visible');
+        }
+      });
+    }, { root: main, threshold: 0.5 });
+    document.querySelectorAll('.divider-page').forEach(d => dividerObserver.observe(d));
+
+    // ── slide-8a banner reveal ──
+    const bannerObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        entry.target.classList.toggle('banner-shown', entry.isIntersecting);
+      });
+    }, { root: main, threshold: 0.45 });
+    ['slide-8a','slide-8b'].forEach(id => { const el = document.getElementById(id); if (el) bannerObserver.observe(el); });
+
+    // ── slide-11 roadmap reveal ──
+    const roadmapObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        entry.target.classList.toggle('rm-in', entry.isIntersecting);
+      });
+    }, { root: main, threshold: 0.4 });
+    const s11 = document.getElementById('slide-11');
+    if (s11) roadmapObserver.observe(s11);
+
+    // ── Overview panel fade-in ──
+    const fadeObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in-view');
+        } else {
+          e.target.classList.remove('in-view');
+        }
+      });
+    }, { root: main, threshold: 0.5 });
+    document.querySelectorAll('.panel-fade').forEach(p => fadeObs.observe(p));
+
+    // ── Fixed-layer panels (iteration) ──
+    const fixedLayerPanels = {};
+    document.querySelectorAll('[data-fixed-layers]').forEach(panel => {
+      const layers = panel.querySelectorAll('.fixed-layer');
+      fixedLayerPanels[panel.id] = { idx: 0, layers, count: layers.length };
+    });
+
+    const fixedLayerHashes = {};
+    const hashToLayer = {};
+    Object.entries(fixedLayerHashes).forEach(([panelId, hashes]) => {
+      hashes.forEach((h, i) => { hashToLayer[h] = { panelId, idx: i }; });
+    });
+
+    function setFixedLayer(panelId, idx) {
+      const p = fixedLayerPanels[panelId];
+      if (!p) return;
+      p.idx = idx;
+      p.layers.forEach((el, i) => el.classList.toggle('active', i === idx));
+      const hashes = fixedLayerHashes[panelId];
+      if (hashes && hashes[idx]) {
+        history.replaceState(null, '', '#' + hashes[idx]);
+      }
+      updatePageCounter();
+    }
+
+    let fixedWheelCooldown = false;
+    document.querySelectorAll('[data-fixed-layers]').forEach(panel => {
+      panel.addEventListener('wheel', (e) => {
+        if (fixedWheelCooldown) return;
+        const rect = panel.getBoundingClientRect();
+        const mainRect = main.getBoundingClientRect();
+        const isVisible = rect.top >= mainRect.top - 10 && rect.top <= mainRect.top + 10;
+        if (!isVisible) return;
+        const fl = fixedLayerPanels[panel.id];
+        if (!fl) return;
+        if (e.deltaY > 0 && fl.idx < fl.count - 1) {
+          e.preventDefault();
+          fixedWheelCooldown = true;
+          setTimeout(() => fixedWheelCooldown = false, 600);
+          setFixedLayer(panel.id, fl.idx + 1);
+        } else if (e.deltaY < 0 && fl.idx > 0) {
+          e.preventDefault();
+          fixedWheelCooldown = true;
+          setTimeout(() => fixedWheelCooldown = false, 600);
+          setFixedLayer(panel.id, fl.idx - 1);
+        }
+      }, { passive: false });
+    });
+  </script>
+
+  <!-- ── IN-BROWSER EDIT MODE (project5 only) ── -->
+  <script id="__editModeScript__">
+  (function () {
+    var editing = false;
+    var isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+    // Editor (toolbar + autosave + sync) only runs on the local edit server.
+    // Hidden on file:// and any published/deployed host.
+    var isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    if (!isLocal) return;
+    var myMtime = null;
+    async function getMtime() {
+      try { var r = await fetch('/__mtime?f=' + encodeURIComponent(location.pathname.split('/').pop() || 'project6.html') + '&ts=' + Date.now()); var j = await r.json(); return j.mtime; }
+      catch (e) { return null; }
+    }
+
+    // ── Toolbar (uniform height, thin text, one border/text color, no shadow, Commissioner) ──
+    var UIFONT = "'Commissioner', system-ui, -apple-system, sans-serif";
+    var NEUTRAL = '#666';
+    var BTN = 'height:30px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;font-family:' + UIFONT + ';font-size:12px;font-weight:400;letter-spacing:0.01em;border:1px solid ' + NEUTRAL + ';border-radius:6px;background:#fff;color:' + NEUTRAL + ';cursor:pointer;';
+
+    var bar = document.createElement('div');
+    bar.id = '__editUI__';
+    bar.setAttribute('contenteditable', 'false');
+    bar.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:99999;display:flex;gap:6px;align-items:center;font-family:' + UIFONT + ';';
+
+    var status = document.createElement('span');
+    status.style.cssText = BTN + 'cursor:default;';
+    status.textContent = 'Edit: Off';
+
+    function mkBtn(label, title) {
+      var b = document.createElement('button');
+      b.style.cssText = BTN;
+      b.textContent = label;
+      if (title) b.title = title;
+      return b;
+    }
+    var editBtn = mkBtn('Edit');
+    var addBtn = mkBtn('Add', 'Add a new page after the current one');
+    var delBtn = mkBtn('Delete', 'Delete the current page');
+    var saveBtn = mkBtn('Save');
+
+    [status, editBtn, addBtn, delBtn, saveBtn].forEach(function (el) { bar.appendChild(el); });
+    document.body.appendChild(bar);
+
+    function setEditing(on) {
+      editing = on;
+      document.designMode = on ? 'on' : 'off';
+      status.textContent = on ? 'Edit: On' : 'Edit: Off';
+      editBtn.textContent = on ? 'Done' : 'Edit';
+    }
+    editBtn.addEventListener('click', function (e) { e.preventDefault(); setEditing(!editing); });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'e' || e.key === 'E') {
+        var t = e.target;
+        var typing = editing || (t && (t.isContentEditable || t.tagName === 'INPUT' || t.tagName === 'TEXTAREA'));
+        if (!typing && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); setEditing(true); }
+      }
+    });
+
+    // Paste as plain text — strip source formatting, inherit the page's styles
+    document.addEventListener('paste', function (e) {
+      if (!editing) return;
+      e.preventDefault();
+      var text = (e.clipboardData || window.clipboardData).getData('text/plain');
+      text = text.replace(/\r/g, '').replace(/\n{2,}/g, '\n').replace(/\n/g, ' ').trim();
+      document.execCommand('insertText', false, text);
+    });
+
+    // ── Serialize a clean copy (drop editor UI + any browser-extension junk) ──
+    function buildHTML() {
+      var clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll('#__editUI__, plasmo-csui, [id^="plasmo"], [data-extension-id], [id*="give-freely"], [class*="give-freely"], script[src^="chrome-extension"], link[href^="chrome-extension"], style:empty').forEach(function (n) { n.remove(); });
+      return '<!DOCTYPE html>\n' + clone.outerHTML;
+    }
+
+    function flash(msg, ok) {
+      var prev = status.textContent;
+      status.textContent = msg;
+      status.style.color = ok ? '#1a7f37' : '#b00020';        // only saving turns green
+      status.style.borderColor = ok ? '#1a7f37' : '#b00020';
+      setTimeout(function () { status.textContent = prev; status.style.color = NEUTRAL; status.style.borderColor = NEUTRAL; }, 1500);
+    }
+
+    function targetName() { return location.pathname.split('/').pop() || 'project6.html'; }
+
+    async function postSave(html) {
+      var res = await fetch('/__save', { method: 'POST', headers: { 'Content-Type': 'text/html', 'X-Filename': targetName() }, body: html });
+      if (res.ok) { try { myMtime = await getMtime(); } catch (e) {} }   // don't self-trigger the reload watcher
+      return res.ok;
+    }
+
+    // ── Autosave (debounced) when served by edit-server.py ──
+    var autosaveTimer = null;
+    function scheduleAutosave() {
+      if (!isHttp) return;
+      if (autosaveTimer) clearTimeout(autosaveTimer);
+      status.textContent = 'Editing…';
+      autosaveTimer = setTimeout(async function () {
+        try { status.textContent = 'Saving…'; var ok = await postSave(buildHTML()); flash(ok ? 'Saved ✓' : 'Save failed', ok); }
+        catch (err) { flash('Save failed', false); }
+      }, 1000);
+    }
+    document.addEventListener('input', function () { if (editing) scheduleAutosave(); });
+
+    // ── Manual Save button ──
+    saveBtn.addEventListener('click', async function (e) {
+      e.preventDefault();
+      if (editing) setEditing(false);
+      var html = buildHTML();
+      if (isHttp) {
+        try {
+          if (await postSave(html)) { flash('Saved ✓', true); return; }
+          flash('Save failed', false); return;
+        } catch (err) { /* server off — fall through */ }
+      }
+      // Fallbacks for file:// use
+      if (window.showSaveFilePicker) {
+        try {
+          if (!saveBtn._h) saveBtn._h = await window.showSaveFilePicker({ suggestedName: 'project5.html', types: [{ description: 'HTML', accept: { 'text/html': ['.html'] } }] });
+          var w = await saveBtn._h.createWritable(); await w.write(html); await w.close(); flash('Saved ✓', true); return;
+        } catch (err) { if (err && err.name === 'AbortError') return; }
+      }
+      var blob = new Blob([html], { type: 'text/html' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'project5.html';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      flash('Downloaded ↓', true);
+    });
+
+    // ── Current page detection ──
+    function currentPanel() {
+      var panels = document.querySelectorAll('.panel');
+      if (location.hash.length > 1) {
+        var el = document.querySelector(location.hash);
+        if (el && el.classList && el.classList.contains('panel')) return el;
+      }
+      var best = null, bestDist = Infinity;
+      panels.forEach(function (p) { var d = Math.abs(p.getBoundingClientRect().top); if (d < bestDist) { bestDist = d; best = p; } });
+      return best;
+    }
+
+    async function persistAndReload(focusId) {
+      try { if (isHttp) await postSave(buildHTML()); } catch (err) {}
+      if (focusId) sessionStorage.setItem('__deckFocus__', focusId);
+      location.reload();
+    }
+
+    // ── Add page (.split-top layout) + matching left-nav item ──
+    addBtn.addEventListener('click', async function (e) {
+      e.preventDefault();
+      if (!isHttp) { alert('Start edit-server.py first — Add/Delete need the server to save changes.'); return; }
+      var cur = currentPanel();
+      var group = cur ? (cur.getAttribute('data-group') || '') : '';
+      var id = 'page-' + Date.now();
+
+      var sec = document.createElement('section');
+      sec.className = 'panel';
+      sec.id = id;
+      if (group) { sec.setAttribute('data-group', group); sec.setAttribute('data-nav', id); }
+      sec.innerHTML =
+        '<div class="panel-inner">' +
+          '<div class="split-top">' +
+            '<div class="split-text">' +
+              '<h2 class="content-slidesection">Section</h2>' +
+              '<p class="content-title">New page title</p>' +
+              '<p class="content-desc"><b class="desc-label">Label:</b> add your text here.</p>' +
+            '</div>' +
+            '<div class="split-img"><div class="slide-img" style="min-height:220px;"></div></div>' +
+          '</div>' +
+        '</div>';
+      if (cur) cur.insertAdjacentElement('afterend', sec); else document.getElementById('main').appendChild(sec);
+
+      // Add a nav item in the same group, right after the current page's nav item
+      var sub = document.querySelector('.nav-sub[data-parent="' + group + '"]');
+      if (sub) {
+        var a = document.createElement('a');
+        a.className = 'nav-item'; a.setAttribute('data-target', id); a.textContent = 'New page';
+        var afterKey = cur ? (cur.getAttribute('data-nav') || cur.id) : null;
+        var ref = afterKey ? sub.querySelector('.nav-item[data-target="' + afterKey + '"]') : null;
+        if (ref) ref.insertAdjacentElement('afterend', a); else sub.appendChild(a);
+      }
+      await persistAndReload(id);
+    });
+
+    // ── Delete page + its orphaned nav item ──
+    delBtn.addEventListener('click', async function (e) {
+      e.preventDefault();
+      if (!isHttp) { alert('Start edit-server.py first — Add/Delete need the server to save changes.'); return; }
+      var cur = currentPanel();
+      if (!cur) { alert('Could not detect the current page.'); return; }
+      var t = cur.querySelector('.content-title, .divider-title, .overview-title, .content-slidesection');
+      var label = t ? t.textContent.trim().slice(0, 50) : cur.id;
+      if (!confirm('Delete this page?\n\n"' + label + '"')) return;
+      var neighbor = (cur.previousElementSibling && cur.previousElementSibling.classList.contains('panel'))
+        ? cur.previousElementSibling
+        : ((cur.nextElementSibling && cur.nextElementSibling.classList.contains('panel')) ? cur.nextElementSibling : null);
+      var navKey = cur.getAttribute('data-nav') || cur.id;
+      cur.remove();
+      // If no remaining panel uses this nav key, remove the nav item(s) pointing to it
+      var stillUsed = Array.prototype.some.call(document.querySelectorAll('.panel'), function (p) {
+        return p.id === navKey || p.getAttribute('data-nav') === navKey;
+      });
+      if (!stillUsed) {
+        document.querySelectorAll('.nav-sub .nav-item[data-target="' + navKey + '"]').forEach(function (n) { n.remove(); });
+      }
+      await persistAndReload(neighbor ? neighbor.id : null);
+    });
+
+    // ── Keep scroll position across refresh ──
+    var main = document.getElementById('main');
+    if (main) {
+      var SKEY = '__deckScroll__:' + location.pathname;
+      var saveT;
+      main.addEventListener('scroll', function () {
+        clearTimeout(saveT);
+        saveT = setTimeout(function () { try { localStorage.setItem(SKEY, main.scrollTop); } catch (e) {} }, 150);
+      });
+      window.addEventListener('beforeunload', function () { try { localStorage.setItem(SKEY, main.scrollTop); } catch (e) {} });
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          var focus = sessionStorage.getItem('__deckFocus__');
+          if (focus) {
+            sessionStorage.removeItem('__deckFocus__');
+            var el = document.getElementById(focus);
+            if (el) { main.scrollTop = el.offsetTop; return; }
+          }
+          if (location.hash) return; // hash target wins — no second jump
+          var v = localStorage.getItem(SKEY);
+          if (v !== null) main.scrollTop = parseFloat(v);
+        }, 300);
+      });
+    }
+
+    // ── Stay in sync with the file on disk ──
+    // If the file changes outside this tab (e.g. an edit lands on disk), reload so this
+    // tab's copy never overwrites those changes on its next autosave.
+    if (isHttp) {
+      getMtime().then(function (m) { if (m) myMtime = m; });
+      setInterval(async function () {
+        if (editing) return;                       // never yank the page mid-edit
+        var m = await getMtime();
+        if (m == null) return;
+        if (myMtime == null) { myMtime = m; return; }
+        if (m > myMtime + 0.0005) { myMtime = m; location.reload(); }
+      }, 2000);
+    }
+  })();
+  </script>
+
+  <script>
+  (function(){
+    function adjLi(){
+      document.querySelectorAll('.split-text li').forEach(function(li){
+        var cs=getComputedStyle(li);
+        var lh=parseFloat(cs.lineHeight); if(!lh) return;
+        var ch=li.clientHeight-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0);
+        var lines=Math.round(ch/lh);
+        if(lines>2) li.style.marginBottom='8px';
+      });
+    }
+    adjLi();
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(adjLi);
+    window.addEventListener('resize',adjLi);
+  })();
+  </script>
+
+  <script>
+    // Ecosystem slideshow — auto-switch through 3 images (also ← / → keys)
+    (function(){
+      var srcs=['img_project/01/2-2.jpg','img_project/01/2-3.jpg','img_project/01/2-4.jpg'];
+      var box=document.getElementById('ecosystem-slideshow');
+      if(!box) return;
+      var imgs=box.querySelectorAll('img'), i=0, front=0;
+      srcs.forEach(function(s){ (new Image()).src=s; });
+      function show(n){
+        i=(n+srcs.length)%srcs.length;
+        var back=1-front;
+        imgs[back].src=srcs[i];
+        imgs[back].style.opacity='1';
+        imgs[front].style.opacity='0';
+        front=back;
+      }
+      setInterval(function(){ show(i+1); }, 3000);
+      document.addEventListener('keydown',function(ev){
+        if(ev.key==='ArrowRight'){ show(i+1); }
+        else if(ev.key==='ArrowLeft'){ show(i-1); }
+      });
+    })();
+  </script>
+
+  <style>
+    .edge-nav-zone { position: fixed; left: 0; top: 0; bottom: 0; width: 28px; z-index: 120; }
+    .edge-nav { position: fixed; left: 0; top: 0; bottom: 0; width: 300px; background: #fff; border-right: 1px solid var(--border); transform: translateX(-100%); transition: transform 0.25s cubic-bezier(0.16,1,0.3,1); z-index: 121; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px; padding: 48px 0 24px; overflow-y: auto; }
+    .edge-nav-zone:hover + .edge-nav, .edge-nav:hover { transform: translateX(0); box-shadow: 8px 0 30px rgba(0,0,0,0.08); }
+    .edge-nav { scrollbar-width: none; -ms-overflow-style: none; }
+    .edge-nav::-webkit-scrollbar { display: none; }
+    .edge-nav a { display: block; flex-shrink: 0; padding: 7px 24px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink3); text-decoration: none; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .edge-nav a:hover { color: var(--accent); background: rgba(0,99,135,0.06); }
+  </style>
+  <div class="edge-nav-zone"></div>
+  <nav class="edge-nav" id="edgeNav"></nav>
+  <script>
+  (function () {
+    var nav = document.getElementById('edgeNav');
+    var mainEl = document.getElementById('main');
+    var edgeN = 0;
+    document.querySelectorAll('.panel').forEach(function (sec) {
+      var isCover = sec.id === 'cover';
+      if (!isCover) edgeN++;
+      var h = sec.querySelector('.content-slidesection');
+      var t = sec.querySelector('.divider-title') || sec.querySelector('.content-title');
+      var fp = sec.querySelector('p');
+      var text = h ? h.textContent.replace(/^\s*\d+\s*\u2022\s*/, '') : (t ? t.textContent : (fp ? fp.textContent.trim() : sec.id));
+      var label = isCover ? 'Cover' : (edgeN + ' \u2022 ' + text);
+      var a = document.createElement('a');
+      a.textContent = label;
+      a.addEventListener('click', function () {
+        mainEl.scrollTo({ top: sec.offsetTop, behavior: 'instant' });
+      });
+      nav.appendChild(a);
+    });
+  })();
+  </script>
+</body></html>

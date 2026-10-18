@@ -482,6 +482,7 @@
     }
 
     /* ── 2-COL PANEL LAYOUT ── */
+    .split-top .content-subtitle, .split-top-img .content-subtitle, .split-top .content-desc, .split-top-img .content-desc { font-size: 15px; font-weight: 400; color: var(--ink4); line-height: 1.4; letter-spacing: -0.005em; }
     .split-text { display: flex; flex-direction: column; justify-content: center; }
 
     .split-img { display: flex; align-items: center; height: 75%; }
@@ -1228,7 +1229,9 @@
     #cover.panel { padding: 80px 64px 48px 64px; background: #132F3A; overflow: hidden; }
     #cover .cvr-inner { position: relative; padding: 0; display: block; height: 100%; }
     #cover .cvr-eyebrow { font-family: var(--mono); font-size: 14px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 24px; }
-    #cover .cvr-title { font-size: 88px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; color: #fff; max-width: 800px; }
+    #cover .cvr-title { font-size: 120px; font-weight: 600; line-height: 1; letter-spacing: -0.025em; }
+    #cover .cvr-title .w { color: #FFFFFF; display: block; }
+    #cover .cvr-title .g { color: #7C8A90; display: block; }
     #cover .cvr-sub { margin-top: 24px; max-width: 620px; font-size: 18px; line-height: 1.5; color: rgba(255,255,255,0.7); }
     #cover .cvr-meta { position: absolute; left: 0; bottom: 0; font-family: var(--mono); font-size: 15px; letter-spacing: 0.3px; color: rgba(255,255,255,1); margin-bottom: 16px; }
     #cover .cvr-open { position: absolute; right: 0; bottom: 0; font-family: var(--mono); font-size: 15px; letter-spacing: 0.3px; color: rgba(255,255,255,1); opacity: 0.5; margin-bottom: 16px; text-decoration: none; }
@@ -1236,62 +1239,98 @@
     /* divider pages (teal, lower-left — img_project/15/divider.jpg) */
     .divider-page { justify-content: flex-start; padding-top: 40px; }
     .divider-title { color: var(--accent); font-size: 72px; font-weight: 700; line-height: 1.12; max-width: 80%; margin-bottom: 0; }
-    /* slide-8: four cards in image area */
-    #slide-8 .split-img { padding: 0; background: transparent; border: none; }
-    #slide-8 .four-cards { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; width: 100%; height: 100%; }
-    #slide-8 .ex-card { position: relative; overflow: hidden; border: 1px solid #E7E7E7; border-radius: 20px; background: var(--surface); min-height: 0; }
-    #slide-8 .ex-bg { position: absolute; inset: 0; }
-    #slide-8 .ex-bg img { width: 100%; height: 100%; object-fit: cover; object-position: top right; display: block; margin-left: 20px; }
-    #slide-8 .ex-text { position: absolute; top: 0; left: 0; z-index: 2; padding: 28px; max-width: 32%; }
-    #slide-8 .ex-name { font-size: 18px; font-weight: 600; color: var(--ink); padding-bottom: 6px; padding-top: 12px; }
-    #slide-8 .ex-sub { font-size: 14px; color: var(--ink4); line-height: 1.35; }
+    /* slide-12: four cards in image area */
+    #slide-12 .split-img { padding: 0; background: transparent; border: none; }
+    #slide-12 .four-cards { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; width: 100%; height: 100%; }
+    #slide-12 .ex-card { position: relative; overflow: hidden; border: 1px solid #E7E7E7; border-radius: 20px; background: var(--surface); min-height: 0; }
+    #slide-12 .ex-bg { position: absolute; inset: 0; }
+    #slide-12 .ex-bg img { width: 100%; height: 100%; object-fit: cover; object-position: top right; display: block; margin-left: 20px; }
+    #slide-12 .ex-text { position: absolute; top: 0; left: 0; z-index: 2; padding: 28px; max-width: 32%; }
+    #slide-12 .ex-name { font-size: 18px; font-weight: 600; color: var(--ink); padding-bottom: 6px; padding-top: 12px; }
+    #slide-12 .ex-sub { font-size: 14px; color: var(--ink4); line-height: 1.35; }
     /* slide images */
     .split-top .slide-img { height: 100%; padding: 16px; }
     .split-top .slide-img img, .split-top-img .slide-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    #slide-1 .slide-img img, #slide-13 .slide-img img, #slide-15 .slide-img img, #slide-17 .slide-img img, #slide-18 .slide-img img, #slide-19 .slide-img img { width: 94%; height: auto; max-height: 100%; margin: auto; }
-    #slide-12 .split-img { padding: 24px; }
-    #slide-2 .split-img { padding: 0; }
-    #slide-2 .split-img { background: var(--surface); border: 1px solid #E7E7E7; border-radius: 20px; box-sizing: border-box; }
-    #slide-2 .slide-img { width: 90%; height: 100%; max-width: 90%; }
-    #slide-3 .split-img { background: var(--surface); border: 1px solid #E7E7E7; border-radius: 20px; box-sizing: border-box; padding: 0; }
-    #slide-3 .slide-img { width: 90%; border-radius: 16px; box-shadow: 0 4px 18px rgba(0,0,0,0.08); }
-    #slide-3 .embed-box { width: 100%; height: 100%; box-shadow: none; border-radius: 16px; }
-    #slide-12 .slide-img, #slide-2 .slide-img { display: block; width: 90%; height: 100%; max-width: 90%; overflow-y: auto; overflow-x: hidden; border-radius: 16px; box-shadow: 0 4px 18px rgba(0,0,0,0.08); background: #fff; margin: 0 auto; }
-    #slide-12 .slide-img img, #slide-2 .slide-img img { width: 100%; height: auto; display: block; border-radius: 16px; }
-    #slide-10 .slide-img { height: 100%; width: 100%; overflow: hidden; border-radius: 8px; }
-    #slide-10 .slide-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-    /* slide-21: embed fills the container edge-to-edge, no label */
-    #slide-21 .split-img { padding: 0; }
-    #slide-21 .embed-box { width: 100%; height: 100%; box-shadow: none; border-radius: 20px; }
-    #slide-21 .embed-wrap::after { content: none; }
-    #slide-21 .embed-open { display: none; }
-    #slide-21 .split-top-img { height: 96%; }
-    #slide-21 .embed-frame { width: 111.111%; height: 111.111%; transform: scale(0.9); transform-origin: top left; }
-    #slide-3 .embed-frame { width: 111.111%; height: 111.111%; transform: scale(0.9); transform-origin: top left; }
-    #slide-11 .embed-frame,
-    #slide-14 .embed-frame,
-    #slide-16 .embed-frame { width: 125%; height: 125%; transform: scale(0.8); transform-origin: top left; }
-    /* hide left nav */
+    #slide-5 .slide-img img, #slide-21 .slide-img img, #slide-22 .slide-img img, #slide-22 .slide-img img, #slide-21 .slide-img img, #slide-22 .slide-img img { width: 94%; height: auto; max-height: 100%; margin: auto; }
+    #slide-21 .split-img { padding: 24px; }
+    #slide-4 .split-img, #slide-10 .split-img { padding: 0; }
+    #slide-4 .split-img, #slide-10 .split-img { background: var(--surface); border: 1px solid #E7E7E7; border-radius: 20px; box-sizing: border-box; }
+    #slide-4 .slide-img, #slide-10 .slide-img { width: 90%; height: 100%; max-width: 90%; }
+    #slide-9 .split-img { background: var(--surface); border: 1px solid #E7E7E7; border-radius: 20px; box-sizing: border-box; padding: 0; }
+    #slide-9 .slide-img { width: 90%; border-radius: 16px; box-shadow: 0 4px 18px rgba(0,0,0,0.08); }
+    #slide-9 .embed-box { width: 100%; height: 100%; box-shadow: none; border-radius: 16px; }
+    #slide-21 .slide-img, #slide-4 .slide-img, #slide-10 .slide-img { display: block; width: 90%; height: 100%; max-width: 90%; overflow-y: auto; overflow-x: hidden; border-radius: 16px; box-shadow: 0 4px 18px rgba(0,0,0,0.08); background: #fff; margin: 0 auto; }
+    #slide-21 .slide-img img, #slide-4 .slide-img img, #slide-10 .slide-img img { width: 100%; height: auto; display: block; border-radius: 16px; }
+    #slide-21 .slide-img { height: 100%; width: 100%; overflow: hidden; border-radius: 8px; }
+    #slide-21 .slide-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    /* slide-22: embed fills the container edge-to-edge, no label */
+    #slide-22 .split-img, #slide-13 .split-img { padding: 0; }
+    #slide-22 .embed-box, #slide-13 .embed-box { width: 100%; height: 100%; box-shadow: none; border-radius: 20px; }
+    #slide-22 .embed-wrap::after, #slide-13 .embed-wrap::after { content: none; }
+    #slide-22 .embed-open, #slide-13 .embed-open { display: none; }
+    #slide-22 .split-top-img, #slide-13 .split-top-img { height: 96%; }
+    #slide-22 .embed-frame, #slide-13 .embed-frame { width: 111.111%; height: 111.111%; transform: scale(0.9); transform-origin: top left; }
+    #slide-9 .embed-frame { width: 111.111%; height: 111.111%; transform: scale(0.9); transform-origin: top left; }
+    #slide-9a .split-img, #slide-9b .split-img { padding: 0; }
+    #slide-9a .slide-img, #slide-9b .slide-img { position: relative; width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; }
+    #slide-9a .ba-toggle, #slide-9b .ba-toggle { position: absolute; top: 14px; left: 0; right: 0; z-index: 5; display: flex; justify-content: center; align-items: center; gap: 12px; }
+    #slide-9a .ba-btn, #slide-9b .ba-btn { border: none; background: transparent; font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink3); cursor: pointer; padding: 0; }
+    #slide-9a .ba-btn.active, #slide-9b .ba-btn.active { color: var(--accent); }
+    #slide-9a .ba-sep, #slide-9b .ba-sep { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.5px; color: var(--ink3); }
+    #slide-9a .ba-scroll { position: absolute; inset: 0; overflow: hidden; }
+    #slide-9b .ba-scroll { position: absolute; inset: 0; overflow: hidden; }
+    #slide-9b .ba-our { position: absolute; top: 46px; left: 5%; right: 5%; bottom: 28px; border-radius: 12px; overflow-y: auto; overflow-x: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); background: #fff; scrollbar-width: none; -ms-overflow-style: none; }
+    #slide-9b .ba-our::-webkit-scrollbar { display: none; }
+    #slide-9b .ba-our-img { display: block; width: 100%; height: auto; border-radius: 12px; }
+    #slide-9b .ba-better { position: absolute; top: 46px; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; }
+    #slide-9b .ba-better-img { display: block; width: 100%; height: auto; }
+    #slide-9a .ba-landing { position: absolute; top: 46px; left: 5%; right: 5%; bottom: 28px; border-radius: 12px; overflow-y: auto; overflow-x: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); background: #fff; }
+    #slide-9a .ba-landing-img { display: block; width: 100%; height: auto; border-radius: 12px; }
+    #slide-9a .ba-landing { scrollbar-width: none; -ms-overflow-style: none; }
+    #slide-9a .ba-landing::-webkit-scrollbar { display: none; }
+    #slide-9a .ba-audit { display: block; max-width: 100%; max-height: calc(100% - 60px); width: auto; height: auto; margin: 50px auto 0; border: none; box-shadow: none; }
+    #slide-21 .embed-frame, #slide-22 .embed-frame, #slide-9a .embed-frame, #slide-16 .embed-frame, #slide-17 .embed-frame, #slide-18 .embed-frame, #slide-19 .embed-frame, #slide-20 .embed-frame { width: 125%; height: 125%; transform: scale(0.8); transform-origin: top left; }
+    #slide-8 .embed-frame { width: 100%; height: 100%; transform: none; }
+    #slide-8 .embed-box { border: 1px solid var(--border); border-radius: 20px; }
+    #slide-11a .embed-frame { width: 111.111%; height: 111.111%; transform: scale(0.9); transform-origin: top left; }
+    #slide-16c .split-img, #slide-17a .split-img, #slide-18a .split-img, #slide-18b .split-img, #slide-18d .split-img { padding-left: 2%; padding-right: 2%; box-sizing: border-box; }
     /* hide left nav */
     .side { display: none; }
 
-    #slide-2 .slide-img { padding: 0; }
-    #slide-3 .slide-img { padding: 0; }
-    #slide-2 .slide-img, #slide-3 .slide-img { width: 100%; max-width: 100%; box-shadow: none; }
-    #slide-2 .split-img, #slide-3 .split-img { border: none; }
+    #slide-4 .slide-img, #slide-10 .slide-img { padding: 0; }
+    #slide-9 .slide-img { padding: 0; }
+    #slide-4 .slide-img, #slide-9 .slide-img, #slide-10 .slide-img { width: 100%; max-width: 100%; box-shadow: none; }
+    #slide-4 .split-img, #slide-9 .split-img, #slide-10 .split-img { border: none; }
     /* Embeds: only the "Open HTML" text opens the page in a new tab */
     .slide-img.embed-wrap::after { content: none; }
     .embed-open { position: absolute; top: 8px; right: 16px; z-index: 5; cursor: pointer; text-decoration: none; }
     .embed-open-tag { font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink3); }
     .embed-open:hover .embed-open-tag { text-decoration: underline; }
-    /* slide-6: clickable "Example" chip that opens an overlay image */
-    #slide-6 .slide-img { position: relative; }
+    /* slide-11a: clickable "Example" chip that opens an overlay image */
+    #slide-11a .slide-img, #slide-11 .slide-img { position: relative; }
     .img-example-tag { position: absolute; top: 14px; right: 16px; z-index: 3; font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent); opacity: 0.6; background: none; border: none; padding: 0; cursor: pointer; }
     .img-example-tag:hover { opacity: 1; }
     .img-overlay { position: absolute; inset: 0; z-index: 5; background: var(--surface); border-radius: 20px; overflow: hidden; display: none; padding: 16px; box-sizing: border-box; }
     .img-overlay img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 0; }
     .img-overlay-close { position: absolute; top: 12px; right: 12px; z-index: 6; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 1px solid var(--border); cursor: pointer; font-size: 18px; line-height: 1; color: var(--ink2); display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
     .img-overlay-close:hover { color: var(--accent); border-color: var(--accent); }
+    .tool-menu { display: flex; flex-direction: column; padding-top: 8px; }
+    .tool-menu .tm-item { display: block; text-decoration: none; padding: 12px 0; }
+    .tool-menu .tm-name { font-family: var(--title); font-size: 22px; font-weight: 500; color: color-mix(in srgb, var(--ink4) 50%, transparent); letter-spacing: -0.01em; transition: color 0.2s; }
+    .tool-menu .tm-item:hover .tm-name { color: var(--ink); }
+    .tool-menu .tm-item.active .tm-name { color: var(--ink); font-weight: 500; }
+    .tool-menu .tm-sub { font-family: var(--title); font-size: 15px; font-weight: 400; color: var(--ink4); line-height: 1.4; margin: 0; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.35s ease, opacity 0.3s ease, margin 0.35s ease; }
+    .tool-menu .tm-item.active .tm-sub { max-height: 400px; opacity: 1; margin: 10px 0 0; line-height: 1.4; }
+    .tool-menu .tm-sub b { font-weight: 600; color: var(--ink); }
+    /* .split-ba — before/after comparison: two 1:1 cards, each with label+title on top and image below */
+    .split-ba { display: flex; gap: 10px; height: 92%; align-items: stretch; }
+    .split-ba .ba-card { flex: 1; min-width: 0; box-sizing: border-box; background: var(--surface); border: 1px solid #E7E7E7; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; padding: 28px; }
+    .split-ba .ba-head { flex: 0 0 auto; min-height: 92px; }
+    .split-ba .ba-head .content-slidesection { margin: 0 0 8px; }
+    .split-ba .ba-head .content-title { font-size: 20px; font-weight: 500; line-height: 1.25; margin: 0; padding: 0; }
+    .split-ba .ba-head .ba-sub { font-size: 16px; font-weight: 400; color: var(--ink4); line-height: 1.4; margin: 2px 0 0; }
+    .split-ba .ba-img { flex: 1; min-height: 0; display: block; overflow: hidden; }
+    .split-ba .ba-img img { width: 100%; height: auto; object-fit: contain; border-radius: 12px; display: block; }
   </style>
 </head>
 <body>
@@ -1315,31 +1354,31 @@
 
                                 <a class="nav-item active" data-target="cover">Overview</a>
         <div class="nav-sub" data-parent="overview" style="max-height: 0px;">
-          <a class="nav-item" data-target="slide-1">Context</a>
-          <a class="nav-item" data-target="slide-2">Problem</a>
-          <a class="nav-item" data-target="slide-3">Solution</a>
+          <a class="nav-item" data-target="slide-4">Context</a>
+          <a class="nav-item" data-target="slide-7">Problem</a>
+          <a class="nav-item" data-target="slide-9">Solution</a>
         </div>
 
-        <a class="nav-item" data-target="slide-4">Scope</a>
+        <a class="nav-item" data-target="slide-10">Scope</a>
         <div class="nav-sub" data-parent="scope" style="max-height: 0px;">
-          <a class="nav-item" data-target="slide-5">Priority</a>
-          <a class="nav-item" data-target="slide-6">3 axes</a>
+          <a class="nav-item" data-target="slide-6">Priority</a>
+          <a class="nav-item" data-target="slide-11a">3 axes</a>
         </div>
 
-        <a class="nav-item" data-target="slide-8">Rebuild</a>
+        <a class="nav-item" data-target="slide-12">Rebuild</a>
         <div class="nav-sub" data-parent="rebuild" style="max-height: 0px;">
-          <a class="nav-item" data-target="slide-9">Focus</a>
-          <a class="nav-item" data-target="slide-10">Left nav</a>
-          <a class="nav-item" data-target="slide-11">Landing page</a>
-          <a class="nav-item" data-target="slide-14">Setup page #1</a>
-          <a class="nav-item" data-target="slide-16">Setup page #2</a>
-          <a class="nav-item" data-target="slide-17">IA</a>
-          <a class="nav-item" data-target="slide-18">Phone &amp; payment</a>
-          <a class="nav-item" data-target="slide-19">Token</a>
+          <a class="nav-item" data-target="slide-14">Focus</a>
+          <a class="nav-item" data-target="slide-21">Left nav</a>
+          <a class="nav-item" data-target="slide-21">Landing page</a>
+          <a class="nav-item" data-target="slide-22">Setup page #1</a>
+          <a class="nav-item" data-target="slide-22">Setup page #2</a>
+          <a class="nav-item" data-target="slide-22">IA</a>
+          <a class="nav-item" data-target="slide-21">Phone &amp; payment</a>
+          <a class="nav-item" data-target="slide-22">Token</a>
         </div>
 
-        <a class="nav-item" data-target="slide-20">Demo</a>
-        <a class="nav-item" data-target="slide-22">Impact</a>
+        <a class="nav-item" data-target="slide-21">Demo</a>
+        <a class="nav-item" data-target="slide-23">Impact</a>
       </div>
 
     </nav>
@@ -1351,154 +1390,297 @@
 
       <section class="panel panel-fade no-snap" id="cover" data-group="overview">
         <div class="panel-inner cvr-inner">
-          <p class="cvr-eyebrow">Developer Tool</p>
-          <h1 class="cvr-title">WhatsApp API Setup Flow</h1>
+          <h1 class="cvr-title"><span class="w">WhatsApp API</span><span class="g">Setup Flow</span></h1>
           <p class="cvr-sub">Rebuilt the setup flow around clarity, trust, and efficiency — setup completion grew from 3.5% to 12%.</p>
           <p class="cvr-meta">1 PD, 3 Eng&nbsp;•&nbsp;Feb - Apr 2026</p>
-          <a class="cvr-open" href="prototype/developer.html" target="_blank" rel="noopener">Open HTML</a>
+          <a class="cvr-open" href="prototype/developer/developer.html" target="_blank" rel="noopener">Open HTML</a>
         </div>
       </section>
 
       <section class="panel" id="slide-1" data-group="overview" data-nav="slide-1">
-        <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">1 • Context</h2><p class="content-title">Two audiences building with WhatsApp API</p><p class="content-desc">120k developers and partners build their products with WhatsApp API — a critical segment that powers 80% of WhatsApp revenue.</p></div>
-          <div class="split-img"><div class="slide-img"><img src="img_project/13/01.png" alt=""></div></div>
-        </div></div>
+        <div class="panel-inner">
+          <div class="split-top" style="grid-template-columns:25fr 75fr;">
+            <div class="split-text" style="display:flex;flex-direction:column;height:100%;">
+              <h2 class="content-slidesection" style="margin-top:0">What I did</h2>
+              <ul style="list-style:none;padding-left:0;margin-top:8px;"><li class="content-subtitle" style="font-size:17px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">1</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Led</b> as product designer with 3 Eng, PM, and content design.</span></li><li class="content-subtitle" style="font-size:17px;margin-top:14px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">2</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Defined</b> problem from research, user goals, success metrics.</span></li><li class="content-subtitle" style="font-size:17px;margin-top:14px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">3</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Delivered</b> revamped API setup flow: navigation, pages, steps.</span></li><li class="content-subtitle" style="font-size:17px;margin-top:14px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">4</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Drove</b> setup completion from 3.5% to 12%, paid messages +20%.</span></li></ul>
+            </div>
+            <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;">
+              <img src="img_project/13/00.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="panel" id="slide-2" data-group="overview" data-nav="slide-2">
+        <div class="panel-inner">
+          <div class="split-top" style="grid-template-columns:25fr 75fr;">
+            <div class="split-text" style="display:flex;flex-direction:column;height:100%;">
+              <h2 class="content-slidesection" style="margin-top:0">Agenda</h2>
+              <ul style="list-style:none;padding-left:0;margin-top:8px;"><li class="content-subtitle" style="font-size:17px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">1</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Given context</b><span style="display:block;font-size:17px;color:var(--ink4);margin-top:2px;">Setup gap of WhatsApp API.</span></span></li><li class="content-subtitle" style="font-size:17px;margin-top:14px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">2</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Clarify problems</b><span style="display:block;font-size:17px;color:var(--ink4);margin-top:2px;">Ran 5 studies to identify 3 gaps of API setup challenges.</span></span></li><li class="content-subtitle" style="font-size:17px;margin-top:14px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">3</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Shape solution</b><span style="display:block;font-size:17px;color:var(--ink4);margin-top:2px;">Restructured whole flow and pages.</span></span></li><li class="content-subtitle" style="font-size:17px;margin-top:14px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">4</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Ideation: API setup flow</b><span style="display:block;font-size:17px;color:var(--ink4);margin-top:2px;">5 pages to guide onboarding, setup, next steps.</span></span></li><li class="content-subtitle" style="font-size:17px;margin-top:14px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">5</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Launch &amp; Metrics</b><span style="display:block;font-size:17px;color:var(--ink4);margin-top:2px;">Final setup flow, experiment results.</span></span></li></ul>
+            </div>
+            <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;">
+              <img src="img_project/13/00.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-3" data-group="overview">
+        <div class="panel-inner divider-page">
+          <p class="divider-title" style="text-transform:none;">Given context</p>
+          <p style="font-family:var(--title);font-size:26px;font-weight:500;color:var(--accent);letter-spacing:-0.01em;margin:8px 0 0;">Setup gap of WhatsApp API</p>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-4" data-group="overview" data-nav="slide-4">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">2 • Problem</h2><p class="content-title">WhatsApp API setup was confusing, only 3.5% finished it</p><p class="content-desc"><b class="desc-label-header">Where users got lost</b>Developer vs. partner guide and tools, setup sequence, requirements.</p><p class="content-desc gap-top"><b class="desc-label-header">Results</b></p><ul class="bullets"><li class="content-desc">Low completion rate (3.5%)</li><li class="content-desc">Long completion time (2-4w)</li><li class="content-desc">Low guidance satisfaction</li></ul></div>
+          <div class="split-text"><h2 class="content-slidesection">Problem</h2><p class="content-title">WhatsApp API setup was challenging and time-consuming</p><p class="content-desc"><b class="desc-label-header">Data insight</b></p><ul class="bullets"><li class="content-desc">Low completion rate (3.5%)</li><li class="content-desc">Long completion time (2-4w)</li><li class="content-desc">Low guidance satisfaction</li></ul></div>
           <div class="split-img"><div class="slide-img"><img src="img_project/13/11-1.png" alt="" style="cursor:pointer;" onclick="this.dataset.i=((+this.dataset.i||0)+1)%4;this.src='img_project/13/11-'+((+this.dataset.i)+1)+'.png';"></div></div>
         </div></div>
       </section>
 
-      <section class="panel" id="slide-3" data-group="overview" data-nav="slide-3">
+      <section class="panel" id="slide-5" data-group="overview" data-nav="slide-5">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">3 • Solution</h2><p class="content-title">Restructured the setup flow around user goals for clarity</p><p class="content-desc"><b class="desc-label-header">Core changes</b>Navigation, page set, page layout, step content and order.</p><p class="content-desc gap-top"><b class="desc-label-header">Results</b></p><ul class="bullets"><li class="content-desc">Completion rate 3.5% → 12%</li><li class="content-desc">Registered number +46.6%</li><li class="content-desc">Sent paid message +20%</li></ul></div>
-          <div class="split-img"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/developer.html" title="Developer setup flow" style="width:125%;height:125%;transform:scale(0.8);transform-origin:top left;border:none;"></iframe></div></div></div>
-        </div></div>
-      </section>
-
-      <section class="panel" id="slide-4" data-group="scope">
-        <div class="panel-inner divider-page"><p class="divider-title">How I defined scope with team and design thinking.</p></div>
-      </section>
-
-      <section class="panel" id="slide-5" data-group="scope" data-nav="slide-5">
-        <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">5 • Scope</h2><p class="content-title">Decided priorities with engineering</p><p class="content-desc"><b class="desc-label-header">What we did</b></p><ul class="bullets"><li class="content-desc">Reviewed full journey and pages</li><li class="content-desc">Narrowed to 2 flows for system constraints</li><li class="content-desc">Chose developer flow for build effort, impact, revenue risk</li></ul><p class="content-desc gap-top"><b class="desc-label-header">Decisions</b></p><ul class="bullets"><li class="content-desc"><span class="desc-label">Developer flow (P0):</span> fewer setup steps, large audience</li><li class="content-desc"><span class="desc-label">Partner flow (P1):</span> complex setup, small audience, revenue risk</li></ul></div>
-          <div class="split-img"><div class="slide-img"><img src="img_project/13/05.png" alt=""></div></div>
+          <div class="split-text"><h2 class="content-slidesection">Users</h2><p class="content-title">Two audiences building with WhatsApp API</p><p class="content-desc">120k developers and partners build their products with WhatsApp API — a critical segment that <b class="desc-label">powers 85% of WhatsApp revenue</b>.</p></div>
+          <div class="split-img"><div class="slide-img"><img src="img_project/13/01.png" alt=""></div></div>
         </div></div>
       </section>
 
       <section class="panel" id="slide-6" data-group="scope" data-nav="slide-6">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">6 • Scope</h2><p class="content-title">Structured setup pages by user goals</p><p class="content-desc"><b class="desc-label-header">Core shift</b></p><ul class="bullets"><li class="content-desc"><span class="desc-label">Split API trial vs. official setup:</span> one page, one purpose, end to end</li></ul><p class="content-desc gap-top"><b class="desc-label-header">Design principles</b></p><ul class="bullets"><li class="content-desc"><span class="desc-label">Clarity:</span> makes required steps clear</li><li class="content-desc"><span class="desc-label">Trust:</span> help users commit to high-risk, high-effort tasks</li><li class="content-desc"><span class="desc-label">Efficiency:</span> help users complete relevant tasks in one place</li></ul></div>
-          <div class="split-img"><div class="slide-img"><img src="img_project/13/06.png" alt=""><button class="img-example-tag" onclick="this.parentElement.querySelector('.img-overlay').style.display='flex'">Analogy</button><div class="img-overlay"><img src="img_project/13/06-1.png" alt="Analogy"><button class="img-overlay-close" onclick="this.closest('.img-overlay').style.display='none'" aria-label="Close">&times;</button></div></div></div>
+          <div class="split-text" style="display:flex;flex-direction:column;height:100%;"><h2 class="content-slidesection">P0 Focus</h2><p class="content-title">Mapped end-to-end to define P0 with Eng</p><p class="content-desc">Create app was out of our scope as this is the shared flow for all Meta APIs.</p><p class="content-desc gap-top">Prioritized developer over partner flow to fix first considering speed, users, revenue risk. Dev portal is change-sensitive, so we moved conservatively.</p></div>
+          <div class="split-img"><div class="slide-img"><img src="img_project/13/05.png" alt=""></div></div>
         </div></div>
       </section>
 
-      <section class="panel" id="slide-7" data-group="scope" data-nav="slide-7">
+      <section class="panel" id="slide-7" data-group="scope">
+        <div class="panel-inner divider-page"><p class="divider-title" style="text-transform:none;">Clarify problems</p><p style="font-family:var(--title);font-size:26px;font-weight:500;color:var(--accent);letter-spacing:-0.01em;margin:8px 0 0;">Ran 5 studies to identify 3 gaps of API setup challenges</p></div>
+      </section>
+
+      <section class="panel" id="slide-8" data-group="scope" data-nav="slide-8">
+        <div class="panel-inner">
+          <div class="split-img embed-fill" style="width:100%;height:92%;position:relative;"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/developer/WhatsApp-API.html" title="WhatsApp API onboarding research"></iframe></div></div></div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-9" data-group="scope" data-nav="slide-9">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text"><h2 class="content-slidesection">Understand</h2><nav class="tool-menu"><a class="tm-item active" href="#slide-9"><span class="tm-name">5 studies, 3 problems</span><p class="tm-sub">Audit, Eng discussion, adoption framework, UXR &amp; data, AI analysis.</p></a><a class="tm-item" href="#slide-9a"><span class="tm-name">Information overload</span><p class="tm-sub">A <b>content</b> problem &mdash; dense, one-size-fits-all pages buried what mattered.</p></a><a class="tm-item" href="#slide-9b"><span class="tm-name">Hard-to-use tools</span><p class="tm-sub">A <b>capability</b> problem &mdash; tools were hard to use; developers wanted simple, visual guidance.</p></a><a class="tm-item" href="#slide-9c"><span class="tm-name">Mental model mismatch</span><p class="tm-sub">A <b>structure</b> problem &mdash; pages followed system logic, not the user&rsquo;s goals.</p></a></nav></div>
+            <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;display:flex;align-items:center;justify-content:center;"><div style="display:flex;align-items:flex-start;gap:0;"><div style="width:260px;display:flex;flex-direction:column;gap:14px;"><p style="font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0.8px;text-transform:uppercase;color:var(--ink3);margin:0;">What I used/leveraged</p><div style="height:52px;background:#fff;border:1px solid #E7E7E7;border-radius:12px;padding:0 18px;font-family:var(--title);font-size:18px;font-weight:600;color:var(--ink);display:flex;align-items:center;">Audit</div><div style="height:52px;background:#fff;border:1px solid #E7E7E7;border-radius:12px;padding:0 18px;font-family:var(--title);font-size:18px;font-weight:600;color:var(--ink);display:flex;align-items:center;">Eng discussion</div><div style="height:52px;background:#fff;border:1px solid #E7E7E7;border-radius:12px;padding:0 18px;font-family:var(--title);font-size:18px;font-weight:600;color:var(--ink);display:flex;align-items:center;">Adoption framework</div><div style="height:52px;background:#fff;border:1px solid #E7E7E7;border-radius:12px;padding:0 18px;font-family:var(--title);font-size:18px;font-weight:600;color:var(--ink);display:flex;align-items:center;">UXR &amp; data</div><div style="height:52px;background:#fff;border:1px solid #E7E7E7;border-radius:12px;padding:0 18px;font-family:var(--title);font-size:18px;font-weight:600;color:var(--ink);display:flex;align-items:center;">AI analysis</div></div><svg width="150" height="316" viewBox="0 0 150 316" style="flex-shrink:0;align-self:flex-end;"><defs><marker id="arr8" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l5 3-5 3" fill="none" stroke="rgba(0,99,135,0.55)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path d="M0 26 C 68 26, 82 48, 149 48" fill="none" stroke="rgba(0,99,135,0.35)" stroke-width="1" marker-end="url(#arr8)"/><path d="M0 26 C 68 26, 82 268, 149 268" fill="none" stroke="rgba(0,99,135,0.35)" stroke-width="1" marker-end="url(#arr8)"/><path d="M0 92 C 68 92, 82 268, 149 268" fill="none" stroke="rgba(0,99,135,0.35)" stroke-width="1" marker-end="url(#arr8)"/><path d="M0 92 C 68 92, 82 158, 149 158" fill="none" stroke="rgba(0,99,135,0.35)" stroke-width="1" marker-end="url(#arr8)"/><path d="M0 158 C 68 158, 82 158, 149 158" fill="none" stroke="rgba(0,99,135,0.35)" stroke-width="1" marker-end="url(#arr8)"/><path d="M0 224 C 68 224, 82 48, 149 48" fill="none" stroke="rgba(0,99,135,0.35)" stroke-width="1" marker-end="url(#arr8)"/><path d="M0 290 C 68 290, 82 158, 149 158" fill="none" stroke="rgba(0,99,135,0.35)" stroke-width="1" marker-end="url(#arr8)"/></svg><div style="width:260px;display:flex;flex-direction:column;"><p style="font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0.8px;text-transform:uppercase;color:var(--ink3);margin:0 0 14px;">What I found (surface &rarr; root)</p><div style="height:316px;display:flex;flex-direction:column;gap:14px;"><div style="flex:1;background:rgba(0,99,135,0.08);border-radius:12px;padding:0 18px;font-family:var(--title);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;"><span style="font-size:18px;font-weight:600;color:var(--accent);line-height:1.25;">Information overload</span><span style="font-size:13px;font-weight:500;color:var(--accent);opacity:0.7;margin-top:2px;">A content problem</span></div><div style="flex:1;background:rgba(0,99,135,0.08);border-radius:12px;padding:0 18px;font-family:var(--title);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;"><span style="font-size:18px;font-weight:600;color:var(--accent);line-height:1.25;">Hard-to-use tools</span><span style="font-size:13px;font-weight:500;color:var(--accent);opacity:0.7;margin-top:2px;">A capability problem</span></div><div style="flex:1;background:rgba(0,99,135,0.08);border-radius:12px;padding:0 18px;font-family:var(--title);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;"><span style="font-size:18px;font-weight:600;color:var(--accent);line-height:1.25;">Mental model mismatch</span><span style="font-size:13px;font-weight:500;color:var(--accent);opacity:0.7;margin-top:2px;">A structure problem</span></div></div></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-9a" data-group="scope" data-nav="slide-9a">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text"><h2 class="content-slidesection">Understand</h2><nav class="tool-menu"><a class="tm-item" href="#slide-9"><span class="tm-name">5 studies, 3 problems</span><p class="tm-sub">Audit, Eng discussion, adoption framework, UXR &amp; data, AI analysis.</p></a><a class="tm-item active" href="#slide-9a"><span class="tm-name">Information overload</span><p class="tm-sub">A <b>content</b> problem &mdash; dense, one-size-fits-all pages buried what mattered.</p></a><a class="tm-item" href="#slide-9b"><span class="tm-name">Hard-to-use tools</span><p class="tm-sub">A <b>capability</b> problem &mdash; tools were hard to use; developers wanted simple, visual guidance.</p></a><a class="tm-item" href="#slide-9c"><span class="tm-name">Mental model mismatch</span><p class="tm-sub">A <b>structure</b> problem &mdash; pages followed system logic, not the user&rsquo;s goals.</p></a></nav></div>
+            <div class="split-img embed-fill"><div class="slide-img"><div class="ba-toggle"><button type="button" class="ba-btn active" onclick="var w=this.closest('.slide-img');w.querySelector('.ba-landing').style.display='block';w.querySelector('.ba-audit').style.display='none';w.querySelectorAll('.ba-btn').forEach(function(b){b.classList.toggle('active',b===this)}.bind(this));">Landing page</button><span class="ba-sep">|</span><button type="button" class="ba-btn" onclick="var w=this.closest('.slide-img');w.querySelector('.ba-landing').style.display='none';w.querySelector('.ba-audit').style.display='block';w.querySelectorAll('.ba-btn').forEach(function(b){b.classList.toggle('active',b===this)}.bind(this));">Audit</button></div><div class="ba-scroll"><div class="ba-landing embed-wrap"><img class="ba-landing-img" src="img_project/13/11-1.png" alt=""></div><img class="ba-audit" src="img_project/13/20.jpg" alt="" style="display:none;"></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-9b" data-group="scope" data-nav="slide-9b">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text"><h2 class="content-slidesection">Understand</h2><nav class="tool-menu"><a class="tm-item" href="#slide-9"><span class="tm-name">5 studies, 3 problems</span><p class="tm-sub">Audit, Eng discussion, adoption framework, UXR &amp; data, AI analysis.</p></a><a class="tm-item" href="#slide-9a"><span class="tm-name">Information overload</span><p class="tm-sub">A <b>content</b> problem &mdash; dense, one-size-fits-all pages buried what mattered.</p></a><a class="tm-item active" href="#slide-9b"><span class="tm-name">Hard-to-use tools</span><p class="tm-sub">A <b>capability</b> problem &mdash; tools were hard to use; developers wanted simple, visual guidance.</p></a><a class="tm-item" href="#slide-9c"><span class="tm-name">Mental model mismatch</span><p class="tm-sub">A <b>structure</b> problem &mdash; pages followed system logic, not the user&rsquo;s goals.</p></a></nav></div>
+            <div class="split-img embed-fill"><div class="slide-img"><div class="ba-toggle"><button type="button" class="ba-btn active" onclick="var w=this.closest('.slide-img');w.querySelector('.ba-our').style.display='block';w.querySelector('.ba-better').style.display='none';w.querySelectorAll('.ba-btn').forEach(function(b){b.classList.toggle('active',b===this)}.bind(this));">Our tool</button><span class="ba-sep">|</span><button type="button" class="ba-btn" onclick="var w=this.closest('.slide-img');w.querySelector('.ba-our').style.display='none';w.querySelector('.ba-better').style.display='flex';w.querySelectorAll('.ba-btn').forEach(function(b){b.classList.toggle('active',b===this)}.bind(this));">Better tool design</button></div><div class="ba-scroll"><div class="ba-our"><img class="ba-our-img" src="img_project/13/11-3.png" alt=""></div><div class="ba-better" style="display:none;"><img class="ba-better-img" src="img_project/13/22.jpg" alt=""></div></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-9c" data-group="scope" data-nav="slide-9c">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text"><h2 class="content-slidesection">Understand</h2><nav class="tool-menu"><a class="tm-item" href="#slide-9"><span class="tm-name">5 studies, 3 problems</span><p class="tm-sub">Audit, Eng discussion, adoption framework, UXR &amp; data, AI analysis.</p></a><a class="tm-item" href="#slide-9a"><span class="tm-name">Information overload</span><p class="tm-sub">A <b>content</b> problem &mdash; dense, one-size-fits-all pages buried what mattered.</p></a><a class="tm-item" href="#slide-9b"><span class="tm-name">Hard-to-use tools</span><p class="tm-sub">A <b>capability</b> problem &mdash; tools were hard to use; developers wanted simple, visual guidance.</p></a><a class="tm-item active" href="#slide-9c"><span class="tm-name">Mental model mismatch</span><p class="tm-sub">A <b>structure</b> problem &mdash; pages followed system logic, not the user&rsquo;s goals.</p></a></nav></div>
+            <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;position:relative;overflow:hidden;"><div class="slide-img"><img src="img_project/13/06.png" alt=""><button class="img-example-tag" onclick="this.parentElement.querySelector('.img-overlay').style.display='flex'">Analogy</button><div class="img-overlay"><img src="img_project/13/06-1.png" alt="Analogy"><button class="img-overlay-close" onclick="this.closest('.img-overlay').style.display='none'" aria-label="Close">&times;</button></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      
+
+      <section class="panel" id="slide-10" data-group="scope">
+        <div class="panel-inner divider-page"><p class="divider-title" style="text-transform:none;">Shape solution</p><p style="font-family:var(--title);font-size:26px;font-weight:500;color:var(--accent);letter-spacing:-0.01em;margin:8px 0 0;">Restructured whole flow and pages</p></div>
+      </section>
+
+      <section class="panel" id="slide-11" data-group="scope" data-nav="slide-11">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">7 • Scope</h2><p class="content-title">Redefined 5 pages — one page, one goal</p><p class="content-desc"><b class="desc-label-header">Setup flow</b></p><ul class="bullets"><li class="content-desc"><span class="desc-label">Start:</span> choose one of two setup paths, with guidance</li><li class="content-desc"><span class="desc-label">Middle:</span> complete 3 setup pages (try before committing, compliance)</li><li class="content-desc"><span class="desc-label">End:</span> explore the tools</li></ul></div>
-          <div class="split-img"><div class="slide-img"><img src="img_project/13/06-2.png" alt=""></div></div>
+          <div class="split-text">
+            <h2 class="content-slidesection">Build scope</h2>
+            <p class="content-title">Regrouped pages around user goals, not system logic</p>
+            <p class="content-desc" style="margin-top:14px;">Old pages were organized by system concepts &mdash; <b class="desc-label">Account setup</b>, <b class="desc-label">Server-side setup</b>. I remapped the scattered tasks into goal-based pages: a <b class="desc-label">trial number</b> to try first, then the <b class="desc-label">official number</b> setup.</p>
+          </div>
+          <div class="split-img"><div class="slide-img"><img src="img_project/13/27.jpg" alt=""></div></div>
         </div></div>
       </section>
 
-      <section class="panel" id="slide-8" data-group="rebuild">
-        <div class="panel-inner divider-page"><p class="divider-title">How I rebuilt the pages for clarity, trust, and efficiency.</p></div>
-      </section>
-
-      <section class="panel" id="slide-9" data-group="rebuild" data-nav="slide-9">
-        <div class="panel-inner"><div class="split-top-img">
-          <div class="split-text"><h2 class="content-slidesection">9 • Focus</h2><p class="content-title">Changes that made setup steps and requirements clear</p></div>
-          <div class="split-img"><div class="four-cards"><div class="ex-card"><div class="ex-bg"><img src="img_project/13/08-1.png" alt=""></div><div class="ex-text"><p class="ex-name">Left Navigation</p><p class="ex-sub">Clarify two paths and required pages.</p></div></div><div class="ex-card"><div class="ex-bg"><img src="img_project/13/08-2.png" alt=""></div><div class="ex-text"><p class="ex-name">Landing Page</p><p class="ex-sub">Clarify two paths and required pages.</p></div></div><div class="ex-card"><div class="ex-bg"><img src="img_project/13/08-3.png" alt=""></div><div class="ex-text"><p class="ex-name">Setup Page #1</p><p class="ex-sub">Dedicated page for API tryout.</p></div></div><div class="ex-card"><div class="ex-bg"><img src="img_project/13/08-4.png" alt=""></div><div class="ex-text"><p class="ex-name">Setup Page #2</p><p class="ex-sub">Dedicated page for official setup.</p></div></div></div></div>
+      <section class="panel" id="slide-11a" data-group="scope" data-nav="slide-11a">
+        <div class="panel-inner"><div class="split-top">
+          <div class="split-text"><h2 class="content-slidesection">Build scope</h2><p class="content-title">Regrouped pages around user goals, not system logic</p><p class="content-desc" style="margin-top:14px;">Each goal became its own clear page. <b class="desc-label">Guide</b> and <b class="desc-label">Tools</b> split out from the setup flow, so developers aren&rsquo;t forced through everything at once.</p></div>
+          <div class="split-img"><div class="slide-img"><img src="img_project/13/28.jpg" alt=""></div></div>
         </div></div>
       </section>
 
-      <section class="panel" id="slide-10" data-group="rebuild" data-nav="slide-10">
+      <section class="panel" id="slide-11b" data-group="scope" data-nav="slide-11b">
+        <div class="panel-inner"><div class="split-top">
+          <div class="split-text"><h2 class="content-slidesection">Build scope</h2><p class="content-title">Regrouped pages around user goals, not system logic</p><p class="content-desc" style="margin-top:14px;">The full set &mdash; <b class="desc-label">Guide</b>, <b class="desc-label">Trial number</b>, <b class="desc-label">Official number</b>, <b class="desc-label">Business verification</b>, <b class="desc-label">Tools</b>: a linear, goal-ordered journey that matches how developers actually think.</p></div>
+          <div class="split-img"><div class="slide-img"><img src="img_project/13/29.jpg" alt=""></div></div>
+        </div></div>
+      </section>
+
+      <section class="panel" id="slide-12" data-group="rebuild">
+        <div class="panel-inner divider-page"><p class="divider-title" style="text-transform:none;">Ideation: API setup flow</p><p style="font-family:var(--title);font-size:26px;font-weight:500;color:var(--accent);letter-spacing:-0.01em;margin:8px 0 0;">5 pages to guide onboarding, setup, next steps</p></div>
+      </section>
+
+      <section class="panel" id="slide-13" data-group="demo" data-nav="slide-13">
         <div class="panel-inner"><div class="split-top-img">
-          <div class="split-text"><h2 class="content-slidesection">10 • Left nav</h2><p class="content-title">Nested menu to clarify setup path and tools</p></div>
+          <div class="split-img"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/developer/developer.html" title="Developer setup flow"></iframe></div><a class="embed-open" href="prototype/developer/developer.html" target="_blank" rel="noopener"><span class="embed-open-tag">Open HTML</span></a></div></div>
+        </div></div>
+      </section>
+
+      <section class="panel" id="slide-14" data-group="rebuild" data-nav="slide-14">
+        <div class="panel-inner">
+          <div class="split-ba">
+            <div class="ba-card">
+              <div class="ba-head">
+                <h2 class="content-slidesection">Before</h2>
+                <p class="content-title">Text-heavy pages buried what mattered</p>
+                <p class="ba-sub">Developers couldn&rsquo;t find the steps and requirements for their path.</p>
+              </div>
+              <div class="ba-img"><img src="img_project/13/23.jpg" alt=""></div>
+            </div>
+            <div class="ba-card">
+              <div class="ba-head">
+                <h2 class="content-slidesection">After</h2>
+                <p class="content-title">Redesigned pages for clarity</p>
+                <p class="ba-sub">A clear path showing only what each step needs.</p>
+              </div>
+              <div class="ba-img"><img src="img_project/13/24.jpg" alt=""></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-15" data-group="rebuild" data-nav="slide-15">
+        <div class="panel-inner">
+          <div class="split-ba">
+            <div class="ba-card">
+              <div class="ba-head">
+                <h2 class="content-slidesection">Before</h2>
+                <p class="content-title">Tools were hard to use and poor at guiding</p>
+                <p class="ba-sub">Developers knew the steps but had no simple way to act.</p>
+              </div>
+              <div class="ba-img"><img src="img_project/13/25.jpg" alt=""></div>
+            </div>
+            <div class="ba-card">
+              <div class="ba-head">
+                <h2 class="content-slidesection">After</h2>
+                <p class="content-title">Rebuilt tools to guide each action</p>
+                <p class="ba-sub">Simple, visual tools that show what to do next.</p>
+              </div>
+              <div class="ba-img"><img src="img_project/13/26.jpg" alt=""></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-16" data-group="rebuild" data-nav="slide-16">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text"><h2 class="content-slidesection">Ideation</h2><nav class="tool-menu"><a class="tm-item active" href="#slide-16"><span class="tm-name">Landing page</span><p class="tm-sub">Guides users to first success &mdash; a <b>linear guide</b> (sequence, outcomes, time estimates) and an <b>asset map</b> (tools, docs, and how they connect). 90% are first-time users, many non-technical.</p></a><a class="tm-item" href="#slide-17"><span class="tm-name">Trial number</span><p class="tm-sub">Split out an API trial page &mdash; try it before committing. <b>Test number</b> (claim button, auto token), <b>sandbox tool</b> as a guided form, <b>webhooks</b> mirroring official setup. Navigation 5 pages &rarr; 1, effort 15+ &rarr; 3 clicks, test-number claims 15% &rarr; 62%.</p></a><a class="tm-item" href="#slide-18"><span class="tm-name">Official number</span><p class="tm-sub">Consolidated and simplified official setup onto one page. <b>Webhook</b> auto-subscribe, <b>register phone number</b> (#1 lift), <b>add payment</b>, <b>test integration</b> (new). Task completion up: +46.6% registered number, +20% sent paid message. Setup completion 3.5% &rarr; 12%.</p></a><a class="tm-item" href="#slide-19"><span class="tm-name">Business verification</span><p class="tm-sub">Subtext placeholder.</p></a><a class="tm-item" href="#slide-20"><span class="tm-name">Next steps</span><p class="tm-sub">Subtext placeholder.</p></a></nav></div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/developer/developer.html" title="Developer landing page"></iframe></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-16a" data-group="rebuild" data-nav="slide-16a">
+        <div class="panel-inner"><div class="split-top-img">
           <div class="split-img"><div class="slide-img"><img src="img_project/13/09.png" alt=""></div></div>
         </div></div>
       </section>
 
-      <section class="panel" id="slide-11" data-group="rebuild" data-nav="slide-11">
-        <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">11 • Landing page</h2><p class="content-title">Landing page that guides users to first success</p><p class="content-desc">90% are first-time users, many non-technical. Instead of tons of options, I designed two things users need:</p><ul class="gap-top"><li class="content-subtitle"><b class="desc-label">Linear guide</b> — sequence, outcomes, time estimates</li><li class="content-subtitle"><b class="desc-label">Asset map</b> — tools and docs they'll need, and how they connect</li></ul></div>
-          <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/developer.html" title="Developer landing page"></iframe></div></div></div>
-        </div></div>
-      </section>
-
-      <section class="panel" id="slide-12" data-group="rebuild" data-nav="slide-12">
-        <div class="panel-inner"><div class="split-top-img">
-          <div class="split-img" style="display:flex;gap:40px;align-items:center;justify-content:center;">
-            <img src="img_project/13/11-IA.jpg" alt="" style="flex:0 0 200px;width:200px;max-height:100%;height:auto;object-fit:contain;border-radius:12px;">
-            <div class="slide-img" style="flex:0 0 75%;width:75%;max-width:75%;margin:0;"><img src="img_project/13/11-1.png" alt=""></div>
-          </div>
-        </div></div>
-      </section>
-
-      <section class="panel" id="slide-13" data-group="rebuild" data-nav="slide-13">
+      <section class="panel" id="slide-16c" data-group="rebuild" data-nav="slide-16c">
         <div class="panel-inner"><div class="split-top-img">
           <div class="split-img"><div class="slide-img"><img src="img_project/13/12.png" alt=""></div></div>
         </div></div>
       </section>
 
-      <section class="panel" id="slide-14" data-group="rebuild" data-nav="slide-14">
-        <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">14 • Setup Page #1</h2><p class="content-title">Split out an API trial page — try it before committing</p><ul><li class="content-subtitle"><b class="desc-label">Test number</b> — starts with a claim button, auto-generates token.</li><li class="content-subtitle"><b class="desc-label">Sandbox tool</b> — presents demo options as a guided form.</li><li class="content-subtitle"><b class="desc-label">Webhooks</b> — (new) mirrors the official setup flow.</li></ul><p class="content-desc measure-note"><b class="desc-label">Results:</b> Navigation went from 5 pages to 1, and user effort from 15+ to 3 clicks. More users claimed test number before the production setup: 15% → 62%.</p></div>
-          <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/developer-step1.html" title="Setup page #1 — Try it out"></iframe></div></div></div>
-        </div></div>
+      <section class="panel" id="slide-17" data-group="rebuild" data-nav="slide-17">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text"><h2 class="content-slidesection">Ideation</h2><nav class="tool-menu"><a class="tm-item" href="#slide-16"><span class="tm-name">Landing page</span><p class="tm-sub">Guides users to first success &mdash; a <b>linear guide</b> (sequence, outcomes, time estimates) and an <b>asset map</b> (tools, docs, and how they connect). 90% are first-time users, many non-technical.</p></a><a class="tm-item active" href="#slide-17"><span class="tm-name">Trial number</span><p class="tm-sub">Split out an API trial page &mdash; try it before committing. <b>Test number</b> (claim button, auto token), <b>sandbox tool</b> as a guided form, <b>webhooks</b> mirroring official setup. Navigation 5 pages &rarr; 1, effort 15+ &rarr; 3 clicks, test-number claims 15% &rarr; 62%.</p></a><a class="tm-item" href="#slide-18"><span class="tm-name">Official number</span><p class="tm-sub">Consolidated and simplified official setup onto one page. <b>Webhook</b> auto-subscribe, <b>register phone number</b> (#1 lift), <b>add payment</b>, <b>test integration</b> (new). Task completion up: +46.6% registered number, +20% sent paid message. Setup completion 3.5% &rarr; 12%.</p></a><a class="tm-item" href="#slide-19"><span class="tm-name">Business verification</span><p class="tm-sub">Subtext placeholder.</p></a><a class="tm-item" href="#slide-20"><span class="tm-name">Next steps</span><p class="tm-sub">Subtext placeholder.</p></a></nav></div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/developer/developer-step1.html" title="Setup page #1 — Try it out"></iframe></div></div></div>
+          </div>
+        </div>
       </section>
 
-      <section class="panel" id="slide-15" data-group="rebuild" data-nav="slide-15">
+      <section class="panel" id="slide-17a" data-group="rebuild" data-nav="slide-17a">
         <div class="panel-inner"><div class="split-top-img">
           <div class="split-img"><div class="slide-img"><img src="img_project/13/14.png" alt=""></div></div>
         </div></div>
       </section>
 
-      <section class="panel" id="slide-16" data-group="rebuild" data-nav="slide-16">
-        <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">16 • Setup Page #2</h2><p class="content-title">Consolidated and simplified official setup onto one page</p><ul><li class="content-subtitle"><b class="desc-label">Webhook</b> — auto-subscribe.</li><li class="content-subtitle"><b class="desc-label">Register phone number</b> — (#1 lift) add, verify, subscribe webhook.</li><li class="content-subtitle"><b class="desc-label">Add payment</b> — enable both add and edit payment.</li><li class="content-subtitle"><b class="desc-label">Test integration</b> — (new) one tap to generate token, sandbox to test 2 message types.</li></ul><p class="content-desc measure-note"><b class="desc-label">Task completion up:</b> +46.6% registered number, +16% added payment, +20% sent paid message. Setup completion: 3.5% → 12%.</p></div>
-          <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/developer-step2.html" title="Setup page #2 — Production setup"></iframe></div></div></div>
-        </div></div>
+      <section class="panel" id="slide-18" data-group="rebuild" data-nav="slide-18">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text"><h2 class="content-slidesection">Ideation</h2><nav class="tool-menu"><a class="tm-item" href="#slide-16"><span class="tm-name">Landing page</span><p class="tm-sub">Guides users to first success &mdash; a <b>linear guide</b> (sequence, outcomes, time estimates) and an <b>asset map</b> (tools, docs, and how they connect). 90% are first-time users, many non-technical.</p></a><a class="tm-item" href="#slide-17"><span class="tm-name">Trial number</span><p class="tm-sub">Split out an API trial page &mdash; try it before committing. <b>Test number</b> (claim button, auto token), <b>sandbox tool</b> as a guided form, <b>webhooks</b> mirroring official setup. Navigation 5 pages &rarr; 1, effort 15+ &rarr; 3 clicks, test-number claims 15% &rarr; 62%.</p></a><a class="tm-item active" href="#slide-18"><span class="tm-name">Official number</span><p class="tm-sub">Consolidated and simplified official setup onto one page. <b>Webhook</b> auto-subscribe, <b>register phone number</b> (#1 lift), <b>add payment</b>, <b>test integration</b> (new). Task completion up: +46.6% registered number, +20% sent paid message. Setup completion 3.5% &rarr; 12%.</p></a><a class="tm-item" href="#slide-19"><span class="tm-name">Business verification</span><p class="tm-sub">Subtext placeholder.</p></a><a class="tm-item" href="#slide-20"><span class="tm-name">Next steps</span><p class="tm-sub">Subtext placeholder.</p></a></nav></div>
+            <div class="split-img embed-fill" style="position:relative;"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/developer/developer-step2.html" title="Setup page #2 — Production setup"></iframe></div></div><div style="position:absolute;left:14px;bottom:14px;z-index:6;display:flex;gap:6px;"><button class="s16btn" onclick="var c=this.closest('.split-img');c.querySelector('iframe').src='prototype/developer/developer-step2.html';c.querySelectorAll('.s16btn,.s16btn2').forEach(function(b){b.style.background='#fff';b.style.color='var(--ink)'});this.style.background='#1C2B33';this.style.color='#fff';" style="border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-family:var(--mono);font-size:11px;letter-spacing:0.4px;cursor:pointer;background:#1C2B33;color:#fff;">Version A</button><button class="s16btn2" onclick="var c=this.closest('.split-img');c.querySelector('iframe').src='prototype/developer/developer-step2a.html';c.querySelectorAll('.s16btn,.s16btn2').forEach(function(b){b.style.background='#fff';b.style.color='var(--ink)'});this.style.background='#1C2B33';this.style.color='#fff';" style="border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-family:var(--mono);font-size:11px;letter-spacing:0.4px;cursor:pointer;background:#fff;color:var(--ink);">Version B</button></div></div>
+          </div>
+        </div>
       </section>
 
-      <section class="panel" id="slide-17" data-group="rebuild" data-nav="slide-17">
+      <section class="panel" id="slide-18a" data-group="rebuild" data-nav="slide-18a">
         <div class="panel-inner"><div class="split-top-img">
           
           <div class="split-img"><div class="slide-img"><img src="img_project/13/16.png" alt=""></div></div>
         </div></div>
       </section>
 
-      <section class="panel" id="slide-18" data-group="rebuild" data-nav="slide-18">
+      <section class="panel" id="slide-18b" data-group="rebuild" data-nav="slide-18b">
         <div class="panel-inner"><div class="split-top-img">
-          <div class="split-text"><h2 class="content-slidesection">18 • Setup Page #2 · details</h2><p class="content-title">Phone number and payment setup — combined vs. separated</p></div>
           <div class="split-img"><div class="slide-img"><img src="img_project/13/17.png" alt=""></div></div>
         </div></div>
       </section>
 
-      <section class="panel" id="slide-19" data-group="rebuild" data-nav="slide-19">
+      <section class="panel" id="slide-18d" data-group="rebuild" data-nav="slide-18d">
         <div class="panel-inner"><div class="split-top-img">
-          <div class="split-text"><h2 class="content-slidesection">19 • Setup Page #2 · details</h2><p class="content-title">Generate permanent token — pushed engineers to build the one-tap solution</p></div>
           <div class="split-img"><div class="slide-img"><img src="img_project/13/18.png" alt=""></div></div>
         </div></div>
       </section>
 
-      <section class="panel" id="slide-20" data-group="demo">
-        <div class="panel-inner divider-page"><p class="divider-title">Let’s see the demo of the final setup flow.</p></div>
+      <section class="panel" id="slide-19" data-group="rebuild" data-nav="slide-19">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text"><h2 class="content-slidesection">Ideation</h2><nav class="tool-menu"><a class="tm-item" href="#slide-16"><span class="tm-name">Landing page</span><p class="tm-sub">Guides users to first success &mdash; a <b>linear guide</b> (sequence, outcomes, time estimates) and an <b>asset map</b> (tools, docs, and how they connect). 90% are first-time users, many non-technical.</p></a><a class="tm-item" href="#slide-17"><span class="tm-name">Trial number</span><p class="tm-sub">Split out an API trial page &mdash; try it before committing. <b>Test number</b> (claim button, auto token), <b>sandbox tool</b> as a guided form, <b>webhooks</b> mirroring official setup. Navigation 5 pages &rarr; 1, effort 15+ &rarr; 3 clicks, test-number claims 15% &rarr; 62%.</p></a><a class="tm-item" href="#slide-18"><span class="tm-name">Official number</span><p class="tm-sub">Consolidated and simplified official setup onto one page. <b>Webhook</b> auto-subscribe, <b>register phone number</b> (#1 lift), <b>add payment</b>, <b>test integration</b> (new). Task completion up: +46.6% registered number, +20% sent paid message. Setup completion 3.5% &rarr; 12%.</p></a><a class="tm-item active" href="#slide-19"><span class="tm-name">Business verification</span><p class="tm-sub">Subtext placeholder.</p></a><a class="tm-item" href="#slide-20"><span class="tm-name">Next steps</span><p class="tm-sub">Subtext placeholder.</p></a></nav></div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/developer/developer-step3.html" title="Setup page #3 — Business verification"></iframe></div></div></div>
+          </div>
+        </div>
       </section>
 
-      <section class="panel" id="slide-21" data-group="demo" data-nav="slide-21">
+      <section class="panel" id="slide-20" data-group="rebuild" data-nav="slide-20">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text"><h2 class="content-slidesection">Ideation</h2><nav class="tool-menu"><a class="tm-item" href="#slide-16"><span class="tm-name">Landing page</span><p class="tm-sub">Guides users to first success &mdash; a <b>linear guide</b> (sequence, outcomes, time estimates) and an <b>asset map</b> (tools, docs, and how they connect). 90% are first-time users, many non-technical.</p></a><a class="tm-item" href="#slide-17"><span class="tm-name">Trial number</span><p class="tm-sub">Split out an API trial page &mdash; try it before committing. <b>Test number</b> (claim button, auto token), <b>sandbox tool</b> as a guided form, <b>webhooks</b> mirroring official setup. Navigation 5 pages &rarr; 1, effort 15+ &rarr; 3 clicks, test-number claims 15% &rarr; 62%.</p></a><a class="tm-item" href="#slide-18"><span class="tm-name">Official number</span><p class="tm-sub">Consolidated and simplified official setup onto one page. <b>Webhook</b> auto-subscribe, <b>register phone number</b> (#1 lift), <b>add payment</b>, <b>test integration</b> (new). Task completion up: +46.6% registered number, +20% sent paid message. Setup completion 3.5% &rarr; 12%.</p></a><a class="tm-item" href="#slide-19"><span class="tm-name">Business verification</span><p class="tm-sub">Subtext placeholder.</p></a><a class="tm-item active" href="#slide-20"><span class="tm-name">Next steps</span><p class="tm-sub">Subtext placeholder.</p></a></nav></div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/developer/developer-nextsteps.html" title="Next steps"></iframe></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-21" data-group="demo">
+        <div class="panel-inner divider-page"><p class="divider-title" style="text-transform:none;">Launch &amp; Metrics</p><p style="font-family:var(--title);font-size:26px;font-weight:500;color:var(--accent);letter-spacing:-0.01em;margin:8px 0 0;">Final setup flow, experiment results</p></div>
+      </section>
+
+      <section class="panel" id="slide-22" data-group="demo" data-nav="slide-22">
         <div class="panel-inner"><div class="split-top-img">
-          <div class="split-img"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/developer.html" title="Developer setup flow"></iframe></div><a class="embed-open" href="prototype/developer.html" target="_blank" rel="noopener"><span class="embed-open-tag">Open HTML</span></a></div></div>
+          <div class="split-img"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/developer/developer.html" title="Developer setup flow"></iframe></div><a class="embed-open" href="prototype/developer/developer.html" target="_blank" rel="noopener"><span class="embed-open-tag">Open HTML</span></a></div></div>
         </div></div>
       </section>
 
-      <section class="panel" id="slide-22" data-group="impact" data-nav="slide-22">
+      <section class="panel" id="slide-23" data-group="impact" data-nav="slide-23">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">22 • Impact</h2><p class="content-title">API setup completion reached 12%, a 3.4x lift</p><p class="content-desc">Setup completion occurred when users finished steps 2 and 3 — the point where they could send messages via WhatsApp API from their platform.</p></div>
+          <div class="split-text"><h2 class="content-slidesection">Impact</h2><p class="content-title">API setup completion reached 12%, a 3.4x lift</p><p class="content-desc">Setup completion occurred when users finished steps 2 and 3 — the point where they could send messages via WhatsApp API from their platform.</p></div>
           <div class="split-img">
             <div class="slide-img" style="padding:10px 30px;width:100%;"><div style="display:flex;flex-direction:column;justify-content:center;width:82%;">
               <div style="display:grid;grid-template-columns:0.7fr 2fr 0.9fr 0.9fr;align-items:end;gap:14px;padding:10px 14px;border-bottom:1px solid var(--border);">
@@ -1620,11 +1802,11 @@
       if (e.key === 'ArrowDown' && idx < visiblePanels.length - 1) {
         const target = visiblePanels[idx + 1];
         if (fixedLayerPanels[target.id]) setFixedLayer(target.id, 0);
-        const beh = (target.dataset.group === cur.dataset.group && !isDiv(cur) && !isDiv(target)) ? 'instant' : 'smooth';
+        const noTrans = new Set(['slide-5','slide-6']); const beh = ((target.dataset.group === cur.dataset.group || (noTrans.has(cur.id) && noTrans.has(target.id))) && !isDiv(cur) && !isDiv(target)) ? 'instant' : 'smooth';
         main.scrollTo({ top: target.offsetTop, behavior: beh });
       } else if (e.key === 'ArrowUp' && idx > 0) {
         const target = visiblePanels[idx - 1];
-        const beh = (target.dataset.group === cur.dataset.group && !isDiv(cur) && !isDiv(target)) ? 'instant' : 'smooth';
+        const noTrans = new Set(['slide-5','slide-6']); const beh = ((target.dataset.group === cur.dataset.group || (noTrans.has(cur.id) && noTrans.has(target.id))) && !isDiv(cur) && !isDiv(target)) ? 'instant' : 'smooth';
         main.scrollTo({ top: target.offsetTop, behavior: beh });
       }
     });
@@ -2159,6 +2341,40 @@
     window.addEventListener('load',adjLi);
     window.addEventListener('resize',adjLi);
     if(document.readyState==='complete') adjLi();
+  })();
+  </script>
+
+  <style>
+    .edge-nav-zone { position: fixed; left: 0; top: 0; bottom: 0; width: 28px; z-index: 120; }
+    .edge-nav { position: fixed; left: 0; top: 0; bottom: 0; width: 300px; background: #fff; border-right: 1px solid var(--border); transform: translateX(-100%); transition: transform 0.25s cubic-bezier(0.16,1,0.3,1); z-index: 121; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px; padding: 48px 0 24px; overflow-y: auto; }
+    .edge-nav-zone:hover + .edge-nav, .edge-nav:hover { transform: translateX(0); box-shadow: 8px 0 30px rgba(0,0,0,0.08); }
+    .edge-nav { scrollbar-width: none; -ms-overflow-style: none; }
+    .edge-nav::-webkit-scrollbar { display: none; }
+    .edge-nav a { display: block; flex-shrink: 0; padding: 7px 24px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink3); text-decoration: none; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .edge-nav a:hover { color: var(--accent); background: rgba(0,99,135,0.06); }
+  </style>
+  <div class="edge-nav-zone"></div>
+  <nav class="edge-nav" id="edgeNav"></nav>
+  <script>
+  (function () {
+    var nav = document.getElementById('edgeNav');
+    var mainEl = document.getElementById('main');
+    var edgeN = 0;
+    document.querySelectorAll('.panel').forEach(function (sec) {
+      var isCover = sec.id === 'cover';
+      if (!isCover) edgeN++;
+      var h = sec.querySelector('.content-slidesection');
+      var t = sec.querySelector('.divider-title') || sec.querySelector('.content-title');
+      var fp = sec.querySelector('p');
+      var text = h ? h.textContent.replace(/^\s*\d+\s*\u2022\s*/, '') : (t ? t.textContent : (fp ? fp.textContent.trim() : sec.id));
+      var label = isCover ? 'Cover' : (edgeN + ' \u2022 ' + text);
+      var a = document.createElement('a');
+      a.textContent = label;
+      a.addEventListener('click', function () {
+        mainEl.scrollTo({ top: sec.offsetTop, behavior: 'instant' });
+      });
+      nav.appendChild(a);
+    });
   })();
   </script>
 </body></html>

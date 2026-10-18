@@ -422,6 +422,9 @@
       opacity: 1 !important;
     }
 
+    .divider-page { justify-content: flex-start; padding-top: 40px; }
+    .divider-title { color: var(--accent); font-size: 62px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; text-transform: capitalize; max-width: 80%; margin-bottom: 0; }
+
     .divider-page.visible .divider-desc {
       opacity: 1;
       transform: translateY(0);
@@ -1255,26 +1258,117 @@
     .split-top-img .img-grid.quad { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
     .split-top-img .img-box { background: var(--surface); border: 1px solid #E7E7E7; border-radius: var(--radius); min-height: 0; overflow: hidden; }
     .split-top-img .img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    #slide-1 .intro-cards { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; gap: 12px; }
-    #slide-1 .intro-card { background: var(--surface); border: 1px solid #E7E7E7; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; min-height: 0; }
-    #slide-1 .intro-photos { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    #slide-1 .intro-photos .img-box { background: transparent; border: none; border-radius: 10px; overflow: hidden; min-height: 0; }
+    #slide-1 .intro-cards, #slide-2 .intro-cards { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; gap: 12px; }
+    #slide-1 .intro-card, #slide-2 .intro-card { background: var(--surface); border: 1px solid #E7E7E7; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; min-height: 0; }
+    #slide-1 .intro-photos, #slide-2 .intro-photos { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    #slide-1 .intro-photos .img-box, #slide-2 .intro-photos .img-box { background: transparent; border: none; border-radius: 10px; overflow: hidden; min-height: 0; }
     #slide-1 .intro-photos .img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    #slide-1 .intro-cap { padding: 24px; }
-    #slide-1 .intro-cap-title { font-size: 28px; font-weight: 600; color: var(--ink); padding-bottom: 12px; }
-    #slide-1 .intro-cap-sub { font-size: 18px; color: var(--ink4); line-height: 1.4; }
-    #slide-1 .intro-cap-sub b { font-weight: 600; color: var(--ink); }
-    #slide-2 .ov-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; }
-    #slide-2 .ov-card { position: relative; overflow: hidden; border: 1px solid #E7E7E7; border-radius: 20px; background: var(--surface); min-height: 0; }
-    #slide-2 .ov-bg { position: absolute; inset: 0; }
-    #slide-2 .ov-bg img { width: 100%; height: 100%; object-fit: cover; object-position: top right; display: block; margin-left: 20px; }
-    #slide-2 .ov-text { position: absolute; top: 0; left: 0; z-index: 2; padding: 28px; max-width: 32%; }
-    #slide-2 .ov-name { font-size: 18px; font-weight: 600; color: var(--ink); padding-bottom: 6px; padding-top: 12px; }
-    #slide-2 .ov-sub { font-size: 14px; color: var(--ink4); line-height: 1.35; }
-    #slide-3 .slide-img, #slide-4 .slide-img, #slide-5 .slide-img, #slide-6 .slide-img { height: 100%; padding: 0; overflow: hidden; }
-    #slide-3 .slide-img video, #slide-4 .slide-img video, #slide-5 .slide-img video, #slide-6 .slide-img video { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
-    #slide-7 .slide-img, #slide-8 .slide-img { height: 100%; }
+    #slide-1 .intro-cap, #slide-2 .intro-cap { padding: 8px 12px 16px 12px; }
+    #slide-1 .intro-cap-title, #slide-2 .intro-cap-title { font-size: 24px; font-weight: 600; color: var(--ink); padding-bottom: 12px; }
+    #slide-1 .intro-cap-sub, #slide-2 .intro-cap-sub { font-size: 18px; color: var(--ink4); line-height: 1.4; }
+    #slide-1 .intro-cap-sub b, #slide-2 .intro-cap-sub b { font-weight: 600; color: var(--ink); }
+    #slide-3 .ov-grid, #slide-2s .ov-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; }
+    #slide-3 .ov-card, #slide-2s .ov-card { position: relative; overflow: hidden; border: 1px solid #E7E7E7; border-radius: 20px; background: var(--surface); min-height: 0; transition: border-color 0.2s, background-color 0.2s; }
+    #slide-3 .ov-card:hover, #slide-2s .ov-card:hover { border-color: var(--accent) !important; background-color: rgba(0,99,135,0.06) !important; }
+    #slide-3 .ov-card p, #slide-2s .ov-card p { opacity: 0; max-height: 0; margin-top: 0 !important; overflow: hidden; transition: opacity 0.2s, max-height 0.25s, margin-top 0.25s; }
+    #slide-3 .ov-card:hover p, #slide-2s .ov-card:hover p { opacity: 1; max-height: 80px; margin-top: 10px !important; }
+    #slide-3 .ov-bg, #slide-2s .ov-bg { position: absolute; inset: 0; }
+    #slide-3 .ov-bg img, #slide-2s .ov-bg img { width: 100%; height: 100%; object-fit: cover; object-position: top right; display: block; margin-left: 20px; }
+    #slide-3 .ov-text, #slide-2s .ov-text { position: absolute; top: 0; left: 0; z-index: 2; padding: 28px; max-width: 34%; }
+    #slide-3 .ov-name, #slide-2s .ov-name { font-size: 18px; font-weight: 600; letter-spacing: 0.01em; color: var(--ink); padding-bottom: 6px; padding-top: 12px; }
+    #slide-3 .ov-sub, #slide-2s .ov-sub { font-size: 14px; color: var(--ink4); line-height: 1.35; }
+    #slide-4 .split-img { flex: 1 1 auto; min-height: 0; }
+    #slide-4 .proc-wrap { padding: 0; background: transparent; }
+    #slide-4 .proc-step-header { background: var(--accent); }
+    #slide-4 .proc-step-name { font-size: 15px; font-weight: 500; }
+    #slide-4 .proc-task-text { font-size: 14px; font-weight: 500; }
+    #slide-4 .proc-steps { align-items: stretch; gap: 28px; justify-content: center; }
+    #slide-4 .proc-step { flex: 0 1 170px; }
+    #slide-4 .proc-tasks { flex: 1; }
+    #slide-4 .proc-task { flex: 1; padding: 12px; padding-bottom: 16px; }
+    #slide-4 .proc-step { position: relative; }
+    #slide-4 .proc-step + .proc-step::before { content: '→'; position: absolute; left: -21px; top: 13px; font-size: 16px; color: var(--ink3); }
+    #slide-4 .proc-timebar { display: flex; gap: 28px; justify-content: center; }
+    #slide-4 .proc-timebar .tb-spacer { flex: 0 1 170px; min-width: 0; }
+    #slide-4 .proc-timebar .tb-span { min-width: 0; display: flex; align-items: center; justify-content: center; padding: 12px 0; background: rgba(0,99,135,0.1); color: var(--accent); border-radius: 8px; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; }
+    #slide-4 .proc-timebar .tb-span3 { flex: 0 1 566px; }
+    #slide-4 .proc-timebar a.tb-span:hover { background: rgba(0,99,135,0.16); }
+    #slide-4 .proc-timebar .tb-span2 { flex: 0 1 368px; }
+    #slide-4 .proc-task ul { list-style: none; padding-left: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+    #slide-5 .ov-table-wrap { flex: 1 1 auto; min-height: 0; box-sizing: border-box; border: 1px solid #E7E7E7; border-radius: 20px; background: var(--surface); overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 6px 48px; }
+    #slide-5 .ovr { display: grid; grid-template-columns: 1fr 1.45fr 1.85fr 1.2fr; align-items: center; gap: 18px; padding: 24px 8px; border-bottom: 1px solid var(--border); }
+    #slide-5 .ovr:last-child { border-bottom: none; }
+    #slide-5 .ov-head { align-items: end; padding: 10px 8px; }
+    #slide-5 .ov-h { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--ink3); margin: 0; }
+    #slide-5 .ov-h.imp { color: var(--ink3); }
+    #slide-5 .ov-name2 { font-size: 16px; font-weight: 400; color: var(--ink); margin: 0; line-height: 1.45; }
+    #slide-5 .ov-role { font-size: 16px; font-weight: 600; color: var(--ink); margin: 0; line-height: 1.45; }
+    #slide-5 .ov-metric { font-size: 16px; font-weight: 400; color: var(--ink); margin: 0; line-height: 1.45; }
+    #slide-5 .ov-metric span { display: block; }
+    #slide-5 .ov-metric.muted { color: var(--ink); }
+    #slide-8 .split-top .split-text, #slide-4 .split-top .split-text, #slide-5 .split-top .split-text, #slide-11 .split-top .split-text, #slide-6 .split-top .split-text, #slide-7 .split-top .split-text, #slide-8 .split-top .split-text, #slide-17 .split-top .split-text { align-self: stretch; }
+
+    #slide-11 .slide-img.embed-wrap::after, #slide-17 .slide-img.embed-wrap::after { content: none; }
+    #slide-11 .embed-frame { width: calc(142.857% + 150px); margin-left: -110px; }
+    #slide-11 .slide-img.embed-wrap { justify-content: flex-start; }
+    #slide-11 .embed-box { width: 95%; height: 85%; border-radius: 0 16px 16px 0; }
+
+    /* slide-4 tool carousel */
+    #slide-4 .tool-carousel { position: relative; height: 92%; margin: auto 0; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; display: flex; align-items: center; }
+    #slide-4 .tc-viewport { width: 100%; height: 100%; overflow: hidden; }
+    #slide-4 .tc-track { display: flex; height: 100%; transition: transform 0.5s cubic-bezier(0.22,1,0.36,1); }
+    #slide-4 .tc-slide { flex: 0 0 100%; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 44px 80px 0; box-sizing: border-box; }
+    #slide-4 .tc-text { flex: 0 0 auto; text-align: center; margin-bottom: 28px; }
+    #slide-4 .tc-title { font-family: var(--title); font-size: 24px; font-weight: 600; color: var(--ink); margin: 0; letter-spacing: -0.01em; }
+    #slide-4 .tc-sub { font-family: var(--title); font-size: 16px; font-weight: 400; color: var(--ink4); margin: 3px 0 0; line-height: 1.4; }
+    #slide-4 .tc-img { flex: 1; min-height: 0; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+    #slide-4 .tc-img img { max-width: 100%; max-height: 100%; object-fit: contain; object-position: bottom; border-radius: 14px 14px 0 0; box-shadow: 0 8px 34px rgba(0,0,0,0.12); display: block; }
+    #slide-4 .tc-dots { position: absolute; bottom: 20px; left: 0; right: 0; z-index: 3; display: flex; gap: 8px; justify-content: center; }
+    #slide-4 .tc-dot { width: 8px; height: 8px; border-radius: 50%; border: none; background: var(--border); cursor: pointer; padding: 0; transition: background 0.2s, width 0.2s; }
+    #slide-4 .tc-dot.is-active { background: var(--accent); width: 22px; border-radius: 4px; }
+
+    /* shared tool menu (slide-4/10/13/14) */
+    .tool-menu { display: flex; flex-direction: column; padding-top: 8px; }
+    .tool-menu .tm-item { display: block; text-decoration: none; padding: 12px 0; }
+    .tool-menu .tm-name { font-family: var(--title); font-size: 22px; font-weight: 500; color: color-mix(in srgb, var(--ink4) 50%, transparent); letter-spacing: -0.01em; transition: color 0.2s; }
+    .tool-menu .tm-item:hover .tm-name { color: var(--ink); }
+    .tool-menu .tm-item.active .tm-name { color: var(--ink); font-weight: 600; }
+    .tool-menu .tm-sub { font-family: var(--title); font-size: 14px; font-weight: 400; color: var(--ink4); line-height: 1.4; margin: 0; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.35s ease, opacity 0.3s ease, margin 0.35s ease; }
+    .tool-menu .tm-item.active .tm-sub { max-height: 160px; opacity: 1; margin: 10px 0 0; line-height: 1.4; }
+    .tool-menu .tm-sub b { font-weight: 600; color: var(--ink); }
+
+    .cs-card:hover { border-color: var(--accent) !important; box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+
+    /* ── Edge hover nav ── */
+    .edge-nav-zone { position: fixed; left: 0; top: 0; bottom: 0; width: 28px; z-index: 120; }
+    .edge-nav { position: fixed; left: 0; top: 0; bottom: 0; width: 300px; background: #fff; border-right: 1px solid var(--border); transform: translateX(-100%); transition: transform 0.25s cubic-bezier(0.16,1,0.3,1); z-index: 121; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px; padding: 48px 0 24px; overflow-y: auto; }
+    .edge-nav-zone:hover + .edge-nav, .edge-nav:hover { transform: translateX(0); box-shadow: 8px 0 30px rgba(0,0,0,0.08); }
+    .edge-nav { scrollbar-width: none; -ms-overflow-style: none; }
+    .edge-nav::-webkit-scrollbar { display: none; }
+    .edge-nav a { display: block; flex-shrink: 0; padding: 7px 24px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink3); text-decoration: none; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .edge-nav a:hover { color: var(--accent); background: rgba(0,99,135,0.06); }
+
+    #slide-4 .slide-img, #slide-5 .slide-img, #slide-6 .slide-img, #slide-7 .slide-img { height: 100%; padding: 0; overflow: hidden; }
+    #slide-4 .slide-img video, #slide-5 .slide-img video, #slide-6 .slide-img video, #slide-7 .slide-img video { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transform: scale(1.1); }
+    #slide-5 .slide-img, #slide-9 .slide-img, #slide-7 .slide-img { position: relative; overflow: hidden; }
+    #slide-5 .ba-toggle, #slide-9 .ba-toggle, #slide-7 .ba-toggle, #slide-8 .ba-toggle { position: absolute; top: 16px; left: 0; right: 0; z-index: 5; display: flex; justify-content: center; align-items: center; gap: 12px; }
+    #slide-5 .ba-btn, #slide-9 .ba-btn, #slide-7 .ba-btn, #slide-8 .ba-btn { border: none; background: transparent; font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink3); cursor: pointer; padding: 0; }
+    #slide-5 .ba-btn.active, #slide-9 .ba-btn.active, #slide-7 .ba-btn.active, #slide-8 .ba-btn.active { color: var(--accent); }
+    #slide-5 .ba-sep, #slide-9 .ba-sep, #slide-7 .ba-sep, #slide-8 .ba-sep { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.5px; color: var(--ink3); }
+    #slide-5 .ba-scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; }
+    #slide-5 .ba-before { display: block; width: 85%; height: auto; margin: 48px auto; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+    #slide-9 .slide-img { display: flex; align-items: center; justify-content: center; }
+    #slide-9 .ba-before, #slide-9 .ba-after { max-width: 100%; max-height: 100%; object-fit: contain; transform: scale(1.2); }
+    #slide-8 .slide-img, #slide-7 .slide-img, #slide-8 .slide-img { height: 100%; }
+    #slide-8 .slide-img img { width: 100%; height: auto; max-height: 100%; object-fit: contain; display: block; margin: auto; }
     #slide-7 .slide-img img, #slide-8 .slide-img img { width: 90%; height: auto; max-height: 100%; object-fit: contain; display: block; margin: auto; }
+    #slide-8 .slide-img { position: relative; overflow: hidden; }
+    #slide-8 .ba-pane { position: absolute; inset: 0; padding-top: 44px; box-sizing: border-box; }
+    #slide-8 .ba-pages { display: flex; align-items: center; justify-content: center; }
+    #slide-8 .ba-pages img { width: 100%; height: auto; max-height: 100%; object-fit: contain; display: block; margin: auto; }
+    #slide-8 .ba-ds { padding: 44px 24px 24px; }
+    #slide-8 .st8-embed { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 12px; border: 1px solid var(--border); background: #fff; box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+    #slide-8 .st8-frame { width: 117.647%; height: 117.647%; transform: scale(0.85); transform-origin: top left; border: 0; display: block; }
   </style>
 </head>
 <body>
@@ -1299,24 +1393,42 @@
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
-              <h2 class="content-slidesection">1 • Intro</h2>
-              <p class="content-title">A bit about me</p>
+              <h2 class="content-slidesection">Intro</h2>
+              <p class="content-title"><span style="margin-right:0.35em;">👋</span> I’m Mu, a product designer in tech</p>
             </div>
             <div class="intro-cards">
               <div class="intro-card">
-                <div class="intro-photos"><div class="img-box"><img src="img_project/overview/1-1.png" alt=""></div><div class="img-box"><img src="img_project/overview/1-2.png" alt=""></div></div>
+                <div class="intro-photos" style="grid-template-columns:1fr;"><div class="img-box"><img src="img_project/overview/1-1.png" alt="" style="object-position:top;transform:translateY(-5px) scale(1.1);transform-origin:top center;"></div></div>
                 <div class="intro-cap">
-                  <p class="intro-cap-title">👋 I’m Mu</p>
-                  <p class="intro-cap-sub">8 years in product design + front-end coding<br>Raising two Maine Coons</p>
+                  <p class="intro-cap-sub">8 years in product design<br>Growth strategy, business tools, AI-powered experiences</p>
                 </div>
               </div>
               <div class="intro-card">
                 <div class="intro-photos"><div class="img-box"><img src="img_project/overview/1-3.png" alt=""></div><div class="img-box"><img src="img_project/overview/1-4.png" alt=""></div></div>
                 <div class="intro-cap">
-                  <p class="intro-cap-title">Design for complex ecosystem</p>
-                  <p class="intro-cap-sub"><b>Google</b>, Search Ads<br><b>Meta</b>, Monetization, Business Messaging</p>
+                                    <p class="intro-cap-sub"><b>Google</b>, Search Ads<br><b>Meta</b>, Monetization, Business Messaging</p>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-2" data-group="intro" data-nav="intro-a">
+        <div class="panel-inner">
+          <div class="split-top-img">
+            <div class="split-text">
+              <h2 class="content-slidesection">Intro</h2>
+              <p class="content-title">Product builder with AI and front-end skills</p>
+            </div>
+            <div class="intro-cards">
+              <div class="intro-card">
+                <div class="intro-photos" style="grid-template-columns:1fr;"><div class="img-box" style="padding-top:24px;box-sizing:border-box;"><img src="img_project/overview/5.png" alt="" style="object-position:center;transform:scale(1.1);transform-origin:center;"></div></div>
+                <div class="intro-cap">
+                  <p class="intro-cap-sub">Used AI and front-end skills to design, build, and ship<br>Piano Day is now on the App Store</p>
+                </div>
+              </div>
+              <div class="intro-card"><video src="img_project/overview/video-piano-mobile.mp4" autoplay muted loop playsinline style="flex:1;min-height:0;width:100%;height:100%;object-fit:contain;background:#F6F6F6;border-radius:10px;display:block;transform:scale(1.2);transform-origin:center;"></video></div>
             </div>
           </div>
         </div>
@@ -1324,105 +1436,116 @@
 
       <!-- ═══ OVERVIEW ═══ -->
 
-      <section class="panel" id="slide-2" data-group="overview2" data-nav="overview">
+      <section class="panel" id="slide-3" data-group="overview2" data-nav="overview">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
-              <h2 class="content-slidesection">2 • Overview</h2>
-              <p class="content-title">At Meta, I built the tools and design system that grow business messaging</p>
+              <h2 class="content-slidesection">Skills</h2>
+              <p class="content-title">I drove product impact through these skills</p>
             </div>
-            <div class="ov-grid">
-              <div class="ov-card"><div class="ov-bg"><img src="img_project/overview/2-1.png" alt=""></div><div class="ov-text"><p class="ov-name"><a href="project6.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">Partner Tool</a></p><p class="ov-sub">Client account &amp; insight table, onboarding guide.</p></div></div>
-              <div class="ov-card"><div class="ov-bg"><img src="img_project/overview/2-2.png" alt=""></div><div class="ov-text"><p class="ov-name"><a href="project7.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">Developer Tool</a></p><p class="ov-sub">API setup flow redesign, sandbox.</p></div></div>
-              <div class="ov-card"><div class="ov-bg"><img src="img_project/overview/2-3.png" alt=""></div><div class="ov-text"><p class="ov-name"><a href="project8.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">Business Tool</a></p><p class="ov-sub">Bulk reply, automation, template creation.</p></div></div>
-              <div class="ov-card"><div class="ov-bg"><img src="img_project/overview/2-4.png" alt=""></div><div class="ov-text"><p class="ov-name"><a href="project9.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">Design System</a></p><p class="ov-sub">Page architecture and shared components.</p></div></div>
-            </div>
+            <div class="ov-grid"><div class="ov-card" style="position:relative;overflow:hidden;border:1px solid #E7E7E7;border-radius:20px;background:var(--surface);display:flex;flex-direction:column;justify-content:center;padding:36px 44px;box-sizing:border-box;align-items:center;text-align:center;align-items:center;text-align:center;"><h3 style="font-family:var(--title);font-size:28px;font-weight:600;color:var(--ink);margin:0;letter-spacing:-0.01em;">Clarifying ambiguity</h3><p style="font-family:var(--title);font-size:17px;font-weight:400;color:var(--ink4);margin:10px 0 0;line-height:1.45;">Research API adoption &rarr; define problem and framework &rarr; MVP lifted revenue ~20% in A/B test</p></div><div class="ov-card" style="position:relative;overflow:hidden;border:1px solid #E7E7E7;border-radius:20px;background:var(--surface);display:flex;flex-direction:column;justify-content:center;padding:36px 44px;box-sizing:border-box;align-items:center;text-align:center;align-items:center;text-align:center;"><h3 style="font-family:var(--title);font-size:28px;font-weight:600;color:var(--ink);margin:0;letter-spacing:-0.01em;">Systems thinking</h3><p style="font-family:var(--title);font-size:17px;font-weight:400;color:var(--ink4);margin:10px 0 0;line-height:1.45;">Define (UI) modular systems and (UX) frameworks that scale</p></div><div class="ov-card" style="position:relative;overflow:hidden;border:1px solid #E7E7E7;border-radius:20px;background:var(--surface);display:flex;flex-direction:column;justify-content:center;padding:36px 44px;box-sizing:border-box;align-items:center;text-align:center;align-items:center;text-align:center;"><h3 style="font-family:var(--title);font-size:28px;font-weight:600;color:var(--ink);margin:0;letter-spacing:-0.01em;">Rapid ideation</h3><p style="font-family:var(--title);font-size:17px;font-weight:400;color:var(--ink4);margin:10px 0 0;line-height:1.45;">Prototype ideas in hours, ship in days</p></div><div class="ov-card" style="position:relative;overflow:hidden;border:1px solid #E7E7E7;border-radius:20px;background:var(--surface);display:flex;flex-direction:column;justify-content:center;padding:36px 44px;box-sizing:border-box;align-items:center;text-align:center;align-items:center;text-align:center;"><h3 style="font-family:var(--title);font-size:28px;font-weight:600;color:var(--ink);margin:0;letter-spacing:-0.01em;">Experiment-driven iteration</h3><p style="font-family:var(--title);font-size:17px;font-weight:400;color:var(--ink4);margin:10px 0 0;line-height:1.45;">20+ experiments &rarr; build product growth intuition</p></div></div>
           </div>
         </div>
       </section>
+
+
+      
+
+      
+
 
       <!-- ═══ PROJECTS ═══ -->
 
-      <section class="panel" id="slide-3" data-group="partner" data-nav="partner">
+      
+
+      
+
+      
+
+      <section class="panel" id="slide-3a" data-group="overview2" data-nav="framework">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection">3 • Partner tool</h2>
-              <p class="content-title">Client account &amp; insight table</p>
-              <p class="content-desc"><b class="desc-label-header">What I did</b>Turned mass data into a scannable, actionable table; led strategy and goal pivots to land bigger impact.</p>
-              <p class="content-desc"><b class="desc-label-header">Results</b>800+ partners can track and support clients in one place for the full lifecycle.</p>
+              <h2 class="content-slidesection">Strategy</h2>
+              <p class="content-title">Growth framework for WhatsApp Business ecosystem</p>
+              <p class="content-subtitle">My most impactful work — the MVP lifted <b style="font-weight:600;color:var(--ink);">20% revenue</b>, the framework scaled to <b style="font-weight:600;color:var(--ink);">3 products</b>.</p>
+              <p class="content-subtitle">Led research to set adoption priorities across <b style="font-weight:600;color:var(--ink);">16 tools/features</b>, secured <b style="font-weight:600;color:var(--ink);">5 teams and leadership</b> buy-in, defined the MVP and metrics, and exceeded our targets.</p>
             </div>
-            <div class="split-img"><div class="slide-img"><video src="img_project/overview/video-insight.mp4" autoplay muted loop playsinline></video></div></div>
+            <div class="split-img"><div class="slide-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;"><img src="img_project/01/1.jpg" alt="" style="width:100%;height:100%;object-fit:contain;display:block;"></div></div>
           </div>
         </div>
       </section>
 
-      <section class="panel" id="slide-4" data-group="developer" data-nav="developer">
+      <section class="panel" id="slide-4" data-group="partner" data-nav="partner">
         <div class="panel-inner">
           <div class="split-top">
-            <div class="split-text">
-              <h2 class="content-slidesection">4 • Developer tool</h2>
-              <p class="content-title">WhatsApp API setup flow</p>
-              <p class="content-desc"><b class="desc-label-header">What I did</b>Rebuilt 5 pages around user goals rather than system logic, for clarity, trust, and efficiency.</p>
-              <p class="content-desc"><b class="desc-label-header">Results</b>Developers set up API with clarity, trust, efficiency. Completion 3.4x, phone registered +47%, paid message sent +20%.</p>
-            </div>
-            <div class="split-img"><div class="slide-img"><video src="img_project/overview/video-dev.mp4" autoplay muted loop playsinline></video></div></div>
+            <div class="split-text"><h2 class="content-slidesection">Business Tools</h2><nav class="tool-menu"><a class="tm-item active" href="#slide-4"><span class="tm-name">Account tool</span><p class="tm-sub">Gave <b>800+ partners</b> one place to track and support the full client lifecycle. Drove <b>4-team</b> collaboration and alignment.</p></a><a class="tm-item" href="#slide-5"><span class="tm-name">Developer tool</span><p class="tm-sub">Rebuilt the API setup flow with clearer steps and better tooling. Completion grew from <b>3.5% to 12%</b>.</p></a><a class="tm-item" href="#slide-6"><span class="tm-name">Inbox tool</span><p class="tm-sub">Led the 0→1 design of an inbox tool and pushed for a simple flow powered by AI and data. Landed <b>2.7× the adoption goal</b>.</p></a><a class="tm-item" href="#slide-7"><span class="tm-name">Broadcast tool</span><p class="tm-sub">Designed for adoption at scale. Reached a <b>96% submission rate</b>.</p></a></nav></div>
+            <div class="split-img"><div class="slide-img"><video src="img_project/overview/video-insight-1.mp4" autoplay muted loop playsinline></video></div></div>
           </div>
         </div>
       </section>
 
-      <section class="panel" id="slide-5" data-group="bulk" data-nav="bulk">
+      <section class="panel" id="slide-5" data-group="developer" data-nav="developer">
         <div class="panel-inner">
           <div class="split-top">
-            <div class="split-text">
-              <h2 class="content-slidesection">5 • Business tool</h2>
-              <p class="content-title">Bulk reply tool</p>
-              <p class="content-desc"><b class="desc-label-header">What I did</b>Led research to identify gap; pivoted MVP scope to enable smart defaults rather than building screens.</p>
-              <p class="content-desc"><b class="desc-label-header">Results</b>Shipped fast and reached 2.7x adoption goal to unlock $200M revenue potential.</p>
-            </div>
+            <div class="split-text"><h2 class="content-slidesection">Business Tools</h2><nav class="tool-menu"><a class="tm-item" href="#slide-4"><span class="tm-name">Account tool</span><p class="tm-sub">Gave <b>800+ partners</b> one place to track and support the full client lifecycle.</p></a><a class="tm-item active" href="#slide-5"><span class="tm-name">Developer tool</span><p class="tm-sub">Rebuilt the API setup flow with clearer steps and better tooling. Completion grew from <b>3.5% to 12%</b>.</p></a><a class="tm-item" href="#slide-6"><span class="tm-name">Inbox tool</span><p class="tm-sub">Led the 0→1 design of an inbox tool and pushed for a simple flow powered by AI and data. Landed <b>2.7× the adoption goal</b>.</p></a><a class="tm-item" href="#slide-7"><span class="tm-name">Broadcast tool</span><p class="tm-sub">Designed for adoption at scale. Reached a <b>96% submission rate</b>.</p></a></nav></div>
+            <div class="split-img"><div class="slide-img"><div class="ba-toggle"><button type="button" class="ba-btn" data-ba="before" onclick="var w=this.closest('.slide-img');w.querySelector('.ba-before').style.display='block';w.querySelector('.ba-after').style.display='none';w.querySelectorAll('.ba-btn').forEach(function(b){b.classList.toggle('active',b===this)}.bind(this));">Before</button><span class="ba-sep">|</span><button type="button" class="ba-btn active" data-ba="after" onclick="var w=this.closest('.slide-img');w.querySelector('.ba-before').style.display='none';w.querySelector('.ba-after').style.display='block';w.querySelectorAll('.ba-btn').forEach(function(b){b.classList.toggle('active',b===this)}.bind(this));">After</button></div><div class="ba-scroll"><video class="ba-after" src="img_project/overview/video-dev.mp4" autoplay muted loop playsinline></video><img class="ba-before" src="img_project/13/11-1.png" alt="" style="display:none;cursor:pointer;" onclick="this.dataset.i=((+this.dataset.i||0)+1)%4;this.src='img_project/13/11-'+((+this.dataset.i)+1)+'.png';"></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      
+
+      
+
+      <section class="panel" id="slide-6" data-group="bulk" data-nav="bulk">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text"><h2 class="content-slidesection">Business Tools</h2><nav class="tool-menu"><a class="tm-item" href="#slide-4"><span class="tm-name">Account tool</span><p class="tm-sub">Gave <b>800+ partners</b> one place to track and support the full client lifecycle.</p></a><a class="tm-item" href="#slide-5"><span class="tm-name">Developer tool</span><p class="tm-sub">Rebuilt the API setup flow with clearer steps and better tooling. Completion grew from <b>3.5% to 12%</b>.</p></a><a class="tm-item active" href="#slide-6"><span class="tm-name">Inbox tool</span><p class="tm-sub">Led the 0→1 design of an inbox tool and pushed for a simple flow powered by AI and data. Landed <b>2.7× the adoption goal</b>.</p></a><a class="tm-item" href="#slide-7"><span class="tm-name">Broadcast tool</span><p class="tm-sub">Designed for adoption at scale. Reached a <b>96% submission rate</b>.</p></a></nav></div>
             <div class="split-img"><div class="slide-img"><video src="img_project/overview/video-inbox.mp4" autoplay muted loop playsinline></video></div></div>
           </div>
         </div>
       </section>
 
-      <section class="panel" id="slide-6" data-group="template" data-nav="template">
+      <section class="panel" id="slide-7" data-group="template" data-nav="template">
         <div class="panel-inner">
           <div class="split-top">
-            <div class="split-text">
-              <h2 class="content-slidesection">6 • Business tool</h2>
-              <p class="content-title">Template creation tool</p>
-              <p class="content-desc"><b class="desc-label-header">What I did</b>Redesigned the end-to-end flow to improve creation success rate.</p>
-              <p class="content-desc"><b class="desc-label-header">Results</b>Creation success rate increased from 60% to 96%.</p>
-            </div>
+            <div class="split-text"><h2 class="content-slidesection">Business Tools</h2><nav class="tool-menu"><a class="tm-item" href="#slide-4"><span class="tm-name">Account tool</span><p class="tm-sub">Gave <b>800+ partners</b> one place to track and support the full client lifecycle.</p></a><a class="tm-item" href="#slide-5"><span class="tm-name">Developer tool</span><p class="tm-sub">Rebuilt the API setup flow with clearer steps and better tooling. Completion grew from <b>3.5% to 12%</b>.</p></a><a class="tm-item" href="#slide-6"><span class="tm-name">Inbox tool</span><p class="tm-sub">Led the 0→1 design of an inbox tool and pushed for a simple flow powered by AI and data. Landed <b>2.7× the adoption goal</b>.</p></a><a class="tm-item active" href="#slide-7"><span class="tm-name">Broadcast tool</span><p class="tm-sub">Designed for adoption at scale. Reached a <b>96% submission rate</b>.</p></a></nav></div>
             <div class="split-img"><div class="slide-img"><video src="img_project/overview/video-4.mp4" autoplay muted loop playsinline></video></div></div>
           </div>
         </div>
       </section>
 
-      <section class="panel" id="slide-7" data-group="designsystem" data-nav="designsystem">
+      
+
+      <section class="panel" id="slide-8" data-group="designsystem" data-nav="designsystem">
         <div class="panel-inner">
           <div class="split-top">
-            <div class="split-text">
-              <h2 class="content-slidesection">7 • Design system</h2>
-              <p class="content-title">Unified 7 config flows</p>
-              <p class="content-desc"><b class="desc-label-header">What I did</b>Defined a shared IA and modular cards to unify 7 config flows, aligned 4 teams on framework.</p>
-              <p class="content-desc"><b class="desc-label-header">Results</b>Build cost −75%, with only one Eng maintained the tool.</p>
-            </div>
-            <div class="split-img"><div class="slide-img"><img src="img_project/overview/3.png" alt=""></div></div>
+            <div class="split-text"><h2 class="content-slidesection">Modular System</h2><nav class="tool-menu"><a class="tm-item active" href="#slide-8"><span class="tm-name">Desktop tool</span><p class="tm-sub">Unified <b>7 configuration flows</b>, built design guidance, reduced build cost by <b>75%</b>.</p></a><a class="tm-item" href="#slide-9"><span class="tm-name">Mobile tool</span><p class="tm-sub">Unified <b>4 messaging tools</b>, reduced build cost by <b>50%</b>.</p></a></nav></div>
+            <div class="split-img"><div class="slide-img"><div class="ba-toggle"><button type="button" class="ba-btn active" onclick="var w=this.closest('.slide-img');w.querySelector('.ba-pages').style.display='flex';w.querySelector('.ba-ds').style.display='none';w.querySelectorAll('.ba-btn').forEach(function(b){b.classList.toggle('active',b===this)}.bind(this));">Pages</button><span class="ba-sep">|</span><button type="button" class="ba-btn" onclick="var w=this.closest('.slide-img');w.querySelector('.ba-pages').style.display='none';w.querySelector('.ba-ds').style.display='block';w.querySelectorAll('.ba-btn').forEach(function(b){b.classList.toggle('active',b===this)}.bind(this));">Design Guidelines</button></div><div class="ba-pane ba-pages"><img src="img_project/01/3a.jpg" alt=""></div><div class="ba-pane ba-ds" style="display:none;"><div class="st8-embed"><iframe class="st8-frame" src="designsystem.html#overview" title="Design guidelines"></iframe></div></div></div></div>
           </div>
         </div>
       </section>
 
-      <section class="panel" id="slide-8" data-group="journey" data-nav="journey">
+      
+
+      <section class="panel" id="slide-9" data-group="designsystem" data-nav="designsystem">
         <div class="panel-inner">
           <div class="split-top">
+            <div class="split-text"><h2 class="content-slidesection">Modular System</h2><nav class="tool-menu"><a class="tm-item" href="#slide-8"><span class="tm-name">Desktop tool</span><p class="tm-sub">Unified <b>7 configuration flows</b>, built design guidance, reduced build cost by <b>75%</b>.</p></a><a class="tm-item active" href="#slide-9"><span class="tm-name">Mobile tool</span><p class="tm-sub">Unified <b>4 messaging tools</b>, reduced build cost by <b>50%</b>.</p></a></nav></div>
+            <div class="split-img"><div class="slide-img"><div class="ba-toggle"><button type="button" class="ba-btn" data-ba="before" onclick="var w=this.closest('.slide-img');w.querySelector('.ba-before').style.display='block';w.querySelector('.ba-after').style.display='none';w.querySelectorAll('.ba-btn').forEach(function(b){b.classList.toggle('active',b===this)}.bind(this));">Before</button><span class="ba-sep">|</span><button type="button" class="ba-btn active" data-ba="after" onclick="var w=this.closest('.slide-img');w.querySelector('.ba-before').style.display='none';w.querySelector('.ba-after').style.display='block';w.querySelectorAll('.ba-btn').forEach(function(b){b.classList.toggle('active',b===this)}.bind(this));">After</button></div><img class="ba-before" src="img_project/12/15.jpg" alt="Before" style="display:none;"><img class="ba-after" src="img_project/12/16.jpg" alt="After"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-10" data-group="focus" data-nav="focus">
+        <div class="panel-inner">
+          <div class="split-top-img">
             <div class="split-text">
-              <h2 class="content-slidesection">8 • Journey framework</h2>
-              <p class="content-title">Unified onboarding for 800+ partners</p>
-              <p class="content-desc"><b class="desc-label-header">What I did</b>Clarified a 4-year ambiguity on user journey; pivoted strategy to build a Meta-owned onboarding guide.</p>
-              <p class="content-desc"><b class="desc-label-header">Results</b>End businesses clearly know how to set up account and tool testing. Retention +9%, 7d revenue +19.7%.</p>
+              <h2 class="content-slidesection">Today's Focus</h2>
+              
             </div>
-            <div class="split-img"><div class="slide-img"><img src="img_project/overview/4.png" alt=""></div></div>
+            <div style="flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;"><a class="cs-card" href="project2.html" target="_blank" rel="noopener" style="display:flex;flex-direction:column;border:1px solid #E7E7E7;border-radius:20px;background:var(--surface);padding:22px;box-sizing:border-box;text-decoration:none;overflow:hidden;transition:border-color 0.2s, box-shadow 0.2s;"><div style="flex:0 0 auto;aspect-ratio:12/9;width:100%;position:relative;overflow:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;"><img src="img_project/01/a7.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px;"></div><h3 style="font-family:var(--title);font-size:20px;font-weight:600;color:var(--ink);margin:24px 0 0;letter-spacing:-0.01em;">Paid adoption framework</h3><p style="font-family:var(--title);font-size:15px;font-weight:400;color:var(--ink4);margin:6px 0 0;line-height:1.4;">Defined a framework to close the adoption/revenue gap and scaled it to 3 products</p><span style="margin-top:auto;padding-top:12px;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;color:var(--accent);">View case study &rarr;</span></a><a class="cs-card" href="project7.html" target="_blank" rel="noopener" style="display:flex;flex-direction:column;border:1px solid #E7E7E7;border-radius:20px;background:var(--surface);padding:22px;box-sizing:border-box;text-decoration:none;overflow:hidden;transition:border-color 0.2s, box-shadow 0.2s;"><div style="flex:0 0 auto;aspect-ratio:12/9;width:100%;position:relative;overflow:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;"><img src="img_project/01/a8.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px;"></div><h3 style="font-family:var(--title);font-size:20px;font-weight:600;color:var(--ink);margin:24px 0 0;letter-spacing:-0.01em;">WhatsApp API setup flow</h3><p style="font-family:var(--title);font-size:15px;font-weight:400;color:var(--ink4);margin:6px 0 0;line-height:1.4;">Redefined pages, tasks, and sequence around user goals, landing a 3x completion rate</p><span style="margin-top:auto;padding-top:12px;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;color:var(--accent);">View case study &rarr;</span></a></div>
           </div>
         </div>
       </section>
@@ -2011,4 +2134,51 @@
   })();
   </script>
 
+  <div class="edge-nav-zone"></div>
+  <nav class="edge-nav" id="edgeNav"></nav>
+  <script>
+  (function () {
+    var nav = document.getElementById('edgeNav');
+    var mainEl = document.getElementById('main');
+    var edgeN = 0;
+    document.querySelectorAll('.panel').forEach(function (sec) {
+      var isCover = sec.id === 'cover';
+      if (!isCover) edgeN++;
+      var h = sec.querySelector('.content-slidesection');
+      var t = sec.querySelector('.divider-title') || sec.querySelector('.content-title');
+      var fp = sec.querySelector('p');
+      var text = h ? h.textContent.replace(/^\s*\d+\s*•\s*/, '') : (t ? t.textContent : (fp ? fp.textContent.trim() : sec.id));
+      var label = isCover ? 'Cover' : (edgeN + ' • ' + text);
+      var a = document.createElement('a');
+      a.textContent = label;
+      a.addEventListener('click', function () {
+        mainEl.scrollTo({ top: sec.offsetTop, behavior: 'instant' });
+      });
+      nav.appendChild(a);
+    });
+  })();
+  </script>
+
+  <script>
+    (function () {
+      var c = document.getElementById('toolCarousel');
+      if (!c) return;
+      var track = c.querySelector('.tc-track');
+      var dots = Array.prototype.slice.call(c.querySelectorAll('.tc-dot'));
+      var n = dots.length, idx = 0;
+      function go(i) { idx = (i + n) % n; track.style.transform = 'translateX(' + (-idx * 100) + '%)'; dots.forEach(function (d, k) { d.classList.toggle('is-active', k === idx); }); }
+      dots.forEach(function (d) { d.addEventListener('click', function () { go(+d.dataset.i); }); });
+    })();
+  <script>
+    (function () {
+      var main = document.getElementById('main');
+      document.querySelectorAll('.tm-item').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          var sec = document.getElementById(a.getAttribute('href').slice(1));
+          if (sec && main) main.scrollTo({ top: sec.offsetTop, behavior: 'instant' });
+        });
+      });
+    })();
+  </script>
 </body></html>
