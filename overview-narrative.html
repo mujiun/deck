@@ -335,7 +335,7 @@ move fast</span></p>
 
     </div><!-- /tab-bq -->
 
-    <div id="tab-paid" style="display:none;">
+    <div id="tab-paid" style="display: none;">
 
     <div class="divider">Context · ~1.5 min</div>
 
@@ -536,21 +536,21 @@ move fast</span></p>
       <p class="slide-label">Slide 17 · Landing page <span class="time">20 sec</span></p>
       <p class="slide-title">Guided for first-time visitors</p>
       <div class="narrative" contenteditable="true" spellcheck="false" data-id="api-landing">
-        <p>I redesigned the landing page focus on guiding the first-time users, and considering many are non-technical.&nbsp;</p>
+        <p>I redesigned the landing page focus on guiding the first-time users, and considering many are non-technical. I used tab to clarify 2 integration path, and showed asset map help users who needed to gather assets before they start, which I learned from user research.&nbsp;<br><br>17a, I also explored other layout with AI, like showing one path, but concerned that this makes information overload and also, 90% of users only need basic setup so it's unnecessary to show become a partner path as default.&nbsp;<br><br>17b. I also considered to show both linear guide and tools on landing page, I discarded it for 2 concerns. First. this might grow into another long and overwhelming page with many tools add here, second, most tools are not usable here. So that's why I decided to show asset map instead to help users get prepared.&nbsp;</p>
       </div>
     </div>
     <div class="card">
       <p class="slide-label">Slide 18 · Trial number <span class="time">20 sec</span></p>
       <p class="slide-title">Try before you commit</p>
       <div class="narrative" contenteditable="true" spellcheck="false" data-id="api-trial">
-        <p>Next, the <b>trial number</b>. Letting developers <b>try before they commit</b> was key to trust — registering a real number felt risky and uncertain. It cut navigation from <b>5 pages to 1</b>, clicks from <b>15+ to 3</b>, and raised the test-number claim rate from <b>15% to 62%</b>.</p>
+        <p>Next, the <b>try it out page</b>.&nbsp;From resaerch, I learned that many users think registering a real number felt risky and uncertain,&nbsp;<span style="font-family: Commissioner, sans-serif;">so I let developers </span><span style="font-weight: 700; font-family: Commissioner, sans-serif;">try before they commit</span><span style="font-family: Commissioner, sans-serif;">&nbsp;to help them build trust<br></span><br>18a. This test number feature existed already, but very hidden, so I pull it out from the dropdown and make it a dedicate page, so users can test it first.<br><br><span style="font-family: Commissioner, sans-serif;">18b. Eng and I also argued on whether we should have test number pre-created vs. reqire user click to create, I convinced team that we shold require user click so it's clear for users they generate it for testing.</span></p>
       </div>
     </div>
     <div class="card">
       <p class="slide-label">Slide 19 · Official number <span class="time">20 sec</span></p>
       <p class="slide-title">Setup and testing on one page</p>
       <div class="narrative" contenteditable="true" spellcheck="false" data-id="api-official">
-        <p>Then the <b>official number</b>. I brought setup and testing onto a <b>single page</b>, simplified the access-token steps, and added a new <b>quick-test tool</b>. Registrations went up <b>46.6%</b> and paid messages up <b>20%</b>.</p>
+        <p>Once users build trust with testing, they can continue to set up for their&nbsp;<b>official number</b>. Start with webhook setting, then register number, add payment, and send a message with the sandbox.&nbsp;<br><br><b>19a</b>, Before revamp, users need to set up on two pages to complete this flow, now I combined them into one page</p><p><br><span style="font-family: Commissioner, sans-serif;"><b>19b</b>, I&nbsp; tried to combine phone number and payment into one task, this made payment felt like optional so I decided to keep these separated tasks</span></p><p><span style="font-family: Commissioner, sans-serif; font-weight: 700;">19c</span>, Generate a permanent access token used to require 4 manual steps, I pushed Eng to build one click solution to avoid user drop-off</p>
       </div>
     </div>
     <div class="card">
@@ -564,7 +564,7 @@ move fast</span></p>
       <p class="slide-label">Slide 21 · Next steps <span class="time">12 sec</span></p>
       <p class="slide-title">Carry momentum past setup</p>
       <div class="narrative" contenteditable="true" spellcheck="false" data-id="api-next">
-        <p>Finally, a <b>next-steps</b> summary: what the user has completed, with suggested next actions and tools to explore — so momentum carries past setup.</p>
+        <p>Finally, a <b>next-steps</b> summary: what the user has completed, with suggested next actions and tools to explore — so users know what to do next instead of getting lost here</p>
       </div>
     </div>
     <div class="divider">Validation &amp; impact · ~1.5 min</div>
@@ -572,39 +572,16 @@ move fast</span></p>
       <p class="slide-label">Slides 22–23 · Validation <span class="time">45 sec</span></p>
       <p class="slide-title">SUS 35 → 80, then AI pressure-tested it</p>
       <div class="narrative" contenteditable="true" spellcheck="false" data-id="api-validation">
-        <p>I validated two ways. First, <b>usability testing</b> scored with the <b>all-positive SUS</b> (Sauro &amp; Lewis, 2011): the old flow scored <b>35 — an F</b>; the redesign scored <b>80 — an A</b>, a <b>+45</b> jump. Second, I ran an <b>AI validation pass</b> — I had an agent score before/after against the SUS framework to catch what I'd miss. I'm honest about its limits: AI <b>couldn't run the hands-on setup</b> or stand in for different user types — so the follow-up plan is real personas to test with, Eng-provided metadata and a test env, and sharing results back so the model keeps learning.</p>
+        <p><b>22</b>, For this project, I used Manus to do user testing since we did not have resource to do one. Manus is helpful as it can take over&nbsp; your screen to read and take action. I used SUS, System Usability Scale, and chose the all-positive statement to evaluate.&nbsp;<br><br><b>23</b>, This is the report it gave me. I think it gave me a high level estimate for before/after <b>BUT</b>&nbsp;AI&nbsp;<b>couldn't run the hands-on setup</b> or find pain points&nbsp;<b>for different user types</b>. So we did set up a plan to improve the AI analysis model like creating personas to test with, having Eng to provide metadata and a test env, sharing results back so the model keeps learning.</p>
       </div>
     </div>
     <div class="card">
       <p class="slide-label">Slide 24 · Impact <span class="time">35 sec</span></p>
       <p class="slide-title">The numbers</p>
       <div class="narrative" contenteditable="true" spellcheck="false" data-id="api-impact">
-        <p>End to end: whole-flow completion <b>3.5% → 12%, a 3×</b>; our <b>primary setup task +46%</b>; <b>test-number claims 15% → 62%</b>; <b>registrations +46.6%</b>; and <b>paid messages +20%</b> — the metric that actually ties to revenue. It landed as part of the <b>#1 product impact for the API space in 2025</b>.</p>
+        <p>We ran experiment for 28 days and saw strong lift in many number. Setup completion rate up 3x. Phone number registered<b>&nbsp;+46%</b>;&nbsp;<b>paid messages +20%</b> — the metric that actually ties to revenue</p>
       </div>
     </div>
-    <div class="divider">Cross-deck add-ons · not in project7</div>
-    <div class="card">
-      <p class="slide-label">↪ AI agent · project2 slide-27a <span class="time">40 sec</span></p>
-      <p class="slide-title">The flow became an AI agent</p>
-      <div class="narrative" contenteditable="true" spellcheck="false" data-id="api-agent">
-        <p>The framework scaled one step further — to an <b>AI agent</b>. An agent isn't a chatbot bolted on; I started from the <b>developer journey and the successful path</b>. I defined the <b>entry points</b>, the <b>conversation flows</b>, and the interaction patterns — when the agent <b>executes</b>, when it <b>assists</b>, and when it <b>guides</b>. Trust is designed in: <b>preview before any action, reversible steps, scoped permissions</b> — so a developer can delegate setup with confidence.</p>
-      </div>
-    </div>
-    <div class="card">
-      <p class="slide-label">↪ Built in code with AI · overview.html <span class="time">50 sec</span></p>
-      <p class="slide-title">The prototype is the spec</p>
-      <div class="narrative" contenteditable="true" spellcheck="false" data-id="api-vibe">
-        <p>Everything you'd click in this case study, I <b>built in code with AI</b> — HTML prototypes in <b>Claude Code</b>, refined with my own front-end skills. <b>Value:</b> I explore real interactions, not static mocks, and hand Eng a <b>prototype that is the spec</b> — fewer handoff gaps, faster alignment. <b>Learnings:</b> AI is fastest at analysis, PRDs, and generating interactive variants; it's weakest at open-ended exploration and judgment — that's where I set the direction and the quality bar. <b>Challenge:</b> AI output needs a designer's taste and a real review loop or it drifts, so I treat the agent like a teammate whose work I review — keeping the judgment calls myself.</p>
-      </div>
-    </div>
-    <div class="card">
-      <p class="slide-label">↪ Reflections · project2 slide-28–30 <span class="time">30 sec</span></p>
-      <p class="slide-title">What I'd carry forward</p>
-      <div class="narrative" contenteditable="true" spellcheck="false" data-id="api-reflect">
-        <p>Three things I'd bring to your team. The biggest unlock was a <b>research finding, not a visual</b> — knowing the user was non-technical reframed the whole design. The <b>IA and reusable patterns</b> outlast the launch. And <b>building in code with AI</b> let me own more of the chain myself — from research synthesis to a working, testable prototype — which is exactly how I'd want to help <b>advance the discipline</b> here.</p>
-      </div>
-    </div>
-
     </div><!-- /tab-api -->
 
   </div>
