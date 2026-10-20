@@ -74,13 +74,14 @@
     .tag.gate { background: rgba(184,121,26,0.14); color: var(--amber); }
 
     /* Comparison table */
-    .table-scroll { margin-top: 20px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .table-scroll { margin-top: 20px; border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; overflow-y: hidden; }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
     th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
     thead th { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink4); background: var(--surface); }
     tbody tr:last-child td { border-bottom: none; }
     td.co { font-weight: 600; color: var(--ink); white-space: nowrap; }
     td { color: var(--ink2); line-height: 1.45; }
+    td.num { font-family: var(--mono); font-size: 12px; color: var(--ink); white-space: nowrap; }
 
     /* Complaints */
     .pains { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
@@ -167,20 +168,21 @@
     <section id="compare">
       <p class="sec-title">Competitive landscape</p>
       <p class="lead">Reach is unmatched; setup friction is the trade-off.</p>
-      <p class="sub">How WhatsApp's developer experience stacks up against adjacent channels and CPaaS providers.</p>
+      <p class="sub">Setup effort, time to go live, and trade-offs vs. adjacent channels and CPaaS providers.</p>
       <div class="table-scroll">
         <table>
-          <thead><tr><th>Option</th><th>Strength</th><th>Trade-off vs. WhatsApp</th></tr></thead>
+          <thead><tr><th>Option</th><th>Setup steps</th><th>Time to live</th><th>Completion</th><th>Trade-off vs. WhatsApp</th></tr></thead>
           <tbody>
-            <tr><td class="co">WhatsApp API<br><small style="font-family:var(--mono);font-size:10px;color:var(--ink4)">this platform</small></td><td>2B+ users, high open &amp; trust, rich formats</td><td>Heaviest setup; template approval; verification gates</td></tr>
-            <tr><td class="co">Twilio / CPaaS<br><small style="font-family:var(--mono);font-size:10px;color:var(--ink4)">MessageBird, Sinch, Infobip</small></td><td>Abstracts setup, multi-channel, strong docs</td><td>Reseller layer with added cost/margin; less control</td></tr>
-            <tr><td class="co">SMS</td><td>Universal reach, dead-simple to send</td><td>No rich media, lower engagement, spammier</td></tr>
-            <tr><td class="co">Apple Messages for Business</td><td>Premium iOS experience, native</td><td>Apple-only; approval-gated; smaller reach</td></tr>
-            <tr><td class="co">Google RCS Business</td><td>Rich Android messaging, growing</td><td>Carrier/Android fragmentation; uneven availability</td></tr>
-            <tr><td class="co">Telegram Bot API</td><td>Free, developer-friendly, fast to start</td><td>Smaller business audience; fewer commerce features</td></tr>
+            <tr><td class="co">WhatsApp API<br><small style="font-family:var(--mono);font-size:10px;color:var(--ink4)">this platform</small></td><td class="num">~11 · 3 pages</td><td class="num">2–4 weeks</td><td class="num">~3.5%</td><td>Heaviest setup; template approval; verification gates</td></tr>
+            <tr><td class="co">Twilio / CPaaS<br><small style="font-family:var(--mono);font-size:10px;color:var(--ink4)">MessageBird, Sinch, Infobip</small></td><td class="num">~5–7</td><td class="num">Hours–days*</td><td class="num">Not public</td><td>Reseller layer with added cost/margin; less control</td></tr>
+            <tr><td class="co">SMS</td><td class="num">~3–5</td><td class="num">Minutes<br><small style="font-family:var(--mono);font-size:10px;color:var(--ink4)">US A2P +1–2 wks</small></td><td class="num">Not public</td><td>No rich media, lower engagement, spammier</td></tr>
+            <tr><td class="co">Apple Messages for Business</td><td class="num">~6–8</td><td class="num">~2–4 weeks</td><td class="num">Not public</td><td>Apple-only; approval-gated; smaller reach</td></tr>
+            <tr><td class="co">Google RCS Business</td><td class="num">~6–10</td><td class="num">Weeks–months†</td><td class="num">Not public</td><td>Carrier/Android fragmentation; uneven availability</td></tr>
+            <tr><td class="co">Telegram Bot API</td><td class="num">~2–3</td><td class="num">Minutes</td><td class="num">Not public</td><td>Smaller business audience; fewer commerce features</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="sub" style="margin-top:12px;font-size:12px;">Setup steps and time to live are researched estimates for a typical production go-live; completion rates aren't publicly reported — only WhatsApp's internal ~3.5% is known. *Still gated by Meta WABA verification. †Depends on carrier launch.</p>
     </section>
 
     <!-- Common complaints -->

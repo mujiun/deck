@@ -187,6 +187,23 @@
 
     .page-title-area p { font-size: 13px; color: var(--ink2); }
 
+    .pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 999px;
+      line-height: 1.4;
+      vertical-align: middle;
+      margin-left: 6px;
+      position: relative;
+      top: -1px;
+    }
+    .pill--optional {
+      color: var(--ink3);
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+    }
+
     /* ══ CONTENT LAYOUT ══ */
     .content-layout {
       display: flex;
@@ -1229,7 +1246,7 @@
     <!-- RIGHT COLUMN -->
     <div class="right-col">
     <div class="right-content">
-      <h2>Step 3. Business verification</h2>
+      <h2>Step 3. Business verification <span class="pill pill--optional">Optional</span></h2>
       <p class="overview-desc">5 min<span class="dot-sep">·</span>Upload documents for Meta review (1–3 business days). Optional but recommended.</p>
 
       <div class="section-divider"></div>
