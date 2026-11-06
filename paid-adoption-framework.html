@@ -11,451 +11,34 @@
   <style>
     :root { --ink5: rgba(53, 54, 58, 0.6); }
     /* ── MAIN CONTENT ── */
-    .main {
-      flex: 1;
-      overflow-y: auto;
-      scroll-snap-type: none;
-    }
+    .main { flex: 1; overflow-y: auto; scroll-snap-type: none; }
 
-    .project-title {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      padding: 32px 64px 0;
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 400;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: var(--ink2);
-      pointer-events: none;
-      height: 0;
-      overflow: visible;
-    }
-
-    .page-counter {
-      font-weight: 400;
-      letter-spacing: 0;
-      color: var(--ink2);
-    }
+    /* removed dead .project-title / .page-counter (no such markup in body) */
 
     /* ── PANEL: exactly one screen ── */
-    .fixed-layer {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      opacity: 0;
-      transition: opacity 0.4s ease;
-      pointer-events: none;
-    }
-    .fixed-layer.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .fixed-layer { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-start; opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+    .fixed-layer.active { opacity: 1; pointer-events: auto; }
 
-    /* ── Overview panel fade-in ── */
-    .panel-fade .overview-left,
-    .panel-fade .single-col {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .panel-fade.in-view .overview-left,
-    .panel-fade.in-view .single-col {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    /* padding removed — shared.css `.main .panel` padding governs */
+    .panel { height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 
-    .panel {
-      height: 100vh;
-      padding: 32px 64px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
+    .panel-inner { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; margin: 0; min-height: 0; overflow: hidden; }
 
-    .panel-inner {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      margin: 0;
-      min-height: 0;
-      overflow: hidden;
-    }
+    /* removed dead OVERVIEW 2-col cluster (overview-header/company/title/subtitle, #cover .cover-kv, .kbd-*, .overview-body/left/right — no such markup in body) */
 
-    /* ── OVERVIEW: 2-col layout ── */
-    .overview-header {
-      margin-top: 0;
-      margin-bottom: 0;
-    }
-
-    .overview-company {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 16px;
-    }
-
-    .overview-title {
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 16px;
-    }
-
-    .overview-subtitle {
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--ink4);
-      line-height: 1.5;
-    }
-
-    #cover .overview-subtitle {
-      padding-left: 2px;
-    }
-
-    #cover .overview-title {
-      font-size: 40px;
-      line-height: 1.15;
-    }
-
-    #cover .cover-kv {
-      margin-top: auto;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      column-gap: 20px;
-      row-gap: 8px;
-      align-items: baseline;
-      padding-bottom: 24px;
-    }
-    #cover .cover-kv .kv-l {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--ink4);
-      white-space: nowrap;
-    }
-    #cover .cover-kv .kv-v {
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--ink4);
-      line-height: 1.4;
-    }
-
-    #cover .overview-left li { color: var(--ink1) !important; font-size: 16px !important; }
-    #cover .overview-left li .desc-label {
-      color: var(--ink3) !important;
-      font-family: var(--mono);
-      text-transform: uppercase;
-      font-weight: 600;
-      font-size: 11px;
-      margin-bottom: 8px !important;
-      letter-spacing: 0.05em;
-    }
-
-    .kbd-hint {
-      margin-top: auto;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding-left: 2px;
-    }
-    .kbd-keys { display: inline-flex; gap: 4px; }
-    .kbd-key {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 22px;
-      height: 22px;
-      border: 1px solid var(--border);
-      border-bottom-width: 2px;
-      border-radius: 5px;
-      background: var(--surface);
-      color: var(--ink4);
-    }
-    .kbd-hint-text {
-      font-size: 12px;
-      color: var(--ink3);
-      letter-spacing: 0.01em;
-    }
-
-    .overview-body {
-      display: grid;
-      grid-template-columns: 3fr 6fr;
-      gap: 40px;
-      height: 80%;
-      margin: auto 0;
-      min-height: 0;
-    }
-
-    .overview-left {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-    }
-
-    .overview-right {
-      display: flex;
-      align-items: stretch;
-    }
-
-    .overview-right .slide-img {
-      margin: 0;
-      height: 100%;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    .overview-right .slide-img img,
-    .overview-right .slide-img video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: left top;
-      border-radius: var(--radius);
-    }
-
-    /* ── Overview layers ── */
-    .overview-layer {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-      pointer-events: none;
-    }
-
-    .overview-layer.active {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    .overview-layer .meta-block {
-      padding: 16px 0;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .overview-layer.active .meta-block {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .overview-layer.active .meta-block:nth-child(1) { transition-delay: 0.1s; }
-    .overview-layer.active .meta-block:nth-child(2) { transition-delay: 0.2s; }
-    .overview-layer.active .meta-block:nth-child(3) { transition-delay: 0.3s; }
-
-    /* ── Role timeline ── */
-    .role-timeline {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      margin: 8px 0;
-    }
-
-    .role-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 5px 0;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0s;
-    }
-
-    .overview-layer.active .role-item {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .role-icon {
-      font-size: 16px;
-      flex-shrink: 0;
-      width: 20px;
-      text-align: center;
-    }
-
-    .role-text {
-      font-size: 20px;
-      font-weight: 400;
-      color: var(--ink);
-      line-height: 1.35;
-    }
-
-    .overview-layer.active .role-timeline > .role-item:nth-child(1) { transition-delay: 0.1s; }
-    .overview-layer.active .role-timeline > .role-item:nth-child(2) { transition-delay: 0.15s; }
-    .overview-layer.active .role-timeline > .role-item:nth-child(3) { transition-delay: 0.2s; }
-    .overview-layer.active .role-timeline > .role-item:nth-child(4) { transition-delay: 0.25s; }
-    .overview-layer.active .role-timeline > .role-item:nth-child(5) { transition-delay: 0.3s; }
-
-    /* ── Stat numbers ── */
-    .stat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      row-gap: 24px;
-    }
-
-    .stat-card {
-      padding: 0;
-      background: transparent;
-      border-radius: var(--radius);
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .overview-layer.active .stat-card {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .overview-layer.active .stat-card:nth-child(1) { transition-delay: 0.15s; }
-    .overview-layer.active .stat-card:nth-child(2) { transition-delay: 0.25s; }
-    .overview-layer.active .stat-card:nth-child(3) { transition-delay: 0.35s; }
-
-    .stat-number {
-      font-size: 56px;
-      font-weight: 400;
-      color: var(--ink);
-      line-height: 1.1;
-      margin-bottom: 6px;
-      letter-spacing: -0.02em;
-    }
-
-    .stat-desc {
-      font-size: 16px;
-      font-weight: 400;
-      color: var(--ink);
-      line-height: 1.4;
-    }
-
-    .meta-block-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      /* margin-bottom: 6px; */
-    }
+    /* removed dead .overview-layer / .role-* / .stat-* / .meta-block-label cluster (no markup in body) */
 
     /* ── CONTENT ELEMENTS ── */
-    .slide-img {
-      width: 100%;
-      background: var(--surface);
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin: 16px 0;
-      display: flex;
-      align-items: center;
-    }
+    /* base .slide-img / .slide-img img removed — shared.css governs (.slide-img + split-context rules) */
 
-    .slide-img img,
-    .slide-img video {
-      width: 100%;
-      display: block;
-      margin: 0 auto;
-    }
+    /* ── Divider slide ── (justify-content governed by shared.css .divider-page) */
+    .divider-page { display: flex; flex-direction: column; align-items: flex-start; }
 
-    /* ── Divider slide ── */
-    .divider-page {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-    }
-
-    .divider-title {
-      font-size: 48px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
-
-    .divider-desc {
-      font-size: 20px;
-      font-weight: 400;
-      color: var(--ink4);
-      line-height: 1.4;
-      letter-spacing: -0.01em;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s;
-    }
-
-    .focus-bar.revealed .focus-bar-label { display: none !important; }
-    .focus-bar.revealed .focus-bar-detail { display: block !important; }
-
-    /* ── Focus bar staggered entrance ── */
-    .focus-bar-row {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-    .inbox-growth-focused .focus-bar-row { opacity: 1; transform: translateY(0); }
-    .inbox-growth-focused .focus-bar-row:nth-child(1) { transition-delay: 0.1s; }
-    .inbox-growth-focused .focus-bar-row:nth-child(2) { transition-delay: 0.25s; }
-    .inbox-growth-focused .focus-bar-row:nth-child(3) { transition-delay: 0.4s; }
-
-    /* ── Inbox focuses revealed state ── */
-    .inbox-growth-focused .inbox-step-card { padding: 20px !important; }
-    .inbox-growth-focused .inbox-step-title { font-size: 20px !important; }
-    .inbox-growth-focused .inbox-focuses-area {
-      max-height: 400px !important;
-      opacity: 1 !important;
-    }
-
-    .divider-page.visible .divider-desc {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* slide-7a banner reveal — banner appears with the headline, then expands to unfold the funnel */
-    .reveal-banner {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.45s cubic-bezier(0.22,1,0.36,1), transform 0.45s cubic-bezier(0.22,1,0.36,1);
-    }
-    #slide-7a.banner-shown .reveal-banner,
-    #slide-7a.banner-shown .reveal-banner { opacity: 1; transform: translateY(0); }
-    .reveal-banner .funnel-wrap {
-      max-height: 0;
-      opacity: 0;
-      margin-top: 0 !important;
-      overflow: hidden;
-      transition: max-height 0.6s cubic-bezier(0.22,1,0.36,1), opacity 0.4s ease, margin-top 0.6s cubic-bezier(0.22,1,0.36,1);
-    }
-    #slide-7a.banner-shown .reveal-banner .funnel-wrap {
-      max-height: 220px;
-      opacity: 1;
-      margin-top: 22px !important;
-      transition-delay: 0.15s;
-    }
+    /* .divider-title styling lives in shared.css */
+    /* removed dead .divider-desc / .focus-bar* / .inbox-* / .reveal-banner / .funnel-wrap rules (no such markup in body) */
 
     /* slide-11 roadmap reveal */
-    #slide-11 .rm-time, #slide-11 .rm-phasebar, #slide-11 .rm-tasks > div {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1), transform 0.5s cubic-bezier(0.22,1,0.36,1);
-    }
+    #slide-11 .rm-time, #slide-11 .rm-phasebar, #slide-11 .rm-tasks > div { opacity: 0; transform: translateY(16px); transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1), transform 0.5s cubic-bezier(0.22,1,0.36,1); }
     #slide-11.rm-in .rm-time { opacity: 1; transform: translateY(0); transition-delay: 0.05s; }
     #slide-11.rm-in .rm-phasebar { opacity: 1; transform: translateY(0); transition-delay: 0.18s; }
     #slide-11.rm-in .rm-tasks > div { opacity: 1; transform: translateY(0); }
@@ -467,853 +50,70 @@
     /* slide-10 → 10a: banner expands to full width, right tool reveals */
     #slide-10 .s10-banner-box { width: 100%; }
     #slide-10 .s10-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
-    .s10-ph { aspect-ratio: 1270 / 872; background: #fff; border: 1px solid #E7E7E7; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+    /* removed dead .s10-ph (no such markup in body) */
 
-    .section-title {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-
-    .content-slidesection {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin: 24px 0 12px;
-    }
-
-    .content-slidesection:first-child { margin-top: 0; }
-
-    /* Page counter fixed at top-left of content, above content-slidesection */
-    .page-paginator {
-      position: fixed;
-      top: 32px;
-      left: calc(var(--nav-w) + 64px);
-      z-index: 50;
-    }
-    .page-paginator .page-counter {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 400;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: var(--ink2);
-    }
-
-
-    .content-title {
-      font-size: 24px;
-      font-weight: 400;
-      color: var(--ink);
-      line-height: 1.35;
-      max-width: 720px;
-    }
-
-    .single-col .content-desc {
-      padding-top: 4px;
-    }
+    /* removed dead .section-title (no markup in body) */
+    /* removed base .content-slidesection — shared.css `.split-text/.divider-page/.panel-inner> .content-slidesection` governs (higher specificity) */
+    /* removed .page-paginator rules — shared.css hides it (`.page-paginator{ display:none }`) and no markup exists */
+    /* removed base .content-title — shared.css `.split-text/.divider-page/.panel-inner> .content-title` governs (higher specificity) */
 
     /* ── 2-COL PANEL LAYOUT ── */
     .split-text { display: flex; flex-direction: column; justify-content: center; }
 
     .split-img { display: flex; align-items: center; height: 75%; }
 
-    .split-img .slide-img {
-      margin: 0;
-      height: 100%;
-    }
+    .split-img .slide-img { margin: 0; height: 100%; }
 
-    .split-img .slide-img img,
-    .split-img .slide-img video {
-      object-fit: contain;
-    }
+    .split-img .slide-img img, .split-img .slide-img video { object-fit: contain; }
 
-    /* Empty-container reset: prevent grey-on-grey nesting (container inside container) */
-    .main .split-img:has(> .slide-img):not(.embed-fill) { background: var(--surface) !important; border: 1px solid #E7E7E7 !important; border-radius: 20px !important; overflow: hidden; }
-    .main .split-img > .slide-img { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+    /* empty-container reset removed — shared.css base (.split-img transparent + .slide-img grey)
+       already yields a single grey container; .split-img.two / .ba-box / .scroll-y all governed by shared.css */
 
-    /* ── Overview hero: dedicated layout (image cropped on the right) ── */
-    .overview-hero {
-      display: grid;
-      grid-template-columns: 2fr 3fr;   /* content : image, matches #cover */
-      grid-template-rows: 1fr;
-      gap: 40px;
-      flex: 1;
-      align-items: flex-start;
-      min-height: 0;
-      box-sizing: border-box;
-    }
-    .overview-hero .overview-hero-text {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-self: stretch;
-      min-height: 0;
-    }
-    .overview-hero .overview-hero-text > .content-title {
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-      line-height: 1.2;
-      max-width: none;
-      padding-bottom: 16px;
-    }
-    .overview-hero .overview-hero-text .content-desc {
-      color: var(--ink1);
-      font-size: 20px;
-      padding-top: 8px;
-      line-height: 1.4;
-    }
-    .overview-hero .overview-hero-media {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-    }
-    .overview-hero .overview-hero-media .slide-img {
-      margin: 0;
-      height: 75%;
-      padding: 24px;
-      box-sizing: border-box;
-    }
-    .overview-hero .overview-hero-media .slide-img img {
-      object-fit: cover;
-      border-radius: var(--radius);
-    }
+    /* removed dead .overview-hero* cluster (no such markup in body) */
     /* Top-aligned split layouts (.split-top / .split-top-img) now live in shared.css */
 
-    /* ── 1-col layout ── */
-    .single-col {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      justify-content: center;
-      gap: 36px;
-    }
-    .single-col:has(.tab-card) {
-      gap: 16px;
-    }
+    /* removed dead .single-col* layout family + .process-* diagram family (no such markup in body) */
 
+    /* removed dead .feedback* cluster (addFeedback JS never wired to any rendered markup) */
 
-    /* ── Process Diagram ── */
-    .process-diagram {
-      width: 100%;
-    }
-    .process-steps {
-      display: flex;
-      align-items: flex-start;
-      gap: 0;
-    }
-    .process-step {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-    .process-step-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
-      border-radius: 8px;
-      margin-bottom: 12px;
-    }
-    .process-step-header { background: rgba(213,108,0,0.08); }
-    .process-step-num {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      color: var(--accent);
-    }
-    .process-step-name {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .process-arrow {
-      font-size: 20px;
-      color: var(--ink3);
-      flex-shrink: 0;
-      padding: 0 12px;
-      height: 44px;
-      display: flex;
-      align-items: center;
-    }
-    .process-tasks {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 0 4px;
-    }
-    .process-task {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding: 8px 12px;
-      background: #fff;
-      border-radius: 6px;
-    }
-    .process-task-text {
-      font-size: 13px;
-      font-weight: 450;
-      color: var(--ink);
-    }
-    .process-task-tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-    .process-tool {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 500;
-      padding: 3px 8px;
-      border-radius: 10px;
-      background: #fff;
-      color: var(--ink);
-      border: 1px solid var(--border);
-      width: fit-content;
-      flex-shrink: 0;
-    }
-    .process-tool img {
-      width: 12px;
-      height: 12px;
-      object-fit: contain;
-    }
-
-    .process-fullbar {
-      margin-top: 12px;
-      width: 100%;
-    }
-    .process-fullbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 16px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-    }
-    .process-fullbar-label {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink);
-    }
-    .process-fullbar-inner:hover {
-      background: rgba(213,108,0,0.06);
-      border-color: var(--accent);
-    }
-    .process-fullbar-tools {
-      display: flex;
-      gap: 6px;
-    }
-
-    .single-col .content-title {
-      max-width: none;
-    }
-
-    .single-col .slide-img {
-      margin: 0;
-    }
-
-    .single-col .slide-img img {
-      width: 100%;
-    }
-
-    /* ── Feedback ── */
-    .feedback {
-      margin-top: 8px;
-      border-top: 1px solid var(--border);
-      padding-top: 8px;
-      flex-shrink: 0;
-    }
-    .feedback-title {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--ink3);
-      margin-bottom: 12px;
-    }
-    .feedback-composer {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .feedback-input {
-      flex: 1;
-      padding: 8px 12px;
-      font-family: var(--sans);
-      font-size: 13px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--ink);
-      outline: none;
-    }
-    .feedback-input:focus {
-      border-color: var(--ink3);
-    }
-    .feedback-input::placeholder {
-      color: var(--ink2);
-    }
-    .feedback-btn {
-      padding: 8px 16px;
-      font-family: var(--sans);
-      font-size: 13px;
-      font-weight: 600;
-      border: none;
-      border-radius: 8px;
-      background: var(--ink);
-      color: var(--bg);
-      cursor: pointer;
-    }
-    .feedback-btn:hover {
-      opacity: 0.85;
-    }
-    .feedback-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .feedback-item {
-      display: flex;
-      gap: 10px;
-      padding: 10px 12px;
-      background: var(--surface);
-      border-radius: 8px;
-      font-size: 13px;
-      line-height: 1.4;
-      color: var(--ink);
-    }
-    .feedback-avatar {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--border);
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--ink3);
-    }
-    .feedback-content {
-      flex: 1;
-    }
-    .feedback-author {
-      font-weight: 600;
-      font-size: 12px;
-      color: var(--ink3);
-      margin-bottom: 2px;
-    }
-
-    /* ── Tab Card ── */
-    .page-header {
-      margin-bottom: 12px;
-    }
-    .page-header:has(+ .tab-card) .page-title {
-      margin-bottom: 0;
-    }
-    .page-title {
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-      line-height: 1.25;
-      /* margin-bottom: 0; */
-    }
-    .page-desc {
-      font-size: 16px;
-      font-weight: 400;
-      color: var(--ink2);
-      line-height: 1.4;
-      padding-top: 4px;
-    }
-    .tab-card {
-      background: var(--surface);
-      border-radius: 12px;
-      overflow: hidden;
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-    }
-    .tab-bar {
-      display: flex;
-      gap: 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .tab-btn {
-      padding: 12px 24px;
-      font-family: var(--sans);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink4);
-      background: none;
-      border: none;
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      margin-bottom: -1px;
-    }
-    .tab-btn.active {
-      color: var(--accent);
-      font-weight: 600;
-      border-bottom-color: var(--accent);
-    }
-    .tab-btn:hover {
-      color: var(--ink);
-    }
-    .tab-content {
-      display: none;
-      flex: 1;
-      min-height: 0;
-      padding: 24px;
-      align-items: center;
-      justify-content: center;
-    }
-    .tab-content.active {
-      display: flex;
-    }
-    .tab-content img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-    .tab-placeholder {
-      font-size: 14px;
-      color: var(--ink2);
-    }
-
-    /* ── Step badges (flow descriptions) ── */
-    .step-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: rgba(213, 108, 0, 0.12);
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 700;
-      flex-shrink: 0;
-      vertical-align: middle;
-      margin-right: 8px;
-    }
-    .step-arrow {
-      color: var(--ink3);
-      margin: 0 6px;
-      font-size: 14px;
-      vertical-align: middle;
-    }
-    .step-text {
-      vertical-align: middle;
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--ink);
-    }
-    .step-text b {
-      font-weight: 500;
-    }
-    .proto-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      background: var(--accent-light);
-      border-radius: 6px;
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 500;
-      text-decoration: none;
-      margin-left: 8px;
-      vertical-align: middle;
-    }
-    .proto-link:hover { background: #F9E8D4; }
-    .proto-link svg { flex-shrink: 0; }
-    #ai-workflow .proto-link {
-      align-self: center;
-      margin-left: 0;
-      margin-top: 0;
-    }
+    /* removed dead .page-header/.page-title/.page-desc + .tab-card/.tab-bar/.tab-btn/.tab-content/.tab-placeholder (no such markup; JS querySelectors match nothing) */
+    /* removed dead .step-badge/.step-arrow/.step-text/.proto-link (no such markup in body) */
 
     /* AI Workflow process diagram (.proc-*) now lives in shared.css */
+    /* removed dead .journey-slide .proc-* / #slide-6 .proc-* (journey slides render SVG, no .proc markup) */
+    /* removed dead .journey-card / .journey-pill (no such markup in body) */
 
-    /* journey slides (6a/6b): accent-blue headers, no wrapping */
-    .journey-slide .proc-step-header { background: var(--accent); }
-    .journey-slide .proc-step-name { white-space: nowrap; }
-    .journey-slide .proc-task-label { display: block; font-size: 10.5px; font-weight: 500; color: #8A8A8E; margin-bottom: 1px; }
-    .journey-slide .proc-step { flex: 1 0 auto; min-width: 180px; } /* wide columns; headers never squeezed (flex-basis: content) */
-    .journey-slide .proc-wrap { padding: 0; background: transparent; } /* panel already provides the surface — padding made the banner look wider than the table */
-    .journey-slide .proc-arrow { height: 45px; } /* matches header-stack height → arrow centers on the header */
-    .journey-slide .proc-step-name { font-size: 17px; font-weight: 500; }
-    .journey-slide .proc-task-text { font-size: 16px; font-weight: 500; }
-    .journey-slide .proc-steps { gap: 14px; }
-    .journey-slide .proc-tasks { gap: 8px; }
-    #slide-6 .proc-step-name { font-size: 22px; }
-    #slide-6 .proc-task-text { font-size: 20px; }
-    #slide-6 .proc-task-label { font-size: 20px !important; }
-    .journey-slide .proc-task-label { font-size: 11.5px; }
+    /* removed dead .impact-* / .quote-* (no such markup in body) */
+    /* removed dead rules targeting non-existent panels (#shape-*, #mvp-*, #smart-defaults, #wrapup-*, #overview) */
 
-    /* ── Journey card ── */
-    .journey-card {
-      background: #ffffff;
-      border: 1px solid transparent;
-      transition: all 0.25s ease;
-    }
-    .journey-card.highlighted {
-      background: var(--accent-light);
-      border: 1px solid var(--accent);
-    }
-    .journey-pill {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 500;
-      color: #fff;
-      background: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 99px;
-      padding: 2px 8px;
-      margin-left: 6px;
-    }
+    .split-top-img .split-img { padding: 0; }
+    .split-top-img .slide-img { border-radius: var(--radius); overflow: hidden; height: 100%; }
+    .split-top-img .slide-img img { height: 100%; width: auto; max-width: 100%; object-fit: cover; }
 
-    /* ── Impact grid ── */
-    .impact-grid {
-      display: grid;
-      grid-template-columns: 6fr 4fr;
-      width: 100%;
-    }
-    .impact-stats {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 32px;
-      border: none;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 0.9fr;
-      gap: 12px 32px;
-      justify-content: stretch;
-      align-content: center;
-    }
-    .impact-stat {
-      text-align: left;
-    }
-    .impact-number {
-      font-size: 55px;
-      font-weight: 400;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-    .impact-label {
-      font-size: 14px;
-      color: var(--ink2);
-      margin-top: 6px;
-    }
-    .impact-quotes {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 28px 32px;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 24px;
-    }
-    .impact-quote + .impact-quote {
-      border-top: 1px solid var(--border);
-      padding-top: 24px;
-    }
-    .quote-text {
-      font-size: 17px;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-    .quote-author {
-      font-size: 14px;
-      color: var(--ink2);
-      margin-top: 6px;
-    }
-
-    .panel[id^="shape-"] .single-col,
-    .panel[id^="mvp-"] .single-col,
-    #smart-defaults .single-col,
-    .panel[id^="wrapup-"] .single-col {
-      height: 100%;
-    }
-    .panel[id^="shape-"] .tab-card,
-    .panel[id^="mvp-"] .tab-card {
-      max-height: 80%;
-    }
-    #mvp-final .tab-card {
-      max-height: none;
-    }
-    #mvp-final .split-top-img {
-      height: 90%;
-      margin: auto 0;
-    }
-    .split-top-img .split-img {
-      padding: 0;
-    }
-    .split-top-img .slide-img {
-      border-radius: var(--radius);
-      overflow: hidden;
-      height: 100%;
-    }
-    .split-top-img .slide-img img {
-      height: 100%;
-      width: auto;
-      max-width: 100%;
-      object-fit: cover;
-    }
-    #mvp-final .split-top-img .split-img {
-      padding: 0;
-      border: 1px solid var(--border);
-    }
-    #mvp-scope .split-top-img .split-img {
-      padding: 0;
-      background: transparent;
-    }
-    #mvp-scope .proc-wrap {
-      height: 100%;
-    }
-    #wrapup-learning .split-top-img .split-img {
-      padding: 48px;
-    }
-    #wrapup-impact .split-top-img .split-img {
-      padding: 48px;
-    }
-    #overview .proc-arrow,
-    #mvp-scope .proc-arrow {
-      height: 40px;
-    }
-    #overview .proc-arrow,
-    #mvp-scope .proc-arrow {
-      margin-top: 25px;
-    }
-
-    /* ── One-Pager PRD ── */
-    .prd {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      overflow-y: auto;
-      padding: 40px 0 8px;
-      gap: 0;
-      max-width: 960px;
-    }
-
-    .prd-header {
-      border-bottom: none;
-    }
-
-    .prd-title {
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-      line-height: 1.3;
-      margin-bottom: 12px;
-    }
-
-    .prd-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-family: var(--sans);
-      font-size: 13px;
-      color: var(--ink2);
-    }
-
-    .prd-meta-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .prd-meta-label {
-      font-weight: 600;
-      color: var(--ink3);
-      min-width: 60px;
-    }
-
-    .prd-meta-value {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .prd-step {
-      font-size: 10px;
-      font-weight: 500;
-      color: var(--ink3);
-      padding: 3px 8px;
-      background: var(--surface);
-      border-radius: 4px;
-      white-space: nowrap;
-    }
-
-    .prd-step.active {
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-    }
-
-    .prd-step.done {
-      background: var(--accent);
-      color: #fff;
-      opacity: 0.5;
-    }
-
-    .prd-step-arrow {
-      font-size: 9px;
-      color: var(--ink3);
-    }
-
-    .prd-check {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .prd-body {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-top: 24px;
-    }
-
-    .prd-card {
-      background: var(--surface);
-      border-radius: 12px;
-      padding: 20px 24px;
-    }
-
-    .prd-section-title {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .prd-text {
-      font-size: 20px;
-      font-weight: 400;
-      color: var(--ink);
-      line-height: 1.3;
-      padding-bottom: 4px;
-      letter-spacing: 0.003em;
-    }
-
-    .prd-text b {
-      font-weight: 600;
-    }
-
-    .prd-metrics {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .prd-metric {
-      background: var(--bg);
-      border-radius: 10px;
-      padding: 16px 18px;
-    }
-
-    .prd-metric-number {
-      font-size: 40px;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 6px;
-    }
-
-    .prd-metric-label {
-      font-size: 13px;
-      color: var(--ink2);
-      line-height: 1.4;
-    }
-
-    .prd-target-metrics {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .prd-target {
-      background: var(--bg);
-      border-radius: 10px;
-      padding: 16px 18px;
-    }
-
-    .prd-target-number {
-      font-size: 36px;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 6px;
-    }
-
-    .prd-target-label {
-      font-size: 13px;
-      color: var(--ink2);
-      line-height: 1.4;
-    }
-
-    /* ── Ecosystem map: uniform task-card height across both columns ── */
-    #ecosystem-map .proc-task { min-height: 52px; justify-content: center; }
+    /* removed dead .prd-* one-pager-PRD family (no such markup in body) */
+    /* removed dead #ecosystem-map .proc-task (no #ecosystem-map panel) */
     /* ── Coded cover ── */
     #cover.panel { padding: 80px 64px 40px 64px; background: #132F3A; overflow: hidden; position: relative; }
     #cover .cvr-inner { position: relative; padding: 0; display: block; height: 100%; }
     #cover .cvr-eyebrow { font-family: var(--mono); font-size: 14px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 24px; }
     #cover .cvr-title { font-size: 120px; font-weight: 600; line-height: 1; letter-spacing: -0.025em; }
     #cover .cvr-title .w { color: #FFFFFF; display: block; }
-    #cover .cvr-title .g { color: #7C8A90; display: block; }
+    #cover .cvr-title .g { color: #b0b0b6; display: block; }
     #cover .cvr-sub { margin-top: 28px; max-width: 720px; font-size: 20px; line-height: 1.5; color: rgba(255,255,255,0.7); }
     #cover .cvr-meta { position: absolute; left: 0; bottom: 8px; font-family: var(--mono); font-size: 18px; letter-spacing: 0.5px; color: rgba(255,255,255,1); }
     #cover .cvr-open { position: absolute; right: 0; bottom: 0; font-family: var(--mono); font-size: 15px; letter-spacing: 0.3px; color: rgba(255,255,255,1); opacity: 0.5; margin-bottom: 16px; text-decoration: none; }
     #cover .cvr-open:hover { text-decoration: underline; }
     /* divider pages (teal, lower-left — img_project/15/divider.jpg) */
-    .divider-page { justify-content: flex-start; padding-top: 40px; }
-    .divider-title { color: var(--accent); font-size: 72px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 0; }
+    .divider-page { justify-content: flex-start; }
+    /* .divider-title styling lives in shared.css */
     /* slide-5: four cards in image area */
-    .split-top .content-subtitle, .split-top-img .content-subtitle, .split-top .content-desc, .split-top-img .content-desc { font-size: 15px; font-weight: 400; color: var(--ink4); line-height: 1.4; letter-spacing: -0.005em; }
+    /* content-subtitle/desc typography lives in shared.css */
     .split-top .content-desc, .split-top .content-subtitle { padding-top: 14px; }
 
 
 
 
-    /* .split-ba — before/after comparison: two 1:1 cards, each with label+title on top and image below */
-    .split-ba { display: flex; gap: 10px; height: 92%; align-items: stretch; }
-    .split-ba .ba-card { flex: 1; min-width: 0; box-sizing: border-box; background: var(--surface); border: 1px solid #E7E7E7; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; padding: 28px; }
-    .split-ba .ba-head { flex: 0 0 auto; min-height: 92px; }
-    .split-ba .ba-head .content-slidesection { margin: 0 0 8px; }
     .split-text li { margin: 0 0 2px; }
-    .split-ba .ba-head .content-title { font-size: 20px; font-weight: 500; line-height: 1.25; margin: 0; padding: 0; }
-    .split-ba .ba-head .ba-sub { font-size: 16px; font-weight: 400; color: var(--ink4); line-height: 1.4; margin: 2px 0 0; }
-    .split-ba .ba-img { flex: 1; min-height: 0; display: block; overflow: hidden; }
-    .split-ba .ba-img img { width: 100%; height: auto; object-fit: contain; border-radius: 12px; display: block; }
 
     /* slide-8 framework: header expands, then tasks appear one by one */
     #slide-8 .fw-header { clip-path: inset(0 50% 0 50% round 14px); transition: clip-path 0.55s cubic-bezier(0.22,1,0.36,1); }
@@ -1328,21 +128,9 @@
     #slide-8.fw-in .fw-flow > *:nth-child(6) { transition-delay: 1.65s; }
     #slide-8.fw-in .fw-flow > *:nth-child(7) { transition-delay: 0.65s; }
 
-    #slide-1 .desc-label-header { margin-bottom: 8px; }
 
-    /* slide-23 exploration floating menu */
-    .tool-menu { display: flex; flex-direction: column; padding-top: 8px; }
-    .tool-menu .tm-item { display: block; text-decoration: none; padding: 12px 0; }
-    .tool-menu .tm-name { font-family: var(--title); font-size: 22px; font-weight: 500; color: color-mix(in srgb, var(--ink4) 50%, transparent); letter-spacing: -0.01em; transition: color 0.2s; }
-    .tool-menu .tm-item:hover .tm-name { color: var(--ink); }
-    .tool-menu .tm-item.active .tm-name { color: var(--ink); font-weight: 500; }
-    .tool-menu .tm-sub { font-family: var(--title); font-size: 15px; font-weight: 400; color: var(--ink4); line-height: 1.4; margin: 0; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.35s ease, opacity 0.3s ease, margin 0.35s ease; }
-    .tool-menu .tm-item.active .tm-sub { max-height: 160px; opacity: 1; margin: 10px 0 0; line-height: 1.4; }
-    .tool-menu .tm-sub b { font-weight: 600; color: var(--ink); }
-    .s19-menu { height: 40px; align-self: flex-start; margin-top: 6px; display: flex; gap: 2px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 3px; }
-    .s19btn { font-family: var(--title); font-size: 13px; font-weight: 500; color: var(--ink4); background: none; border: none; border-radius: 8px; padding: 5px 15px; cursor: pointer; white-space: nowrap; transition: background 0.12s, color 0.12s; }
-    .s19btn:hover { background: var(--surface); }
-    .s19btn.active { background: var(--accent); color: #fff; }
+    /* tool-menu styling lives in shared.css (single source of truth) */
+    /* removed dead .s19-menu / .s19btn (no such markup; the live tool-menu uses .tm-item in shared.css) */
 
     /* slide images */
     .split-top .slide-img { height: 100%; }
@@ -1351,38 +139,24 @@
     #slide-14 .slide-img { height: auto; }
     #slide-14 .slide-img img { height: auto; max-height: 100%; }
     #slide-15 .split-img, #slide-16 .split-img { height: 100%; }
-    #slide-15 .tab-card, #slide-16 .tab-card { border: 1px solid #E7E7E7; }
-    #slide-19 .split-img { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; justify-content: center; align-items: center; }
+    /* removed dead #slide-15/16 .tab-card (slides use .slide-img, no .tab-card) */
+    /* removed dead #slide-19 .split-img (slide-19 has no .split-img — renders .bigstats) */
     /* hide left nav */
     .side { display: none; }
-    /* Embeds are clickable — open the full page in a new tab */
-    .slide-img.embed-wrap::after { content: none; }
-    .embed-open { position: absolute; top: 16px; right: 16px; z-index: 5; cursor: pointer; text-decoration: none; }
-    .embed-open-tag { font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink3); }
-    .embed-open:hover .embed-open-tag { text-decoration: underline; }
+    /* removed dead .embed-open / .embed-open-tag (no such markup) and redundant
+       .slide-img.embed-wrap::after (shared.css governs) */
     #slide-14 .embed-frame, #slide-14a .embed-frame { width: 125%; height: 125%; transform: scale(0.8); transform-origin: top left; }
     #slide-22 .embed-frame, #slide-22 .embed-frame, #slide-23 .embed-frame { width: 125%; height: 125%; transform: scale(0.8); transform-origin: top left; }
     #slide-27 .embed-frame { width: 125%; height: 125%; transform: scale(0.8); transform-origin: top left; }
     #slide-27a .embed-frame { width: 117.647%; height: 117.647%; transform: scale(0.85); transform-origin: top left; }
-    #slide-26 .split-img > .slide-img { border-radius: 20px !important; }
+    /* removed redundant #slide-26 .split-img > .slide-img{ border-radius:20px } (base .slide-img already 20px via --radius-xl) */
 
+    /* removed redundant .embed-box { border:none } (shared.css .embed-box{ border:none !important } governs) */
 
+    /* removed dead #slide-7a .mark-line / .mark-label (no such markup in slide-7a) */
 
-    .embed-box { border: 1px solid #E7E7E7; }
-
-
-    #slide-7a .mark-line { transform: scaleY(0); transform-origin: top; transition: transform 0.6s cubic-bezier(0.22,1,0.36,1); }
-    #slide-7a .mark-label { opacity: 0; transform: translateX(-6px); transition: opacity 0.4s ease 0.5s, transform 0.4s ease 0.5s; }
-    #slide-7a.banner-shown .mark-line { transform: scaleY(1); }
-    #slide-7a.banner-shown .mark-label { opacity: 1; transform: translateX(0); }
-
-
-
-    /* slide-8 stacks: colors aligned with slide-7a */
-    #slide-8 .proc-step-header, #slide-8a .proc-step-header { background: #71757C; }
-    #slide-8 .proc-task, #slide-8a .proc-task { background: #ECEDEE; }
-    #slide-8 .key-step .proc-task, #slide-8a .key-step .proc-task { background: var(--accent); }
-    #slide-8 .key-step .proc-task-text, #slide-8a .key-step .proc-task-text { color: #fff; }
+    /* slide-8 stacks */
+    /* removed dead #slide-8/8a .proc-* / .key-step (slide-8 renders fw-* markup, no .proc) */
     #slide-8 .fw-cards > div { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22,1,0.36,1); }
     #slide-8.fw-in .fw-cards > div { opacity: 1; transform: none; transition-delay: 2.2s; }
     #slide-8a .fw-cards > div { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22,1,0.36,1); }
@@ -1451,7 +225,7 @@
     </nav>
 
     <!-- ── MAIN CONTENT ── -->
-    <div class="main" id="main" style="">
+    <div class="main" id="main">
 
       <!-- ═══ OVERVIEW ═══ -->
 
@@ -1466,13 +240,13 @@
       <!-- ═══ WHAT I DID ═══ -->
       <section class="panel" id="slide-1" data-group="overview">
         <div class="panel-inner">
-          <div class="split-top" style="grid-template-columns:25fr 75fr;">
-            <div class="split-text" style="display:flex;flex-direction:column;height:100%;">
-              <h2 class="content-slidesection" style="margin-top:0">What I did</h2>
-              <ul style="list-style:none;padding-left:0;margin-top:8px;"><li class="content-subtitle" style="font-size:17px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">1</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Led</b> as PM and designer with Eng, UXR, DS; partnered with 5 teams.</span></li><li class="content-subtitle" style="font-size:17px;margin-top:14px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">2</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Defined</b> problem from research, framework, MVP, roadmap, metrics.</span></li><li class="content-subtitle" style="font-size:17px;margin-top:14px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">3</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Delivered</b> designs for 3 products using the framework.</span></li><li class="content-subtitle" style="font-size:17px;margin-top:14px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">4</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Drove</b> 0.015% of Meta&rsquo;s revenue: $43M/year, $250M by 2030.</span></li></ul>
-              
+          <div class="split-top">
+            <div class="split-text">
+              <h2 class="content-slidesection">What I did</h2>
+              <p class="content-title">Built a paid-adoption framework, scaled to 3 products</p>
+              <p class="content-desc"><b style="font-weight:600;color:inherit;">Led</b> as PM and designer with Eng, UXR, and DS; partnered with 5 teams.</p><p class="content-desc"><b style="font-weight:600;color:inherit;">Defined</b> the problem from research — framework, MVP, roadmap, and metrics.</p><p class="content-desc"><b style="font-weight:600;color:inherit;">Delivered</b> designs for 3 products using the framework.</p><p class="content-desc"><b style="font-weight:600;color:inherit;">Drove</b> 0.015% of Meta&rsquo;s revenue: $43M/year, $250M by 2030.</p>
             </div>
-            <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;">
+            <div class="split-img" style="background:var(--surface);border: none;border-radius:20px;overflow:hidden;">
               <img src="img_project/01/1a.jpg" alt="" style="width:100%;height:auto;object-fit:contain;display:block;">
             </div>
           </div>
@@ -1481,67 +255,56 @@
 
       <section class="panel" id="slide-1a" data-group="overview" data-nav="slide-1a">
         <div class="panel-inner">
-          <div class="split-top" style="grid-template-columns:25fr 75fr;">
-            <div class="split-text" style="display:flex;flex-direction:column;height:100%;">
-              <h2 class="content-slidesection" style="margin-top:0">Agenda</h2>
-              <ul style="list-style:none;padding-left:0;margin-top:8px;"><li class="content-subtitle" style="font-size:17px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">1</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Given context</b><span style="display:block;font-size:17px;color:var(--ink4);margin-top:2px;">Adoption gap of WhatsApp Business.</span></span></li><li class="content-subtitle" style="font-size:17px;margin-top:14px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">2</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">From ambiguity to clarity</b><span style="display:block;font-size:17px;color:var(--ink4);margin-top:2px;">2 studies, 2 findings, problem reframe, framework.</span></span></li><li class="content-subtitle" style="font-size:17px;margin-top:14px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">3</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">From strategy to roadmap</b><span style="display:block;font-size:17px;color:var(--ink4);margin-top:2px;">2 MVPs &amp; scope, alignment, milestones.</span></span></li><li class="content-subtitle" style="font-size:17px;margin-top:14px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">4</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Ideation: day 1 adoption guide</b><span style="display:block;font-size:17px;color:var(--ink4);margin-top:2px;">0-1 product, for end businesses.</span></span></li><li class="content-subtitle" style="font-size:17px;margin-top:14px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">5</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Ideation: account tool with insight</b><span style="display:block;font-size:17px;color:var(--ink4);margin-top:2px;">Expanded, for 800+ partners.</span></span></li><li class="content-subtitle" style="font-size:17px;margin-top:14px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">6</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Ideation: developer portal</b><span style="display:block;font-size:17px;color:var(--ink4);margin-top:2px;">Revamped, for developers.</span></span></li><li class="content-subtitle" style="font-size:17px;margin-top:14px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">7</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">My takeaway</b><span style="display:block;font-size:17px;color:var(--ink4);margin-top:2px;">First principles thinking, adoption framework.</span></span></li></ul>
-            </div>
-            <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;">
-              <img src="img_project/01/1a.jpg" alt="" style="width:100%;height:auto;object-fit:contain;display:block;">
-            </div>
-          </div>
+          <h2 class="content-slidesection">Agenda</h2>
+          <p class="content-title">What's inside</p>
+          <div class="agenda-list"><div class="agenda-row"><span class="ag-num">01</span><div><div class="ag-title">Context</div><div class="ag-desc">Adoption gap of WhatsApp Business.</div></div></div><div class="agenda-row"><span class="ag-num">02</span><div><div class="ag-title">Research</div><div class="ag-desc">2 studies, 2 findings, a problem reframe, and a framework.</div></div></div><div class="agenda-row"><span class="ag-num">03</span><div><div class="ag-title">Strategy</div><div class="ag-desc">2 MVPs, scope, alignment, and milestones.</div></div></div><div class="agenda-row"><span class="ag-num">04</span><div><div class="ag-title">MVP &amp; Validation</div><div class="ag-desc">Day 1 adoption guide — a 0→1 product for end businesses.</div></div></div><div class="agenda-row"><span class="ag-num">05</span><div><div class="ag-title">Scale</div><div class="ag-desc">An account tool for 800+ partners, and a revamped developer portal.</div></div></div><div class="agenda-row"><span class="ag-num">06</span><div><div class="ag-title">Takeaway</div><div class="ag-desc">First-principles thinking and an adoption framework.</div></div></div></div>
         </div>
       </section>
 
-      <section class="panel" id="slide-2" data-group="context">
-        <div class="panel-inner divider-page">
-          <p class="divider-title" style="text-transform:none;">Given context</p>
-          <p style="font-family:var(--title);font-size:26px;font-weight:500;color:var(--accent);letter-spacing:-0.01em;margin:8px 0 0;">Adoption gap of WhatsApp Business</p>
+      <section class="panel" id="slide-2" data-group="context" data-nav-head="Context">
+        <div class="panel-inner divider-page"><h2 class="content-slidesection">Part 01 · Context</h2>
+          <p class="divider-title">First, the context — the adoption gap for WhatsApp Business.</p>
         </div>
       </section>
 
-      <section class="panel" id="slide-3" data-group="context" data-nav="slide-3">
+      <section class="panel" id="slide-3" data-group="context" data-nav="slide-3" data-nav-label="WhatsApp Business">
         <div class="panel-inner">
-          <div class="split-top" style="grid-template-columns:25fr 75fr;">
+          <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection">Given context</h2>
+              <h2 class="content-slidesection">WhatsApp Business</h2>
               <p class="content-title">WhatsApp Business</p>
-              <ul style="list-style:none;padding-left:0;"><li class="content-subtitle" style="font-size:18px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">1</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Growing ecosystem</b> — businesses on WhatsApp grew +30% YoY, reaching $1.5B annual revenue.</span></li><li class="content-subtitle" style="font-size:18px;margin-top:20px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">2</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Partner-led revenue</b> — 80% of paid messaging revenue came from partner platforms (Twilio, AiSensy, Manychat, etc.), yet we owned little of that experience.</span></li><li class="content-subtitle" style="font-size:18px;margin-top:20px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">3</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Falling adoption</b> — despite 10+ launches in 2024, paid adoption regressed from 11% to 9%.</span></li></ul>
+              <ul class="bullets">
+                <li class="content-subtitle gap-lg"><b>Growing ecosystem</b> — businesses on WhatsApp grew +30% YoY, reaching $1.5B annual revenue.</li>
+                <li class="content-subtitle gap-lg"><b>Partner-led revenue</b> — 80% of paid messaging revenue came from partner platforms (Twilio, AiSensy, Manychat, etc.), yet we owned little of that experience.</li>
+                <li class="content-subtitle"><b>Falling adoption</b> — despite 10+ launches in 2024, paid adoption regressed from 11% to 9%.</li>
+              </ul>
             </div>
             <div class="split-img" style="background:none;border:none;border-radius:20px;overflow:hidden;padding:0;"><div class="slide-img" id="ecosystem-slideshow-2a" style="display:flex;align-items:center;justify-content:center;height:100%;position:relative;"><img src="img_project/01/2-2.jpg" alt="Partner Platforms" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:20px;transition:opacity 0.5s ease;opacity:1;"><img src="img_project/01/2-3.jpg" alt="" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);max-width:100%;max-height:100%;object-fit:contain;border-radius:20px;transition:opacity 0.5s ease;opacity:0;"></div></div>
           </div>
         </div>
       </section>
 
-      <section class="panel" id="slide-3a" data-group="context" data-nav="slide-3a">
-        <div class="panel-inner">
-          <div class="split-top" style="grid-template-columns:25fr 75fr;">
-            <div class="split-text">
-              <h2 class="content-slidesection">Given context</h2>
-              <p class="content-title">WhatsApp Business</p>
-              <ul style="list-style:none;padding-left:0;"><li class="content-subtitle" style="font-size:18px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">1</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Growing ecosystem</b> — businesses on WhatsApp grew +30% YoY, reaching $1.5B annual revenue.</span></li><li class="content-subtitle" style="font-size:18px;margin-top:20px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">2</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Partner-led revenue</b> — 80% of paid messaging revenue came from partner platforms (Twilio, AiSensy, Manychat, etc.), yet we owned little of that experience.</span></li><li class="content-subtitle" style="font-size:18px;margin-top:20px;display:flex;gap:10px;"><span style="font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0.5px;color:var(--accent);flex:0 0 16px;line-height:1.5;padding-top:2px;">3</span><span><b class="desc-label" style="font-weight:700;color:var(--ink);">Falling adoption</b> — despite 10+ launches in 2024, paid adoption regressed from 11% to 9%.</span></li></ul>
-              <div style="margin-top:24px;background:rgba(0, 99, 135, 0.08);border-radius:12px;padding:16px 20px;"><p style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:0.8px;text-transform:uppercase;color:var(--accent);margin:0 0 6px;">OUR SCOPE</p><p style="font-family:var(--title);font-size:16px;font-weight:500;color:var(--ink);line-height:1.4;margin:0;">That&rsquo;s why our team was assigned this space: to find opportunities to <b style="font-weight:700;color:var(--accent);">grow paid adoption</b> on partner platforms.</p></div>
-            </div>
-            <div class="split-img" style="background:none;border:none;border-radius:20px;overflow:hidden;padding:0;"><div class="slide-img" id="ecosystem-slideshow-3a" style="display:flex;align-items:center;justify-content:center;height:100%;position:relative;"><img src="img_project/01/2-2.jpg" alt="Partner Platforms" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:20px;transition:opacity 0.5s ease;opacity:1;"><img src="img_project/01/2-3.jpg" alt="" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);max-width:100%;max-height:100%;object-fit:contain;border-radius:20px;transition:opacity 0.5s ease;opacity:0;"></div></div>
-          </div>
+      <section class="panel" id="slide-3a" data-group="context" data-nav-skip data-nav-active="slide-3">
+        <div class="panel-inner divider-page transition">
+          <p class="transition-title">That&rsquo;s why our team was assigned this space: to find opportunities to grow paid adoption on partner platforms.</p>
         </div>
       </section>
 
-      <section class="panel" id="slide-4" data-group="design">
-        <div class="panel-inner divider-page"><p class="divider-title" style="text-transform:none;">From ambiguity to clarity</p><p style="font-family:var(--title);font-size:26px;font-weight:500;color:var(--accent);letter-spacing:-0.01em;margin:8px 0 0;">2 studies, 2 findings, problem reframe, framework</p></div>
+      <section class="panel" id="slide-4" data-group="design" data-nav-head="Research">
+        <div class="panel-inner divider-page"><h2 class="content-slidesection">Part 02 · Research</h2><p class="divider-title">From ambiguity to clarity: 2 studies, 2 findings, and a reframe.</p></div>
       </section>
 
       
 
-      <section class="panel journey-slide" id="slide-6" data-group="design" data-nav="slide-6">
+      <section class="panel journey-slide" id="slide-6" data-group="design" data-nav="slide-6" data-nav-label="2 Studies">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
-              <h2 class="content-slidesection">Study &rarr; Finding</h2>
+              <h2 class="content-slidesection">2 Studies</h2>
               <p class="content-title">Led journey mapping to understand users and the ecosystem with Eng and 5 teams</p>
             </div>
             <div class="split-img" style="background:transparent;border:none;display:flex;gap:10px;align-items:stretch;">
-              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:120px 28px 28px;"><div style="margin-bottom:20px;"><p style="font-family:var(--title);font-size:16px;font-weight:400;color:var(--ink4);margin:0;letter-spacing:-0.005em;"><b style="color:var(--ink);font-weight:600;">What I did</b> &nbsp;|&nbsp; Pulled in data and findings with 5 teams, audited 10 partners with Eng</p></div><div style="width:100%;display:flex;align-items:flex-start;justify-content:center;">
+              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border: none;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:120px 28px 28px;"><div style="margin-bottom:20px;"><p style="font-family:var(--font);font-size:16px;font-weight:400;color:var(--ink4);margin:0;letter-spacing:-0.005em;"><b style="color:var(--ink);font-weight:600;">What I did</b> &nbsp;|&nbsp; Pulled in data and findings with 5 teams, audited 10 partners with Eng</p></div><div style="width:100%;display:flex;align-items:flex-start;justify-content:center;">
                 <svg class="jm" viewBox="0 0 1002 592" style="width:100%;height:auto;display:block;">
                   <style>.jm text{font-weight:500;fill:var(--ink)}.jm .h{font-size:22px;fill:#fff}.jm .l{font-size:18px}</style>
                   <defs>
@@ -1571,21 +334,21 @@
                   <g transform="translate(762,0)"><use href="#jm-hd-j6"/><text class="h" x="12" y="33">Spending</text><use href="#jm-b3-j6" y="62"/><use href="#jm-b4-j6" y="146"/><use href="#jm-b1-j6" y="230"/><use href="#jm-b2-j6" y="314"/><use href="#jm-bs-j6" y="398"/></g>
                 </svg></div>
               </div>
-              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;padding:28px;"></div>
+              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border: none;border-radius:20px;overflow:hidden;padding:28px;"></div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="panel journey-slide" id="slide-6a" data-group="design">
+      <section class="panel journey-slide" id="slide-6a" data-group="design" data-nav-label="2 Studies">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
-              <h2 class="content-slidesection">Study &rarr; Finding</h2>
+              <h2 class="content-slidesection">2 Studies</h2>
               <p class="content-title">Led journey mapping to understand users and the ecosystem with Eng and 5 teams</p>
             </div>
             <div class="split-img" style="background:transparent;border:none;display:flex;gap:10px;align-items:stretch;">
-              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:120px 28px 28px;"><div style="margin-bottom:20px;"><p style="font-family:var(--title);font-size:16px;font-weight:400;color:var(--ink4);margin:0;letter-spacing:-0.005em;"><b style="color:var(--ink);font-weight:600;">What I did</b> &nbsp;|&nbsp; Pulled in data and findings with 5 teams, audited 10 partners with Eng</p></div><div style="width:100%;display:flex;align-items:flex-start;justify-content:center;">
+              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border: none;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:120px 28px 28px;"><div style="margin-bottom:20px;"><p style="font-family:var(--font);font-size:16px;font-weight:400;color:var(--ink4);margin:0;letter-spacing:-0.005em;"><b style="color:var(--ink);font-weight:600;">What I did</b> &nbsp;|&nbsp; Pulled in data and findings with 5 teams, audited 10 partners with Eng</p></div><div style="width:100%;display:flex;align-items:flex-start;justify-content:center;">
                 <svg class="jm" viewBox="0 0 1002 592" style="width:100%;height:auto;display:block;">
                   <style>.jm text{font-weight:500;fill:var(--ink)}.jm .h{font-size:22px;fill:#fff}.jm .l{font-size:18px}</style>
                   <defs>
@@ -1615,7 +378,7 @@
                   <g transform="translate(762,0)"><use href="#jm-hd-j6a"/><text class="h" x="12" y="33">Spending</text><use href="#jm-b3-j6a" y="62"/><use href="#jm-b4-j6a" y="146"/><use href="#jm-b1-j6a" y="230"/><use href="#jm-b2-j6a" y="314"/><use href="#jm-bs-j6a" y="398"/></g>
                 </svg></div>
               </div>
-              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:120px 28px 28px;"><div style="margin-bottom:20px;"><p style="font-family:var(--title);font-size:16px;font-weight:400;color:var(--ink4);margin:0;letter-spacing:-0.005em;"><b style="color:var(--ink);font-weight:600;">What I found</b> &nbsp;|&nbsp; 16 tools across teams, each tracking its own adoption goals</p></div><div style="display:flex;flex-direction:column;gap:6px;width:100%;max-width:1040px;">
+              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border: none;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:120px 28px 28px;"><div style="margin-bottom:20px;"><p style="font-family:var(--font);font-size:16px;font-weight:400;color:var(--ink4);margin:0;letter-spacing:-0.005em;"><b style="color:var(--ink);font-weight:600;">What I found</b> &nbsp;|&nbsp; 16 tools across teams, each tracking its own adoption goals</p></div><div style="display:flex;flex-direction:column;gap:6px;width:100%;max-width:1040px;">
                 <div style="background:#71757C;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:#fff;">Tools of WhatsApp Business</div>
                 <div class="tools-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;"><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Account creation</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Service message</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Marketing message</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Business verification</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Catalog</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Flow</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Utility</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Authentication</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Add phone number</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Profile upgrade</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Messaging ads</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Chatbot</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Automation</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Audience list</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Inbox</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Template</div></div>
               </div></div>
@@ -1624,15 +387,15 @@
         </div>
       </section>
 
-      <section class="panel journey-slide" id="slide-6b" data-group="design">
+      <section class="panel journey-slide" id="slide-6b" data-group="design" data-nav-label="2 Studies">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
-              <h2 class="content-slidesection">Study &rarr; Finding</h2>
+              <h2 class="content-slidesection">2 Studies</h2>
               <p class="content-title">Led journey mapping to understand users and the ecosystem with Eng and 5 teams</p>
             </div>
             <div class="split-img" style="background:transparent;border:none;display:flex;gap:10px;align-items:stretch;">
-              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:120px 28px 28px;"><div style="margin-bottom:20px;"><p style="font-family:var(--title);font-size:16px;font-weight:400;color:var(--ink4);margin:0;letter-spacing:-0.005em;"><b style="color:var(--ink);font-weight:600;">What I did</b> &nbsp;|&nbsp; Pulled in data and findings with 5 teams, audited 10 partners with Eng</p></div><div style="width:100%;display:flex;align-items:flex-start;justify-content:center;">
+              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border: none;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:120px 28px 28px;"><div style="margin-bottom:20px;"><p style="font-family:var(--font);font-size:16px;font-weight:400;color:var(--ink4);margin:0;letter-spacing:-0.005em;"><b style="color:var(--ink);font-weight:600;">What I did</b> &nbsp;|&nbsp; Pulled in data and findings with 5 teams, audited 10 partners with Eng</p></div><div style="width:100%;display:flex;align-items:flex-start;justify-content:center;">
                 <svg class="jm" viewBox="0 0 1002 592" style="width:100%;height:auto;display:block;">
                   <style>.jm text{font-weight:500;fill:var(--ink)}.jm .h{font-size:22px;fill:#fff}.jm .l{font-size:18px}</style>
                   <defs>
@@ -1662,24 +425,24 @@
                   <g transform="translate(762,0)"><use href="#jm-hd-j6b"/><text class="h" x="12" y="33">Spending</text><use href="#jm-b3-j6b" y="62"/><use href="#jm-b4-j6b" y="146"/><use href="#jm-b1-j6b" y="230"/><use href="#jm-b2-j6b" y="314"/><use href="#jm-bs-j6b" y="398"/></g>
                 </svg></div>
               </div>
-              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:120px 28px 28px;"><div style="margin-bottom:20px;"><p style="font-family:var(--title);font-size:16px;font-weight:400;color:var(--ink4);margin:0;letter-spacing:-0.005em;"><b style="color:var(--ink);font-weight:600;">What I found</b> &nbsp;|&nbsp; 16 tools across teams, each tracking its own adoption goals</p></div><div style="display:flex;flex-direction:column;gap:6px;width:100%;max-width:1040px;">
+              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border: none;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:120px 28px 28px;"><div style="margin-bottom:20px;"><p style="font-family:var(--font);font-size:16px;font-weight:400;color:var(--ink4);margin:0;letter-spacing:-0.005em;"><b style="color:var(--ink);font-weight:600;">What I found</b> &nbsp;|&nbsp; 16 tools across teams, each tracking its own adoption goals</p></div><div style="display:flex;flex-direction:column;gap:6px;width:100%;max-width:1040px;">
                 <div style="background:#71757C;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:#fff;">Tools of WhatsApp Business</div>
                 <div class="tools-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;"><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Account creation</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Service message</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Marketing message</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Business verification</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Catalog</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Flow</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Utility</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Authentication</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Add phone number</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Profile upgrade</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Messaging ads</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Chatbot</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Automation</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Audience list</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Inbox</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Template</div></div>
-              </div><div style="margin-top:12px;background:rgba(0, 99, 135, 0.08);border-radius:12px;padding:16px 20px;"><p style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:0.8px;text-transform:uppercase;color:var(--accent);margin:0 0 6px;">TAKEAWAY</p><p style="font-family:var(--title);font-size:16px;font-weight:500;color:var(--ink);line-height:1.4;margin:0;">Our data was fragmented and tool-focused. It showed what businesses used, <b style="font-weight:700;color:var(--accent);">not why</b> they paid or dropped off.</p></div></div>
+              </div><div style="margin-top:12px;background:rgba(29,29,31, 0.08);border-radius:12px;padding:16px 20px;"><p style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:0.8px;text-transform:uppercase;color:var(--accent);margin:0 0 6px;">TAKEAWAY</p><p style="font-family:var(--font);font-size:16px;font-weight:500;color:var(--ink);line-height:1.4;margin:0;">Our data was fragmented and tool-focused. It showed what businesses used, <b style="font-weight:700;color:var(--accent);">not why</b> they paid or dropped off.</p></div></div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="panel journey-slide" id="slide-7" data-group="design">
+      <section class="panel journey-slide" id="slide-7" data-group="design" data-nav-label="2 Studies">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
-              <h2 class="content-slidesection">Study &rarr; Finding</h2>
-              <p class="content-title">Pushed for a user study, partnering with UXR on the approach to uncover why users convert to paid vs. drop off</p>
+              <h2 class="content-slidesection">2 Studies</h2>
+              <p class="content-title">Pushed for a user study to uncover why users convert to paid vs. drop off</p>
             </div>
             <div class="split-img" style="background:transparent;border:none;display:flex;gap:10px;align-items:stretch;">
-              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:120px 28px 28px;"><div style="margin-bottom:20px;"><p style="font-family:var(--title);font-size:16px;font-weight:400;color:var(--ink4);margin:0;letter-spacing:-0.005em;"><b style="color:var(--ink);font-weight:600;">Research setup</b> &nbsp;|&nbsp; 12 businesses, 2 top markets, 30-day journey</p></div><div style="width:100%;display:flex;align-items:flex-start;justify-content:center;">
+              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border: none;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:120px 28px 28px;"><div style="margin-bottom:20px;"><p style="font-family:var(--font);font-size:16px;font-weight:400;color:var(--ink4);margin:0;letter-spacing:-0.005em;"><b style="color:var(--ink);font-weight:600;">Research setup</b> &nbsp;|&nbsp; 12 businesses, 2 top markets, 30-day journey</p></div><div style="width:100%;display:flex;align-items:flex-start;justify-content:center;">
                 <svg class="jm" viewBox="0 0 1002 596" style="width:100%;height:auto;display:block;"><style>.jm text{font-weight:500;fill:var(--ink)}.jm .h{font-size:22px;fill:#fff}.jm .l{font-size:18px}</style><defs>
                     <g id="jm-p1-s6b"><rect width="173" height="7" rx="3.5" fill="#E7E7E7"/><rect y="13" width="119" height="7" rx="3.5" fill="#E7E7E7"/></g>
                     <g id="jm-p2-s6b"><rect width="184" height="7" rx="3.5" fill="#E7E7E7"/><rect y="13" width="130" height="7" rx="3.5" fill="#E7E7E7"/></g>
@@ -1710,21 +473,21 @@
                   </g>
                 </svg></div>
               </div>
-              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;padding:28px;"></div>
+              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border: none;border-radius:20px;overflow:hidden;padding:28px;"></div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="panel journey-slide" id="slide-7a" data-group="design">
+      <section class="panel journey-slide" id="slide-7a" data-group="design" data-nav-label="2 Studies">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
-              <h2 class="content-slidesection">Study &rarr; Finding</h2>
-              <p class="content-title">Pushed for a user study, partnering with UXR on the approach to uncover why users convert to paid vs. drop off</p>
+              <h2 class="content-slidesection">2 Studies</h2>
+              <p class="content-title">Pushed for a user study to uncover why users convert to paid vs. drop off</p>
             </div>
             <div class="split-img" style="background:transparent;border:none;display:flex;gap:10px;align-items:stretch;">
-              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:120px 28px 28px;"><div style="margin-bottom:20px;"><p style="font-family:var(--title);font-size:16px;font-weight:400;color:var(--ink4);margin:0;letter-spacing:-0.005em;"><b style="color:var(--ink);font-weight:600;">Research setup</b> &nbsp;|&nbsp; 12 businesses, 2 top markets, 30-day journey</p></div><div style="width:100%;display:flex;align-items:flex-start;justify-content:center;">
+              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border: none;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:120px 28px 28px;"><div style="margin-bottom:20px;"><p style="font-family:var(--font);font-size:16px;font-weight:400;color:var(--ink4);margin:0;letter-spacing:-0.005em;"><b style="color:var(--ink);font-weight:600;">Research setup</b> &nbsp;|&nbsp; 12 businesses, 2 top markets, 30-day journey</p></div><div style="width:100%;display:flex;align-items:flex-start;justify-content:center;">
                 <svg class="jm" viewBox="0 0 1002 596" style="width:100%;height:auto;display:block;"><style>.jm text{font-weight:500;fill:var(--ink)}.jm .h{font-size:22px;fill:#fff}.jm .l{font-size:18px}</style><defs>
                     <g id="jm-p1-s6c"><rect width="173" height="7" rx="3.5" fill="#E7E7E7"/><rect y="13" width="119" height="7" rx="3.5" fill="#E7E7E7"/></g>
                     <g id="jm-p2-s6c"><rect width="184" height="7" rx="3.5" fill="#E7E7E7"/><rect y="13" width="130" height="7" rx="3.5" fill="#E7E7E7"/></g>
@@ -1755,7 +518,7 @@
                   </g>
                 </svg></div>
               </div>
-              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:120px 28px 28px;"><div style="margin-bottom:20px;"><p style="font-family:var(--title);font-size:16px;font-weight:400;color:var(--ink4);margin:0;letter-spacing:-0.005em;"><b style="color:var(--ink);font-weight:600;">What I found</b> &nbsp;|&nbsp; Day 1, two use cases are key to paid adoption</p></div><div style="display:flex;flex-direction:column;gap:6px;width:100%;max-width:1040px;">
+              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border: none;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:120px 28px 28px;"><div style="margin-bottom:20px;"><p style="font-family:var(--font);font-size:16px;font-weight:400;color:var(--ink4);margin:0;letter-spacing:-0.005em;"><b style="color:var(--ink);font-weight:600;">What I found</b> &nbsp;|&nbsp; Day 1, two use cases are key to paid adoption</p></div><div style="display:flex;flex-direction:column;gap:6px;width:100%;max-width:1040px;">
                 <div style="background:#71757C;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:#fff;">Tools of WhatsApp Business</div>
                 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;"><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Account creation</div><div style="background:var(--accent);border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:#fff;">Service message</div><div style="background:var(--accent);border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:#fff;">Marketing message</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Business verification</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Catalog</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Flow</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Utility</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Authentication</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Add phone number</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Profile upgrade</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Messaging ads</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Chatbot</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Automation</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Audience list</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Inbox</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Template</div></div>
               </div></div>
@@ -1764,15 +527,15 @@
         </div>
       </section>
 
-      <section class="panel journey-slide" id="slide-7b" data-group="design">
+      <section class="panel journey-slide" id="slide-7b" data-group="design" data-nav-label="2 Studies">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
-              <h2 class="content-slidesection">Study &rarr; Finding</h2>
-              <p class="content-title">Pushed for a user study, partnering with UXR on the approach to uncover why users convert to paid vs. drop off</p>
+              <h2 class="content-slidesection">2 Studies</h2>
+              <p class="content-title">Pushed for a user study to uncover why users convert to paid vs. drop off</p>
             </div>
             <div class="split-img" style="background:transparent;border:none;display:flex;gap:10px;align-items:stretch;">
-              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:120px 28px 28px;"><div style="margin-bottom:20px;"><p style="font-family:var(--title);font-size:16px;font-weight:400;color:var(--ink4);margin:0;letter-spacing:-0.005em;"><b style="color:var(--ink);font-weight:600;">Research setup</b> &nbsp;|&nbsp; 12 businesses, 2 top markets, 30-day journey</p></div><div style="width:100%;display:flex;align-items:flex-start;justify-content:center;">
+              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border: none;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:120px 28px 28px;"><div style="margin-bottom:20px;"><p style="font-family:var(--font);font-size:16px;font-weight:400;color:var(--ink4);margin:0;letter-spacing:-0.005em;"><b style="color:var(--ink);font-weight:600;">Research setup</b> &nbsp;|&nbsp; 12 businesses, 2 top markets, 30-day journey</p></div><div style="width:100%;display:flex;align-items:flex-start;justify-content:center;">
                 <svg class="jm" viewBox="0 0 1002 596" style="width:100%;height:auto;display:block;"><style>.jm text{font-weight:500;fill:var(--ink)}.jm .h{font-size:22px;fill:#fff}.jm .l{font-size:18px}</style><defs>
                     <g id="jm-p1-s7b"><rect width="173" height="7" rx="3.5" fill="#E7E7E7"/><rect y="13" width="119" height="7" rx="3.5" fill="#E7E7E7"/></g>
                     <g id="jm-p2-s7b"><rect width="184" height="7" rx="3.5" fill="#E7E7E7"/><rect y="13" width="130" height="7" rx="3.5" fill="#E7E7E7"/></g>
@@ -1803,9 +566,9 @@
                   </g>
                 </svg></div>
               </div>
-              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:120px 28px 28px;"><div style="margin-bottom:20px;"><p style="font-family:var(--title);font-size:16px;font-weight:400;color:var(--ink4);margin:0;letter-spacing:-0.005em;"><b style="color:var(--ink);font-weight:600;">What I found</b> &nbsp;|&nbsp; Conversion blockers: 2 account tasks, wrong first tools</p></div><div style="display:flex;flex-direction:column;gap:6px;width:100%;max-width:1040px;">
+              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border: none;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:120px 28px 28px;"><div style="margin-bottom:20px;"><p style="font-family:var(--font);font-size:16px;font-weight:400;color:var(--ink4);margin:0;letter-spacing:-0.005em;"><b style="color:var(--ink);font-weight:600;">What I found</b> &nbsp;|&nbsp; Conversion blockers: 2 account tasks, wrong first tools</p></div><div style="display:flex;flex-direction:column;gap:6px;width:100%;max-width:1040px;">
                 <div style="background:#71757C;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:#fff;">Tools of WhatsApp Business</div>
-                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;"><div style="background:var(--accent);border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:#fff;">Account creation</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Service message</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Marketing message</div><div style="background:var(--accent);border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:#fff;">Business verification</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Catalog</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Flow</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Utility</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Authentication</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Add phone number</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Profile upgrade</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Messaging ads</div><div style="background:rgba(0,99,135,0.2);border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Chatbot</div><div style="background:rgba(0,99,135,0.2);border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Automation</div><div style="background:rgba(0,99,135,0.2);border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Audience list</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Inbox</div><div style="background:rgba(0,99,135,0.2);border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Template</div></div>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;"><div style="background:var(--accent);border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:#fff;">Account creation</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Service message</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Marketing message</div><div style="background:var(--accent);border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:#fff;">Business verification</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Catalog</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Flow</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Utility</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Authentication</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Add phone number</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Profile upgrade</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Messaging ads</div><div style="background:rgba(29,29,31,0.2);border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Chatbot</div><div style="background:rgba(29,29,31,0.2);border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Automation</div><div style="background:rgba(29,29,31,0.2);border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Audience list</div><div style="background:#fff;border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Inbox</div><div style="background:rgba(29,29,31,0.2);border-radius:7px;padding:12px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--ink);">Template</div></div>
               </div></div>
             </div>
           </div>
@@ -1820,51 +583,51 @@
       
 
 
-      <section class="panel journey-slide" id="slide-8" data-group="design" data-nav="slide-8">
+      <section class="panel journey-slide" id="slide-8" data-group="design" data-nav="slide-8" data-nav-label="Finding &amp; Framework">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
-              <h2 class="content-slidesection">Problem &amp; Framework</h2>
-              <p class="content-title">Users didn’t need more or better tools, they needed guidance to get past blockers and try the right tools first</p>
+              <h2 class="content-slidesection">Finding &amp; Framework</h2>
+              <p class="content-title">Users didn’t need more tools, they needed guidance to get past blockers and try the right tools first</p>
             </div>
-            <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;align-items:flex-start;justify-content:center;padding:200px 48px 48px;">
-              <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:1040px;"><div class="fw-header" style="background:#71757C;border-radius:14px;padding:19px 24px;text-align:center;font-size:18px;font-weight:500;color:#fff;">Day 1 adoption path</div><div class="fw-flow" style="display:flex;align-items:center;gap:8px;"><div class="fw-pill" style="flex:1;background:var(--accent);border-radius:12px;padding:18px 12px;text-align:center;font-size:15px;font-weight:500;color:#fff;">Account creation</div><svg class="fw-arrow" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="var(--accent)" stroke-width="1.8" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="fw-pill" style="flex:1;background:var(--accent);border-radius:12px;padding:18px 12px;text-align:center;font-size:15px;font-weight:500;color:#fff;">Service message</div><svg class="fw-arrow" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="var(--accent)" stroke-width="1.8" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="fw-pill" style="flex:1;background:var(--accent);border-radius:12px;padding:18px 12px;text-align:center;font-size:15px;font-weight:500;color:#fff;">Marketing message</div><svg class="fw-arrow" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="var(--accent)" stroke-width="1.8" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="fw-pill" style="flex:1;background:var(--accent);border-radius:12px;padding:18px 12px;text-align:center;font-size:15px;font-weight:500;color:#fff;">Business verification</div></div><div class="fw-cards" style="display:flex;flex-direction:column;gap:12px;"><div style="background:rgba(0, 99, 135, 0.08);border-radius:16px;padding:18px 24px;box-sizing:border-box;text-align:center;"><p style="font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0.8px;text-transform:uppercase;color:var(--accent);margin:0 0 6px;">Framework definition</p><p style="font-size:15px;font-weight:500;color:var(--ink);line-height:1.5;margin:0;">Combined learnings from successful and unsuccessful paths, sequenced by user needs and dependencies</p></div></div></div>
+            <div class="split-img" style="background:var(--surface);border: none;border-radius:20px;overflow:hidden;display:flex;align-items:flex-start;justify-content:center;padding:200px 48px 48px;">
+              <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:1040px;"><div class="fw-header" style="background:#71757C;border-radius:14px;padding:19px 24px;text-align:center;font-size:18px;font-weight:500;color:#fff;">Day 1 adoption path</div><div class="fw-flow" style="display:flex;align-items:center;gap:8px;"><div class="fw-pill" style="flex:1;background:var(--accent);border-radius:12px;padding:18px 12px;text-align:center;font-size:15px;font-weight:500;color:#fff;">Account creation</div><svg class="fw-arrow" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="var(--accent)" stroke-width="1.8" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="fw-pill" style="flex:1;background:var(--accent);border-radius:12px;padding:18px 12px;text-align:center;font-size:15px;font-weight:500;color:#fff;">Service message</div><svg class="fw-arrow" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="var(--accent)" stroke-width="1.8" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="fw-pill" style="flex:1;background:var(--accent);border-radius:12px;padding:18px 12px;text-align:center;font-size:15px;font-weight:500;color:#fff;">Marketing message</div><svg class="fw-arrow" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="var(--accent)" stroke-width="1.8" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="fw-pill" style="flex:1;background:var(--accent);border-radius:12px;padding:18px 12px;text-align:center;font-size:15px;font-weight:500;color:#fff;">Business verification</div></div><div class="fw-cards" style="display:flex;flex-direction:column;gap:12px;"><div style="background:rgba(29,29,31, 0.08);border-radius:16px;padding:18px 24px;box-sizing:border-box;text-align:center;"><p style="font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0.8px;text-transform:uppercase;color:var(--accent);margin:0 0 6px;">Framework definition</p><p style="font-size:15px;font-weight:500;color:var(--ink);line-height:1.5;margin:0;">Combined learnings from successful and unsuccessful paths, sequenced by user needs and dependencies</p></div></div></div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="panel journey-slide" id="slide-8a" data-group="design">
+      <section class="panel journey-slide" id="slide-8a" data-group="design" data-nav-label="Finding &amp; Framework">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
-              <h2 class="content-slidesection">Problem &amp; Framework</h2>
-              <p class="content-title">Users didn’t need more or better tools, they needed guidance to get past blockers and try the right tools first</p>
+              <h2 class="content-slidesection">Finding &amp; Framework</h2>
+              <p class="content-title">Users didn’t need more tools, they needed guidance to get past blockers and try the right tools first</p>
             </div>
-            <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;align-items:flex-start;justify-content:center;padding:200px 48px 48px;">
-              <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:1040px;"><div class="fw-header" style="background:#71757C;border-radius:14px;padding:19px 24px;text-align:center;font-size:18px;font-weight:500;color:#fff;">Day 1 adoption path</div><div class="fw-flow" style="display:flex;align-items:center;gap:8px;"><div class="fw-pill" style="flex:1;background:var(--accent);border-radius:12px;padding:18px 12px;text-align:center;font-size:15px;font-weight:500;color:#fff;">Account creation</div><svg class="fw-arrow" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="var(--accent)" stroke-width="1.8" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="fw-pill" style="flex:1;background:var(--accent);border-radius:12px;padding:18px 12px;text-align:center;font-size:15px;font-weight:500;color:#fff;">Service message</div><svg class="fw-arrow" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="var(--accent)" stroke-width="1.8" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="fw-pill" style="flex:1;background:var(--accent);border-radius:12px;padding:18px 12px;text-align:center;font-size:15px;font-weight:500;color:#fff;">Marketing message</div><svg class="fw-arrow" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="var(--accent)" stroke-width="1.8" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="fw-pill" style="flex:1;background:var(--accent);border-radius:12px;padding:18px 12px;text-align:center;font-size:15px;font-weight:500;color:#fff;">Business verification</div></div><div class="fw-cards" style="display:flex;flex-direction:column;gap:12px;"><div style="background:rgba(0, 99, 135, 0.08);border-radius:16px;padding:18px 24px;box-sizing:border-box;text-align:center;"><p style="font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0.8px;text-transform:uppercase;color:var(--accent);margin:0 0 6px;">Benefits across stakeholders</p><p style="font-size:15px;font-weight:500;color:var(--ink);line-height:1.5;margin:0;"><b style="font-weight:700;">Businesses:</b> know use cases + clear setup path &nbsp;·&nbsp; <b style="font-weight:700;">Partners:</b> client growth &nbsp;·&nbsp; <b style="font-weight:700;">Teams:</b> clear priorities &nbsp;·&nbsp; <b style="font-weight:700;">Meta:</b> revenue growth</p></div></div></div>
+            <div class="split-img" style="background:var(--surface);border: none;border-radius:20px;overflow:hidden;display:flex;align-items:flex-start;justify-content:center;padding:200px 48px 48px;">
+              <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:1040px;"><div class="fw-header" style="background:#71757C;border-radius:14px;padding:19px 24px;text-align:center;font-size:18px;font-weight:500;color:#fff;">Day 1 adoption path</div><div class="fw-flow" style="display:flex;align-items:center;gap:8px;"><div class="fw-pill" style="flex:1;background:var(--accent);border-radius:12px;padding:18px 12px;text-align:center;font-size:15px;font-weight:500;color:#fff;">Account creation</div><svg class="fw-arrow" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="var(--accent)" stroke-width="1.8" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="fw-pill" style="flex:1;background:var(--accent);border-radius:12px;padding:18px 12px;text-align:center;font-size:15px;font-weight:500;color:#fff;">Service message</div><svg class="fw-arrow" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="var(--accent)" stroke-width="1.8" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="fw-pill" style="flex:1;background:var(--accent);border-radius:12px;padding:18px 12px;text-align:center;font-size:15px;font-weight:500;color:#fff;">Marketing message</div><svg class="fw-arrow" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="var(--accent)" stroke-width="1.8" style="flex-shrink:0;"><path d="M1 6h15M11 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="fw-pill" style="flex:1;background:var(--accent);border-radius:12px;padding:18px 12px;text-align:center;font-size:15px;font-weight:500;color:#fff;">Business verification</div></div><div class="fw-cards" style="display:flex;flex-direction:column;gap:12px;"><div style="background:rgba(29,29,31, 0.08);border-radius:16px;padding:18px 24px;box-sizing:border-box;text-align:center;"><p style="font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0.8px;text-transform:uppercase;color:var(--accent);margin:0 0 6px;">Benefits across stakeholders</p><p style="font-size:15px;font-weight:500;color:var(--ink);line-height:1.5;margin:0;"><b style="font-weight:700;">Businesses:</b> know use cases + clear setup path &nbsp;·&nbsp; <b style="font-weight:700;">Partners:</b> client growth &nbsp;·&nbsp; <b style="font-weight:700;">Teams:</b> clear priorities &nbsp;·&nbsp; <b style="font-weight:700;">Meta:</b> revenue growth</p></div></div></div>
             </div>
           </div>
         </div>
       </section>
 
 
-      <section class="panel" id="slide-9" data-group="design">
-        <div class="panel-inner divider-page"><p class="divider-title" style="text-transform:none;">From strategy to roadmap</p><p style="font-family:var(--title);font-size:26px;font-weight:500;color:var(--accent);letter-spacing:-0.01em;margin:8px 0 0;">2 MVPs &amp; scope, alignment, milestones</p></div>
+      <section class="panel" id="slide-9" data-group="design" data-nav-head="Strategy">
+        <div class="panel-inner divider-page"><h2 class="content-slidesection">Part 03 · Strategy</h2><p class="divider-title">From strategy to roadmap: MVPs, scope, and milestones.</p></div>
       </section>
 
       
 
       
 
-      <section class="panel" id="slide-10" data-nav="slide-10" data-group="design">
+      <section class="panel" id="slide-10" data-nav="slide-10" data-group="design" data-nav-label="2 MVPs">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
-              <h2 class="content-slidesection">Strategy &rarr; MVPs</h2>
+              <h2 class="content-slidesection">2 MVPs</h2>
               <p class="content-title">Defined 2 MVPs to validate whether the day 1 adoption framework lifts paid adoption</p>
             </div>
-            <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:48px;">
+            <div class="split-img" style="background:var(--surface);border: none;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:48px;">
               <div style="width:100%;max-width:1040px;display:flex;flex-direction:column;gap:16px;">
                 <div class="funnel-wrap" style="display:flex;align-items:center;">
                   <div class="s10-banner-box" style="background:#fff;border-radius:14px;padding:16px 24px;box-sizing:border-box;box-shadow:0 4px 16px rgba(0,0,0,0.08);">
@@ -1887,11 +650,11 @@
                 <div class="s10-imgs">
                   <div style="display:flex;flex-direction:column;gap:14px;">
                     <img src="img_project/01/guide-mock.png" alt="Day 1 adoption guide" style="width:100%;height:auto;object-fit:contain;display:block;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);">
-                    <div><p style="text-align:center;font-family:var(--title);font-size:18px;font-weight:600;color:var(--ink);margin:0;padding-top:8px;line-height:1.4;">Day 1 adoption guide</p><p style="text-align:center;font-family:var(--title);font-size:16px;font-weight:400;color:var(--ink4);margin:0;padding-top:2px;line-height:1.4;">Help end businesses <b style="color:var(--accent);font-weight:600;">complete</b> 4 tasks in day one</p></div>
+                    <div><p style="text-align:center;font-family:var(--font);font-size:18px;font-weight:600;color:var(--ink);margin:0;padding-top:8px;line-height:1.4;">Day 1 adoption guide</p><p style="text-align:center;font-family:var(--font);font-size:16px;font-weight:400;color:var(--ink4);margin:0;padding-top:2px;line-height:1.4;">Help end businesses <b style="color:var(--accent);font-weight:600;">complete</b> 4 tasks in day one</p></div>
                   </div>
                   <div style="display:flex;flex-direction:column;gap:14px;">
                     <img src="img_project/01/table-mock.png" alt="Account table with insight" style="width:100%;height:auto;object-fit:contain;display:block;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);">
-                    <div><p style="text-align:center;font-family:var(--title);font-size:18px;font-weight:600;color:var(--ink);margin:0;padding-top:8px;line-height:1.4;">Account table with insight</p><p style="text-align:center;font-family:var(--title);font-size:16px;font-weight:400;color:var(--ink4);margin:0;padding-top:2px;line-height:1.4;">Partners to <b style="color:var(--accent);font-weight:600;">track</b> and <b style="color:var(--accent);font-weight:600;">support</b> 4 task completion</p></div>
+                    <div><p style="text-align:center;font-family:var(--font);font-size:18px;font-weight:600;color:var(--ink);margin:0;padding-top:8px;line-height:1.4;">Account table with insight</p><p style="text-align:center;font-family:var(--font);font-size:16px;font-weight:400;color:var(--ink4);margin:0;padding-top:2px;line-height:1.4;">Partners to <b style="color:var(--accent);font-weight:600;">track</b> and <b style="color:var(--accent);font-weight:600;">support</b> 4 task completion</p></div>
                   </div>
                 </div>
               </div>
@@ -1900,77 +663,83 @@
         </div>
       </section>
 
-      <section class="panel" id="slide-10a" data-group="design" data-nav="slide-10a">
+      <section class="panel" id="slide-10a" data-group="design" data-nav="slide-10a" data-nav-label="Alignment">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
               <h2 class="content-slidesection">Alignment</h2>
-              <p class="content-title">Not everyone agreed at first, so I took it to leadership forums &mdash; securing lead backing to bring the PM and 5 teams on board</p>
+              <p class="content-title">Not everyone agreed at first, so I escalated to leadership for alignment</p>
             </div>
-            <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:48px;">
+            <div class="split-img" style="background:var(--surface);border: none;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:48px;">
               <img src="img_project/01/18.jpg" alt="" style="max-width:100%;max-height:100%;object-fit:contain;display:block;border-radius:12px;">
             </div>
           </div>
         </div>
       </section>
 
-      <section class="panel" id="slide-11" data-group="design" data-nav="slide-11">
+      <section class="panel" id="slide-11" data-group="design" data-nav="slide-11" data-nav-label="Roadmap">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
-              <h2 class="content-slidesection">Roadmap &amp; Milestones</h2>
+              <h2 class="content-slidesection">Roadmap</h2>
               <p class="content-title">Worked with tech lead on roadmapping, prioritized the build by impact</p>
             </div>
-            <div class="split-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:56px;">
+            <div class="split-img" style="background:var(--surface);border: none;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:56px;">
               <div class="roadmap" style="width:100%;">
-                <div class="rm-time" style="position:relative;height:46px;margin-bottom:22px;"><span style="position:absolute;top:0;left:0;font-family:var(--mono);font-size:15px;font-weight:500;text-transform:uppercase;letter-spacing:0.3px;color:var(--accent);white-space:nowrap;">Q3<span style="margin-left:3px;">25</span></span><span style="position:absolute;top:0;left:24%;font-family:var(--mono);font-size:15px;font-weight:500;text-transform:uppercase;letter-spacing:0.3px;color:var(--accent);white-space:nowrap;">Q4<span style="margin-left:3px;">25</span></span><span style="position:absolute;top:0;left:52%;font-family:var(--mono);font-size:15px;font-weight:500;text-transform:uppercase;letter-spacing:0.3px;color:var(--accent);white-space:nowrap;">Q1<span style="margin-left:3px;">26</span></span><span style="position:absolute;top:0;left:76%;font-family:var(--mono);font-size:15px;font-weight:500;text-transform:uppercase;letter-spacing:0.3px;color:var(--accent);white-space:nowrap;">Q2<span style="margin-left:3px;">26</span></span><div style="position:absolute;top:32px;left:-56px;right:-56px;height:6px;border-radius:3px;background:rgba(0,99,135,0.06);"></div><div style="position:absolute;top:30.5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-left:16px;"></div><div style="position:absolute;top:30.5px;left:24%;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-left:16px;"></div><div style="position:absolute;top:30.5px;left:52%;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-left:16px;"></div><div style="position:absolute;top:30.5px;left:76%;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-left:16px;"></div></div>
-                <div style="display:flex;gap:34px;"><div style="flex:1;min-width:0;"><div class="rm-phasebar" style="background:var(--accent);border-radius:66px;padding:10px 20px;line-height:1.4em;color:#fff;font-family:var(--title);font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;">Day 1 adoption guide<span style="color:rgba(255,255,255,0.6);">, for end businesses</span></div><div class="rm-tasks" style="position:relative;height:168px;margin-top:8px;"><div style="position:absolute;left:0%;top:0px;width:34%;background:rgba(0,99,135,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--title);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Design</div><div style="position:absolute;left:6%;top:58px;width:33%;background:rgba(0,99,135,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--title);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Align (5 teams)</div><div style="position:absolute;left:13%;top:116px;width:36%;background:rgba(0,99,135,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--title);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Build (4 Eng)</div><div style="position:absolute;left:53%;top:116px;width:47%;background:rgba(0,99,135,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--title);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Launch &amp; Measure</div></div></div><div style="flex:1;min-width:0;"><div class="rm-phasebar" style="background:var(--accent);border-radius:66px;padding:10px 20px;line-height:1.4em;color:#fff;font-family:var(--title);font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;">Account table with insight<span style="color:rgba(255,255,255,0.6);">, for partners</span></div><div class="rm-tasks" style="position:relative;height:168px;margin-top:8px;"><div style="position:absolute;left:0%;top:0px;width:34%;background:rgba(0,99,135,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--title);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Design</div><div style="position:absolute;left:6%;top:58px;width:33%;background:rgba(0,99,135,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--title);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Align (4 teams)</div><div style="position:absolute;left:13%;top:116px;width:36%;background:rgba(0,99,135,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--title);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Build (2 Eng)</div><div style="position:absolute;left:53%;top:116px;width:47%;background:rgba(0,99,135,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--title);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Launch &amp; Measure</div></div></div></div>
+                <div class="rm-time" style="position:relative;height:46px;margin-bottom:22px;"><span style="position:absolute;top:0;left:0;font-family:var(--mono);font-size:15px;font-weight:500;text-transform:uppercase;letter-spacing:0.3px;color:var(--accent);white-space:nowrap;">Q3<span style="margin-left:3px;">25</span></span><span style="position:absolute;top:0;left:24%;font-family:var(--mono);font-size:15px;font-weight:500;text-transform:uppercase;letter-spacing:0.3px;color:var(--accent);white-space:nowrap;">Q4<span style="margin-left:3px;">25</span></span><span style="position:absolute;top:0;left:52%;font-family:var(--mono);font-size:15px;font-weight:500;text-transform:uppercase;letter-spacing:0.3px;color:var(--accent);white-space:nowrap;">Q1<span style="margin-left:3px;">26</span></span><span style="position:absolute;top:0;left:76%;font-family:var(--mono);font-size:15px;font-weight:500;text-transform:uppercase;letter-spacing:0.3px;color:var(--accent);white-space:nowrap;">Q2<span style="margin-left:3px;">26</span></span><div style="position:absolute;top:32px;left:-56px;right:-56px;height:6px;border-radius:3px;background:rgba(29,29,31,0.06);"></div><div style="position:absolute;top:30.5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-left:16px;"></div><div style="position:absolute;top:30.5px;left:24%;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-left:16px;"></div><div style="position:absolute;top:30.5px;left:52%;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-left:16px;"></div><div style="position:absolute;top:30.5px;left:76%;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-left:16px;"></div></div>
+                <div style="display:flex;gap:34px;"><div style="flex:1;min-width:0;"><div class="rm-phasebar" style="background:var(--accent);border-radius:66px;padding:10px 20px;line-height:1.4em;color:#fff;font-family:var(--font);font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;">Day 1 adoption guide<span style="color:rgba(255,255,255,0.6);">, for end businesses</span></div><div class="rm-tasks" style="position:relative;height:168px;margin-top:8px;"><div style="position:absolute;left:0%;top:0px;width:34%;background:rgba(29,29,31,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--font);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Design</div><div style="position:absolute;left:6%;top:58px;width:33%;background:rgba(29,29,31,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--font);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Align (5 teams)</div><div style="position:absolute;left:13%;top:116px;width:36%;background:rgba(29,29,31,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--font);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Build (4 Eng)</div><div style="position:absolute;left:53%;top:116px;width:47%;background:rgba(29,29,31,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--font);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Launch &amp; Measure</div></div></div><div style="flex:1;min-width:0;"><div class="rm-phasebar" style="background:var(--accent);border-radius:66px;padding:10px 20px;line-height:1.4em;color:#fff;font-family:var(--font);font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;">Account table with insight<span style="color:rgba(255,255,255,0.6);">, for partners</span></div><div class="rm-tasks" style="position:relative;height:168px;margin-top:8px;"><div style="position:absolute;left:0%;top:0px;width:34%;background:rgba(29,29,31,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--font);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Design</div><div style="position:absolute;left:6%;top:58px;width:33%;background:rgba(29,29,31,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--font);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Align (4 teams)</div><div style="position:absolute;left:13%;top:116px;width:36%;background:rgba(29,29,31,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--font);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Build (2 Eng)</div><div style="position:absolute;left:53%;top:116px;width:47%;background:rgba(29,29,31,0.10);border-radius:36px;display:flex;align-items:center;padding:16px 20px;font-family:var(--font);font-size:14.5px;font-weight:500;color:var(--accent);white-space:nowrap;overflow:hidden;">Launch &amp; Measure</div></div></div></div>
               </div>
           </div>
         </div>
       </section>
 
       <!-- ═══ ACTIVATION GUIDE FOR END BUSINESSES ═══ -->
-      <section class="panel" id="slide-12" data-group="design">
-        <div class="panel-inner divider-page"><p class="divider-title" style="text-transform:none;">Ideation: day 1 adoption guide</p><p style="font-family:var(--title);font-size:26px;font-weight:500;color:var(--accent);letter-spacing:-0.01em;margin:8px 0 0;">0-1 product, for end businesses</p></div>
+      <section class="panel" id="slide-12" data-group="design" data-nav-head="MVP &amp; Validation">
+        <div class="panel-inner divider-page"><h2 class="content-slidesection">Part 04 · MVP &amp; Validation</h2><p class="divider-title">The first MVP — a Day-1 adoption guide for end businesses.</p></div>
       </section>
 
-      <section class="panel" id="slide-13" data-group="design" data-nav="slide-13">
+      <section class="panel" id="slide-13" data-group="design" data-nav="slide-13" data-nav-label="Before / After">
         <div class="panel-inner">
-          <div class="split-ba">
-            <div class="ba-card">
-              <div class="ba-head">
-                <h2 class="content-slidesection">Before</h2>
-                <p class="content-title">Businesses were overwhelmed by tools with no linear guidance</p>
-                <p class="ba-sub">They tried the wrong tools first or got blocked by account issues.</p>
-              </div>
-              <div class="ba-img"><img src="img_project/01/a1.jpg" alt=""></div>
+          <div class="split-top-img">
+            <div class="split-text">
+              <h2 class="content-slidesection">Before / After</h2>
+              <p class="content-title">From overwhelming tools to a guided Day 1</p>
             </div>
-            <div class="ba-card">
-              <div class="ba-head">
-                <h2 class="content-slidesection">After</h2>
-                <p class="content-title">Businesses completed 4 key tasks on Day 1 with a linear guide</p>
-                <p class="ba-sub">They tried the right tools, found value, and converted to paid.</p>
+            <div class="split-img two">
+              <div class="slide-img ba-box">
+                <img src="img_project/01/a1.jpg" alt="">
+                <p class="ba-cap"><span class="ba-tag">Before</span>Businesses were overwhelmed by tools with no linear guidance</p>
               </div>
-              <div class="ba-img"><img src="img_project/01/a2.jpg" alt=""></div>
+              <div class="slide-img ba-box">
+                <img src="img_project/01/a2.jpg" alt="">
+                <p class="ba-cap"><span class="ba-tag">After</span>Businesses completed 4 key tasks on Day 1 with a linear guide</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="panel" id="slide-14" data-group="design" data-nav="slide-14">
+      <section class="panel" id="slide-14" data-group="design" data-nav="slide-14" data-nav-label="Launch">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection">0-1 Product</h2>
-              <p class="content-title">Linear guide for 4 task completion on day one</p><div style="margin-top:20px;"><b class="desc-label-header">MVP scope</b><ul style="list-style:disc;padding-left:16px;margin:4px 0 0;font-size:15px;font-weight:400;color:var(--ink4);line-height:1.5;"><li>Page design and build</li><li>Step definition and e2e flow</li><li>Out of scope: scaled</li></ul></div><div style="margin-top:16px;"><b class="desc-label-header">Design considerations</b><ul style="list-style:disc;padding-left:16px;margin:4px 0 0;font-size:15px;font-weight:400;color:var(--ink4);line-height:1.5;"><li>Scalability</li><li>Flexibility</li><li>Efficiency</li><li>Speed &amp; Scale</li></ul></div><div style="margin-top:16px;"><b class="desc-label-header">Success metrics</b><ul style="list-style:disc;padding-left:16px;margin:4px 0 0;font-size:15px;font-weight:400;color:var(--ink4);line-height:1.5;"><li>Page engagement (5%)</li><li>Paid adoption (2%)</li><li>Revenue (&gt;0%)</li></ul></div><div style="margin-top:16px;"><b class="desc-label-header">A/B test</b><ul style="list-style:disc;padding-left:16px;margin:4px 0 0;font-size:15px;font-weight:400;color:var(--ink4);line-height:1.5;"><li>50%/50% test vs. control</li><li>Different entry points</li></ul></div>
+              <h2 class="content-slidesection">Launch</h2>
+              <p class="content-title">Linear guide for 4 task completion on day one</p>
+              <p class="content-desc"><b class="desc-label-header">MVP scope</b></p>
+              <ul class="bullets"><li class="content-subtitle">Page design and build</li><li class="content-subtitle">Step definition and e2e flow</li><li class="content-subtitle">Out of scope: scaled</li></ul>
+              <p class="content-desc gap-top"><b class="desc-label-header">Design considerations</b></p>
+              <ul class="bullets"><li class="content-subtitle">Scalability</li><li class="content-subtitle">Flexibility</li><li class="content-subtitle">Efficiency</li><li class="content-subtitle">Speed &amp; Scale</li></ul>
+              <p class="content-desc gap-top"><b class="desc-label-header">Success metrics</b></p>
+              <ul class="bullets"><li class="content-subtitle">Page engagement (5%)</li><li class="content-subtitle">Paid adoption (2%)</li><li class="content-subtitle">Revenue (&gt;0%)</li></ul>
+              <p class="content-desc gap-top"><b class="desc-label-header">A/B test</b></p>
+              <ul class="bullets"><li class="content-subtitle">50%/50% test vs. control</li><li class="content-subtitle">Different entry points</li></ul>
             </div>
             <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/activation-guide/activation-guide.html#embed" title="Activation guide"></iframe></div></div></div>
           </div>
         </div>
       </section>
 
-      <section class="panel" id="slide-14a" data-group="design" data-nav="slide-14a">
+      <section class="panel" id="slide-14a" data-group="design" data-nav="slide-14a" data-nav-label="Exploration">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text"><h2 class="content-slidesection">Exploration</h2><nav class="tool-menu"><a class="tm-item active" href="#slide-14a" onclick="s14sel(this,'activation-guide.html');return false;"><span class="tm-name">Final</span><p class="tm-sub">One container, single column for tasks. Best for <b>scalability</b> (different content), <b>flexibility</b> (reorder tasks), <b>efficiency</b> (one option per task).</p></a><a class="tm-item" href="#slide-14a" onclick="s14sel(this,'activation-guide-2col.html');return false;"><span class="tm-name">2-column layout</span><p class="tm-sub">Less scalable across screen widths and varied layouts inside tasks.</p></a><a class="tm-item" href="#slide-14a" onclick="s14sel(this,'activation-guide-group.html');return false;"><span class="tm-name">Different grouping</span><p class="tm-sub">Less flexible for reordering tasks.</p></a><a class="tm-item" href="#slide-14a" onclick="s14sel(this,'activation-guide-options.html');return false;"><span class="tm-name">Multiple options</span><p class="tm-sub">Less efficient, and adds decision fatigue for less-experienced users.</p></a></nav></div>
@@ -1979,11 +748,11 @@
         </div>
       </section>
 
-      <section class="panel" id="slide-15" data-group="design">
+      <section class="panel" id="slide-15" data-group="design" data-nav-label="Design details">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
-              <h2 class="content-slidesection">Status Variants</h2>
+              <h2 class="content-slidesection">Design details</h2>
               <p class="content-title">Dynamic status and action items to support account issues</p>
             </div>
             <div class="split-img"><div class="slide-img"><img src="img_project/01/12.jpg" alt=""></div></div>
@@ -1991,11 +760,11 @@
         </div>
       </section>
 
-      <section class="panel" id="slide-16" data-group="design">
+      <section class="panel" id="slide-16" data-group="design" data-nav-label="Design details">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
-              <h2 class="content-slidesection">Page Design</h2>
+              <h2 class="content-slidesection">Design details</h2>
               <p class="content-title">Introduced new patterns for time-sensitive, sequential journey</p>
             </div>
             <div class="split-img"><div class="slide-img"><img src="img_project/01/15.jpg" alt=""></div></div>
@@ -2003,11 +772,11 @@
         </div>
       </section>
 
-      <section class="panel" id="slide-17" data-group="design">
+      <section class="panel" id="slide-17" data-group="design" data-nav-label="Design details">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
-              <h2 class="content-slidesection">Speed &amp; Scale</h2>
+              <h2 class="content-slidesection">Design details</h2>
               <p class="content-title">Built on Meta's surface to ship fast and easy to scale in future</p>
             </div>
             <div class="split-img"><div class="slide-img"><img src="img_project/01/16.jpg" alt=""></div></div>
@@ -2015,11 +784,11 @@
         </div>
       </section>
 
-      <section class="panel" id="slide-18" data-group="design">
+      <section class="panel" id="slide-18" data-group="design" data-nav-label="Design details">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
-              <h2 class="content-slidesection">Entry points</h2>
+              <h2 class="content-slidesection">Design details</h2>
               <p class="content-title">Connected the guide to 4 entry points and track conversion</p>
             </div>
             <div class="split-img"><div class="slide-img"><img src="img_project/01/17.jpg" alt=""></div></div>
@@ -2027,51 +796,42 @@
         </div>
       </section>
 
-      <section class="panel" id="slide-19" data-group="design">
+      <section class="panel" id="slide-19" data-group="design" data-nav-label="Results">
         <div class="panel-inner">
-          <div style="width:100%;height:92%;margin:auto 0;background:var(--surface);border:1px solid var(--border);border-radius:20px;display:flex;flex-direction:column;justify-content:center;padding:0px 56px 40px;box-sizing:border-box;">
-            <p style="text-align:center;font-family:var(--mono);font-size:18px;font-weight:300;color:var(--ink4);letter-spacing:0.02em;line-height:1.4;text-transform:uppercase;margin:0;">Impact &mdash; exceeded goals + funnel lift</p>
-            <div style="display:grid;grid-template-columns:auto 1px auto 1px auto 1px auto;gap:40px;align-items:center;justify-content:center;margin-top:64px;"><div style="text-align:center;"><p style="font-family:var(--mono);font-size:84px;font-weight:500;color:var(--ink);letter-spacing:-0.03em;line-height:1;margin:0;" class="stat-num" data-target="40" data-suffix="%">40%</p><p style="font-family:var(--mono);font-size:14px;letter-spacing:0.5px;text-transform:uppercase;color:var(--ink4);margin:18px 0 0;white-space:nowrap;">Guidance usage (Goal 5%)</p></div><div style="width:1px;background:var(--border);align-self:stretch;"></div><div style="text-align:center;"><p style="font-family:var(--mono);font-size:84px;font-weight:500;color:var(--ink);letter-spacing:-0.03em;line-height:1;margin:0;" class="stat-num" data-target="19.7" data-decimals="1" data-suffix="%">19.7%</p><p style="font-family:var(--mono);font-size:14px;letter-spacing:0.5px;text-transform:uppercase;color:var(--ink4);margin:18px 0 0;white-space:nowrap;">Revenue Lift in A/B Test (Goal >0%)</p></div><div style="width:1px;background:var(--border);align-self:stretch;"></div><div style="text-align:center;"><p style="font-family:var(--mono);font-size:84px;font-weight:500;color:var(--ink);letter-spacing:-0.03em;line-height:1;margin:0;" class="stat-num" data-target="9" data-suffix="%">9%</p><p style="font-family:var(--mono);font-size:14px;letter-spacing:0.5px;text-transform:uppercase;color:var(--ink4);margin:18px 0 0;white-space:nowrap;">Paid Adoption</p></div><div style="width:1px;background:var(--border);align-self:stretch;"></div><div style="text-align:center;"><p style="font-family:var(--mono);font-size:84px;font-weight:500;color:var(--ink);letter-spacing:-0.03em;line-height:1;margin:0;" class="stat-num" data-prefix="+" data-target="0.015" data-decimals="3" data-suffix="%">+0.015%</p><p style="font-family:var(--mono);font-size:14px;letter-spacing:0.5px;text-transform:uppercase;color:var(--ink4);margin:18px 0 0;white-space:nowrap;">Meta iRev (~$43M/year)</p></div></div>
+          <div class="split-text">
+            <h2 class="content-slidesection">Results</h2>
+            <p class="content-title">Exceeded goals with clear funnel lift</p>
           </div>
-        </div>
-      </section>
-
-      <section class="panel" id="slide-19a" data-group="design">
-        <div class="panel-inner">
-          <div style="width:100%;height:92%;margin:auto 0;background:var(--surface);border:1px solid var(--border);border-radius:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0px 56px 40px;box-sizing:border-box;">
-            <p style="text-align:center;font-family:var(--mono);font-size:18px;font-weight:300;color:var(--ink4);letter-spacing:0.02em;line-height:1.4;text-transform:uppercase;margin:0;">Impact &mdash; exceeded goals + funnel lift</p>
-            <div style="display:grid;grid-template-columns:auto 1px auto 1px auto 1px auto;gap:40px;align-items:center;justify-content:center;margin-top:64px;"><div style="text-align:center;"><p style="font-family:var(--mono);font-size:84px;font-weight:500;color:var(--ink);letter-spacing:-0.03em;line-height:1;margin:0;" class="stat-num" data-target="40" data-suffix="%">40%</p><p style="font-family:var(--mono);font-size:14px;letter-spacing:0.5px;text-transform:uppercase;color:var(--ink4);margin:18px 0 0;white-space:nowrap;">Guidance usage (Goal 5%)</p></div><div style="width:1px;background:var(--border);align-self:stretch;"></div><div style="text-align:center;"><p style="font-family:var(--mono);font-size:84px;font-weight:500;color:var(--ink);letter-spacing:-0.03em;line-height:1;margin:0;" class="stat-num" data-target="19.7" data-decimals="1" data-suffix="%">19.7%</p><p style="font-family:var(--mono);font-size:14px;letter-spacing:0.5px;text-transform:uppercase;color:var(--ink4);margin:18px 0 0;white-space:nowrap;">Revenue Lift in A/B Test (Goal >0%)</p></div><div style="width:1px;background:var(--border);align-self:stretch;"></div><div style="text-align:center;"><p style="font-family:var(--mono);font-size:84px;font-weight:500;color:var(--ink);letter-spacing:-0.03em;line-height:1;margin:0;" class="stat-num" data-target="9" data-suffix="%">9%</p><p style="font-family:var(--mono);font-size:14px;letter-spacing:0.5px;text-transform:uppercase;color:var(--ink4);margin:18px 0 0;white-space:nowrap;">Paid Adoption</p></div><div style="width:1px;background:var(--border);align-self:stretch;"></div><div style="text-align:center;"><p style="font-family:var(--mono);font-size:84px;font-weight:500;color:var(--ink);letter-spacing:-0.03em;line-height:1;margin:0;" class="stat-num" data-prefix="+" data-target="0.015" data-decimals="3" data-suffix="%">+0.015%</p><p style="font-family:var(--mono);font-size:14px;letter-spacing:0.5px;text-transform:uppercase;color:var(--ink4);margin:18px 0 0;white-space:nowrap;">Meta iRev (~$43M/year)</p></div></div>
-            <div style="align-self:stretch;margin-top:88px;text-align:center;">
-              <p style="font-family:var(--mono);font-size:18px;font-weight:300;color:var(--ink4);letter-spacing:0.02em;line-height:1.4;text-transform:uppercase;margin:0 0 16px;">Decisions</p>
-              <p style="font-family:var(--title);font-size:28px;font-weight:600;color:var(--ink);letter-spacing:-0.01em;line-height:1.35;margin:0;">Launched to 100% of users and continued to scale it</p>
-            </div>
+          <div class="bigstats four">
+            <div class="bigstat"><div class="bs-num">40%</div><div class="bs-label">Guidance usage</div><div class="bs-goal">Goal 5%</div></div>
+            <div class="bigstat"><div class="bs-num">19.7%</div><div class="bs-label">Revenue lift in A/B test</div><div class="bs-goal">Goal &gt;0%</div></div>
+            <div class="bigstat"><div class="bs-num">9%</div><div class="bs-label">Paid adoption</div><div class="bs-goal">No regression</div></div>
+            <div class="bigstat"><div class="bs-num">0.015%</div><div class="bs-label">Meta iRev</div><div class="bs-goal">~$43M/year</div></div>
           </div>
         </div>
       </section>
 
 <!-- ═══ INSIGHT TABLE FOR PARTNERS ═══ -->
-      <section class="panel" id="slide-20" data-group="design">
-        <div class="panel-inner divider-page"><p class="divider-title" style="text-transform:none;">Ideation: account tool with insight</p><p style="font-family:var(--title);font-size:26px;font-weight:500;color:var(--accent);letter-spacing:-0.01em;margin:8px 0 0;">Expanded, for 800+ partners</p></div>
+      <section class="panel" id="slide-20" data-group="design" data-nav-head="Scale">
+        <div class="panel-inner divider-page"><h2 class="content-slidesection">Part 05 · Scale</h2><p class="divider-title">Scaling it up — an account tool with insight for 800+ partners.</p></div>
       </section>
 
-      <section class="panel" id="slide-21" data-group="design" data-nav="slide-21">
+      <section class="panel" id="slide-21" data-group="design" data-nav="slide-21" data-nav-label="Before / After">
         <div class="panel-inner">
-          <div class="split-ba">
-            <div class="ba-card">
-              <div class="ba-head">
-                <h2 class="content-slidesection">Before</h2>
-                <p class="content-title">Partners could track only 1 task in the account tool</p>
-                <p class="ba-sub">To fix onboarding issues, they had to get on a client call or escalate to Meta support.</p>
-              </div>
-              <div class="ba-img"><img src="img_project/01/a3.jpg" alt=""></div>
+          <div class="split-top-img">
+            <div class="split-text">
+              <h2 class="content-slidesection">Before / After</h2>
+              <p class="content-title">From tracking 1 task to supporting all 4</p>
             </div>
-            <div class="ba-card">
-              <div class="ba-head">
-                <h2 class="content-slidesection">After</h2>
-                <p class="content-title">Partners could track and support 4 tasks in the account tool</p>
-                <p class="ba-sub">They could unblock clients on their own, from onboarding to first spend.</p>
+            <div class="split-img two">
+              <div class="slide-img ba-box">
+                <img src="img_project/01/a3.jpg" alt="">
+                <p class="ba-cap"><span class="ba-tag">Before</span>Partners could track only 1 task in the account tool</p>
               </div>
-              <div class="ba-img"><img src="img_project/01/a4.jpg" alt=""></div>
+              <div class="slide-img ba-box">
+                <img src="img_project/01/a4.jpg" alt="">
+                <p class="ba-cap"><span class="ba-tag">After</span>Partners could track and support 4 tasks in the account tool</p>
+              </div>
             </div>
           </div>
         </div>
@@ -2079,11 +839,11 @@
 
       
 
-<section class="panel" id="slide-22" data-group="design" data-nav="slide-22">
+<section class="panel" id="slide-22" data-group="design" data-nav="slide-22" data-nav-label="Partner tool">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text" style="align-self:stretch;">
-              <h2 class="content-slidesection">Enhancement</h2>
+              <h2 class="content-slidesection">Partner tool</h2>
               <p class="content-title">Partners could track and support 4 tasks in the account tool</p>
               <p class="content-desc">They could unblock clients on their own, from onboarding to first spend.</p>
               <a href="prototype/client-insight/client-insight-account.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-bottom:8px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:0.5px;color:var(--ink4);text-decoration:none;">View HTML <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -2093,61 +853,57 @@
         </div>
       </section>
 
-      <section class="panel" id="slide-23" data-group="design" data-nav="slide-23">
+      <section class="panel" id="slide-23" data-group="design" data-nav="slide-23" data-nav-label="Partner tool">
         <div class="panel-inner">
           <div class="split-top">
-            <div class="split-text"><h2 class="content-slidesection">Exploration</h2><nav class="tool-menu"><a class="tm-item active" href="#slide-23" onclick="s23sel(this,'client-insight.html');return false;"><span class="tm-name">Final</span><p class="tm-sub">Flat account table with insights and column control. One view to track and act across the client lifecycle. Prioritized for scalability and flexibility across diverse operational needs.</p></a><a class="tm-item" href="#slide-23" onclick="s23sel(this,'client-insight-dashboard.html');return false;"><span class="tm-name">Dashboard (Pivot)</span><p class="tm-sub">Aggregated dashboard &mdash; onboarding funnel and status stats. Great for trends, but no per-client view to act on.</p></a><a class="tm-item" href="#slide-23" onclick="s23sel(this,'client-insight-5.html');return false;"><span class="tm-name">Two tabs</span><p class="tm-sub">Two tabs by entity (business, phone number). Deeper per-entity view, but splits one workflow across tabs.</p></a><a class="tm-item" href="#slide-23" onclick="s23sel(this,'client-insight-2.html');return false;"><span class="tm-name">Grouped</span><p class="tm-sub">Grouped by task status with expand/collapse. Easy to scan one task, hard to see a client&rsquo;s full picture.</p></a><a class="tm-item" href="#slide-23" onclick="s23sel(this,'client-insight-6.html');return false;"><span class="tm-name">Flat and nested list</span><p class="tm-sub">Flat list with a column per task. All 4 tasks visible per client in one scan, but a wide, dense table.</p></a></nav></div>
+            <div class="split-text"><h2 class="content-slidesection">Partner tool</h2><nav class="tool-menu"><a class="tm-item active" href="#slide-23" onclick="s23sel(this,'client-insight.html');return false;"><span class="tm-name">Final</span><p class="tm-sub">Flat account table with insights and column control. One view to track and act across the client lifecycle. Prioritized for scalability and flexibility across diverse operational needs.</p></a><a class="tm-item" href="#slide-23" onclick="s23sel(this,'client-insight-dashboard.html');return false;"><span class="tm-name">Dashboard (Pivot)</span><p class="tm-sub">Aggregated dashboard &mdash; onboarding funnel and status stats. Great for trends, but no per-client view to act on.</p></a><a class="tm-item" href="#slide-23" onclick="s23sel(this,'client-insight-5.html');return false;"><span class="tm-name">Two tabs</span><p class="tm-sub">Two tabs by entity (business, phone number). Deeper per-entity view, but splits one workflow across tabs.</p></a><a class="tm-item" href="#slide-23" onclick="s23sel(this,'client-insight-2.html');return false;"><span class="tm-name">Grouped</span><p class="tm-sub">Grouped by task status with expand/collapse. Easy to scan one task, hard to see a client&rsquo;s full picture.</p></a><a class="tm-item" href="#slide-23" onclick="s23sel(this,'client-insight-6.html');return false;"><span class="tm-name">Flat and nested list</span><p class="tm-sub">Flat list with a column per task. All 4 tasks visible per client in one scan, but a wide, dense table.</p></a></nav></div>
             <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/client-insight/client-insight.html#embed" title="Exploration"></iframe></div></div></div>
           </div>
         </div>
       </section>
 
 <!-- ═══ REVAMP PAGES FOR DEVELOPERS ═══ -->
-      <section class="panel" id="slide-24" data-group="design">
-        <div class="panel-inner divider-page"><p class="divider-title" style="text-transform:none;">Ideation: developer portal</p><p style="font-family:var(--title);font-size:26px;font-weight:500;color:var(--accent);letter-spacing:-0.01em;margin:8px 0 0;">Revamped, for developers</p></div>
-      </section>
+      
 
-      <section class="panel" id="slide-25" data-group="design" data-nav="slide-25">
+      <section class="panel" id="slide-25" data-group="design" data-nav="slide-25" data-nav-label="Before / After">
         <div class="panel-inner">
-          <div class="split-ba">
-            <div class="ba-card">
-              <div class="ba-head">
-                <h2 class="content-slidesection">Before</h2>
-                <p class="content-title">Developers were confused, overloaded with information</p>
-                <p class="ba-sub">Only 3.5% completed API setup. They struggled with setup steps and tools.</p>
-              </div>
-              <div class="ba-img"><img src="img_project/01/a5.jpg" alt=""></div>
+          <div class="split-top-img">
+            <div class="split-text">
+              <h2 class="content-slidesection">Before / After</h2>
+              <p class="content-title">From information overload to a clear setup path</p>
             </div>
-            <div class="ba-card">
-              <div class="ba-head">
-                <h2 class="content-slidesection">After</h2>
-                <p class="content-title">Developers had a clear setup path and knew what to do next</p>
-                <p class="ba-sub">Tripled completion rate. Day 1 framework helped them complete 4 tasks.</p>
+            <div class="split-img two">
+              <div class="slide-img ba-box">
+                <img src="img_project/01/a5.jpg" alt="">
+                <p class="ba-cap"><span class="ba-tag">Before</span>Developers were confused, overloaded with information</p>
               </div>
-              <div class="ba-img"><img src="img_project/01/a6.jpg" alt=""></div>
+              <div class="slide-img ba-box">
+                <img src="img_project/01/a6.jpg" alt="">
+                <p class="ba-cap"><span class="ba-tag">After</span>Developers had a clear setup path and knew what to do next</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-<section class="panel" id="slide-26" data-group="design" data-nav="slide-26">
+<section class="panel" id="slide-26" data-group="design" data-nav="slide-26" data-nav-label="Developer tool">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection">Before</h2>
+              <h2 class="content-slidesection">Developer tool</h2>
               <p class="content-title">Developers were confused, overloaded with information</p>
               <p class="content-desc">Only 3.5% completed API setup. They struggled with setup steps and tools.</p>
             </div>
-            <div class="split-img"><div class="slide-img" style="align-items:flex-start;overflow:hidden;"><img src="img_project/13/11-1.png" alt="" style="cursor:pointer;width:100%;height:auto;border-radius:20px;" onclick="this.dataset.i=((+this.dataset.i||0)+1)%4;this.src='img_project/13/11-'+((+this.dataset.i)+1)+'.png';"></div></div>
+            <div class="split-img"><div class="slide-img scroll-y"><img src="img_project/13/11-1.png" alt="" style="cursor:pointer;width:100%;height:auto;border-radius:20px;" onclick="this.dataset.i=((+this.dataset.i||0)+1)%4;this.src='img_project/13/11-'+((+this.dataset.i)+1)+'.png';"></div></div>
           </div>
         </div>
       </section>
 
-<section class="panel" id="slide-27" data-group="design" data-nav="slide-27">
+<section class="panel" id="slide-27" data-group="design" data-nav="slide-27" data-nav-label="Developer tool">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection">After</h2>
+              <h2 class="content-slidesection">Developer tool</h2>
               <p class="content-title">Developers had a clear setup path and knew what to do next</p>
               <p class="content-desc">API setup completion tripled. The Day 1 framework helped them focus on 4 key tasks.</p>
             </div>
@@ -2155,24 +911,24 @@
           </div>
         </div>
       </section>
-      <section class="panel" id="slide-27a" data-group="design">
+      <section class="panel" id="slide-27a" data-group="design" data-nav-label="AI agent">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection">Scaled with AI</h2>
+              <h2 class="content-slidesection">AI agent</h2>
               <p class="content-title">Scaled to an AI agent</p>
               
-              <p class="content-desc" style="margin-top:6px;">Defined entry points and conversation flows, integrated the new defined setup flow.</p>
+              <p class="content-desc">Defined entry points and conversation flows, integrated the new defined setup flow.</p>
             </div>
             <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/developer/developer-agent-web.html" title="Developer AI agent"></iframe></div></div></div>
           </div>
         </div>
       </section>
-      <section class="panel" id="slide-28" data-group="design">
-        <div class="panel-inner divider-page"><p class="divider-title" style="text-transform:none;">My takeaway</p><p style="font-family:var(--title);font-size:26px;font-weight:500;color:var(--accent);letter-spacing:-0.01em;margin:8px 0 0;">First principles thinking, adoption framework, cross-team alignment</p></div>
+      <section class="panel" id="slide-28" data-group="design" data-nav-head="Takeaway">
+        <div class="panel-inner divider-page"><h2 class="content-slidesection">Part 06 · Takeaway</h2><p class="divider-title">My takeaway: first-principles thinking and the adoption framework.</p></div>
       </section>
 
-            <section class="panel" id="slide-29" data-group="design" data-nav="slide-29">
+            <section class="panel" id="slide-29" data-group="design" data-nav="slide-29" data-nav-label="#1">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
@@ -2181,7 +937,7 @@
             </div>
             <div class="split-img"><div class="slide-img" style="display:flex;align-items:center;justify-content:center;padding:36px;box-sizing:border-box;"><svg viewBox="0 0 1200 648" preserveAspectRatio="xMidYMid meet" style="width:100%;max-width:960px;height:auto;max-height:100%;font-family:'Commissioner',system-ui,sans-serif;">
   <defs>
-    <marker id="d29-rust" markerWidth="14" markerHeight="14" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,5 L0,10 Z" fill="#006387"/></marker>
+    <marker id="d29-rust" markerWidth="14" markerHeight="14" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,5 L0,10 Z" fill="#1d1d1f"/></marker>
     <marker id="d29-grey" markerWidth="14" markerHeight="14" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,5 L0,10 Z" fill="#9A958E"/></marker>
   </defs>
   <line x1="450" y1="324" x2="748" y2="324" stroke="#9A958E" stroke-width="2" stroke-dasharray="8 7" marker-end="url(#d29-grey)"/>
@@ -2197,7 +953,7 @@
         </div>
       </section>
 
-            <section class="panel" id="slide-29a" data-group="design" data-nav="slide-29a">
+            <section class="panel" id="slide-29a" data-group="design" data-nav="slide-29a" data-nav-label="#1">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
@@ -2206,15 +962,15 @@
             </div>
             <div class="split-img"><div class="slide-img" style="display:flex;align-items:center;justify-content:center;padding:36px;box-sizing:border-box;"><svg viewBox="0 0 1200 648" preserveAspectRatio="xMidYMid meet" style="width:100%;max-width:960px;height:auto;max-height:100%;font-family:'Commissioner',system-ui,sans-serif;">
   <defs>
-    <marker id="d29a-rust" markerWidth="14" markerHeight="14" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,5 L0,10 Z" fill="#006387"/></marker>
+    <marker id="d29a-rust" markerWidth="14" markerHeight="14" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,5 L0,10 Z" fill="#1d1d1f"/></marker>
     <marker id="d29a-grey" markerWidth="14" markerHeight="14" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,5 L0,10 Z" fill="#9A958E"/></marker>
   </defs>
-  <line class="d29a-s3" x1="528" y1="168" x2="356" y2="420" stroke="#006387" stroke-width="2.5" marker-end="url(#d29a-rust)"/>
-  <line class="d29a-s3" x1="672" y1="168" x2="844" y2="420" stroke="#006387" stroke-width="2.5" marker-end="url(#d29a-rust)"/>
+  <line class="d29a-s3" x1="528" y1="168" x2="356" y2="420" stroke="#1d1d1f" stroke-width="2.5" marker-end="url(#d29a-rust)"/>
+  <line class="d29a-s3" x1="672" y1="168" x2="844" y2="420" stroke="#1d1d1f" stroke-width="2.5" marker-end="url(#d29a-rust)"/>
   <line class="d29a-s1" x1="450" y1="478" x2="748" y2="478" stroke="#9A958E" stroke-width="2" stroke-dasharray="8 7" marker-end="url(#d29a-grey)"/>
   <text class="d29a-s1" x="600" y="462" text-anchor="middle" fill="rgba(53,54,58,0.75)" font-size="19" font-weight="400">Assumed cause</text>
-  <rect class="d29a-s2" x="372" y="68" width="456" height="96" rx="16" fill="rgba(0,99,135,0.12)" stroke="#006387" stroke-width="1.5"/>
-  <text class="d29a-s2" x="600" y="114" text-anchor="middle" fill="#006387" font-size="22" font-weight="700">Knows the use cases and quick test</text>
+  <rect class="d29a-s2" x="372" y="68" width="456" height="96" rx="16" fill="rgba(29,29,31,0.12)" stroke="#1d1d1f" stroke-width="1.5"/>
+  <text class="d29a-s2" x="600" y="114" text-anchor="middle" fill="#1d1d1f" font-size="22" font-weight="700">Knows the use cases and quick test</text>
   <text class="d29a-s2" x="600" y="145" text-anchor="middle" fill="rgba(53,54,58,0.75)" font-size="18" font-weight="500">Hidden real driver</text>
   <rect class="d29a-s1" x="106" y="428" width="336" height="100" rx="16" fill="#FFFFFF" stroke="#E6E6E6" stroke-width="1.5"/>
   <text class="d29a-s1" x="274" y="476" text-anchor="middle" fill="#35363A" font-size="25" font-weight="700">Uses more tools</text>
@@ -2227,7 +983,7 @@
           </div>
         </div>
       </section>
-      <section class="panel" id="slide-30" data-group="design" data-nav="slide-30">
+      <section class="panel" id="slide-30" data-group="design" data-nav="slide-30" data-nav-label="#2">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
@@ -2235,14 +991,14 @@
               <p class="content-title">Different growth strategies for different systems and funnel stages</p>
             </div>
             <div class="split-img" style="background:transparent;border:none;display:flex;gap:10px;align-items:stretch;">
-              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:56px;"><p style="font-family:var(--title);font-size:32px;font-weight:600;color:var(--ink);margin:0;letter-spacing:-0.01em;">Day 1 adoption guide</p><p style="font-family:var(--title);font-size:19px;font-weight:600;color:var(--accent);margin:14px 0 0;">Lift paid adoption 9-20%</p><ul style="list-style:disc;padding-left:20px;margin:20px 0 0;display:flex;flex-direction:column;gap:7px;"><li style="font-family:var(--title);font-size:16px;font-weight:400;color:var(--ink4);line-height:1.5;">For first tool adoption</li><li style="font-family:var(--title);font-size:16px;font-weight:400;color:var(--ink4);line-height:1.5;">Best for third-party integration, complex setup</li></ul></div>
-              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:56px;"><p style="font-family:var(--title);font-size:32px;font-weight:600;color:var(--ink);margin:0;letter-spacing:-0.01em;">Targeted upsell + defaults</p><p style="font-family:var(--title);font-size:19px;font-weight:600;color:var(--accent);margin:14px 0 0;">3x higher adoption, &gt;50%</p><ul style="list-style:disc;padding-left:20px;margin:20px 0 0;display:flex;flex-direction:column;gap:7px;"><li style="font-family:var(--title);font-size:16px;font-weight:400;color:var(--ink4);line-height:1.5;">For retention, scaled adoption</li><li style="font-family:var(--title);font-size:16px;font-weight:400;color:var(--ink4);line-height:1.5;">Best for first-party tool, returning users</li></ul></div>
+              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border: none;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:56px;"><p style="font-family:var(--font);font-size:32px;font-weight:600;color:var(--ink);margin:0;letter-spacing:-0.01em;">Day 1 adoption guide</p><p style="font-family:var(--font);font-size:19px;font-weight:600;color:var(--accent);margin:14px 0 0;">Lift paid adoption 9-20%</p><ul style="list-style:disc;padding-left:20px;margin:20px 0 0;display:flex;flex-direction:column;gap:7px;"><li style="font-family:var(--font);font-size:16px;font-weight:400;color:var(--ink4);line-height:1.5;">For first tool adoption</li><li style="font-family:var(--font);font-size:16px;font-weight:400;color:var(--ink4);line-height:1.5;">Best for third-party integration, complex setup</li></ul></div>
+              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border: none;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:56px;"><p style="font-family:var(--font);font-size:32px;font-weight:600;color:var(--ink);margin:0;letter-spacing:-0.01em;">Targeted upsell + defaults</p><p style="font-family:var(--font);font-size:19px;font-weight:600;color:var(--accent);margin:14px 0 0;">3x higher adoption, &gt;50%</p><ul style="list-style:disc;padding-left:20px;margin:20px 0 0;display:flex;flex-direction:column;gap:7px;"><li style="font-family:var(--font);font-size:16px;font-weight:400;color:var(--ink4);line-height:1.5;">For retention, scaled adoption</li><li style="font-family:var(--font);font-size:16px;font-weight:400;color:var(--ink4);line-height:1.5;">Best for first-party tool, returning users</li></ul></div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="panel" id="slide-31" data-group="design" data-nav="slide-31">
+      <section class="panel" id="slide-31" data-group="design" data-nav="slide-31" data-nav-label="#3">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
@@ -2250,8 +1006,8 @@
               <p class="content-title">Approaches to push forward a new bet that required cross-team alignment</p>
             </div>
             <div class="split-img" style="background:transparent;border:none;display:flex;gap:10px;align-items:stretch;">
-              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:56px;"><p style="font-family:var(--title);font-size:32px;font-weight:600;color:var(--ink);margin:0;letter-spacing:-0.01em;">Collaborative efforts</p><p style="font-family:var(--title);font-size:19px;font-weight:600;color:var(--accent);margin:14px 0 0;">Built shared understanding</p><ul style="list-style:disc;padding-left:20px;margin:22px 0 0;display:flex;flex-direction:column;gap:10px;"><li style="font-family:var(--title);font-size:16px;font-weight:400;color:var(--ink4);line-height:1.5;"><b style="color:var(--ink);font-weight:600;">Built journey map with 5 teams</b> &rarr; shared empathy, not one team&rsquo;s view</li><li style="font-family:var(--title);font-size:16px;font-weight:400;color:var(--ink4);line-height:1.5;"><b style="color:var(--ink);font-weight:600;">Surfaced the competing hypotheses</b> &rarr; answered them with a user study</li></ul></div>
-              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:56px;"><p style="font-family:var(--title);font-size:32px;font-weight:600;color:var(--ink);margin:0;letter-spacing:-0.01em;">Visibility</p><p style="font-family:var(--title);font-size:19px;font-weight:600;color:var(--accent);margin:14px 0 0;">Made the bet visible</p><ul style="list-style:disc;padding-left:20px;margin:22px 0 0;display:flex;flex-direction:column;gap:10px;"><li style="font-family:var(--title);font-size:16px;font-weight:400;color:var(--ink4);line-height:1.5;"><b style="color:var(--ink);font-weight:600;">Presented at a leadership forum</b> &rarr; secured VP and eng-director backing</li><li style="font-family:var(--title);font-size:16px;font-weight:400;color:var(--ink4);line-height:1.5;"><b style="color:var(--ink);font-weight:600;">Presented in roadmap share-outs</b> &rarr; built buy-in across teams</li></ul></div>
+              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border: none;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:56px;"><p style="font-family:var(--font);font-size:32px;font-weight:600;color:var(--ink);margin:0;letter-spacing:-0.01em;">Collaborative efforts</p><p style="font-family:var(--font);font-size:19px;font-weight:600;color:var(--accent);margin:14px 0 0;">Built shared understanding</p><ul style="list-style:disc;padding-left:20px;margin:22px 0 0;display:flex;flex-direction:column;gap:10px;"><li style="font-family:var(--font);font-size:16px;font-weight:400;color:var(--ink4);line-height:1.5;"><b style="color:var(--ink);font-weight:600;">Built journey map with 5 teams</b> &rarr; shared empathy, not one team&rsquo;s view</li><li style="font-family:var(--font);font-size:16px;font-weight:400;color:var(--ink4);line-height:1.5;"><b style="color:var(--ink);font-weight:600;">Surfaced the competing hypotheses</b> &rarr; answered them with a user study</li></ul></div>
+              <div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border: none;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:56px;"><p style="font-family:var(--font);font-size:32px;font-weight:600;color:var(--ink);margin:0;letter-spacing:-0.01em;">Visibility</p><p style="font-family:var(--font);font-size:19px;font-weight:600;color:var(--accent);margin:14px 0 0;">Made the bet visible</p><ul style="list-style:disc;padding-left:20px;margin:22px 0 0;display:flex;flex-direction:column;gap:10px;"><li style="font-family:var(--font);font-size:16px;font-weight:400;color:var(--ink4);line-height:1.5;"><b style="color:var(--ink);font-weight:600;">Presented at a leadership forum</b> &rarr; secured VP and eng-director backing</li><li style="font-family:var(--font);font-size:16px;font-weight:400;color:var(--ink4);line-height:1.5;"><b style="color:var(--ink);font-weight:600;">Presented in roadmap share-outs</b> &rarr; built buy-in across teams</li></ul></div>
             </div>
           </div>
         </div>
@@ -2937,7 +1693,7 @@
     .edge-nav { scrollbar-width: none; -ms-overflow-style: none; }
     .edge-nav::-webkit-scrollbar { display: none; }
     .edge-nav a { display: block; flex-shrink: 0; padding: 7px 24px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink3); text-decoration: none; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .edge-nav a:hover { color: var(--accent); background: rgba(0,99,135,0.06); }
+    .edge-nav a:hover { color: var(--accent); background: rgba(29,29,31,0.06); }
   </style>
   <div class="edge-nav-zone"></div>
   <nav class="edge-nav" id="edgeNav"></nav>
@@ -3022,4 +1778,5 @@
       io.observe(el);
     })();
   </script>
+  <script src="deck-nav.js"></script>
 </body></html>

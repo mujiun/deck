@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en"><head>
   <link rel="icon" type="image/png" href="../portfolio/projects/favicons/mu.png">
   <meta charset="UTF-8">
@@ -129,33 +129,7 @@
       line-height: 1.5;
     }
 
-    #cover .overview-title {
-      font-size: 40px;
-      line-height: 1.15;
-    }
-
-    #cover .cover-kv {
-      margin-top: auto;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      column-gap: 20px;
-      row-gap: 8px;
-      align-items: baseline;
-      padding-bottom: 24px;
-    }
-    #cover .cover-kv .kv-l { font-size: 15px; font-weight: 600; color: var(--ink4); white-space: nowrap; }
-    #cover .cover-kv .kv-v { font-size: 15px; font-weight: 400; color: var(--ink4); line-height: 1.4; }
-
-    #cover .overview-left li { color: var(--ink1) !important; font-size: 16px !important; }
-    #cover .overview-left li .desc-label {
-      color: var(--ink3) !important;
-      font-family: var(--mono);
-      text-transform: uppercase;
-      font-weight: 600;
-      font-size: 11px;
-      margin-bottom: 8px !important;
-      letter-spacing: 0.05em;
-    }
+    /* removed dead #cover .overview-title / .cover-kv / .overview-left blocks — cover markup uses .cvr-* (.cvr-inner.cover-dark/.cvr-title/.cvr-sub/.cvr-meta), no .overview-* elements exist */
 
     .overview-body {
       display: grid;
@@ -574,21 +548,7 @@
     }
 
     /* ── CONTENT ELEMENTS ── */
-    .slide-img {
-      width: 100%;
-      background: var(--surface);
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin: 16px 0;
-      display: flex;
-      align-items: center;
-    }
-
-    .slide-img img {
-      width: 100%;
-      display: block;
-      margin: 0 auto;
-    }
+    /* base .slide-img / .slide-img img removed — shared.css governs (.slide-img card: f6f6f6, radius-xl, flex-center; img max-width/height + object-fit:contain), and the deck's own override block (further below) re-skins it anyway */
 
     .slide-video {
       height: 100%;
@@ -679,34 +639,20 @@
     }
 
     /* ── Divider slide ── */
-    .divider-page {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: flex-start;
-      padding-top: 40px;
-    }
+    /* base .divider-page removed — shared.css governs (bg + padding + flex-column layout) */
 
-    #slide-11 .embed-frame, #slide-12 .embed-frame, #slide-9 .embed-frame { width: 117.65%; height: 117.65%; transform: scale(0.85); transform-origin: top left; }
+    #slide-12 .embed-frame, #slide-9 .embed-frame { width: 117.65%; height: 117.65%; transform: scale(0.85); transform-origin: top left; }
     #slide-15 .embed-frame, #slide-15a .embed-frame, #slide-19 .embed-frame { width: 125%; height: 125%; transform: scale(0.8); transform-origin: top left; }
 
     /* flow × card-structure matrix diagram (slide-14) */
     .fm-wrap { background: transparent; border-radius: 14px; padding: 22px 24px; width: 100%; }
     .fm-grid { display: grid; grid-template-columns: 1.7fr repeat(7, 1fr); gap: 7px; }
     .fm-flow { background: #0E5B7D; color: #fff; font-weight: 500; font-size: 14px; text-align: center; padding: 11px 4px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
-    .fm-rowlabel { background: rgba(0,99,135,0.1); color: #0E5B7D; font-weight: 500; font-size: 14px; padding: 12px 14px; border-radius: 8px; display: flex; align-items: center; }
+    .fm-rowlabel { background: rgba(14,91,125,0.1); color: #0E5B7D; font-weight: 500; font-size: 14px; padding: 12px 14px; border-radius: 8px; display: flex; align-items: center; }
     .fm-cell { background: #fff; color: var(--ink); font-weight: 500; font-size: 14px; text-align: center; line-height: 1.4; padding: 12px 4px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
     .fm-cell.na { color: rgba(53, 54, 58, 0.4); }
     .fm-caption { text-align: center; margin-top: 18px; font-size: 15px; color: var(--ink); }
-    .divider-title {
-      color: var(--accent);
-      font-size: 62px;
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      max-width: 80%;
-      margin-bottom: 0;
-    }
+    /* .divider-title styling lives in shared.css */
 
     .divider-desc {
       font-size: 20px;
@@ -726,38 +672,12 @@
       margin-bottom: 12px;
     }
 
-    .content-slidesection {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin: 24px 0 12px;
-    }
+    /* base .content-slidesection (+ :first-child) and .content-title removed — shared.css governs:
+       .split-text/.divider-page .content-slidesection (eyebrow: mono/11px/ink3, margin 0 0 14px, :first-child margin-top:0)
+       and .split-text/.divider-page .content-title (serif/28px/600, padding-bottom:16px). Both won by specificity. */
 
-    .content-slidesection:first-child { margin-top: 0; }
-
-    .content-title {
-      font-size: 24px;
-      font-weight: 400;
-      color: var(--ink);
-      line-height: 1.35;
-      max-width: 720px;
-    }
-
-    .content-subtitle {
-      font-size: 17px;
-      font-weight: 400;
-      color: var(--ink3);
-      line-height: 1.4;
-      padding-top: 4px;
-      letter-spacing: 0.01em;
-    }
-
-    .content-subtitle b {
-      font-weight: 600;
-    }
+    /* content-subtitle typography lives in shared.css */
+    .content-subtitle { padding-top: 4px; }
 
     .single-col .content-subtitle,
     .context-layer .content-subtitle {
@@ -771,13 +691,7 @@
     #slide-1 .split-text .content-subtitle { padding-top: 0; padding-bottom: 16px; }
     #slide-1 .desc-label-header { display: block; font-weight: 600; margin-bottom: 8px; }
 
-    .split-top .content-subtitle, .split-top-img .content-subtitle, .split-top .content-desc, .split-top-img .content-desc {
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--ink4);
-      line-height: 1.4;
-      letter-spacing: -0.005em;
-    }
+    /* content-subtitle/desc typography lives in shared.css */
     .split-top .content-desc, .split-top .content-subtitle { padding-top: 14px; }
 
     .content-title em {
@@ -1534,64 +1448,7 @@
       position: relative;
     }
 
-    /* ── TABS ── */
-    .tab-card {
-      background: var(--surface);
-      border-radius: 12px;
-      overflow: hidden;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-      max-height: 90vh;
-    }
-
-    .tab-bar {
-      display: flex;
-      gap: 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .tab-bar .tab-btn {
-      padding: 12px 24px;
-      font-family: var(--font);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink2);
-      background: none;
-      border: none;
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      margin-bottom: -1px;
-    }
-
-    .tab-bar .tab-btn.active {
-      color: var(--accent);
-      font-weight: 600;
-      border-bottom-color: var(--accent);
-    }
-
-    .tab-bar .tab-btn:hover {
-      color: var(--ink);
-    }
-
-    .tab-content {
-      display: none;
-      flex: 1;
-      padding: 24px;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .tab-content.active {
-      display: flex;
-    }
-
-    .tab-content img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
+    /* removed dead .tab-card / .tab-bar / .tab-btn / .tab-content block — deck markup uses .split-tab-* (shared.css) for all tabbed slides (17, 24); .tab-* had no markup (only an unused switchTab() JS ref) */
 
     /* ── Clarify Problems section ── */
     .lens-row {
@@ -1810,7 +1667,7 @@
     /* Journey flow diagram (ds-approach tab) */
     .jrn { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 32px; }
     .jrn-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-    .jrn-start { background: #684722; color: #fff; font-size: 13px; font-weight: 600; padding: 16px 18px; border-radius: 8px; white-space: nowrap; }
+    .jrn-start { background: #2c2c30; color: #fff; font-size: 13px; font-weight: 600; padding: 16px 18px; border-radius: 8px; white-space: nowrap; }
     .jrn-rows { display: grid; grid-template-columns: 140px 28px 140px 28px 140px 28px 140px; column-gap: 8px; row-gap: 16px; align-items: center; }
     .jrn-step { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 14px; font-weight: 500; color: var(--ink); white-space: normal; text-align: center; line-height: 1.3; }
     .jrn-arrow { color: var(--ink3); font-size: 15px; text-align: center; }
@@ -1821,18 +1678,17 @@
     #cover .cvr-eyebrow { font-family: var(--mono); font-size: 14px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 24px; }
     #cover .cvr-title { font-size: 120px; font-weight: 600; line-height: 1; letter-spacing: -0.025em; }
     #cover .cvr-title .w { color: #FFFFFF; display: block; }
-    #cover .cvr-title .g { color: #7C8A90; display: block; }
+    #cover .cvr-title .g { color: #b0b0b6; display: block; }
     #cover .cvr-sub { margin-top: 28px; max-width: 720px; font-size: 20px; line-height: 1.5; color: rgba(255,255,255,0.7); }
     #cover .cvr-meta { position: absolute; left: 0; bottom: 8px; font-family: var(--mono); font-size: 18px; letter-spacing: 0.5px; color: rgba(255,255,255,1); }
 
     /* Image/video card = the surface container; embedded media stays clean */
-    .main .split-img:has(> .slide-img) { background: var(--surface) !important; border: 1px solid #E7E7E7 !important; border-radius: 20px !important; overflow: hidden; }
+    .main .split-img:has(> .slide-img):not(.embed-fill) { background: var(--surface) !important; border: none !important; border-radius: 20px !important; overflow: hidden; }
     .main .split-img > .slide-img { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
     .main .slide-img img, .main .slide-img video { border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
     /* Impact: keep the image-container card (border + radius) for the metric frame */
     #slide-20 .split-img { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; justify-content: center; align-items: center; }
-    #ad-measurement-slides .split-tab-pane img { width: 90%; }
-    #ad-approach-slides .split-tab-pane img { transform: scale(0.9); }
+    /* removed dead #ad-measurement-slides / #ad-approach-slides rules — those IDs don't exist in this deck (tabbed slides use #ds-components-slides / #ds-scale-slides) */
     .split-tab-btn:not(.active) { color: var(--ink4); }
 
     .s19-menu { height: 40px; align-self: flex-start; margin-top: 6px; display: flex; gap: 2px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 3px; }
@@ -1841,7 +1697,7 @@
     .s19btn.active { background: var(--accent); color: #fff; }
 
   </style>
-</head>
+<style id="dl-inject-style">.dl-excluded{display:none!important}</style></head>
 <body>
 
   <div class="shell">
@@ -1850,8 +1706,8 @@
 <!-- ═══ COVER ═══ -->
       <section class="panel panel-fade no-snap" id="cover" data-group="overview">
         <div class="panel-inner cvr-inner cover-dark">
-          <h1 class="cvr-title"><span class="w">Broadcast Tool</span><span class="g">&amp; Modular System</span></h1>
-          <p class="cvr-sub">Designed 0&rarr;1 tool and modular system to scale it.</p>
+          <h1 class="cvr-title"><span class="w">Broadcast Tool&nbsp;</span><span class="g">&amp; Modular System</span></h1>
+          <p class="cvr-sub">Designed 0→1 tool and modular system to scale it.</p>
           <p class="cvr-meta">2024 - 2025</p>
         </div>
       </section>
@@ -1861,29 +1717,37 @@
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection" style="margin-top:0">What I did</h2>
-              <p class="content-title">Designed 0&rarr;1 tool and modular system</p>
+              <h2 class="content-slidesection">What I did</h2>
+              <p class="content-title">Designed 0→1 tool and modular system</p>
               <p class="content-desc"><b style="font-weight:600;color:inherit;">Led</b> as PM and designer, working with Eng across 4 teams.</p><p class="content-desc"><b style="font-weight:600;color:inherit;">Defined</b> user flow, tool layout, shared components.</p><p class="content-desc"><b style="font-weight:600;color:inherit;">Delivered</b> broadcast tool with 7 offers and design guidelines for future scale.</p>
             </div>
-            <div class="split-img"><div class="slide-img" style="overflow:hidden;"><video src="img_project/overview/video-4.mp4" style="transform:scale(1.1);width:100%;height:100%;object-fit:cover;" autoplay muted loop playsinline></video></div></div>
+            <div class="split-img"><div class="slide-img" style="overflow:hidden;"><video src="img_project/overview/video-4.mp4" style="transform:scale(1.1);width:100%;height:100%;object-fit:cover;" autoplay="" muted="" loop="" playsinline=""></video></div></div>
           </div>
         </div>
       </section>
 
-      <!-- ═══ CONTEXT ═══ -->
-      <section class="panel" id="slide-2" data-group="ecosystem">
-        <div class="panel-inner divider-page">
-          <p class="divider-title">Context: The tool built for WhatsApp&rsquo;s paid messaging</p>
+      <section class="panel" id="slide-1a" data-group="overview" data-nav-label="Agenda">
+        <div class="panel-inner">
+          <h2 class="content-slidesection">Agenda</h2>
+          <p class="content-title">What's inside</p>
+          <div class="agenda-list"><div class="agenda-row"><span class="ag-num">01</span><div><div class="ag-title">Context</div><div class="ag-desc">A tool built for WhatsApp's paid messaging.</div></div></div><div class="agenda-row"><span class="ag-num">02</span><div><div class="ag-title">Scope</div><div class="ag-desc">Aligned the team on placement and end-to-end steps to estimate build effort.</div></div></div><div class="agenda-row"><span class="ag-num">03</span><div><div class="ag-title">E2E Flow</div><div class="ag-desc">Explored the designs for 3 pages.</div></div></div><div class="agenda-row"><span class="ag-num">04</span><div><div class="ag-title">Components</div><div class="ag-desc">The components designed for system-wide scale, usability, and efficiency.</div></div></div><div class="agenda-row"><span class="ag-num">05</span><div><div class="ag-title">Validation</div><div class="ag-desc">Then we launched — here's the impact.</div></div></div><div class="agenda-row"><span class="ag-num">06</span><div><div class="ag-title">What's Next</div><div class="ag-desc">More modular systems I built for other tools.</div></div></div></div>
         </div>
       </section>
 
-      <section class="panel" id="slide-3" data-group="ecosystem" data-nav="slide-3">
+      <!-- ═══ CONTEXT ═══ -->
+      <section class="panel" id="slide-2" data-group="ecosystem" data-nav-head="Context">
+        <div class="panel-inner divider-page"><h2 class="content-slidesection">Part 01 · Context</h2>
+          <p class="divider-title">First, the context — a tool built for WhatsApp's paid messaging.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-3" data-group="ecosystem" data-nav-label="Opportunity">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection" style="margin-top:0">The opportunity</h2>
+              <h2 class="content-slidesection">Opportunity</h2>
               <p class="content-title">WhatsApp messaging growth: 3 categories, 7 templates</p>
-              <p class="content-subtitle">Enterprises like Emirates, DHL, and Wells Fargo needed one tool to create these paid messages and preview how they&rsquo;d look.</p>
+              <p class="content-subtitle">Enterprises like Emirates, DHL, and Wells Fargo needed one tool to create these paid messages and preview how they’d look.</p>
             </div>
 
             <div class="split-img" style="background:var(--surface);border-radius:var(--radius);padding:12px">
@@ -1895,16 +1759,16 @@
       </section>
 
       <!-- ═══ THE SOLUTION ═══ -->
-      <section class="panel" id="slide-4" data-group="funnelgaps">
+      <section class="panel" id="slide-4" data-group="funnelgaps" data-nav-label="Solution">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection" style="margin-top:0">The solution</h2>
+              <h2 class="content-slidesection">Solution</h2>
               <p class="content-title">One tool to discover and build 7 message templates</p>
               <p class="content-desc gap-top"><b class="desc-label-header">Scope</b></p>
-              <ul><li class="content-subtitle">3 categories</li><li class="content-subtitle">7 templates (growing)</li><li class="content-subtitle">4 owner teams</li></ul>
+              <ul class="bullets"><li class="content-subtitle">3 categories</li><li class="content-subtitle">7 templates (growing)</li><li class="content-subtitle">4 owner teams</li></ul>
               <p class="content-desc gap-top"><b class="desc-label-header">Design goals</b></p>
-              <ul><li class="content-subtitle">Learnability</li><li class="content-subtitle">Consistency</li><li class="content-subtitle">Scalability</li></ul>
+              <ul class="bullets"><li class="content-subtitle">Learnability</li><li class="content-subtitle">Consistency</li><li class="content-subtitle">Scalability</li></ul>
             </div>
 
             <div class="split-img" style="align-items:center;background:var(--surface);border-radius:var(--radius);padding:12px">
@@ -1916,10 +1780,9 @@
       </section>
 
       <!-- ═══ DEFINE SCOPE ═══ -->
-      <section class="panel" id="slide-5" data-group="designsystem">
-        <div class="panel-inner divider-page">
-          <p class="divider-title" style="text-transform:none;">From scope to user flow</p>
-          <p style="font-size:26px;font-weight:500;color:var(--accent);letter-spacing:-0.01em;margin:18px 0 0;">Placement, end-to-end flow</p>
+      <section class="panel" id="slide-5" data-group="designsystem" data-nav-head="Scope">
+        <div class="panel-inner divider-page"><h2 class="content-slidesection">Part 02 · Scope</h2>
+          <p class="divider-title">Aligned team with placement and user steps to estimate scope.</p>
         </div>
       </section>
 
@@ -1927,12 +1790,12 @@
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection" style="margin-top:0">Placement</h2>
+              <h2 class="content-slidesection">Placement</h2>
               <p class="content-title">Extended on WhatsApp Manager</p>
               <p class="content-subtitle">Placement defined first so we can estimate the build effort, know which design system to leverage, and identify dependencies to work with.</p>
             </div>
             <div class="split-img" style="background:var(--surface);border-radius:var(--radius);width:100%">
-              <div class="slide-img" style="display:flex;align-items:center;justify-content:center;height:100%;width:100%"><img src="img_project/01/7.jpg" alt="" style="width:100%;object-fit:contain;border-radius:8px"></div>
+              <div class="slide-img" style="display:flex;align-items:center;justify-content:center;height:100%;width:100%;overflow:hidden;border-radius:8px"><img src="img_project/01/7.jpg" alt="" style="height:100%;width:100%;object-fit:cover;object-position:left center;border-radius:8px"></div>
             </div>
           </div>
         </div>
@@ -1943,8 +1806,8 @@
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection" style="margin-top:0">End-to-end flow</h2>
-              <p class="content-title">Mapped end-to-end to define requirements</p>
+              <h2 class="content-slidesection">Steps</h2>
+              <p class="content-title">Defined steps and discussed design considerations</p>
               <p class="content-subtitle">From discovery, configuration, to submission, and back to the broadcast management list. I've defined 3 pages to build.</p>
             </div>
             <div class="split-img" style="background:var(--surface);border-radius:var(--radius);padding:12px">
@@ -1955,9 +1818,9 @@
       </section>
 
       <!-- ═══ PAGE 3 · MESSAGE LIST ═══ -->
-      <section class="panel" id="slide-8" data-group="designsystem">
-        <div class="panel-inner divider-page">
-          <p class="divider-title">Page 1, message list</p>
+      <section class="panel" id="slide-8" data-group="designsystem" data-nav-head="E2E Flow">
+        <div class="panel-inner divider-page"><h2 class="content-slidesection">Part 03 · E2E Flow</h2>
+          <p class="divider-title">Designed 3 pages and a card system spanning 7 configuration variants.</p>
         </div>
       </section>
 
@@ -1965,47 +1828,43 @@
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection" style="margin-top:0">Decision</h2>
-              <p class="content-title">Leveraged existing patterns</p>
-              <p class="content-desc gap-top"><b class="desc-label-header">Considerations</b></p>
-              <ul><li class="content-subtitle">System consistency</li><li class="content-subtitle">Build efficiency</li><li class="content-subtitle">Robust column control</li></ul>
+              <h2 class="content-slidesection">Final</h2>
+              <nav class="tool-menu">
+                <a class="tm-item active" href="#slide-9" onclick="switchEmbed(this,'prototype/broadcast/template-list.html#embed');return false;"><span class="tm-name">Template List</span><p class="tm-sub">Where senders manage their message list — reused the existing pattern.</p></a>
+                <a class="tm-item" href="#slide-9" onclick="switchEmbed(this,'prototype/broadcast/category.html#embed');return false;"><span class="tm-name">Select Category</span><p class="tm-sub">Choosing the right message category — a new layout built for learnability.</p></a>
+                <a class="tm-item" href="#slide-9" onclick="switchEmbed(this,'prototype/broadcast/configuration.html#embed');return false;"><span class="tm-name">Configuration</span><p class="tm-sub">7 modular cards on a shared page IA, scaling across offers.</p></a>
+              </nav>
             </div>
-            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/broadcast/template-list.html#embed" title="Template list"></iframe></div></div></div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/broadcast/template-list.html#embed" title="Page explorations"></iframe></div></div></div>
           </div>
         </div>
       </section>
 
-      <!-- ═══ PAGE 1 · CATEGORY SELECTION ═══ -->
-      <section class="panel" id="slide-10" data-group="designsystem">
-        <div class="panel-inner divider-page">
-          <p class="divider-title">Page 2, category selection</p>
+      <section class="panel" id="slide-9a" data-group="designsystem" data-nav-skip data-nav-active="slide-12">
+        <div class="panel-inner divider-page transition">
+          <p class="transition-title">More exploration on the category selection page — the existing pattern couldn't support learning and discovery, so I introduced a new layout.</p>
         </div>
       </section>
 
-      <section class="panel" id="slide-11" data-group="designsystem">
+      <section class="panel" id="slide-12" data-group="designsystem" data-nav-label="Exploration">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection" style="margin-top:0">Decision</h2>
-              <p class="content-title">New design for guiding and efficiency</p>
-              <p class="content-desc gap-top"><b class="desc-label-header">Considerations</b></p>
-              <ul><li class="content-subtitle">Echo design goals (help users discover offers)</li><li class="content-subtitle">Efficiency &gt; system consistency</li></ul>
+              <h2 class="content-slidesection">Exploration</h2>
+              <nav class="tool-menu">
+                <a class="tm-item active" href="#slide-12" onclick="switchEmbed(this,'prototype/broadcast/template-list-1.html#embed-create');return false;"><span class="tm-name">Pop-up modal</span><p class="tm-sub">Reuses an existing pattern and saves a page — but won't scale as offers grow.</p></a>
+                <a class="tm-item" href="#slide-12" onclick="switchEmbed(this,'prototype/broadcast/category-1.html#embed');return false;"><span class="tm-name">Grid view</span><p class="tm-sub">Makes offers easy to discover and compare — but limited for scaling and animation.</p></a>
+                <a class="tm-item" href="#slide-12" onclick="switchEmbed(this,'prototype/broadcast/category.html#embed');return false;"><span class="tm-name">List + preview</span><p class="tm-sub">The decision: scalable, and supports preview animation.</p></a>
+              </nav>
             </div>
-            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/broadcast/category.html#embed" title="Create template — category"></iframe></div></div></div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/broadcast/template-list-1.html#embed-create" title="Category page explorations"></iframe></div></div></div>
           </div>
         </div>
       </section>
 
-      <section class="panel" id="slide-12" data-group="designsystem">
-        <div class="panel-inner">
-          <div class="split-img embed-fill" style="width:100%;height:92%;position:relative;"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/broadcast/template-list-1.html#create" title="Exploration"></iframe></div></div></div><div class="s19-menu"><button class="s19btn active" onclick="p1tab(this,'prototype/broadcast/template-list-1.html#create')">Idea 1</button><button class="s19btn" onclick="p1tab(this,'prototype/broadcast/category-1.html')">Idea 2</button><button class="s19btn" onclick="p1tab(this,'prototype/broadcast/category.html')">Final</button></div>
-        </div>
-      </section>
-
-      <!-- ═══ PAGE 2 · CONFIGURATION ═══ -->
-      <section class="panel" id="slide-13" data-group="designsystem">
-        <div class="panel-inner divider-page">
-          <p class="divider-title">Page 3, configuration and modular system</p>
+      <section class="panel" id="slide-13b" data-group="designsystem" data-nav-skip data-nav-active="slide-14">
+        <div class="panel-inner divider-page transition">
+          <p class="transition-title">For configuration, I aligned 4 teams on requirements and defined reusable cards built to scale.</p>
         </div>
       </section>
 
@@ -2013,10 +1872,9 @@
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection" style="margin-top:0">Card system</h2>
-              <p class="content-title">Turned 12 requirements into 7 cards</p>
-              <p class="content-desc gap-top"><b class="desc-label-header">What I did</b></p>
-              <ul><li class="content-subtitle">Working sessions with 4 teams</li><li class="content-subtitle">Gathered current and future needs</li><li class="content-subtitle">Defined card system</li><li class="content-subtitle">Defined sequence</li></ul>
+              <h2 class="content-slidesection">Card system</h2>
+              <p class="content-title">7 sequential cards for 12 configuration needs</p>
+                            <p class="content-desc">Aligned 4 teams on current and future needs, then defined the page IA, shared cards, and sequence for a consistent experience.</p>
             </div>
             <div class="split-img" style="background:var(--surface);border-radius:var(--radius);padding:26px">
               <div class="slide-img" style="display:flex;flex-direction:column;justify-content:center;height:100%">
@@ -2056,10 +1914,9 @@
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection" style="margin-top:0">Card system</h2>
-              <p class="content-title">Grouped by purpose, then ordered by dependency</p>
-              <p class="content-desc gap-top"><b class="desc-label-header">3 core groups</b></p>
-              <ul><li class="content-subtitle"><b style="font-weight:600;color:var(--ink4);">Template setting:</b> Category + Overview, Name + Language</li><li class="content-subtitle"><b style="font-weight:600;color:var(--ink4);">Format:</b> Conditional Setup, Content, Buttons</li><li class="content-subtitle"><b style="font-weight:600;color:var(--ink4);">Compliant:</b> Agreement</li></ul>
+              <h2 class="content-slidesection">Card system</h2>
+              <p class="content-title">Conditional setup and progressive disclosure</p>
+              <p class="content-desc">3 templates required extra setup, so I set it as the 3rd card since it impacts the editing that follows.</p>
             </div>
             <div class="split-img" style="background:var(--surface);border-radius:var(--radius);padding:26px">
               <div class="slide-img" style="display:flex;flex-direction:column;justify-content:center;height:100%">
@@ -2074,14 +1931,14 @@
                     <div class="fm-rowlabel">Name + Language</div>
                     <div class="fm-cell">Yes</div><div class="fm-cell">Yes</div><div class="fm-cell">Yes</div><div class="fm-cell">Yes</div><div class="fm-cell">Yes</div><div class="fm-cell">Yes</div><div class="fm-cell">Yes</div>
 
-                    <div class="fm-rowlabel" style="color:var(--accent);font-weight:600;box-shadow:inset 0 0 0 2px var(--accent);border-radius:6px;">Conditional Setup</div>
-                    <div class="fm-cell na">N/A</div><div class="fm-cell" style="box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent);font-weight:600;">Yes</div><div class="fm-cell" style="box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent);font-weight:600;">Yes</div><div class="fm-cell na">N/A</div><div class="fm-cell na">N/A</div><div class="fm-cell na">N/A</div><div class="fm-cell" style="box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent);font-weight:600;">Yes</div>
+                    <div class="fm-rowlabel" style="color:var(--accent-blue);font-weight:600;box-shadow:inset 0 0 0 2px var(--accent-blue);border-radius:6px;">Conditional Setup</div>
+                    <div class="fm-cell na">N/A</div><div class="fm-cell" style="box-shadow:inset 0 0 0 2px var(--accent-blue);color:var(--accent-blue);font-weight:600;">Yes</div><div class="fm-cell" style="box-shadow:inset 0 0 0 2px var(--accent-blue);color:var(--accent-blue);font-weight:600;">Yes</div><div class="fm-cell na">N/A</div><div class="fm-cell na">N/A</div><div class="fm-cell na">N/A</div><div class="fm-cell" style="box-shadow:inset 0 0 0 2px var(--accent-blue);color:var(--accent-blue);font-weight:600;">Yes</div>
 
                     <div class="fm-rowlabel">Content</div>
-                    <div class="fm-cell multi">Header<br>Body<br>Footer</div><div class="fm-cell multi" style="box-shadow:inset 0 0 0 2px var(--accent);">Header<br>Body<br>Footer</div><div class="fm-cell multi" style="box-shadow:inset 0 0 0 2px var(--accent);">Header<br>Body<br>Footer</div><div class="fm-cell multi">Header<br>Body<br>Footer</div><div class="fm-cell multi">Header<br>Body<br>Footer</div><div class="fm-cell multi">Body<br>Footer</div><div class="fm-cell" style="box-shadow:inset 0 0 0 2px var(--accent);">2 option</div>
+                    <div class="fm-cell multi">Header<br>Body<br>Footer</div><div class="fm-cell multi" style="box-shadow:inset 0 0 0 2px var(--accent-blue);color:var(--accent-blue);font-weight:600;">Header<br>Body<br>Footer</div><div class="fm-cell multi" style="box-shadow:inset 0 0 0 2px var(--accent-blue);color:var(--accent-blue);font-weight:600;">Header<br>Body<br>Footer</div><div class="fm-cell multi">Header<br>Body<br>Footer</div><div class="fm-cell multi">Header<br>Body<br>Footer</div><div class="fm-cell multi">Body<br>Footer</div><div class="fm-cell" style="box-shadow:inset 0 0 0 2px var(--accent-blue);color:var(--accent-blue);font-weight:600;">2 option</div>
 
                     <div class="fm-rowlabel">Button</div>
-                    <div class="fm-cell">Up to 10</div><div class="fm-cell" style="box-shadow:inset 0 0 0 2px var(--accent);">1, no edit</div><div class="fm-cell" style="box-shadow:inset 0 0 0 2px var(--accent);">1, no edit</div><div class="fm-cell">Up to 10</div><div class="fm-cell">1, no edit</div><div class="fm-cell na">N/A</div><div class="fm-cell" style="box-shadow:inset 0 0 0 2px var(--accent);">1 or 2</div>
+                    <div class="fm-cell">Up to 10</div><div class="fm-cell" style="box-shadow:inset 0 0 0 2px var(--accent-blue);color:var(--accent-blue);font-weight:600;">1, no edit</div><div class="fm-cell" style="box-shadow:inset 0 0 0 2px var(--accent-blue);color:var(--accent-blue);font-weight:600;">1, no edit</div><div class="fm-cell">Up to 10</div><div class="fm-cell">1, no edit</div><div class="fm-cell na">N/A</div><div class="fm-cell" style="box-shadow:inset 0 0 0 2px var(--accent-blue);color:var(--accent-blue);font-weight:600;">1 or 2</div>
 
                     <div class="fm-rowlabel">Agreement</div>
                     <div class="fm-cell">Yes</div><div class="fm-cell">Yes</div><div class="fm-cell">Yes</div><div class="fm-cell">Yes</div><div class="fm-cell">Yes</div><div class="fm-cell">Yes</div><div class="fm-cell">Yes</div>
@@ -2100,37 +1957,35 @@
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection" style="margin-top:0">Page framework</h2>
-              <p class="content-title">A modular system on a two-column grid</p>
-              <p class="content-desc gap-top"><b class="desc-label-header">Considerations</b></p>
-              <ul><li class="content-subtitle">Progressive disclosure</li><li class="content-subtitle">Scalability</li><li class="content-subtitle">Easy to orient</li></ul>
+              <h2 class="content-slidesection">Card system</h2>
+              <p class="content-title">A card-based page framework for consistency and scale</p>
+              <p class="content-desc">Built for progressive disclosure, consistent editing flows, and easy scaling.</p>
             </div>
             <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/broadcast/config-mock.html" title="Config mock"></iframe></div></div></div>
           </div>
         </div>
       </section>
 
-      <section class="panel" id="slide-15a" data-group="designsystem">
+      <section class="panel" id="slide-15a" data-group="designsystem" data-nav-label="Card system">
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text">
-              <h2 class="content-slidesection" style="margin-top:0">Page framework</h2>
-              <p class="content-title">A modular system on a two-column grid</p>
-              <p class="content-desc gap-top"><b class="desc-label-header">Considerations</b></p>
-              <ul><li class="content-subtitle">Progressive disclosure</li><li class="content-subtitle">Scalability</li><li class="content-subtitle">Easy to orient</li></ul>
+              <h2 class="content-slidesection">Card system</h2>
+              <p class="content-title">A card-based page framework for consistency and scale</p>
+              <p class="content-desc">Built for progressive disclosure, consistent editing flows, and easy scaling.</p>
             </div>
-            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/broadcast/configuration.html" title="Configuration"></iframe></div></div></div>
+            <div class="split-img embed-fill"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" data-scroll scrolling="yes" src="prototype/broadcast/config-auth.html" title="Configuration — authentication"></iframe></div></div></div>
           </div>
         </div>
       </section>
 
-      <section class="panel" id="slide-16" data-group="designsystem">
-        <div class="panel-inner divider-page">
-          <p class="divider-title">Components</p>
+      <section class="panel" id="slide-16" data-group="designsystem" data-nav-head="Components">
+        <div class="panel-inner divider-page"><h2 class="content-slidesection">Part 04 · Components</h2>
+          <p class="divider-title">The components designed for system-wide scale, usability, and efficiency.</p>
         </div>
       </section>
 
-<section class="panel" id="slide-17" data-group="designsystem">
+<section class="panel" id="slide-17" data-group="designsystem" data-nav-label="5 decisions">
         <div class="panel-inner">
           <div class="split-top-img split-top-tab">
             <div class="split-img" id="ds-components-slides">
@@ -2154,15 +2009,15 @@
       </section>
 
       <!-- ═══ LAUNCH & IMPACT ═══ -->
-      <section class="panel" id="slide-18" data-group="designsystem">
-        <div class="panel-inner divider-page">
-          <p class="divider-title">Launch &amp; impact</p>
+      <section class="panel" id="slide-18" data-group="designsystem" data-nav-head="Validation">
+        <div class="panel-inner divider-page"><h2 class="content-slidesection">Part 05 · Validation</h2>
+          <p class="divider-title">Then we launched — here's the impact.</p>
         </div>
       </section>
 
-      <section class="panel" id="slide-19" data-group="designsystem">
+      <section class="panel focus-mode" id="slide-19" data-group="designsystem" data-nav-label="Launch">
         <div class="panel-inner">
-          <div style="width:100%;height:92%;margin:auto 0;position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);">
+          <div style="width:100%;height:100%;margin:0;position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);">
             <iframe src="prototype/broadcast/template-list.html#embed" style="width:105.263%;height:105.263%;border:0;display:block;transform:scale(0.95);transform-origin:0 0"></iframe>
           </div>
         </div>
@@ -2170,49 +2025,61 @@
 
       <section class="panel" id="slide-20" data-group="designsystem">
         <div class="panel-inner">
-          <div style="width:100%;height:92%;margin:auto 0;background:var(--surface);border:1px solid var(--border);border-radius:20px;display:flex;flex-direction:column;justify-content:center;padding:0px 56px 40px;box-sizing:border-box;">
-            <p style="text-align:center;font-family:var(--mono);font-size:18px;font-weight:300;color:var(--ink4);letter-spacing:0.02em;line-height:1.4;text-transform:uppercase;margin:0;">Impact &mdash; results after 2 years</p>
-            <div style="display:flex;justify-content:center;align-items:center;gap:56px;margin-top:64px;"><div style="text-align:center;"><p style="font-family:var(--mono);font-size:98px;font-weight:500;color:var(--ink);letter-spacing:-0.03em;line-height:1;margin:0;">96%</p><p style="font-family:var(--mono);font-size:14px;letter-spacing:0.5px;text-transform:uppercase;color:var(--ink4);margin:18px 0 0;white-space:nowrap;">Submission rate (Goal 60%)</p></div><div style="width:1px;background:var(--border);align-self:stretch;"></div><div style="text-align:center;"><p style="font-family:var(--mono);font-size:98px;font-weight:500;color:var(--ink);letter-spacing:-0.03em;line-height:1;margin:0;">&minus;75%</p><p style="font-family:var(--mono);font-size:14px;letter-spacing:0.5px;text-transform:uppercase;color:var(--ink4);margin:18px 0 0;white-space:nowrap;">Build Cost (4 &rarr; 1 team)</p></div><div style="width:1px;background:var(--border);align-self:stretch;"></div><div style="text-align:center;"><p style="font-family:var(--mono);font-size:98px;font-weight:500;color:var(--ink);letter-spacing:-0.03em;line-height:1;margin:0;">10</p><p style="font-family:var(--mono);font-size:14px;letter-spacing:0.5px;text-transform:uppercase;color:var(--ink4);margin:18px 0 0;white-space:nowrap;">Template types (from 7)</p></div></div>
+          <div class="split-text">
+            <h2 class="content-slidesection">Impact</h2>
+            <p class="content-title">Shipped faster, with broader impact</p>
+          </div>
+          <div class="bigstats">
+            <div class="bigstat">
+              <div class="bs-num">96%</div>
+              <div class="bs-label">Submission rate</div>
+              <div class="bs-goal">Goal 60%</div>
+            </div>
+            <div class="bigstat">
+              <div class="bs-num">75%</div>
+              <div class="bs-label">Build cost saved</div>
+              <div class="bs-goal">4 → 1 team</div>
+            </div>
+            <div class="bigstat">
+              <div class="bs-num">70%</div>
+              <div class="bs-label">Revenue growth</div>
+              <div class="bs-goal">In 2 years</div>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- ═══ DOCUMENTATION & GOVERNANCE ═══ -->
-      <section class="panel" id="slide-21" data-group="designsystem">
+      <section class="panel focus-mode" id="slide-21" data-group="designsystem" data-nav-label="Guidelines">
         <div class="panel-inner">
-          <div style="width:100%;height:92%;margin:auto 0;position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);">
+          <div style="width:100%;height:100%;margin:0;position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);">
             <iframe src="designsystem.html#principles" style="width:105.263%;height:105.263%;border:0;display:block;transform:scale(0.95);transform-origin:0 0"></iframe>
           </div>
         </div>
       </section>
 
-      <section class="panel" id="slide-22" data-group="designsystem">
+      <section class="panel" id="slide-23" data-group="designsystem" data-nav-head="What's Next">
+        <div class="panel-inner divider-page"><h2 class="content-slidesection">Part 06 · What's Next</h2>
+          <p class="divider-title">Led unification for tools that had drifted apart.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-24" data-group="designsystem" data-nav-label="Instagram tools">
         <div class="panel-inner">
-          <div class="split-top">
+          <div class="split-top split-top-tab">
             <div class="split-text">
-              <h2 class="content-slidesection" style="margin-top:0">Governance</h2>
-              <p class="content-title">Considered for future scale and support</p>
-              <p class="content-desc">Defined rules on when to add a new sub-category vs. add within the existing page. Offered consultant to guide the build.</p>
+              <h2 class="content-slidesection">What's Next</h2>
+              <p class="content-title">Unification for Instagram messaging tools</p>
+              <p class="content-desc">Identified a new opportunity and unified Instagram inbox messaging tools with one-page IA and 4 shared components.</p>
             </div>
-            <div class="split-img" style="background:none;padding:0">
-              <div style="position:relative;width:100%;height:100%;border-radius:12px;overflow:hidden;border:1px solid var(--border);">
-                <iframe src="designsystem.html#governance" style="width:105.263%;height:105.263%;border:0;display:block;transform:scale(0.95);transform-origin:0 0"></iframe>
+            <div class="split-img" id="ds-scale-slides">
+              <div class="split-tab-bar">
+                <button class="split-tab-btn active" onclick="switchSplitTab(this, 0)">Before</button>
+                <button class="split-tab-btn" onclick="switchSplitTab(this, 1)">After</button>
               </div>
+              <div class="split-tab-pane active" style="padding:32px"><img src="img_project/12/15.jpg" alt="Before" style="transform:scale(1.2)"></div>
+              <div class="split-tab-pane" style="padding:32px"><img src="img_project/12/16.jpg" alt="After" style="transform:scale(1.2)"></div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="panel" id="slide-23" data-group="designsystem">
-        <div class="panel-inner divider-page">
-          <p class="divider-title">I also built my own design system for my app</p>
-        </div>
-      </section>
-
-      <section class="panel" id="slide-24" data-group="designsystem">
-        <div class="panel-inner">
-          <div style="width:100%;height:92%;margin:auto 0;position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);">
-            <iframe src="../mu-system/index.html#tokens" style="width:105.263%;height:105.263%;border:0;display:block;transform:scale(0.95);transform-origin:0 0"></iframe>
           </div>
         </div>
       </section>
@@ -2225,6 +2092,13 @@
       var cont = btn.closest('.panel-inner');
       cont.querySelectorAll('.s19btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
       cont.querySelector('iframe').src = src;
+    }
+    function switchEmbed(item, file) {
+      var menu = item.closest('.tool-menu');
+      menu.querySelectorAll('.tm-item').forEach(function (a) { a.classList.toggle('active', a === item); });
+      var top = item.closest('.split-top');
+      var f = top ? top.querySelector('iframe.embed-frame') : null;
+      if (f) f.src = file;
     }
     function switchSplitTab(btn, idx) {
       const container = btn.closest('.split-img');
@@ -2954,7 +2828,7 @@
     .edge-nav { scrollbar-width: none; -ms-overflow-style: none; }
     .edge-nav::-webkit-scrollbar { display: none; }
     .edge-nav a { display: block; flex-shrink: 0; padding: 7px 24px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink3); text-decoration: none; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .edge-nav a:hover { color: var(--accent); background: rgba(0,99,135,0.06); }
+    .edge-nav a:hover { color: var(--accent); background: rgba(29,29,31,0.06); }
   </style>
   <div class="edge-nav-zone"></div>
   <nav class="edge-nav" id="edgeNav"></nav>
@@ -2980,4 +2854,5 @@
     });
   })();
   </script>
+<script id="dl-state-data" type="application/json">{"notes":{}}</script>  <script src="deck-nav.js"></script>
 </body></html>

@@ -224,6 +224,8 @@
       border: 1px solid transparent;
     }
     .badge svg { width: 14px; height: 14px; flex-shrink: 0; }
+    /* no icon for error / disabled pills */
+    .badge--warn svg, .badge--err svg { display: none; }
     .badge--warn { background: var(--amber-bg); color: var(--amber); border-color: #F2DBBB; }
     .badge--done { background: #E7F5EC; color: var(--green); border-color: #C6E7CF; }
     .badge--err  { background: #A62B25; color: #fff; border-color: #A62B25; }
@@ -254,7 +256,8 @@
     .pay-pill { display: inline-flex; align-items: center; padding: 1px 9px; border-radius: 999px; font-size: 12.6px; font-weight: 600; border: 1px solid transparent; }
     .pay-yes { background: #E7F5EC; color: var(--green); border-color: #C6E7CF; }
     .pay-no  { background: var(--surface); color: var(--ink2); border-color: var(--border); }
-    .ver-info { width: 16px; height: 16px; flex-shrink: 0; color: var(--ink2); display: inline-flex; }
+    .ver-info { width: 16px; height: 16px; flex-shrink: 0; color: var(--ink2); display: inline-flex; order: 2; }
+    .ver-cant { order: 1; }
     .ver-info svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.4; }
     .ver-btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 4px; border: 1px solid #AEB6C2; background: var(--bg); font-family: var(--title); font-size: 13px; font-weight: 500; color: var(--ink); cursor: pointer; white-space: nowrap; }
     .ver-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
@@ -529,45 +532,45 @@
           </div>
           <div class="trow subrow" data-sub="arushi" style="display:none;"><div></div><div class="phone">+1 (631) 555-2210</div><div class="status-cell"><span class="badge badge--warn"><svg viewBox="0 0 20 20"><path fill="#C0611C" d="M10.9 2.7 18.8 16a2 2 0 0 1-1.7 3H2.9a2 2 0 0 1-1.7-3L9.1 2.7a2 2 0 0 1 1.8 0z"/><path fill="#fff" d="M9 7.5h2v5H9zM9 14h2v2H9z"/></svg>Onboarding Error</span></div><div class="cell-pay"><span class="dash">—</span></div><div class="cell-ver"><div class="ver-wrap"><span class="ver-info"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.2v4M8 5v.01" stroke-linecap="round"/></svg></span><span class="ver-cant">Not eligible</span><div class="ver-tip"><div class="vt-title">Can't verify business right now</div><div class="vt-body">This business is not yet eligible for verification because WhatsApp is still reviewing its information following signup. If this persists for more than 48 hours, contact <a href="#">Direct Support</a>.</div></div></div></div><div class="row-actions"><button class="kebab" title="More" onclick="kebabMenu(this)"><svg viewBox="0 0 16 16"><circle cx="8" cy="3" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="13" r="1.4"/></svg></button></div></div>
           <div class="trow subrow" data-sub="arushi" style="display:none;"><div></div><div class="phone">+1 (631) 555-3345</div><div class="status-cell"><span class="badge badge--done">Completed</span></div><div class="cell-pay"><span class="dash">—</span></div><div class="cell-ver"><button class="ver-btn ver-done"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 5" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified</button></div><div class="row-actions"><button class="kebab" title="More" onclick="kebabMenu(this)"><svg viewBox="0 0 16 16"><circle cx="8" cy="3" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="13" r="1.4"/></svg></button></div></div>
-          <div class="trow">
+          <div class="trow" data-pin="1">
             <div class="biz"><div class="avatar"><svg viewBox="0 0 20 20"><rect x="3" y="6" width="14" height="9" rx="1.5"/><path d="M3 9h14M8 6V4h4v2" stroke-linecap="round"/></svg></div><div><div class="biz-name">Agency Test Business</div><div class="biz-sub" data-v="1">Aug 9, 2026</div></div></div>
-            <div class="phone"><span class="dash">—</span></div>
-            <div class="status-cell"><span class="dash">—</span></div>
-            <div class="cell-pay"><span class="dash">—</span></div><div class="cell-ver"><button class="ver-btn ver-done"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 5" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified</button></div>
+            <div class="phone">+1 (415) 555-0190</div>
+            <div class="status-cell"><div class="status-wrap"><span class="badge badge--err"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M5.6 5.6l8.8 8.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>Account Disabled</span><div class="hover-card"><div class="hc-title">Onboarding progress</div><ul class="hc-steps"><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Account Created</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Added</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Verified</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Registered</span></li><li class="hc-step error"><span class="hc-dot"></span><span class="hc-label">Account Live</span><div class="hc-err"><a href="#">141006</a> — There is an error with the payment method. This will block business initiated conversations. <a href="#">Manage payment</a></div></li></ul></div></div></div>
+            <div class="cell-pay"><span class="dash">—</span></div><div class="cell-ver"><div class="ver-wrap"><span class="ver-info"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.2v4M8 5v.01" stroke-linecap="round"/></svg></span><span class="ver-cant">Not eligible</span><div class="ver-tip"><div class="vt-title">Can't verify business right now</div><div class="vt-body">This business is not yet eligible for verification because WhatsApp is still reviewing its information following signup. If this persists for more than 48 hours, contact <a href="#">Direct Support</a>.</div></div></div></div>
             <div class="row-actions"><button class="kebab" title="More" onclick="kebabMenu(this)"><svg viewBox="0 0 16 16"><circle cx="8" cy="3" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="13" r="1.4"/></svg></button></div>
           </div>
           <div class="trow">
             <div class="biz"><div class="avatar"><svg viewBox="0 0 20 20"><rect x="3" y="6" width="14" height="9" rx="1.5"/><path d="M3 9h14M8 6V4h4v2" stroke-linecap="round"/></svg></div><div><div class="biz-name">Sirius Cybernetics</div><div class="biz-sub" data-v="1">Aug 8, 2026</div></div></div>
             <div class="phone">+1 (415) 555-5179</div>
-            <div class="status-cell"><div class="status-wrap"><span class="badge badge--done">Completed</span><div class="hover-card"><div class="hc-title">Onboarding progress</div><ul class="hc-steps"><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Account Created</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Added</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Verified</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Registered</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Account Live</span></li></ul></div></div></div>
+            <div class="status-cell"><div class="status-wrap"><span class="badge badge--prog">In Progress</span><div class="hover-card"><div class="hc-title">Onboarding progress</div><ul class="hc-steps"><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Account Created</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Added</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Verified</span></li><li class="hc-step"><span class="hc-dot"></span><span class="hc-label">Phone Number Registered</span></li><li class="hc-step"><span class="hc-dot"></span><span class="hc-label">Account Live</span></li></ul></div></div></div>
             <div class="cell-pay"><span class="pay-pill pay-no">No</span></div><div class="cell-ver"><button class="ver-btn ver-done"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 5" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified</button></div>
             <div class="row-actions"><button class="kebab" title="More" onclick="kebabMenu(this)"><svg viewBox="0 0 16 16"><circle cx="8" cy="3" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="13" r="1.4"/></svg></button></div>
           </div>
           <div class="trow">
             <div class="biz"><div class="avatar"><svg viewBox="0 0 20 20"><rect x="3" y="6" width="14" height="9" rx="1.5"/><path d="M3 9h14M8 6V4h4v2" stroke-linecap="round"/></svg></div><div><div class="biz-name">Rekall Inc</div><div class="biz-sub" data-v="1">Aug 7, 2026</div></div></div>
             <div class="phone">+1 (415) 555-6771</div>
-            <div class="status-cell"><div class="status-wrap"><span class="badge badge--prog">In Progress</span><div class="hover-card"><div class="hc-title">Onboarding progress</div><ul class="hc-steps"><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Account Created</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Added</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Verified</span></li><li class="hc-step"><span class="hc-dot"></span><span class="hc-label">Phone Number Registered</span></li><li class="hc-step"><span class="hc-dot"></span><span class="hc-label">Account Live</span></li></ul></div></div></div>
+            <div class="status-cell"><div class="status-wrap"><span class="badge badge--done">Completed</span><div class="hover-card"><div class="hc-title">Onboarding progress</div><ul class="hc-steps"><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Account Created</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Added</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Verified</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Registered</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Account Live</span></li></ul></div></div></div>
             <div class="cell-pay"><span class="pay-pill pay-no">No</span></div><div class="cell-ver"><button class="ver-btn ver-done"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 5" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified</button></div>
             <div class="row-actions"><button class="kebab" title="More" onclick="kebabMenu(this)"><svg viewBox="0 0 16 16"><circle cx="8" cy="3" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="13" r="1.4"/></svg></button></div>
           </div>
           <div class="trow">
             <div class="biz"><div class="avatar"><svg viewBox="0 0 20 20"><rect x="3" y="6" width="14" height="9" rx="1.5"/><path d="M3 9h14M8 6V4h4v2" stroke-linecap="round"/></svg></div><div><div class="biz-name">Dogfood WA Biz Part Deux</div><div class="biz-sub" data-v="0">Aug 6, 2026</div></div></div>
             <div class="phone">+1 (631) 555-8888</div>
-            <div class="status-cell"><div class="status-wrap"><span class="badge badge--warn"><svg viewBox="0 0 20 20"><path fill="#C0611C" d="M10.9 2.7 18.8 16a2 2 0 0 1-1.7 3H2.9a2 2 0 0 1-1.7-3L9.1 2.7a2 2 0 0 1 1.8 0z"/><path fill="#fff" d="M9 7.5h2v5H9zM9 14h2v2H9z"/></svg>Onboarding Error</span><div class="hover-card"><div class="hc-title">Onboarding progress</div><ul class="hc-steps"><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Account Created</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Added</span></li><li class="hc-step error"><span class="hc-dot"></span><span class="hc-label">Phone Number Verified</span><div class="hc-err"><a href="#">141001</a> — The phone number you are trying to send messages with is not verified. <a href="#">Manage phone number</a></div></li><li class="hc-step"><span class="hc-dot"></span><span class="hc-label">Phone Number Registered</span></li><li class="hc-step"><span class="hc-dot"></span><span class="hc-label">Account Live</span></li></ul></div></div></div>
+            <div class="status-cell"><div class="status-wrap"><span class="badge badge--err"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M5.6 5.6l8.8 8.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>Account Disabled</span><div class="hover-card"><div class="hc-title">Onboarding progress</div><ul class="hc-steps"><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Account Created</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Added</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Verified</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Registered</span></li><li class="hc-step error"><span class="hc-dot"></span><span class="hc-label">Account Live</span><div class="hc-err"><a href="#">141006</a> — There is an error with the payment method. This will block business initiated conversations. <a href="#">Manage payment</a></div></li></ul></div></div></div>
             <div class="cell-pay"><span class="dash">—</span></div><div class="cell-ver"><div class="ver-wrap"><span class="ver-info"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.2v4M8 5v.01" stroke-linecap="round"/></svg></span><span class="ver-cant">Not eligible</span><div class="ver-tip"><div class="vt-title">Can't verify business right now</div><div class="vt-body">This business is not yet eligible for verification because WhatsApp is still reviewing its information following signup. If this persists for more than 48 hours, contact <a href="#">Direct Support</a>.</div></div></div></div>
             <div class="row-actions"><button class="kebab" title="More" onclick="kebabMenu(this)"><svg viewBox="0 0 16 16"><circle cx="8" cy="3" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="13" r="1.4"/></svg></button></div>
           </div>
           <div class="trow">
             <div class="biz"><div class="avatar"><svg viewBox="0 0 20 20"><rect x="3" y="6" width="14" height="9" rx="1.5"/><path d="M3 9h14M8 6V4h4v2" stroke-linecap="round"/></svg></div><div><div class="biz-name">Hooli Cloud</div><div class="biz-sub" data-v="0">Aug 5, 2026</div></div></div>
             <div class="phone">+1 (415) 555-2411</div>
-            <div class="status-cell"><div class="status-wrap"><span class="badge badge--err"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M5.6 5.6l8.8 8.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>Account Disabled</span><div class="hover-card"><div class="hc-title">Onboarding progress</div><ul class="hc-steps"><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Account Created</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Added</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Verified</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Registered</span></li><li class="hc-step error"><span class="hc-dot"></span><span class="hc-label">Account Live</span><div class="hc-err"><a href="#">141006</a> — There is an error with the payment method. This will block business initiated conversations. <a href="#">Manage payment</a></div></li></ul></div></div></div>
+            <div class="status-cell"><div class="status-wrap"><span class="badge badge--warn"><svg viewBox="0 0 20 20"><path fill="#C0611C" d="M10.9 2.7 18.8 16a2 2 0 0 1-1.7 3H2.9a2 2 0 0 1-1.7-3L9.1 2.7a2 2 0 0 1 1.8 0z"/><path fill="#fff" d="M9 7.5h2v5H9zM9 14h2v2H9z"/></svg>Onboarding Error</span><div class="hover-card"><div class="hc-title">Onboarding progress</div><ul class="hc-steps"><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Account Created</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Added</span></li><li class="hc-step error"><span class="hc-dot"></span><span class="hc-label">Phone Number Verified</span><div class="hc-err"><a href="#">141001</a> — The phone number you are trying to send messages with is not verified. <a href="#">Manage phone number</a></div></li><li class="hc-step"><span class="hc-dot"></span><span class="hc-label">Phone Number Registered</span></li><li class="hc-step"><span class="hc-dot"></span><span class="hc-label">Account Live</span></li></ul></div></div></div>
             <div class="cell-pay"><span class="dash">—</span></div><div class="cell-ver"><div class="ver-wrap"><span class="ver-info"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.2v4M8 5v.01" stroke-linecap="round"/></svg></span><span class="ver-cant">Not eligible</span><div class="ver-tip"><div class="vt-title">Can't verify business right now</div><div class="vt-body">This business is not yet eligible for verification because WhatsApp is still reviewing its information following signup. If this persists for more than 48 hours, contact <a href="#">Direct Support</a>.</div></div></div></div>
             <div class="row-actions"><button class="kebab" title="More" onclick="kebabMenu(this)"><svg viewBox="0 0 16 16"><circle cx="8" cy="3" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="13" r="1.4"/></svg></button></div>
           </div>
-          <div class="trow">
+          <div class="trow" data-pin="1">
             <div class="biz"><div class="avatar"><svg viewBox="0 0 20 20"><rect x="3" y="6" width="14" height="9" rx="1.5"/><path d="M3 9h14M8 6V4h4v2" stroke-linecap="round"/></svg></div><div><div class="biz-name">Initech Solutions</div><div class="biz-sub" data-v="0">Aug 4, 2026</div></div></div>
-            <div class="phone"><span class="dash">—</span></div>
-            <div class="status-cell"><span class="dash">—</span></div>
+            <div class="phone">+1 (415) 555-0244</div>
+            <div class="status-cell"><div class="status-wrap"><span class="badge badge--err"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M5.6 5.6l8.8 8.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>Account Disabled</span><div class="hover-card"><div class="hc-title">Onboarding progress</div><ul class="hc-steps"><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Account Created</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Added</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Verified</span></li><li class="hc-step done"><span class="hc-dot"></span><span class="hc-label">Phone Number Registered</span></li><li class="hc-step error"><span class="hc-dot"></span><span class="hc-label">Account Live</span><div class="hc-err"><a href="#">141006</a> — There is an error with the payment method. This will block business initiated conversations. <a href="#">Manage payment</a></div></li></ul></div></div></div>
             <div class="cell-pay"><span class="dash">—</span></div><div class="cell-ver"><div class="ver-wrap"><span class="ver-info"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.2v4M8 5v.01" stroke-linecap="round"/></svg></span><span class="ver-cant">Not eligible</span><div class="ver-tip"><div class="vt-title">Can't verify business right now</div><div class="vt-body">This business is not yet eligible for verification because WhatsApp is still reviewing its information following signup. If this persists for more than 48 hours, contact <a href="#">Direct Support</a>.</div></div></div></div>
             <div class="row-actions"><button class="kebab" title="More" onclick="kebabMenu(this)"><svg viewBox="0 0 16 16"><circle cx="8" cy="3" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="13" r="1.4"/></svg></button></div>
           </div>
@@ -1201,6 +1204,71 @@
         }
       });
     }
+    // Assign onboarding statuses by a target mix (≈50% Completed, 20% In Progress, 20% Onboarding Error,
+    // 10% Account Disabled) instead of just reshuffling the authored rows. Each status is rebuilt from the
+    // existing templates so its hover-card + verification stay consistent. Pinned rows keep their status,
+    // and the top on-screen rows are guaranteed to show all 4 statuses.
+    (function assignStatuses(){
+      var mainRows = Array.prototype.slice.call(document.querySelectorAll('.trow:not(.subrow)'));
+      var statusRows = mainRows.filter(function(r){ return r.querySelector('.status-cell .badge'); });
+      function typeOf(cls){ var m = String(cls).match(/badge--(\w+)/); return m ? m[1] : 'none'; }
+      function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } }
+
+      // Capture one status-cell template per type + the three verification templates from the current DOM.
+      var statusTpl = {};
+      statusRows.forEach(function(r){ var b = r.querySelector('.status-cell .badge'); var t = typeOf(b.className); if (!statusTpl[t]) statusTpl[t] = r.querySelector('.status-cell').innerHTML; });
+      function cellVerHTML(el){ return el ? el.closest('.cell-ver').innerHTML : null; }
+      var verGo   = cellVerHTML(document.querySelector('.cell-ver .ver-btn.ver-go'));
+      var verDone = cellVerHTML(document.querySelector('.cell-ver .ver-btn.ver-done'));
+      var verNo   = cellVerHTML(document.querySelector('.cell-ver .ver-wrap'));
+
+      var total = statusRows.length;
+      var pinned = statusRows.filter(function(r){ return r.hasAttribute('data-pin'); }).length; // Account Disabled, fixed
+      var open   = statusRows.filter(function(r){ return !r.hasAttribute('data-pin'); });
+
+      // Target counts across ALL rows, then back out what the non-pinned rows must carry.
+      var tErr  = Math.round(total * 0.10);
+      var tProg = Math.round(total * 0.20);
+      var tWarn = Math.round(total * 0.20);
+      var errOpen = Math.max(0, tErr - pinned);
+      var progOpen = tProg, warnOpen = tWarn;
+      var doneOpen = open.length - errOpen - progOpen - warnOpen;   // remainder → Completed (~50%)
+      while (doneOpen < 0) { if (warnOpen > progOpen) warnOpen--; else progOpen--; doneOpen++; }
+
+      var bag = [];
+      for (var a = 0; a < doneOpen; a++) bag.push('done');
+      for (var b = 0; b < progOpen; b++) bag.push('prog');
+      for (var c = 0; c < warnOpen; c++) bag.push('warn');
+      for (var d = 0; d < errOpen;  d++) bag.push('err');
+
+      // Shuffle the bag until the first on-screen rows (incl. pinned) show all 4 statuses.
+      var K = Math.min(7, mainRows.length), best = null, bestDistinct = -1;
+      for (var attempt = 0; attempt < 160; attempt++) {
+        shuffle(bag);
+        var pi = 0, top = {};
+        for (var i = 0; i < K; i++) {
+          var r = mainRows[i], badge = r.querySelector('.status-cell .badge');
+          if (!badge) continue;
+          if (r.hasAttribute('data-pin')) top[typeOf(badge.className)] = 1;
+          else { top[bag[pi]] = 1; pi++; }
+        }
+        var distinct = Object.keys(top).length;
+        if (distinct > bestDistinct) { bestDistinct = distinct; best = bag.slice(); }
+        if (distinct >= 4) break;
+      }
+      bag = best;
+
+      open.forEach(function(r, k){
+        var t = bag[k];
+        r.querySelector('.status-cell').innerHTML = statusTpl[t];
+        var ver = r.querySelector('.cell-ver');
+        if (ver) {
+          if (t === 'done') ver.innerHTML = (Math.random() < 0.5 ? verGo : verDone) || ver.innerHTML;
+          else ver.innerHTML = verNo || ver.innerHTML;
+        }
+      });
+    })();
+
     buildMsgColumn();
     applyCols();
     verifyMultiNumberRows();

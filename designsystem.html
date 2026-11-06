@@ -12,6 +12,9 @@
   <style>
     /* Keep this page on the old orange accent (overrides shared.css teal) */
     :root { --accent: #D56C00; }
+    /* Hide scrollbars — this page is embedded (scaled) inside the decks */
+    html, body, .main { scrollbar-width: none; -ms-overflow-style: none; }
+    html::-webkit-scrollbar, body::-webkit-scrollbar, .main::-webkit-scrollbar { width: 0; height: 0; display: none; }
     /* ── MAIN ── */
     .main {
       flex: 1;

@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Deck Style Template — Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Commissioner:wght@300..700&display=swap" rel="stylesheet" />
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+  :root{
+    --mu-white:#fff; --mu-gray-50:#f7f7f8; --mu-gray-100:#f2f2f3; --mu-gray-200:#e8e8ea;
+    --mu-gray-300:#d6d6d9; --mu-gray-400:#b0b0b6; --mu-gray-500:#767680; --mu-gray-600:#6e6e73;
+    --mu-gray-700:#48484d; --mu-gray-800:#2c2c30; --mu-gray-900:#1d1d1f;
+
+    --ink:var(--mu-gray-900); --ink2:var(--mu-gray-600); --ink3:var(--mu-gray-500);
+    --ink4:rgba(29,29,31,.74);
+    --bg:var(--mu-white); --surface:var(--mu-gray-100); --border:var(--mu-gray-200); --border2:#ececee;
+
+    --serif:'Fraunces',Georgia,serif;
+    --font:'Commissioner',-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+    --radius:12px; --radius-lg:16px; --radius-xl:20px;
+    --nav-w:214px;
+    --ease:cubic-bezier(.25,.1,.25,1);
+    --shadow:0 4px 16px rgba(0,0,0,.08);
+  }
+
+  html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--ink);
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow:hidden;}
+
+  .shell{display:flex;height:100vh;}
+
+  /* ───────────────────────── LEFT NAV ───────────────────────── */
+  .nav{width:var(--nav-w);flex-shrink:0;background:var(--mu-white);border-right:1px solid var(--border);
+    display:flex;flex-direction:column;padding:56px 14px 18px;overflow-y:auto;overflow-x:hidden;z-index:50;
+    transition:width .32s var(--ease),padding .32s var(--ease),border-color .32s var(--ease);}
+  .nav::-webkit-scrollbar{width:0;}
+  .shell.nav-collapsed .nav{width:0;padding-left:0;padding-right:0;border-right-color:transparent;}
+
+  /* collapse / expand toggle */
+  .nav-toggle{position:fixed;top:14px;left:14px;z-index:120;width:30px;height:30px;display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--border);border-radius:8px;background:var(--mu-white);cursor:pointer;color:var(--ink2);transition:background .15s,color .15s;}
+  .nav-toggle:hover{background:var(--mu-gray-100);color:var(--ink);}
+  .nav-toggle svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease);}
+  .shell.nav-collapsed .nav-toggle svg{transform:rotate(180deg);}
+
+  .proj-switch{position:relative;margin:auto 2px 2px;}   /* margin-top:auto → sits at the bottom of the nav */
+  .proj-toggle{width:100%;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);
+    border-radius:10px;background:var(--mu-white);cursor:pointer;transition:border-color .15s,background .15s;}
+  .proj-toggle:hover{border-color:var(--mu-gray-300);}
+  .proj-switch.open .proj-toggle{border-color:var(--mu-gray-300);background:var(--mu-gray-50);}
+  .proj-toggle .pt-name{flex:1;min-width:0;font-family:var(--mono);font-size:10px;font-weight:500;color:var(--ink3);
+    letter-spacing:.1em;text-transform:uppercase;text-align:left;
+    line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .proj-toggle .pt-chev{width:11px;height:11px;flex-shrink:0;stroke:var(--ink3);fill:none;stroke-width:1.8;transition:transform .18s;}
+  .proj-switch.open .pt-chev{transform:rotate(180deg);}
+  .proj-menu{position:absolute;bottom:calc(100% + 5px);left:0;right:0;background:var(--mu-white);border:1px solid var(--border);
+    border-radius:11px;padding:5px;box-shadow:var(--shadow);z-index:100;display:none;}
+  .proj-switch.open .proj-menu{display:block;}
+  .proj-menu a{display:block;padding:7px 10px;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ink2);text-decoration:none;border-radius:7px;}
+  .proj-menu a:hover{background:var(--mu-gray-100);color:var(--ink);}
+  .proj-menu a.current{font-weight:600;color:var(--ink);background:var(--mu-gray-100);}
+
+  .nav-group{margin-top:2px;}
+  .nav-head{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);
+    padding:9px 12px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;border-radius:8px;transition:color .15s,background .15s;}
+  .nav-head:hover{color:var(--ink);}
+  .nav-head .gnum{color:var(--mu-gray-400);}
+  .nav-head.is-active{background:rgba(29,29,31,.06);color:var(--ink);}
+  .nav-head.is-active .gnum{color:var(--ink);}
+  .nav-sub{margin-left:12px;border-left:1px solid var(--border);padding-left:6px;
+    overflow:hidden;max-height:0;opacity:0;transition:max-height .3s var(--ease),opacity .2s var(--ease);}
+  .nav-group.open .nav-sub{max-height:420px;opacity:1;}
+  .nav-link{display:block;height:30px;line-height:30px;padding:0 12px;border-radius:8px;
+    font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ink2);text-decoration:none;cursor:pointer;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .15s,color .15s;}
+  .nav-link:hover{background:var(--mu-gray-100);color:var(--ink);}
+  .nav-link.is-active{background:rgba(29,29,31,.06);color:var(--ink);}
+
+  /* ───────────────────────── SCROLL / PANELS ───────────────────────── */
+  .main{flex:1;overflow-y:auto;}
+  .main::-webkit-scrollbar{width:7px;}
+  .main::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+
+  .panel{position:relative;height:100vh;padding:64px;display:flex;flex-direction:column;
+    align-items:stretch;justify-content:flex-start;overflow:hidden;border-bottom:1px solid var(--border2);}
+  .panel-inner{width:100%;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;}
+
+  /* ── shared OPENING / DIVIDER title treatment (cover + divider = same style & spacing) ── */
+  .op-eyebrow{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);}
+  .op-title{font-family:var(--serif);font-size:100px;font-weight:600;line-height:1.04;letter-spacing:-.022em;color:var(--ink);margin-top:18px;}
+  .op-title .w{display:block;}
+  .op-title .g{display:block;color:var(--mu-gray-400);}
+
+  /* ── type primitives ── */
+  .content-slidesection{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--ink3);margin:0 0 14px;}
+  .content-title{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--ink);line-height:1.15;
+    letter-spacing:-.02em;padding-bottom:16px;}
+  .content-title:has(+ .agenda-list){padding-bottom:0;}
+  /* unified subtext: one size / weight / colour for all supporting body text */
+  .content-subtitle,.content-desc,.ov-did li,.ag-desc{font-family:var(--font);font-size:15px;font-weight:400;color:var(--ink2);line-height:1.5;}
+  .desc-label,.desc-label-header{font-weight:600;color:var(--ink);}
+  .desc-label-header{display:block;font-family:var(--font);font-weight:600;color:var(--ink2);font-size:15px;}
+  .split-text ul{list-style:none;}
+  .split-text ul.bullets{list-style:none;padding-left:0;margin:8px 0;}
+  .split-text .gap-top{margin-top:8px;}
+  .split-text li{margin:0 0 4px;}
+
+  /* ───────────────────────── COVER ───────────────────────── */
+  #cover .cvr-inner{position:relative;width:100%;flex:1;}
+  .cvr-sub{margin-top:20px;max-width:620px;font-size:18px;line-height:1.5;color:var(--ink2);}
+  .cvr-meta{position:absolute;left:0;bottom:0;font-family:var(--mono);font-size:14px;letter-spacing:.3px;color:var(--ink2);}
+  .cvr-open{position:absolute;right:0;bottom:0;font-family:var(--mono);font-size:14px;letter-spacing:.3px;color:var(--ink3);text-decoration:none;}
+  .cvr-open:hover{color:var(--ink);text-decoration:underline;}
+
+  /* ───────────────────────── SECTION DIVIDER ───────────────────────── */
+  .divider-page{flex:1;display:flex;flex-direction:column;justify-content:flex-start;}
+  .divider-page .op-title{font-size:64px;max-width:90%;}   /* divider title smaller than the 88px cover */
+  /* "transition" — a lighter in-section sub-divider: vertically centered page + its own
+     title class (.transition-title) so it never fights .divider-title / .op-title. */
+  .divider-page.transition{justify-content:center;}
+  .transition-title{font-family:var(--serif);color:var(--ink);font-weight:600;font-size:44px;line-height:1.1;letter-spacing:-.022em;max-width:60%;}
+
+  /* ───────────────────────── AGENDA (rows with dividers + title) ───────────────────────── */
+  .agenda-list{display:flex;flex-direction:column;margin-top:24px;border-top:1px solid var(--border);}
+  .agenda-row{display:flex;gap:28px;align-items:baseline;padding:20px 6px;border-bottom:1px solid var(--border);}
+  .ag-num{font-family:var(--mono);font-size:13px;color:var(--ink3);width:30px;flex-shrink:0;}
+  .ag-title{font-family:var(--serif);font-size:25px;font-weight:600;color:var(--ink);line-height:1.2;}
+  .ag-desc{margin-top:5px;}
+
+  /* ───────────────────────── SPLIT LAYOUTS ───────────────────────── */
+  .split-top{display:grid;grid-template-columns:24fr 76fr;gap:48px;align-items:stretch;flex:1;min-height:0;}
+  .split-text{display:flex;flex-direction:column;justify-content:flex-start;min-height:0;}
+  .split-img{display:flex;align-items:center;justify-content:center;min-height:0;}
+  .slide-img{width:100%;height:100%;background:#f6f6f6;border-radius:var(--radius-xl);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .slide-img img{max-width:100%;max-height:100%;object-fit:contain;display:block;}
+
+  .split-top-img{display:flex;flex-direction:column;gap:4px;flex:1;min-height:0;}
+  .split-top-img .split-text{flex:0 0 auto;}
+  .split-top-img .split-img{flex:1 1 auto;width:100%;background:#f6f6f6;
+    border-radius:var(--radius-xl);padding:24px;}
+  .split-top-img .slide-img{background:transparent;border:none;border-radius:0;}
+  .split-top-img .plain{background:transparent;border:none;padding:0;}
+  .split-top-img .split-img.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0;background:transparent;}
+  .split-top-img .split-img.two .slide-img{background:#f6f6f6;border-radius:var(--radius-xl);}
+
+  /* ── before / after: two grey containers, image + caption (subtext) inside ── */
+  .split-img.two .ba-box{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:22px;gap:16px;overflow:hidden;}
+  .split-img.two .ba-box .ph{flex:1;min-height:0;background:var(--mu-white);border-radius:var(--radius);}
+  .ba-cap{flex:0 0 auto;font-family:var(--font);font-size:15px;font-weight:400;color:var(--ink);line-height:1.5;}
+  .ba-tag{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;}
+
+  .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:9px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu-gray-400);}
+  .ph svg{width:22px;height:22px;stroke:var(--mu-gray-400);fill:none;stroke-width:1.3;}
+
+  .split-top-tab .split-img{flex-direction:column;align-items:stretch;background:#f6f6f6;
+    border-radius:var(--radius-xl);overflow:hidden;padding:0;}
+  .split-tab-bar{display:flex;flex-shrink:0;border-bottom:1px solid var(--border);background:#f6f6f6;}
+  .split-tab-btn{padding:13px 24px;font-family:var(--font);font-size:13px;font-weight:500;color:var(--ink2);
+    background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;}
+  .split-tab-btn.active{color:var(--ink);font-weight:600;border-bottom-color:var(--ink);}
+  .split-tab-btn:hover{color:var(--ink);}
+  .split-tab-pane{display:none;flex:1 1 auto;min-height:0;align-items:center;justify-content:center;}
+  .split-tab-pane.active{display:flex;}
+
+  /* ───────────────────────── METRICS ───────────────────────── */
+  .metrics{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);
+    padding:30px 42px;display:flex;flex-direction:column;justify-content:center;width:100%;height:100%;}
+  .metrics-row{display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);}
+  .metrics-row.metrics-head{align-items:end;padding:0 0 12px;}
+  .metrics-row:last-of-type{border-bottom:none;}
+  .metrics .m-label{font-size:19px;color:var(--ink);}
+  .metrics .m-goal,.metrics .m-result{font-family:var(--serif);font-size:42px;font-weight:600;text-align:right;letter-spacing:-.02em;line-height:1;}
+  .metrics .m-goal{color:var(--ink3);}
+  .metrics .m-result{color:var(--ink);}
+  .metrics-head .m-label,.metrics-head .m-goal,.metrics-head .m-result{font-family:var(--mono);font-size:11px;font-weight:600;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);}
+
+  /* big data — no container */
+  #metrics .bigstats{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;align-items:center;margin-top:40px;}
+  #metrics .bigstat{display:flex;flex-direction:column;gap:10px;}
+  #metrics .bs-num{font-family:var(--serif);font-size:184px;font-weight:600;line-height:.85;letter-spacing:-.035em;color:var(--ink);}
+  #metrics .bs-num .bs-unit{font-size:.5em;font-weight:600;letter-spacing:-.01em;margin-left:.02em;}
+  #metrics .bs-label{font-family:var(--font);font-size:19px;font-weight:500;color:var(--ink);}
+  #metrics .bs-goal{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--ink3);}
+
+  /* ───────────────────────── COMPARE ───────────────────────── */
+  .compare{display:grid;grid-template-columns:.8fr 1.2fr 1.2fr;width:100%;height:100%;align-content:center;
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden;}
+  .compare>div{padding:16px 22px;border-bottom:1px solid var(--border);font-size:13.5px;line-height:1.4;color:var(--ink4);}
+  .compare>div:nth-child(3n+2),.compare>div:nth-child(3n){border-left:1px solid var(--border);}
+  .cmp-head{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);}
+  .cmp-head.cmp-chosen{color:var(--ink);}
+  .cmp-rowlabel{font-weight:600;color:var(--ink);}
+  .cmp-yes{color:var(--ink);font-weight:600;}
+  .cmp-no{color:var(--ink3);}
+  .cmp-last{border-bottom:none;}
+
+  /* modern data table — no container (like agenda) */
+  #compare .dtable{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;
+    background:#f6f6f6;border-radius:var(--radius-xl);padding:12px 36px;}
+  #compare .dt-row{display:grid;grid-template-columns:.8fr 2.4fr 1fr 1fr;align-items:center;gap:20px;padding:14px 12px;border-bottom:1px solid var(--border);}
+  #compare .dt-row:last-child{border-bottom:none;}
+  #compare .dt-head{padding-top:0;padding-bottom:12px;}
+  #compare .dt-head>div{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);}
+  #compare .dt-step{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);}
+  #compare .dt-metric{font-family:var(--font);font-size:17px;font-weight:500;color:var(--ink);}
+  #compare .dt-metric small{display:block;font-size:12.5px;font-weight:400;color:var(--ink3);margin-top:2px;}
+  #compare .dt-result{font-family:var(--serif);font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1;text-align:right;color:var(--ink);}
+  #compare .dt-result .pct{font-size:.55em;margin-left:1px;}
+  #compare .dt-change{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--ink3);text-align:right;}
+  #compare .dt-head .dt-result,#compare .dt-head .dt-change{font-family:var(--mono);font-size:11px;font-weight:600;line-height:1.4;}
+  #compare .dt-row.dt-hi{background:rgba(29,29,31,.05);border-radius:12px;border-bottom:none;}
+
+  /* ───────────────────────── STAT CARDS ───────────────────────── */
+  .mstat-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;height:100%;align-content:center;}
+  .mstat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px 26px;
+    display:flex;flex-direction:column;justify-content:center;gap:12px;}
+  .mstat-label{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);}
+  .mstat-row{display:flex;align-items:baseline;gap:10px;}
+  .mstat-result{font-family:var(--serif);font-size:48px;font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1;}
+  .mstat-delta{font-size:14px;font-weight:600;color:var(--ink2);}
+  .mstat-goal{font-size:13.5px;color:var(--ink4);}
+  .mstat-track{position:relative;height:6px;background:rgba(0,0,0,.07);border-radius:99px;}
+  .mstat-fill{position:absolute;left:0;top:0;height:100%;background:var(--ink);border-radius:99px;}
+
+  /* ───────────────────────── PROCESS ───────────────────────── */
+  .proc-wrap{width:100%;background:#f6f6f6;border-radius:var(--radius-xl);
+    padding:26px 36px;display:flex;flex-direction:column;justify-content:center;gap:12px;height:100%;}
+  .proc-steps{display:flex;align-items:flex-start;gap:8px;}
+  .proc-step{flex:1;min-width:0;display:flex;flex-direction:column;}
+  .proc-step-header{display:flex;flex-direction:column;gap:3px;padding:13px;border-radius:10px;margin-bottom:12px;background:var(--mu-gray-900);}
+  .proc-step-num{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.5px;color:var(--mu-gray-400);}
+  .proc-step-name{font-size:13px;font-weight:600;color:#fff;}
+  .proc-step-time{font-size:12px;font-weight:450;color:rgba(255,255,255,.65);}
+  .proc-arrow{display:flex;align-items:center;height:58px;font-size:16px;color:var(--mu-gray-400);flex-shrink:0;}
+  .proc-task{display:flex;flex-direction:column;gap:6px;padding:13px;background:var(--mu-white);border:1px solid var(--border);border-radius:8px;}
+  .proc-task-text{font-size:12.5px;font-weight:500;color:var(--ink);line-height:1.3;}
+  .proc-tool{display:inline-flex;align-items:center;font-size:10px;font-weight:500;padding:3px 8px;border-radius:10px;
+    color:var(--ink2);border:1px solid var(--border);width:fit-content;}
+
+  /* ───────────────────────── 4-CARD GRID ───────────────────────── */
+  .four-cards{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;width:100%;height:100%;}
+  .ex-card{position:relative;overflow:hidden;border-radius:var(--radius-xl);background:#f6f6f6;min-height:0;}
+  .ex-text{position:absolute;top:0;left:0;z-index:2;padding:24px;}
+  .ex-name{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--ink);padding-bottom:5px;}
+  .ex-sub{font-size:13.5px;color:var(--ink4);line-height:1.4;}
+
+  /* ───────────────────────── EMBEDDED HTML ───────────────────────── */
+  .embed-wrap{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+  .embed-box{width:100%;height:100%;border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden;background:var(--mu-white);
+    box-shadow:0 10px 40px rgba(0,0,0,.08);display:flex;flex-direction:column;}
+  .embed-chrome{height:34px;flex-shrink:0;display:flex;align-items:center;gap:6px;padding:0 14px;border-bottom:1px solid var(--border);background:var(--mu-gray-50);}
+  .embed-chrome i{width:9px;height:9px;border-radius:50%;background:var(--mu-gray-300);display:block;}
+  .embed-chrome .u{margin-left:12px;font-family:var(--mono);font-size:11px;color:var(--ink3);}
+  .embed-body{flex:1;min-height:0;}
+  .embed-tag{position:absolute;top:16px;right:16px;z-index:3;font-family:var(--mono);font-size:9px;font-weight:500;
+    letter-spacing:.5px;text-transform:uppercase;color:var(--ink3);}
+  .embed-frame{width:100%;height:100%;border:0;display:block;}
+
+  /* ── left SWITCHER (title + sub) → right embed ── */
+  .tool-menu{display:flex;flex-direction:column;padding-top:4px;}
+  .tool-menu .tm-item{display:block;text-decoration:none;padding:12px 0;}
+  .tool-menu .tm-name{display:block;font-family:var(--serif);font-size:28px;font-weight:600;letter-spacing:-.01em;color:var(--mu-gray-400);transition:color .2s;}
+  .tool-menu .tm-item:hover .tm-name{color:var(--ink);}
+  .tool-menu .tm-item.active .tm-name{color:var(--ink);}
+  .tool-menu .tm-sub{font-family:var(--font);font-size:15px;font-weight:400;color:var(--ink2);line-height:1.5;margin:0;
+    max-height:0;opacity:0;overflow:hidden;transition:max-height .35s ease,opacity .3s ease,margin .35s ease;}
+  .tool-menu .tm-item.active .tm-sub{max-height:160px;opacity:1;margin:8px 0 0;}
+  .tool-menu .tm-sub b{font-weight:600;color:var(--ink);}
+  #switcher .embed-frame{width:133.333%;height:133.333%;transform:scale(.75);transform-origin:top left;}
+  #switcher .embed-box{box-shadow:none;background:#f6f6f6;}
+
+  /* ── focus mode: full-bleed embed in a grey container ── */
+  .embed-full{width:100%;height:100%;display:flex;}
+  .embed-full .embed-box{flex:1;box-shadow:none;background:#f6f6f6;border:1px solid var(--border);}
+  #focus-mode{padding:32px 64px;}   /* focus-mode is the only panel with reduced top/bottom padding */
+  #focus-mode .embed-frame{width:125%;height:125%;transform:scale(.8);transform-origin:top left;}
+
+  /* ── focus image: full-bleed image container ── */
+  .full-img{width:100%;height:100%;display:flex;}
+  .full-img .slide-img{flex:1;}
+  #switcher .split-top{grid-template-columns:20fr 80fr;gap:24px;}
+
+  .measure-note{margin-top:auto;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink2);padding-top:20px;}
+  .measure-note .desc-label{color:var(--ink);}
+
+  /* ───────────────────────── ROADMAP ───────────────────────── */
+  #roadmap .split-img{align-items:center;justify-content:center;padding:48px;}
+  .roadmap{width:100%;}
+  .rm-time{position:relative;height:46px;margin-bottom:22px;}
+  .rm-q{position:absolute;top:0;font-family:var(--mono);font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);white-space:nowrap;}
+  .rm-q span{margin-left:3px;}
+  .rm-track{position:absolute;top:32px;left:-24px;right:-24px;height:6px;border-radius:3px;background:var(--mu-gray-200);}
+  .rm-dot{position:absolute;top:30.5px;width:9px;height:9px;border-radius:50%;background:var(--ink);margin-left:16px;}
+  .rm-cols{display:flex;gap:34px;}
+  .rm-col{flex:1;min-width:0;}
+  .rm-phasebar{background:var(--ink);border-radius:66px;padding:11px 20px;color:#fff;font-family:var(--font);font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;}
+  .rm-phasebar .muted{color:rgba(255,255,255,.55);}
+  .rm-tasks{position:relative;height:168px;margin-top:10px;}
+  .rm-task{position:absolute;background:var(--mu-gray-100);border-radius:36px;display:flex;align-items:center;padding:15px 20px;
+    font-family:var(--font);font-size:14px;font-weight:500;color:var(--ink2);white-space:nowrap;overflow:hidden;}
+
+  @media (max-width:860px){ .nav{display:none;} .panel{padding:28px 24px;} }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><svg viewBox="0 0 20 20"><path d="M12 5l-5 5 5 5"/></svg></button>
+
+  <!-- ───────── LEFT NAV ───────── -->
+  <nav class="nav" id="nav">
+    <div class="nav-group" data-group="opening" data-divider="cover">
+      <div class="nav-head"><span class="gnum">00</span> Opening</div>
+      <div class="nav-sub">
+        <a class="nav-link" href="#overview">overview</a>
+        <a class="nav-link" href="#agenda">agenda</a>
+      </div>
+    </div>
+    <div class="nav-group" data-group="strategy" data-divider="div1">
+      <div class="nav-head"><span class="gnum">01</span> Content Layout</div>
+      <div class="nav-sub">
+        <a class="nav-link" href="#split-top">split-top</a>
+        <a class="nav-link" href="#split-top-1">split-top-1</a>
+        <a class="nav-link" href="#split-top-tab">split-top-tab</a>
+        <a class="nav-link" href="#switcher">switcher</a>
+        <a class="nav-link" href="#split-top-img">split-top-img</a>
+        <a class="nav-link" href="#split-top-img-1">split-top-img-1</a>
+        <a class="nav-link" href="#before-after">before-after</a>
+        <a class="nav-link" href="#focus-mode">focus-mode</a>
+        <a class="nav-link" href="#focus-img">focus-img</a>
+        <a class="nav-link" href="#transition">transition</a>
+      </div>
+    </div>
+    <div class="nav-group" data-group="validation" data-divider="div2">
+      <div class="nav-head"><span class="gnum">02</span> Data &amp; Results</div>
+      <div class="nav-sub">
+        <a class="nav-link" href="#metrics">metrics</a>
+        <a class="nav-link" href="#compare">compare</a>
+      </div>
+    </div>
+    <div class="nav-group" data-group="systems" data-divider="div3">
+      <div class="nav-head"><span class="gnum">03</span> Systems</div>
+      <div class="nav-sub">
+        <a class="nav-link" href="#roadmap">roadmap</a>
+        <a class="nav-link" href="#process">proc-wrap</a>
+        <a class="nav-link" href="#cards">four-cards</a>
+        <a class="nav-link" href="#embed">embed-box</a>
+      </div>
+    </div>
+
+    <div class="proj-switch" id="projSwitch">
+      <button class="proj-toggle" id="projToggle">
+        <span class="pt-name">Account Table</span>
+        <svg class="pt-chev" viewBox="0 0 12 8"><path d="M1 1.5L6 6.5L11 1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="proj-menu">
+        <a href="overview.html">Overview</a>
+        <a href="#" class="current">Account Table</a>
+        <a href="api-setup-flow.html">API Setup Flow</a>
+        <a href="Broadcast-tool-and-system.html">Broadcast Tool</a>
+        <a href="bulk-reply-tool.html">Bulk Reply Inbox</a>
+        <a href="paid-adoption-framework.html">Paid Adoption Framework</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ───────── PANELS ───────── -->
+  <div class="main" id="main">
+
+    <!-- OPENING · cover -->
+    <section class="panel" id="cover" data-group="opening">
+      <div class="panel-inner cvr-inner">
+        <h1 class="op-title"><span class="w">Account Table</span><span class="g">with Insight</span></h1>
+        <p class="cvr-meta">1 PD, 3 Eng, 1 PM&nbsp;•&nbsp;Apr – May 2026</p>
+        <a class="cvr-open" href="#">Open prototype ↗</a>
+      </div>
+    </section>
+
+    <!-- OPENING · overview ("What I did" as subtext) -->
+    <section class="panel" id="overview" data-group="opening">
+      <div class="panel-inner">
+        <div class="split-top">
+          <div class="split-text">
+            <h2 class="content-slidesection">Overview</h2>
+            <p class="content-title">One table for the full client lifecycle</p>
+            <p class="content-subtitle">Partners juggled client status across tools and support calls. I reframed the problem and shipped one table to track and act on every account — adopted by 36% more partners within a month.</p>
+          </div>
+          <div class="split-img"><div class="slide-img"><div class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 4 3 3-3 4 4"/></svg>Hero image</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPENING · agenda (TOC) -->
+    <section class="panel" id="agenda" data-group="opening">
+      <div class="panel-inner">
+        <h2 class="content-slidesection">Agenda</h2>
+        <p class="content-title">What's inside</p>
+        <div class="agenda-list">
+          <div class="agenda-row"><span class="ag-num">01</span><div><div class="ag-title">Leadership</div><div class="ag-desc">Led as PM and designer with Eng, UXR, and DS; partnered with 5 teams.</div></div></div>
+          <div class="agenda-row"><span class="ag-num">02</span><div><div class="ag-title">Strategy</div><div class="ag-desc">Defined the problem from research — framework, MVP, roadmap, metrics.</div></div></div>
+          <div class="agenda-row"><span class="ag-num">03</span><div><div class="ag-title">Ideation &amp; Scale</div><div class="ag-desc">Delivered designs for 3 products using the framework.</div></div></div>
+          <div class="agenda-row"><span class="ag-num">04</span><div><div class="ag-title">Impact</div><div class="ag-desc">Drove 0.015% of Meta's revenue: $43M / year, $250M by 2030.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRATEGY · divider -->
+    <section class="panel" id="div1" data-group="strategy">
+      <div class="panel-inner divider-page">
+        <span class="op-eyebrow">Part 01 · Content Layout</span>
+        <p class="op-title">How I defined strategy around user needs and ROI.</p>
+      </div>
+    </section>
+
+    <!-- transition · lighter in-section sub-divider (smaller title, vertically centered) -->
+    <section class="panel" id="transition" data-group="strategy">
+      <div class="panel-inner divider-page transition">
+        <p class="op-title">Mu is a product designer with 8 years in tech — Meta, WhatsApp, Google — based in Silicon Valley, building products with user-focused craft, systems thinking, and business impact.</p>
+      </div>
+    </section>
+
+    <!-- split-top -->
+    <section class="panel" id="split-top" data-group="strategy">
+      <div class="panel-inner">
+        <div class="split-top">
+          <div class="split-text">
+            <h2 class="content-slidesection">Solution</h2>
+            <p class="content-title">A unified table to track the full client lifecycle</p>
+            <p class="content-subtitle">Reframed the problem, pivoted the scope, and aligned 4 teams on a single table that tracks the full client lifecycle.</p>
+          </div>
+          <div class="split-img"><div class="slide-img"><div class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 4 3 3-3 4 4"/></svg>Screenshot</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- split-top-1 -->
+    <section class="panel" id="split-top-1" data-group="strategy">
+      <div class="panel-inner">
+        <div class="split-top">
+          <div class="split-text">
+            <h2 class="content-slidesection">Solution</h2>
+            <p class="content-title">A unified table to track the full client lifecycle</p>
+            <p class="content-desc"><b class="desc-label-header">What I did</b></p>
+            <ul class="bullets"><li class="content-subtitle">Reframed the problem</li><li class="content-subtitle">Pivoted the scope</li><li class="content-subtitle">Aligned 4 teams</li></ul>
+            <p class="content-desc gap-top"><b class="desc-label-header">What we landed</b></p>
+            <ul class="bullets"><li class="content-subtitle">Tracked 4 tasks</li><li class="content-subtitle">MVP built in one month</li><li class="content-subtitle">+36% partner adoption</li></ul>
+          </div>
+          <div class="split-img"><div class="slide-img"><div class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 4 3 3-3 4 4"/></svg>Screenshot</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- split-top-tab -->
+    <section class="panel" id="split-top-tab" data-group="strategy">
+      <div class="panel-inner">
+        <div class="split-top split-top-tab">
+          <div class="split-text">
+            <h2 class="content-slidesection">Explorations</h2>
+            <p class="content-title">Three directions, one decision</p>
+            <p class="content-desc">Switch the tabs to compare the layouts I tested before converging.</p>
+          </div>
+          <div class="split-img">
+            <div class="split-tab-bar">
+              <button class="split-tab-btn active" data-tab="t1">Two tabs</button>
+              <button class="split-tab-btn" data-tab="t2">Grouped</button>
+              <button class="split-tab-btn" data-tab="t3">Flat list</button>
+            </div>
+            <div class="split-tab-pane active" id="t1"><div class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>Variant A</div></div>
+            <div class="split-tab-pane" id="t2"><div class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18"/></svg>Variant B</div></div>
+            <div class="split-tab-pane" id="t3"><div class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 8h12M6 12h12M6 16h12"/></svg>Variant C</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- switcher → embed -->
+    <section class="panel" id="switcher" data-group="strategy">
+      <div class="panel-inner">
+        <div class="split-top">
+          <div class="split-text">
+            <h2 class="content-slidesection">Exploration</h2>
+            <nav class="tool-menu">
+              <a class="tm-item active" href="#switcher" onclick="switchEmbed(this,'prototype/activation-guide/activation-guide.html#embed');return false;"><span class="tm-name">Final</span><p class="tm-sub">One container, single column for tasks. Best for <b>scalability</b>, <b>flexibility</b>, and <b>efficiency</b>.</p></a>
+              <a class="tm-item" href="#switcher" onclick="switchEmbed(this,'prototype/activation-guide/activation-guide-2col.html#embed');return false;"><span class="tm-name">2-column layout</span><p class="tm-sub">Less scalable across screen widths and varied task layouts.</p></a>
+              <a class="tm-item" href="#switcher" onclick="switchEmbed(this,'prototype/activation-guide/activation-guide-group.html#embed');return false;"><span class="tm-name">Different grouping</span><p class="tm-sub">Less flexible for reordering tasks.</p></a>
+              <a class="tm-item" href="#switcher" onclick="switchEmbed(this,'prototype/activation-guide/activation-guide-options.html#embed');return false;"><span class="tm-name">Multiple options</span><p class="tm-sub">Less efficient, and adds decision fatigue for newer users.</p></a>
+            </nav>
+          </div>
+          <div class="split-img plain">
+            <div class="embed-wrap">
+              <div class="embed-box">
+                <div class="embed-body"><iframe class="embed-frame" id="switcherFrame" scrolling="no" src="prototype/activation-guide/activation-guide.html#embed" title="Layout explorations"></iframe></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- split-top-img -->
+    <section class="panel" id="split-top-img" data-group="strategy">
+      <div class="panel-inner">
+        <div class="split-top-img">
+          <div class="split-text">
+            <h2 class="content-slidesection">Alignment</h2>
+            <p class="content-title">Realigned the team on the partner workflow</p>
+          </div>
+          <div class="split-img"><div class="slide-img"><div class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 4 3 3-3 4 4"/></svg>Wide image / diagram</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- split-top-img-1 (two containers below) -->
+    <section class="panel" id="split-top-img-1" data-group="strategy">
+      <div class="panel-inner">
+        <div class="split-top-img">
+          <div class="split-text">
+            <h2 class="content-slidesection">Alignment</h2>
+            <p class="content-title">Realigned the team on the partner workflow</p>
+          </div>
+          <div class="split-img two">
+            <div class="slide-img"><div class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 4 3 3-3 4 4"/></svg>Image A</div></div>
+            <div class="slide-img"><div class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 4 3 3-3 4 4"/></svg>Image B</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- before-after -->
+    <section class="panel" id="before-after" data-group="strategy">
+      <div class="panel-inner">
+        <div class="split-top-img">
+          <div class="split-text">
+            <h2 class="content-slidesection">Before / After</h2>
+            <p class="content-title">From overwhelming tools to a guided Day 1</p>
+          </div>
+          <div class="split-img two">
+            <div class="slide-img ba-box">
+              <div class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 4 3 3-3 4 4"/></svg>Before</div>
+              <p class="ba-cap"><span class="ba-tag">Before</span>Businesses were overwhelmed by tools with no linear guidance</p>
+            </div>
+            <div class="slide-img ba-box">
+              <div class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 4 3 3-3 4 4"/></svg>After</div>
+              <p class="ba-cap"><span class="ba-tag">After</span>Businesses completed 4 key tasks on Day 1 with a linear guide</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- focus-mode (full-bleed embed) -->
+    <section class="panel" id="focus-mode" data-group="strategy">
+      <div class="panel-inner">
+        <div class="embed-full">
+          <div class="embed-box">
+            <div class="embed-body"><iframe class="embed-frame" scrolling="no" src="prototype/client-insight/client-insight-1.html#embed" title="Focus mode"></iframe></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- focus-img (full-bleed image container) -->
+    <section class="panel" id="focus-img" data-group="strategy">
+      <div class="panel-inner">
+        <div class="full-img">
+          <div class="slide-img"><div class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 4 3 3-3 4 4"/></svg>Full-bleed image</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALIDATION · divider -->
+    <section class="panel" id="div2" data-group="validation">
+      <div class="panel-inner divider-page">
+        <span class="op-eyebrow">Part 02 · Data &amp; Results</span>
+        <p class="op-title">How I pressure-tested the design with data.</p>
+      </div>
+    </section>
+
+    <!-- metrics -->
+    <section class="panel" id="metrics" data-group="validation">
+      <div class="panel-inner">
+        <div class="split-text">
+          <h2 class="content-slidesection">Impact</h2>
+          <p class="content-title">Shipped faster, with broader impact</p>
+        </div>
+        <div class="bigstats">
+          <div class="bigstat">
+            <div class="bs-num">36%</div>
+            <div class="bs-label">Partner adoption</div>
+            <div class="bs-goal">Goal 20%</div>
+          </div>
+          <div class="bigstat">
+            <div class="bs-num">41%</div>
+            <div class="bs-label">Time to resolve</div>
+            <div class="bs-goal">Goal 25%</div>
+          </div>
+          <div class="bigstat">
+            <div class="bs-num">10%</div>
+            <div class="bs-label">Revenue lift</div>
+            <div class="bs-goal">Goal 8%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- compare -->
+    <section class="panel" id="compare" data-group="validation">
+      <div class="panel-inner">
+        <div class="split-text">
+          <h2 class="content-slidesection">Impact</h2>
+          <p class="content-title">API setup completion reached 12%, a 3.4× lift</p>
+        </div>
+        <div class="dtable">
+          <div class="dt-row dt-head">
+            <div class="dt-step">Step</div><div class="dt-metric">Metric</div><div class="dt-result">Result</div><div class="dt-change">% Change</div>
+          </div>
+          <div class="dt-row">
+            <div class="dt-step">Step 1</div><div class="dt-metric">API Tryout</div><div class="dt-result">62.3<span class="pct">%</span></div><div class="dt-change">—</div>
+          </div>
+          <div class="dt-row">
+            <div class="dt-step">Step 2</div><div class="dt-metric">Webhook</div><div class="dt-result">35.7<span class="pct">%</span></div><div class="dt-change">—</div>
+          </div>
+          <div class="dt-row">
+            <div class="dt-step"></div><div class="dt-metric">Phone Number<small>Registered = Added + Verified</small></div><div class="dt-result">69.2<span class="pct">%</span></div><div class="dt-change">+46.6%</div>
+          </div>
+          <div class="dt-row">
+            <div class="dt-step"></div><div class="dt-metric">Payment</div><div class="dt-result">13.5<span class="pct">%</span></div><div class="dt-change">—</div>
+          </div>
+          <div class="dt-row">
+            <div class="dt-step"></div><div class="dt-metric">Permanent Token</div><div class="dt-result">15.2<span class="pct">%</span></div><div class="dt-change">—</div>
+          </div>
+          <div class="dt-row">
+            <div class="dt-step">Step 3</div><div class="dt-metric">Business Verification<small>New Verified Users</small></div><div class="dt-result">11.6<span class="pct">%</span></div><div class="dt-change">—</div>
+          </div>
+          <div class="dt-row">
+            <div class="dt-step">Step 2+3</div><div class="dt-metric">API Setup Completion</div><div class="dt-result">12<span class="pct">%</span></div><div class="dt-change">3.4×</div>
+          </div>
+          <div class="dt-row">
+            <div class="dt-step">Post-setup</div><div class="dt-metric">Paid Messaging Sent</div><div class="dt-result">5<span class="pct">%</span></div><div class="dt-change">+20%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYSTEMS · divider -->
+    <section class="panel" id="div3" data-group="systems">
+      <div class="panel-inner divider-page">
+        <span class="op-eyebrow">Part 03 · Systems</span>
+        <p class="op-title">How the system comes together.</p>
+      </div>
+    </section>
+
+    <!-- roadmap -->
+    <section class="panel" id="roadmap" data-group="systems">
+      <div class="panel-inner">
+        <div class="split-top-img">
+          <div class="split-text">
+            <h2 class="content-slidesection">Roadmap &amp; Milestones</h2>
+            <p class="content-title">Worked with tech lead on roadmapping, prioritized the build by impact</p>
+          </div>
+          <div class="split-img">
+            <div class="roadmap">
+              <div class="rm-time">
+                <span class="rm-q" style="left:0">Q3<span>25</span></span>
+                <span class="rm-q" style="left:24%">Q4<span>25</span></span>
+                <span class="rm-q" style="left:52%">Q1<span>26</span></span>
+                <span class="rm-q" style="left:76%">Q2<span>26</span></span>
+                <div class="rm-track"></div>
+                <div class="rm-dot" style="left:0"></div>
+                <div class="rm-dot" style="left:24%"></div>
+                <div class="rm-dot" style="left:52%"></div>
+                <div class="rm-dot" style="left:76%"></div>
+              </div>
+              <div class="rm-cols">
+                <div class="rm-col">
+                  <div class="rm-phasebar">Day 1 adoption guide<span class="muted">, for end businesses</span></div>
+                  <div class="rm-tasks">
+                    <div class="rm-task" style="left:0%;top:0;width:34%">Design</div>
+                    <div class="rm-task" style="left:6%;top:58px;width:33%">Align (5 teams)</div>
+                    <div class="rm-task" style="left:13%;top:116px;width:36%">Build (4 Eng)</div>
+                    <div class="rm-task" style="left:53%;top:116px;width:47%">Launch &amp; Measure</div>
+                  </div>
+                </div>
+                <div class="rm-col">
+                  <div class="rm-phasebar">Account table with insight<span class="muted">, for partners</span></div>
+                  <div class="rm-tasks">
+                    <div class="rm-task" style="left:0%;top:0;width:34%">Design</div>
+                    <div class="rm-task" style="left:6%;top:58px;width:33%">Align (4 teams)</div>
+                    <div class="rm-task" style="left:13%;top:116px;width:36%">Build (2 Eng)</div>
+                    <div class="rm-task" style="left:53%;top:116px;width:47%">Launch &amp; Measure</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- proc-wrap -->
+    <section class="panel" id="process" data-group="systems">
+      <div class="panel-inner">
+        <div class="split-top-img">
+          <div class="split-text">
+            <h2 class="content-slidesection">AI workflow</h2>
+            <p class="content-title">How I ran the end-to-end flow</p>
+          </div>
+          <div class="split-img plain">
+            <div class="proc-wrap">
+              <div class="proc-steps">
+                <div class="proc-step"><div class="proc-step-header"><span class="proc-step-num">01</span><span class="proc-step-name">Understand</span><span class="proc-step-time">~1 day</span></div><div class="proc-task"><span class="proc-task-text">Digest the PRD with AI</span><span class="proc-tool">Claude</span></div></div>
+                <div class="proc-arrow">→</div>
+                <div class="proc-step"><div class="proc-step-header"><span class="proc-step-num">02</span><span class="proc-step-name">Explore</span><span class="proc-step-time">~3 days</span></div><div class="proc-task"><span class="proc-task-text">Generate first drafts</span><span class="proc-tool">v0</span></div></div>
+                <div class="proc-arrow">→</div>
+                <div class="proc-step"><div class="proc-step-header"><span class="proc-step-num">03</span><span class="proc-step-name">Finalize</span><span class="proc-step-time">~2 days</span></div><div class="proc-task"><span class="proc-task-text">Validate &amp; hand off</span><span class="proc-tool">Figma</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- four-cards -->
+    <section class="panel" id="cards" data-group="systems">
+      <div class="panel-inner">
+        <div class="split-top-img">
+          <div class="split-text">
+            <h2 class="content-slidesection">Summary</h2>
+            <p class="content-title">Four layouts, compared at a glance</p>
+          </div>
+          <div class="split-img plain">
+            <div class="four-cards">
+              <div class="ex-card"><div class="ex-text"><div class="ex-name">Existing</div><div class="ex-sub">Baseline dashboard</div></div></div>
+              <div class="ex-card"><div class="ex-text"><div class="ex-name">Two tabs</div><div class="ex-sub">Split by status</div></div></div>
+              <div class="ex-card"><div class="ex-text"><div class="ex-name">Grouped</div><div class="ex-sub">Collapsible sections</div></div></div>
+              <div class="ex-card"><div class="ex-text"><div class="ex-name">Flat list</div><div class="ex-sub">Chosen direction</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- embed-box -->
+    <section class="panel" id="embed" data-group="systems">
+      <div class="panel-inner">
+        <div class="split-top-img">
+          <div class="split-text">
+            <h2 class="content-slidesection">Prototype</h2>
+            <p class="content-title">Live, interactive HTML — embedded in the deck</p>
+          </div>
+          <div class="split-img plain">
+            <div class="embed-wrap">
+              <div class="embed-box">
+                <div class="embed-body"><div class="ph">Interactive prototype iframe</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+  const main=document.getElementById('main');
+
+  /* collapse / expand the left nav */
+  document.getElementById('navToggle').addEventListener('click',()=>{document.querySelector('.shell').classList.toggle('nav-collapsed');});
+
+  /* left switcher → swap the right embed */
+  function switchEmbed(item,file){ const menu=item.closest('.tool-menu'); menu.querySelectorAll('.tm-item').forEach(a=>a.classList.toggle('active',a===item)); const f=document.getElementById('switcherFrame'); if(f) f.src=file; }
+
+  /* count-up animation on the metrics numbers when the panel scrolls into view;
+     the trailing unit (%, ×, …) is split into .bs-unit so it renders smaller */
+  (function(){
+    const panel=document.getElementById('metrics'); if(!panel) return;
+    const paint=(el,val,dec,suffix)=>{ el.innerHTML='<span class="bs-val">'+val.toFixed(dec)+'</span>'+(suffix?'<span class="bs-unit">'+suffix+'</span>':''); };
+    const items=[...panel.querySelectorAll('.bs-num')].map(el=>{
+      const m=el.textContent.trim().match(/^(\d+(?:\.\d+)?)(.*)$/);
+      const p=m?{target:parseFloat(m[1]),suffix:m[2].trim(),dec:(m[1].split('.')[1]||'').length}:null;
+      if(p) paint(el,p.target,p.dec,p.suffix);
+      return {el,p};
+    });
+    function run(o){ if(!o.p) return;
+      const dur=1100,t0=performance.now();
+      (function tick(now){ let k=Math.min((now-t0)/dur,1); k=1-Math.pow(1-k,3);
+        paint(o.el,o.p.target*k,o.p.dec,o.p.suffix);
+        if(k<1) requestAnimationFrame(tick); else paint(o.el,o.p.target,o.p.dec,o.p.suffix);
+      })(t0);
+    }
+    new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) items.forEach(run); }),{root:main,threshold:.5}).observe(panel);
+  })();
+
+  /* project switcher */
+  const projSwitch=document.getElementById('projSwitch');
+  document.getElementById('projToggle').addEventListener('click',e=>{e.stopPropagation();projSwitch.classList.toggle('open');});
+  document.addEventListener('click',()=>projSwitch.classList.remove('open'));
+
+  /* tabs */
+  document.querySelectorAll('.split-tab-btn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const bar=b.closest('.split-img');
+      bar.querySelectorAll('.split-tab-btn').forEach(x=>x.classList.remove('active'));
+      bar.querySelectorAll('.split-tab-pane').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      bar.querySelector('#'+b.dataset.tab).classList.add('active');
+    });
+  });
+
+  /* nav-head → that part's divider (or first panel of the group) */
+  document.querySelectorAll('.nav-head').forEach(h=>{
+    h.addEventListener('click',()=>{
+      const grp=h.closest('.nav-group');
+      const t = grp.dataset.divider ? document.getElementById(grp.dataset.divider)
+                : document.querySelector('.panel[data-group="'+grp.dataset.group+'"]');
+      if(t) main.scrollTo({top:t.offsetTop,behavior:'smooth'});
+    });
+  });
+  /* agenda rows → the part's divider */
+  document.querySelectorAll('.agenda-row').forEach(r=>{
+    r.addEventListener('click',()=>{const t=document.getElementById(r.dataset.go); if(t) main.scrollTo({top:t.offsetTop,behavior:'smooth'});});
+  });
+
+  /* scroll-spy + accordion + active state (parent = divider) */
+  const links=[...document.querySelectorAll('.nav-link')];
+  const heads=[...document.querySelectorAll('.nav-head')];
+  const groups=[...document.querySelectorAll('.nav-group')];
+  const panels=[...document.querySelectorAll('.panel')];
+  let curIdx=0;
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){
+      const el=e.target; curIdx=panels.indexOf(el); const g=el.dataset.group;
+      if(('#'+el.id)!==location.hash) history.replaceState(null,'','#'+el.id);   /* keep the URL on the current slide */
+      links.forEach(l=>l.classList.remove('is-active'));
+      heads.forEach(h=>h.classList.remove('is-active'));
+      groups.forEach(grp=>grp.classList.toggle('open', grp.dataset.group===g));
+      const grp=document.querySelector('.nav-group[data-group="'+g+'"]');
+      if(grp && grp.dataset.divider===el.id){   /* this group's head slide (cover / divider) → light up the parent */
+        grp.querySelector('.nav-head').classList.add('is-active');
+      } else {
+        const a=document.querySelector('.nav-link[href="#'+el.id+'"]'); if(a) a.classList.add('is-active');
+      }
+    }});
+  },{root:main,rootMargin:'-45% 0px -45% 0px',threshold:0});
+  panels.forEach(p=>io.observe(p));
+
+  /* on load / refresh, jump to the slide named in the URL hash */
+  (function(){ const id=decodeURIComponent(location.hash.slice(1)); if(id){ const p=document.getElementById(id); if(p){ main.scrollTop=p.offsetTop; curIdx=panels.indexOf(p); } } })();
+
+  /* up / down (also PageUp/Down, Space) move between slides */
+  const isBreak=p=>p.id==='cover'||!!p.querySelector('.divider-page');
+  function goTo(i){ i=Math.max(0,Math.min(panels.length-1,i)); const from=panels[curIdx],to=panels[i]; curIdx=i; const smooth=isBreak(from)||isBreak(to); main.scrollTo({top:to.offsetTop,behavior:smooth?'smooth':'auto'}); }
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'||e.key==='PageDown'||(e.key===' '&&!e.shiftKey)){ e.preventDefault(); goTo(curIdx+1); }
+    else if(e.key==='ArrowUp'||e.key==='PageUp'||(e.key===' '&&e.shiftKey)){ e.preventDefault(); goTo(curIdx-1); }
+  });
+</script>
+</body>
+</html>

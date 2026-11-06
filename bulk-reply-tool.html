@@ -54,19 +54,6 @@
       pointer-events: auto;
     }
 
-    /* ── Overview panel fade-in ── */
-    .panel-fade .overview-left,
-    .panel-fade .single-col {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .panel-fade.in-view .overview-left,
-    .panel-fade.in-view .single-col {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     .panel {
       height: 100vh;
       padding: 32px 64px;
@@ -87,602 +74,7 @@
       overflow: hidden;
     }
 
-    /* ── OVERVIEW: 2-col layout ── */
-    .overview-header {
-      margin-top: 0;
-      margin-bottom: 0;
-    }
-
-    .overview-company {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 16px;
-    }
-
-    .overview-title {
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 16px;
-    }
-
-    .overview-subtitle {
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--ink4);
-      line-height: 1.5;
-    }
-
-    #cover .overview-subtitle {
-      padding-left: 2px;
-    }
-
-    #cover .overview-title {
-      font-size: 40px;
-      line-height: 1.15;
-    }
-
-    #cover .cover-kv {
-      margin-top: auto;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      column-gap: 20px;
-      row-gap: 8px;
-      align-items: baseline;
-      padding-bottom: 24px;
-    }
-    #cover .cover-kv .kv-l {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--ink4);
-      white-space: nowrap;
-    }
-    #cover .cover-kv .kv-v {
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--ink4);
-      line-height: 1.4;
-    }
-
-    #cover .overview-left li { color: var(--ink1) !important; font-size: 16px !important; }
-    #cover .overview-left li .desc-label {
-      color: var(--ink3) !important;
-      font-family: var(--mono);
-      text-transform: uppercase;
-      font-weight: 600;
-      font-size: 11px;
-      margin-bottom: 8px !important;
-      letter-spacing: 0.05em;
-    }
-
-    .kbd-hint {
-      margin-top: auto;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding-left: 2px;
-    }
-    .kbd-keys { display: inline-flex; gap: 4px; }
-    .kbd-key {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 22px;
-      height: 22px;
-      border: 1px solid var(--border);
-      border-bottom-width: 2px;
-      border-radius: 5px;
-      background: var(--surface);
-      color: var(--ink4);
-    }
-    .kbd-hint-text {
-      font-size: 12px;
-      color: var(--ink3);
-      letter-spacing: 0.01em;
-    }
-
-    .overview-body {
-      display: grid;
-      grid-template-columns: 3fr 6fr;
-      gap: 40px;
-      height: 80%;
-      margin: auto 0;
-      min-height: 0;
-    }
-
-    .overview-left {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-    }
-
-    .overview-right {
-      display: flex;
-      align-items: stretch;
-    }
-
-    .overview-right .slide-img {
-      margin: 0;
-      height: 100%;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    .overview-right .slide-img img,
-    .overview-right .slide-img video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: left top;
-      border-radius: var(--radius);
-    }
-
-    /* ── Overview layers ── */
-    .overview-layer {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-      pointer-events: none;
-    }
-
-    .overview-layer.active {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    .overview-layer .meta-block {
-      padding: 16px 0;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .overview-layer.active .meta-block {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .overview-layer.active .meta-block:nth-child(1) { transition-delay: 0.1s; }
-    .overview-layer.active .meta-block:nth-child(2) { transition-delay: 0.2s; }
-    .overview-layer.active .meta-block:nth-child(3) { transition-delay: 0.3s; }
-
-    /* ── Role timeline ── */
-    .role-timeline {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      margin: 8px 0;
-    }
-
-    .role-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 5px 0;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0s;
-    }
-
-    .overview-layer.active .role-item {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .role-icon {
-      font-size: 16px;
-      flex-shrink: 0;
-      width: 20px;
-      text-align: center;
-    }
-
-    .role-text {
-      font-size: 20px;
-      font-weight: 400;
-      color: var(--ink);
-      line-height: 1.35;
-    }
-
-    .overview-layer.active .role-timeline > .role-item:nth-child(1) { transition-delay: 0.1s; }
-    .overview-layer.active .role-timeline > .role-item:nth-child(2) { transition-delay: 0.15s; }
-    .overview-layer.active .role-timeline > .role-item:nth-child(3) { transition-delay: 0.2s; }
-    .overview-layer.active .role-timeline > .role-item:nth-child(4) { transition-delay: 0.25s; }
-    .overview-layer.active .role-timeline > .role-item:nth-child(5) { transition-delay: 0.3s; }
-
-    /* ── Stat numbers ── */
-    .stat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      row-gap: 24px;
-    }
-
-    .stat-card {
-      padding: 0;
-      background: transparent;
-      border-radius: var(--radius);
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .overview-layer.active .stat-card {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .overview-layer.active .stat-card:nth-child(1) { transition-delay: 0.15s; }
-    .overview-layer.active .stat-card:nth-child(2) { transition-delay: 0.25s; }
-    .overview-layer.active .stat-card:nth-child(3) { transition-delay: 0.35s; }
-
-    .stat-number {
-      font-size: 56px;
-      font-weight: 400;
-      color: var(--ink);
-      line-height: 1.1;
-      margin-bottom: 6px;
-      letter-spacing: -0.02em;
-    }
-
-    .stat-desc {
-      font-size: 16px;
-      font-weight: 400;
-      color: var(--ink);
-      line-height: 1.4;
-    }
-
-    .meta-block-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      /* margin-bottom: 6px; */
-    }
-
-    /* ── CONTENT ELEMENTS ── */
-    .slide-img {
-      width: 100%;
-      background: var(--surface);
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin: 16px 0;
-      display: flex;
-      align-items: center;
-    }
-
-    .slide-img img,
-    .slide-img video {
-      width: 100%;
-      display: block;
-      margin: 0 auto;
-    }
-
-    /* ── Divider slide ── */
-    .divider-page {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-    }
-
-    .divider-title {
-      font-size: 48px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
-
-    .divider-desc {
-      font-size: 20px;
-      font-weight: 400;
-      color: var(--ink4);
-      line-height: 1.4;
-      letter-spacing: -0.01em;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s;
-    }
-
-    .focus-bar.revealed .focus-bar-label { display: none !important; }
-    .focus-bar.revealed .focus-bar-detail { display: block !important; }
-
-    /* ── Focus bar staggered entrance ── */
-    .focus-bar-row {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-    .inbox-growth-focused .focus-bar-row { opacity: 1; transform: translateY(0); }
-    .inbox-growth-focused .focus-bar-row:nth-child(1) { transition-delay: 0.1s; }
-    .inbox-growth-focused .focus-bar-row:nth-child(2) { transition-delay: 0.25s; }
-    .inbox-growth-focused .focus-bar-row:nth-child(3) { transition-delay: 0.4s; }
-
-    /* ── Inbox focuses revealed state ── */
-    .inbox-growth-focused .inbox-step-card { padding: 20px !important; }
-    .inbox-growth-focused .inbox-step-title { font-size: 20px !important; }
-    .inbox-growth-focused .inbox-focuses-area {
-      max-height: 400px !important;
-      opacity: 1 !important;
-    }
-
-    .divider-page.visible .divider-desc {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .section-title {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-
-    .content-slidesection {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin: 24px 0 12px;
-    }
-
-    .content-slidesection:first-child { margin-top: 0; }
-
-    /* Page counter fixed at top-left of content, above content-slidesection */
-    .page-paginator {
-      position: fixed;
-      top: 32px;
-      left: 64px;
-      z-index: 50;
-    }
-    .page-paginator .page-counter {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 400;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: var(--ink2);
-    }
-
-
-    .content-title {
-      font-size: 24px;
-      font-weight: 400;
-      color: var(--ink);
-      line-height: 1.35;
-      max-width: 720px;
-    }
-
-    .single-col .content-desc {
-      padding-top: 4px;
-    }
-
-    /* ── 2-COL PANEL LAYOUT ── */
-    .split-text { display: flex; flex-direction: column; justify-content: center; }
-
-    .split-img { display: flex; align-items: center; height: 75%; }
-
-    .split-img .slide-img {
-      margin: 0;
-      height: 100%;
-    }
-
-    .split-img .slide-img img,
-    .split-img .slide-img video {
-      object-fit: contain;
-    }
-
-    /* ── Overview hero: dedicated layout (image cropped on the right) ── */
-    .overview-hero {
-      display: grid;
-      grid-template-columns: 2fr 3fr;   /* content : image, matches #cover */
-      grid-template-rows: 1fr;
-      gap: 40px;
-      flex: 1;
-      align-items: flex-start;
-      min-height: 0;
-      box-sizing: border-box;
-    }
-    .overview-hero .overview-hero-text {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-self: stretch;
-      min-height: 0;
-    }
-    .overview-hero .overview-hero-text > .content-title {
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-      line-height: 1.2;
-      max-width: none;
-      padding-bottom: 16px;
-    }
-    .overview-hero .overview-hero-text .content-desc {
-      color: var(--ink1);
-      font-size: 20px;
-      padding-top: 8px;
-      line-height: 1.4;
-    }
-    .overview-hero .overview-hero-media {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-    }
-    .overview-hero .overview-hero-media .slide-img {
-      margin: 0;
-      height: 75%;
-      padding: 24px;
-      box-sizing: border-box;
-    }
-    .overview-hero .overview-hero-media .slide-img img {
-      object-fit: cover;
-      border-radius: var(--radius);
-    }
     /* Top-aligned split layouts (.split-top / .split-top-img) now live in shared.css */
-
-    /* ── 1-col layout ── */
-    .single-col {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      justify-content: center;
-      gap: 36px;
-    }
-    .single-col:has(.tab-card) {
-      gap: 16px;
-    }
-
-
-    /* ── Process Diagram ── */
-    .process-diagram {
-      width: 100%;
-    }
-    .process-steps {
-      display: flex;
-      align-items: flex-start;
-      gap: 0;
-    }
-    .process-step {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-    .process-step-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
-      border-radius: 8px;
-      margin-bottom: 12px;
-    }
-    .process-step-header { background: rgba(213,108,0,0.08); }
-    .process-step-num {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      color: var(--accent);
-    }
-    .process-step-name {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .process-arrow {
-      font-size: 20px;
-      color: var(--ink3);
-      flex-shrink: 0;
-      padding: 0 12px;
-      height: 44px;
-      display: flex;
-      align-items: center;
-    }
-    .process-tasks {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 0 4px;
-    }
-    .process-task {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding: 8px 12px;
-      background: #fff;
-      border-radius: 6px;
-    }
-    .process-task-text {
-      font-size: 13px;
-      font-weight: 450;
-      color: var(--ink);
-    }
-    .process-task-tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-    .process-tool {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 500;
-      padding: 3px 8px;
-      border-radius: 10px;
-      background: #fff;
-      color: var(--ink);
-      border: 1px solid var(--border);
-      width: fit-content;
-      flex-shrink: 0;
-    }
-    .process-tool img {
-      width: 12px;
-      height: 12px;
-      object-fit: contain;
-    }
-
-    .process-fullbar {
-      margin-top: 12px;
-      width: 100%;
-    }
-    .process-fullbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 16px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-    }
-    .process-fullbar-label {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink);
-    }
-    .process-fullbar-inner:hover {
-      background: rgba(213,108,0,0.06);
-      border-color: var(--accent);
-    }
-    .process-fullbar-tools {
-      display: flex;
-      gap: 6px;
-    }
-
-    .single-col .content-title {
-      max-width: none;
-    }
-
-    .single-col .slide-img {
-      margin: 0;
-    }
-
-    .single-col .slide-img img {
-      width: 100%;
-    }
 
     /* ── Feedback ── */
     .feedback {
@@ -774,234 +166,8 @@
       margin-bottom: 2px;
     }
 
-    /* ── Tab Card ── */
-    .page-header {
-      margin-bottom: 12px;
-    }
-    .page-header:has(+ .tab-card) .page-title {
-      margin-bottom: 0;
-    }
-    .page-title {
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-      line-height: 1.25;
-      /* margin-bottom: 0; */
-    }
-    .page-desc {
-      font-size: 16px;
-      font-weight: 400;
-      color: var(--ink2);
-      line-height: 1.4;
-      padding-top: 4px;
-    }
-    .tab-card {
-      background: var(--surface);
-      border-radius: 12px;
-      overflow: hidden;
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-    }
-    .tab-bar {
-      display: flex;
-      gap: 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .tab-btn {
-      padding: 12px 24px;
-      font-family: var(--sans);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink2);
-      background: none;
-      border: none;
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      margin-bottom: -1px;
-    }
-    .tab-btn.active {
-      color: var(--accent);
-      font-weight: 600;
-      border-bottom-color: var(--accent);
-    }
-    .tab-btn:hover {
-      color: var(--ink);
-    }
-    .tab-content {
-      display: none;
-      flex: 1;
-      min-height: 0;
-      padding: 24px;
-      align-items: center;
-      justify-content: center;
-    }
-    .tab-content.active {
-      display: flex;
-    }
-    .tab-content img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-    .tab-placeholder {
-      font-size: 14px;
-      color: var(--ink2);
-    }
-
-    /* ── Step badges (flow descriptions) ── */
-    .step-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: rgba(213, 108, 0, 0.12);
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 700;
-      flex-shrink: 0;
-      vertical-align: middle;
-      margin-right: 8px;
-    }
-    .step-arrow {
-      color: var(--ink3);
-      margin: 0 6px;
-      font-size: 14px;
-      vertical-align: middle;
-    }
-    .step-text {
-      vertical-align: middle;
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--ink);
-    }
-    .step-text b {
-      font-weight: 500;
-    }
-    .proto-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      background: var(--accent-light);
-      border-radius: 6px;
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 500;
-      text-decoration: none;
-      margin-left: 8px;
-      vertical-align: middle;
-    }
-    .proto-link:hover { background: #F9E8D4; }
-    .proto-link svg { flex-shrink: 0; }
-    #ai-workflow .proto-link {
-      align-self: center;
-      margin-left: 0;
-      margin-top: 0;
-    }
-
     /* AI Workflow process diagram (.proc-*) now lives in shared.css */
 
-    /* ── Journey card ── */
-    .journey-card {
-      background: #ffffff;
-      border: 1px solid transparent;
-      transition: all 0.25s ease;
-    }
-    .journey-card.highlighted {
-      background: var(--accent-light);
-      border: 1px solid var(--accent);
-    }
-    .journey-pill {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 500;
-      color: #fff;
-      background: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 99px;
-      padding: 2px 8px;
-      margin-left: 6px;
-    }
-
-    /* ── Impact grid ── */
-    .impact-grid {
-      display: grid;
-      grid-template-columns: 6fr 4fr;
-      width: 100%;
-    }
-    .impact-stats {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 32px;
-      border: none;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 0.9fr;
-      gap: 12px 32px;
-      justify-content: stretch;
-      align-content: center;
-    }
-    .impact-stat {
-      text-align: left;
-    }
-    .impact-number {
-      font-size: 55px;
-      font-weight: 400;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-    .impact-label {
-      font-size: 14px;
-      color: var(--ink2);
-      margin-top: 6px;
-    }
-    .impact-quotes {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 28px 32px;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 24px;
-    }
-    .impact-quote + .impact-quote {
-      border-top: 1px solid var(--border);
-      padding-top: 24px;
-    }
-    .quote-text {
-      font-size: 17px;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-    .quote-author {
-      font-size: 14px;
-      color: var(--ink2);
-      margin-top: 6px;
-    }
-
-    .panel[id^="shape-"] .single-col,
-    .panel[id^="mvp-"] .single-col,
-    #smart-defaults .single-col,
-    .panel[id^="wrapup-"] .single-col {
-      height: 100%;
-    }
-    .panel[id^="shape-"] .tab-card,
-    .panel[id^="mvp-"] .tab-card {
-      max-height: 80%;
-    }
-    #mvp-final .tab-card {
-      max-height: none;
-    }
-    #mvp-final .split-top-img {
-      height: 90%;
-      margin: auto 0;
-    }
     .split-top-img .split-img {
       padding: 0;
     }
@@ -1016,236 +182,32 @@
       max-width: 100%;
       object-fit: cover;
     }
-    #mvp-final .split-top-img .split-img {
-      padding: 0;
-      border: 1px solid var(--border);
-    }
-    #mvp-scope .split-top-img .split-img {
-      padding: 0;
-      background: transparent;
-    }
-    #mvp-scope .proc-wrap {
-      height: 100%;
-    }
-    #wrapup-learning .split-top-img .split-img {
-      padding: 48px;
-    }
-    #wrapup-impact .split-top-img .split-img {
-      padding: 48px;
-    }
-    #overview .proc-arrow,
-    #mvp-scope .proc-arrow {
-      height: 40px;
-    }
-    #overview .proc-arrow,
-    #mvp-scope .proc-arrow {
-      margin-top: 25px;
-    }
 
-    /* ── One-Pager PRD ── */
-    .prd {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      overflow-y: auto;
-      padding: 40px 0 8px;
-      gap: 0;
-      max-width: 960px;
-    }
-
-    .prd-header {
-      border-bottom: none;
-    }
-
-    .prd-title {
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-      line-height: 1.3;
-      margin-bottom: 12px;
-    }
-
-    .prd-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-family: var(--sans);
-      font-size: 13px;
-      color: var(--ink2);
-    }
-
-    .prd-meta-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .prd-meta-label {
-      font-weight: 600;
-      color: var(--ink3);
-      min-width: 60px;
-    }
-
-    .prd-meta-value {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .prd-step {
-      font-size: 10px;
-      font-weight: 500;
-      color: var(--ink3);
-      padding: 3px 8px;
-      background: var(--surface);
-      border-radius: 4px;
-      white-space: nowrap;
-    }
-
-    .prd-step.active {
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-    }
-
-    .prd-step.done {
-      background: var(--accent);
-      color: #fff;
-      opacity: 0.5;
-    }
-
-    .prd-step-arrow {
-      font-size: 9px;
-      color: var(--ink3);
-    }
-
-    .prd-check {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .prd-body {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-top: 24px;
-    }
-
-    .prd-card {
-      background: var(--surface);
-      border-radius: 12px;
-      padding: 20px 24px;
-    }
-
-    .prd-section-title {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .prd-text {
-      font-size: 20px;
-      font-weight: 400;
-      color: var(--ink);
-      line-height: 1.3;
-      padding-bottom: 4px;
-      letter-spacing: 0.003em;
-    }
-
-    .prd-text b {
-      font-weight: 600;
-    }
-
-    .prd-metrics {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .prd-metric {
-      background: var(--bg);
-      border-radius: 10px;
-      padding: 16px 18px;
-    }
-
-    .prd-metric-number {
-      font-size: 40px;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 6px;
-    }
-
-    .prd-metric-label {
-      font-size: 13px;
-      color: var(--ink2);
-      line-height: 1.4;
-    }
-
-    .prd-target-metrics {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .prd-target {
-      background: var(--bg);
-      border-radius: 10px;
-      padding: 16px 18px;
-    }
-
-    .prd-target-number {
-      font-size: 36px;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 6px;
-    }
-
-    .prd-target-label {
-      font-size: 13px;
-      color: var(--ink2);
-      line-height: 1.4;
-    }
-
-    /* ── Ecosystem map: uniform task-card height across both columns ── */
-    #ecosystem-map .proc-task { min-height: 52px; justify-content: center; }
     /* ── Coded cover ── */
     #cover.panel { padding: 80px 64px 48px 64px; background: #132F3A; overflow: hidden; }
     #cover .cvr-inner { position: relative; padding: 0; display: block; height: 100%; }
     #cover .cvr-eyebrow { font-family: var(--mono); font-size: 14px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 24px; }
     #cover .cvr-title { font-size: 120px; font-weight: 600; line-height: 1; letter-spacing: -0.025em; }
     #cover .cvr-title .w { color: #FFFFFF; display: block; }
-    #cover .cvr-title .g { color: #7C8A90; display: block; }
+    #cover .cvr-title .g { color: #b0b0b6; display: block; }
     #cover .cvr-sub { margin-top: 24px; max-width: 620px; font-size: 18px; line-height: 1.5; color: rgba(255,255,255,0.7); }
     #cover .cvr-meta { position: absolute; left: 0; bottom: 0; font-family: var(--mono); font-size: 15px; letter-spacing: 0.3px; color: rgba(255,255,255,1); margin-bottom: 16px; }
     #cover .cvr-open { position: absolute; right: 0; bottom: 0; font-family: var(--mono); font-size: 15px; letter-spacing: 0.3px; color: rgba(255,255,255,1); opacity: 0.5; margin-bottom: 16px; text-decoration: none; }
     #cover .cvr-open:hover { text-decoration: underline; }
     /* divider pages (teal, lower-left — img_project/15/divider.jpg) */
-    .divider-page { justify-content: flex-start; padding-top: 40px; }
-    .divider-title { color: var(--accent); font-size: 72px; font-weight: 700; line-height: 1.12; max-width: 80%; margin-bottom: 0; }
+    .divider-page { justify-content: flex-start; }
+    /* .divider-title styling lives in shared.css */
     /* slide-8: four cards in image area */
     #slide-8 .split-img { padding: 0; background: transparent; border: none; }
     #slide-8 .four-cards { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; width: 100%; height: 100%; }
-    #slide-8 .ex-card { position: relative; overflow: hidden; border: 1px solid #E7E7E7; border-radius: 20px; background: var(--surface); min-height: 0; }
+    #slide-8 .ex-card { position: relative; overflow: hidden; border: none; border-radius: 20px; background: var(--surface); min-height: 0; }
     #slide-8 .ex-bg { position: absolute; inset: 0; }
     #slide-8 .ex-bg img { width: 100%; height: 100%; object-fit: cover; object-position: top right; display: block; margin-left: 20px; }
     #slide-8 .ex-text { position: absolute; top: 0; left: 0; z-index: 2; padding: 28px; max-width: 32%; }
     #slide-8 .ex-name { font-size: 18px; font-weight: 600; color: var(--ink); padding-bottom: 6px; padding-top: 12px; }
     #slide-8 .ex-sub { font-size: 14px; color: var(--ink4); line-height: 1.35; }
     /* slide images */
-    .split-top .slide-img { height: 100%; padding: 16px; }
+    .split-top .slide-img { height: 100%; }
     .split-top .slide-img img, .split-top-img .slide-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
     #slide-12 .slide-img img, #slide-13 .slide-img img, #slide-18 .slide-img img, #slide-19 .slide-img img { width: 90%; height: auto; max-height: 100%; margin: auto; }
     /* slide-15: image fills container, no padding */
@@ -1262,14 +224,12 @@
     /* slide-21: results metric table */
     #slide-21 .split-img { padding: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; justify-content: center; align-items: center; }
     /* hide left nav */
-    /* hide left nav */
     .side { display: none; }
 
     #slide-1 .slide-img, #slide-2 .slide-img, #slide-3 .slide-img { height: 100%; padding: 0; overflow: hidden; }
-    #slide-1 .slide-img img, #slide-2 .slide-img img, #slide-3 .slide-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
-    .split-text ul.bullets { list-style: none; padding-left: 0; }
+    #slide-1 .slide-img img, #slide-2 .slide-img img, #slide-3 .slide-img img { width: 100%; height: 100%; object-fit: cover; object-position: left; display: block; }
     /* slide-5: Customer service vs Marketing comparison (proc-step diagram style) */
-    #slide-4 .proc-wrap { border: 1px solid #E7E7E7; border-radius: 20px; height: 100%; }
+    #slide-4 .proc-wrap { border: none; border-radius: 20px; height: 100%; }
     #slide-4 .proc-steps { gap: 16px; width: 80%; align-self: center; }
     #slide-4 .proc-tasks { gap: 12px; }
     #slide-4 .cmp-dim { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent); padding-bottom: 4px; }
@@ -1292,10 +252,9 @@
     #slide-14 .proc-arrow { height: 40px; margin-top: 0; align-items: center; }
     #slide-14 .proc-step-header.s1, #slide-14 .proc-step-header.s2, #slide-14 .proc-step-header.s3 { background: var(--accent); }
     #slide-13 .split-img { padding: 0; }
-    #slide-13 .embed-box { width: 100%; height: 100%; box-shadow: none; border-radius: 20px; }
-    #slide-13 .embed-wrap::after { content: none; }
+    /* slide-13 uses the shared template #focus-mode styles (.embed-full); embed-frame
+       scale tuned to ubi-inbox-5 so it fills the full-bleed box (no bottom gap) */
     #slide-13 .embed-frame { width: 117.647%; height: 117.647%; transform: scale(0.85); transform-origin: top left; }
-    #slide-13 .embed-open { display: none; }
     #slide-13 .split-top-img { height: 96%; }
     #slide-20 .slide-img { padding: 0; }
     #slide-20 .embed-box { width: 100%; height: 100%; box-shadow: none; border-radius: 20px; }
@@ -1307,20 +266,23 @@
     #slide-8 .embed-frame, #slide-9 .embed-frame, #slide-10 .embed-frame, #slide-11 .embed-frame { width: 1440px; height: 940px; transform: scale(0.9); transform-origin: center; flex: none; background: transparent; }
     /* Embed label → clickable "Open HTML" link (like project6) */
     .slide-img.embed-wrap::after { content: none; }
+    /* slide-8/9/10/11 embeds are frameless (transparent, sit inside the grey .slide-img
+       container) — opt those out of shared.css's .embed-box::after frame ring.
+       The full-bleed embeds (13/16/17/20/22) KEEP the ring as their border. */
+    #slide-8 .embed-box::after, #slide-9 .embed-box::after, #slide-10 .embed-box::after, #slide-11 .embed-box::after { content: none; }
     .embed-open { position: absolute; top: 8px; right: 16px; z-index: 5; cursor: pointer; text-decoration: none; }
     .embed-open-tag { font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink3); }
     .embed-open:hover .embed-open-tag { text-decoration: underline; }
 
     /* slide-6: before/after user journey */
-    #slide-6 .proc-wrap { gap: 26px; }
-    /* both rows share one 4-column grid so steps align vertically */
-    #slide-6 .proc-steps { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1fr; gap: 0; align-items: center; }
-    #slide-6 .proc-step { min-width: 0; }
-    #slide-6 .proc-arrow { height: auto; justify-self: center; }
-    #slide-6 .proc-step-header { margin-bottom: 0; padding: 17px 16px; }
-    #slide-6 .proc-step-name { white-space: nowrap; font-size: 15px; font-weight: 500; }
-    #slide-6 .proc-arrow { height: 45px; }
-    #slide-6 .ba-label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink3); margin-bottom: 10px; }
+    #slide-6 .proc-wrap { gap: 40px; }
+    /* both rows share one 4-column grid; align-items:stretch → equal box heights */
+    #slide-6 .proc-steps { display: grid; grid-template-columns: 1fr 24px 1fr 24px 1fr 24px 1fr; gap: 0; align-items: stretch; }
+    #slide-6 .proc-step { min-width: 0; display: flex; }
+    #slide-6 .proc-step-header { height: 100%; min-height: 48px; margin-bottom: 0; padding: 10px 14px; display: flex; align-items: center; justify-content: center; text-align: center; box-sizing: border-box; }
+    #slide-6 .proc-step-name { white-space: normal; font-size: 15px; font-weight: 400; text-align: center; line-height: 1.3; }
+    #slide-6 .proc-arrow { height: auto; justify-self: center; align-self: center; }
+    #slide-6 .ba-label { font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; text-transform: none; color: var(--ink); margin-bottom: 16px; text-align: center; }
     #slide-6 .row-before .proc-step-header { background: #6E6E73; }
     #slide-6 .row-after .proc-step-header { background: var(--accent); }
     #slide-6 .ba-loop {
@@ -1328,8 +290,8 @@
       background: rgba(110,110,115,0.18);
       color: var(--ink);
       border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 15px;
+      padding: 8px 12px;
+      font-size: 13.5px;
       font-weight: 600;
       display: flex;
       align-items: center;
@@ -1401,41 +363,66 @@
       </section>
 
 
-      <section class="panel" id="slide-1" data-group="overview" data-nav="slide-1">
+      <section class="panel" id="slide-0w" data-group="overview">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">1 • Context</h2><p class="content-title">Advertisers publish messaging ads to reach new audiences</p><p class="content-desc">100M advertisers use messaging ads monthly to reach new audiences. These advertisers are selling high-priced products or professional services.</p></div>
+          <div class="split-text"><h2 class="content-slidesection">What I did</h2><p class="content-title">Designed a 0→1 bulk reply tool</p><p class="content-desc"><b style="font-weight:600;color:inherit;">Led</b> as product designer with Eng and PM.</p><p class="content-desc"><b style="font-weight:600;color:inherit;">Defined</b> the problem, scope, and a simple guided flow.</p><p class="content-desc"><b style="font-weight:600;color:inherit;">Delivered</b> the bulk reply tool — <b style="font-weight:600;color:inherit;">27%</b> adoption (goal 10%) and a <b style="font-weight:600;color:inherit;">2.5×</b> ad conversion lift.</p></div>
+          <div class="split-img"><div class="slide-img"><img src="img_project/14/4a.jpg" alt=""></div></div>
+        </div></div>
+      </section>
+
+      <section class="panel" id="slide-1a" data-group="overview" data-nav-label="Agenda">
+        <div class="panel-inner">
+          <h2 class="content-slidesection">Agenda</h2>
+          <p class="content-title">What's inside</p>
+          <div class="agenda-list"><div class="agenda-row"><span class="ag-num">01</span><div><div class="ag-title">Context</div><div class="ag-desc">The advertisers, their problem, and the solution direction.</div></div></div><div class="agenda-row"><span class="ag-num">02</span><div><div class="ag-title">Exploration</div><div class="ag-desc">How I landed the tool's design with AI in a single week.</div></div></div><div class="agenda-row"><span class="ag-num">03</span><div><div class="ag-title">E2E Journey</div><div class="ag-desc">How I aligned the team around one simple flow.</div></div></div><div class="agenda-row"><span class="ag-num">04</span><div><div class="ag-title">Validation</div><div class="ag-desc">What we measured, what we learned, and where it goes next.</div></div></div></div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-0c" data-group="context" data-nav-head="Context">
+        <div class="panel-inner divider-page"><h2 class="content-slidesection">Part 01 · Context</h2><p class="divider-title">First, the advertisers, their problem, and the solution direction.</p></div>
+      </section>
+
+      <section class="panel" id="slide-1" data-group="context" data-nav="slide-1">
+        <div class="panel-inner"><div class="split-top">
+          <div class="split-text"><h2 class="content-slidesection">Users</h2><p class="content-title">Advertisers publish messaging ads to reach new audiences</p><p class="content-desc">100M advertisers use messaging ads monthly to reach new audiences. These advertisers are selling high-priced products or professional services.</p></div>
           <div class="split-img"><div class="slide-img"><img src="img_project/14/4.1.jpg" alt=""></div></div>
         </div></div>
       </section>
 
-      <section class="panel" id="slide-2" data-group="overview" data-nav="slide-2">
+      <section class="panel" id="slide-2" data-group="context" data-nav="slide-2">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">2 • Problem</h2><p class="content-title">Advertisers can't keep up with replies and lose the chance to convert</p><p class="content-desc"><b class="desc-label-header">Pain points</b>Advertisers got a flood of messages and had to manually filter, group, and answer every one.</p><p class="content-desc gap-top"><b class="desc-label-header">Results</b></p><ul class="bullets"><li class="content-subtitle">Response rate drop from 60% to 30% over 10 messages a day.</li></ul></div>
+          <div class="split-text"><h2 class="content-slidesection">Problem</h2><p class="content-title">Advertisers can't keep up with replies and lose the chance to convert</p><p class="content-desc"><b class="desc-label-header">Pain points</b></p><ul class="bullets"><li class="content-subtitle">A flood of messages to manually filter, group, and answer one by one.</li></ul><p class="content-desc gap-top"><b class="desc-label-header">Results</b></p><ul class="bullets"><li class="content-subtitle">Response rate drop from 60% to 30% over 10 messages a day.</li></ul></div>
           <div class="split-img"><div class="slide-img"><img src="img_project/14/4.jpg" alt=""></div></div>
         </div></div>
       </section>
 
+      <section class="panel" id="slide-2t" data-group="context" data-nav-skip data-nav-active="slide-3">
+        <div class="panel-inner divider-page transition">
+          <p class="transition-title">Advertisers asked for folders, which only solved one step.<br><br>I proposed a bulk reply tool with auto-grouping and suggested replies, helping advertisers reach their real goal: converting leads.</p>
+        </div>
+      </section>
+
       <section class="panel" id="slide-3" data-group="overview" data-nav="slide-3">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">3 • Solution</h2><p class="content-title">Bulk reply tool for messaging efficiency and conversion</p><p class="content-desc"><b class="desc-label-header">Design focus</b></p><ul class="bullets"><li class="content-subtitle">Build efficiency to move fast</li><li class="content-subtitle">Simple, guiding UI to drive adoption</li></ul><p class="content-desc gap-top"><b class="desc-label-header">Results</b></p><ul class="bullets"><li class="content-subtitle">27% adoption (goal 10%)</li><li class="content-subtitle">2.5x ad conversion lift</li><li class="content-subtitle">No ad revenue regression</li></ul></div>
+          <div class="split-text"><h2 class="content-slidesection">Solution</h2><p class="content-title">Bulk reply tool for messaging efficiency and conversion</p><p class="content-desc"><b class="desc-label-header">Design focus</b></p><ul class="bullets"><li class="content-subtitle">Build efficiency to move fast</li><li class="content-subtitle">Simple, guiding UI to drive adoption</li></ul><p class="content-desc gap-top"><b class="desc-label-header">Results</b></p><ul class="bullets"><li class="content-subtitle">27% adoption (goal 10%)</li><li class="content-subtitle">2.5x ad conversion lift</li><li class="content-subtitle">No ad revenue regression</li></ul></div>
           <div class="split-img"><div class="slide-img"><img src="img_project/14/4a.jpg" alt=""></div></div>
         </div></div>
       </section>
 
       <section class="panel" id="slide-4" data-group="feature" data-nav="slide-4">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">4 • Definition</h2><p class="content-title">Designed for customer service, not marketing</p><p class="content-desc">Weighed scope and risks for two directions, decided to build for the customer service for lower risk and better user experience.</p></div>
+          <div class="split-text"><h2 class="content-slidesection">Definition</h2><p class="content-title">Designed for customer service, not marketing</p><p class="content-desc">Weighed scope and risks for two directions, decided to build for the customer service for lower risk and better user experience.</p></div>
           <div class="split-img"><div class="proc-wrap"><div class="proc-steps"><div class="proc-step"><div class="proc-step-header cmp-chosen-hd"><span class="proc-step-name">Customer service</span><span class="proc-step-sub">Advanced composer</span></div><div class="proc-tasks"><div class="proc-task"><span class="cmp-dim">Features</span><ul class="cmp-list"><li>Ad campaign selection</li><li>Audience group/selection</li><li>Message composer</li><li>Message preview</li></ul></div><div class="proc-task"><span class="cmp-dim">Risks</span><span class="proc-task-text">Heavier setup — one response per audience group</span></div><div class="proc-task"><span class="cmp-dim">Decision</span><span class="proc-task-text">✓ Chosen</span></div></div></div><div class="proc-step"><div class="proc-step-header cmp-alt-hd"><span class="proc-step-name">Marketing</span><span class="proc-step-sub">Broadcast tool</span></div><div class="proc-tasks"><div class="proc-task"><span class="cmp-dim">Features</span><ul class="cmp-list"><li>Ad campaign selection</li><li>Audience group/selection</li><li>Message composer</li><li>Message preview</li><li>Scheduling</li><li>Budget</li></ul></div><div class="proc-task"><span class="cmp-dim">Risks</span><ul class="cmp-list"><li>Ad revenue regression</li><li>Larger build scope</li><li>Low adoption, based on similar launches</li><li>Role misalignment</li></ul></div><div class="proc-task "><span class="cmp-dim">Decision</span><span class="proc-task-text">✗ Not now</span></div></div></div></div></div></div>
         </div></div>
       </section>
 
-      <section class="panel" id="slide-5" data-group="feature">
-        <div class="panel-inner divider-page"><p class="divider-title">How I landed the tool design with AI in one week.</p></div>
+      <section class="panel" id="slide-5" data-group="feature" data-nav-head="Exploration">
+        <div class="panel-inner divider-page"><h2 class="content-slidesection">Part 02 · Exploration</h2><p class="divider-title">How I landed the tool's design with AI in a single week.</p></div>
       </section>
 
       <section class="panel" id="slide-6" data-group="feature" data-nav="slide-6">
-        <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">6 • User Journey</h2><p class="content-title">User journey of ad message replies</p><p class="content-desc"><b class="desc-label-header">Design focus</b></p><ul class="bullets"><li class="content-subtitle">Audience selection</li><li class="content-subtitle">Layout of audience, message, and preview</li></ul></div>
+        <div class="panel-inner"><div class="split-top-img">
+          <div class="split-text"><h2 class="content-slidesection">User journey</h2><p class="content-title">User journey of ad message replies</p></div>
           <div class="split-img"><div class="slide-img">
             <div class="proc-wrap">
               <div class="row-before">
@@ -1454,7 +441,7 @@
               <div class="row-after">
                 <div class="ba-label">After — bulk reply</div>
                 <div class="proc-steps">
-                  <div class="proc-step" style="grid-column:1 / 4;"><div class="proc-step-header"><span class="proc-step-name">Review suggested groups</span></div></div>
+                  <div class="proc-step" style="grid-column:1 / 4;"><div class="proc-step-header"><span class="proc-step-name">Review audience groups</span></div></div>
                   <span class="proc-arrow" style="grid-column:4;">→</span>
                   <div class="proc-step" style="grid-column:5;"><div class="proc-step-header"><span class="proc-step-name">Edit response once</span></div></div>
                   <span class="proc-arrow" style="grid-column:6;">→</span>
@@ -1468,56 +455,59 @@
 
       <section class="panel" id="slide-7" data-group="feature" data-nav="slide-7">
         <div class="panel-inner"><div class="split-top-img">
-          <div class="split-text"><h2 class="content-slidesection">7 • Explore</h2><p class="content-title">Design exploration: audience selection and tool layout</p></div>
+          <div class="split-text"><h2 class="content-slidesection">Explore</h2><p class="content-title">Design exploration: audience selection and tool layout</p></div>
           <div class="split-img"><div class="four-cards"><div class="ex-card"><div class="ex-bg"><img src="img_project/14/06-1.png" alt=""></div><div class="ex-text"><p class="ex-name">Two Dropdowns</p><p class="ex-sub">Space-efficient, 2-layer selection.</p></div></div><div class="ex-card"><div class="ex-bg"><img src="img_project/14/06-2.png" alt=""></div><div class="ex-text"><p class="ex-name">Radio Buttons</p><p class="ex-sub">Compare groups and select easily.</p></div></div><div class="ex-card"><div class="ex-bg"><img src="img_project/14/06-3.png" alt=""></div><div class="ex-text"><p class="ex-name">Dropdown + List</p><p class="ex-sub">Audience list for validation.</p></div></div><div class="ex-card"><div class="ex-bg"><img src="img_project/14/06-4.png" alt=""></div><div class="ex-text"><p class="ex-name">Final</p><p class="ex-sub">No preview, simple UI, audience group label.</p></div></div></div></div>
         </div></div>
       </section>
 
       <section class="panel" id="slide-8" data-group="feature" data-nav="slide-8">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">8 • Idea #1</h2><p class="content-title">Two dropdowns</p><p class="content-desc"><b class="desc-label-header">Considerations</b></p><ul class="bullets"><li class="content-subtitle">Space efficiency</li><li class="content-subtitle">2-layer selection</li></ul><p class="content-desc"><b class="desc-label-header">Why discarded</b></p><ul class="bullets"><li class="content-subtitle">Visually secondary — reads last</li><li class="content-subtitle">Lack audience grouping context</li></ul></div>
+          <div class="split-text"><h2 class="content-slidesection">Idea #1</h2><p class="content-title">Two dropdowns</p><p class="content-desc"><b class="desc-label-header">Considerations</b></p><ul class="bullets"><li class="content-subtitle">Space efficiency</li><li class="content-subtitle">2-layer selection</li></ul><p class="content-desc"><b class="desc-label-header">Why discarded</b></p><ul class="bullets"><li class="content-subtitle">Visually secondary — reads last</li><li class="content-subtitle">Lack audience grouping context</li></ul></div>
           <div class="split-img"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/ubi-inbox/ubi-inbox-idea-1.html" title="Idea 1"></iframe></div><a class="embed-open" href="prototype/ubi-inbox/ubi-inbox-idea-1.html" target="_blank" rel="noopener"><span class="embed-open-tag">Open HTML</span></a></div></div>
         </div></div>
       </section>
 
       <section class="panel" id="slide-9" data-group="feature" data-nav="slide-9">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">9 • Idea #2</h2><p class="content-title">Radio buttons</p><p class="content-desc"><b class="desc-label-header">Considerations</b></p><ul class="bullets"><li class="content-subtitle">Compare groups easily</li><li class="content-subtitle">Ease selection</li></ul><p class="content-desc"><b class="desc-label-header">Why discarded</b></p><ul class="bullets"><li class="content-subtitle">Decision fatigue</li><li class="content-subtitle">Translation concern</li></ul></div>
+          <div class="split-text"><h2 class="content-slidesection">Idea #2</h2><p class="content-title">Radio buttons</p><p class="content-desc"><b class="desc-label-header">Considerations</b></p><ul class="bullets"><li class="content-subtitle">Compare groups easily</li><li class="content-subtitle">Ease selection</li></ul><p class="content-desc"><b class="desc-label-header">Why discarded</b></p><ul class="bullets"><li class="content-subtitle">Decision fatigue</li><li class="content-subtitle">Translation concern</li></ul></div>
           <div class="split-img"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/ubi-inbox/ubi-inbox-idea-2.html" title="Idea 2"></iframe></div><a class="embed-open" href="prototype/ubi-inbox/ubi-inbox-idea-2.html" target="_blank" rel="noopener"><span class="embed-open-tag">Open HTML</span></a></div></div>
         </div></div>
       </section>
 
       <section class="panel" id="slide-10" data-group="feature" data-nav="slide-10">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">10 • Idea #3</h2><p class="content-title">One dropdown + list</p><p class="content-desc"><b class="desc-label-header">Considerations</b></p><ul class="bullets"><li class="content-subtitle">Audience list for validation</li><li class="content-subtitle">Closer to the inbox surface</li></ul><p class="content-desc"><b class="desc-label-header">Concerns</b></p><ul class="bullets"><li class="content-subtitle">Audience list and message preview compete for attention</li></ul></div>
+          <div class="split-text"><h2 class="content-slidesection">Idea #3</h2><p class="content-title">One dropdown + list</p><p class="content-desc"><b class="desc-label-header">Considerations</b></p><ul class="bullets"><li class="content-subtitle">Audience list for validation</li><li class="content-subtitle">Closer to the inbox surface</li></ul><p class="content-desc"><b class="desc-label-header">Concerns</b></p><ul class="bullets"><li class="content-subtitle">Audience list and message preview compete for attention</li></ul></div>
           <div class="split-img"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/ubi-inbox/ubi-inbox-idea-3.html" title="Idea 3"></iframe></div><a class="embed-open" href="prototype/ubi-inbox/ubi-inbox-idea-3.html" target="_blank" rel="noopener"><span class="embed-open-tag">Open HTML</span></a></div></div>
         </div></div>
       </section>
 
       <section class="panel" id="slide-11" data-group="feature" data-nav="slide-11">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">11 • Decision</h2><p class="content-title">Final pick and iteration</p><p class="content-desc"><b class="desc-label-header">Considerations</b></p><ul class="bullets"><li class="content-subtitle">Keep the tool simple</li><li class="content-subtitle">Prioritize user action and learning goals</li></ul><p class="content-desc"><b class="desc-label-header">Key changes</b></p><ul class="bullets"><li class="content-subtitle"><b class="desc-label">Preview:</b> changed to a button</li><li class="content-subtitle"><b class="desc-label">1st dropdown:</b> showed ad context</li><li class="content-subtitle"><b class="desc-label">2nd dropdown:</b> changed to labels</li><li class="content-subtitle"><b class="desc-label">Button:</b> kept two buttons (preview, send)</li></ul></div>
+          <div class="split-text"><h2 class="content-slidesection">Decision</h2><p class="content-title">Final pick and iteration</p><p class="content-desc"><b class="desc-label-header">Considerations</b></p><ul class="bullets"><li class="content-subtitle">Keep the tool simple</li><li class="content-subtitle">Prioritize user action and learning goals</li></ul><p class="content-desc"><b class="desc-label-header">Key changes</b></p><ul class="bullets"><li class="content-subtitle"><b class="desc-label">Preview:</b> changed to a button</li><li class="content-subtitle"><b class="desc-label">1st dropdown:</b> showed ad context</li><li class="content-subtitle"><b class="desc-label">2nd dropdown:</b> changed to labels</li><li class="content-subtitle"><b class="desc-label">Button:</b> kept two buttons (preview, send)</li></ul></div>
           <div class="split-img"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/ubi-inbox/ubi-inbox-idea-4.html" title="Decision"></iframe></div><a class="embed-open" href="prototype/ubi-inbox/ubi-inbox-idea-4.html" target="_blank" rel="noopener"><span class="embed-open-tag">Open HTML</span></a></div></div>
         </div></div>
       </section>
 
-      <section class="panel" id="slide-12" data-group="flow">
-        <div class="panel-inner divider-page"><p class="divider-title">How I aligned the team on a simple flow.</p></div>
+      <section class="panel" id="slide-12" data-group="flow" data-nav-head="E2E Journey">
+        <div class="panel-inner divider-page"><h2 class="content-slidesection">Part 03 · E2E Journey</h2><p class="divider-title">How I aligned the team around one simple flow.</p></div>
       </section>
 
-      <section class="panel" id="slide-13" data-group="flow" data-nav="slide-13">
-        <div class="panel-inner"><div class="split-top-img">
-          <div class="split-img"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/ubi-inbox/ubi-inbox-5.html" title="Bulk reply flow"></iframe></div><a class="embed-open" href="prototype/ubi-inbox/ubi-inbox-5.html" target="_blank" rel="noopener"><span class="embed-open-tag">Open HTML</span></a></div></div>
-        </div></div>
+      <section class="panel focus-mode" id="slide-13" data-group="flow" data-nav-label="Final design">
+        <div class="panel-inner">
+          <div class="embed-full">
+            <div class="embed-box"><div class="embed-body"><iframe class="embed-frame" scrolling="no" src="prototype/ubi-inbox/ubi-inbox-5.html" title="Bulk reply flow"></iframe></div></div>
+            <a class="embed-open" href="prototype/ubi-inbox/ubi-inbox-5.html" target="_blank" rel="noopener"><span class="embed-open-tag">Open HTML</span></a>
+          </div>
+        </div>
       </section>
 
       <section class="panel" id="slide-14" data-group="flow" data-nav="slide-14">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">14 • Alignment</h2><p class="content-title">Built use-case defaults, not blank setup screens for MVP scope</p><p class="content-desc"><b class="desc-label-header">Considerations</b></p><ul class="bullets"><li class="content-subtitle">Less user clicks/setting</li><li class="content-subtitle">Guiding experience</li><li class="content-subtitle">Move fast, build in 1 month</li></ul></div>
+          <div class="split-text"><h2 class="content-slidesection">Alignment</h2><p class="content-title">Convinced team to build for specific use case and default experience</p><p class="content-desc"><b class="desc-label-header">Considerations</b></p><ul class="bullets"><li class="content-subtitle">Less user clicks/setting</li><li class="content-subtitle">Guiding experience</li><li class="content-subtitle">Move fast, build in 1 month</li></ul></div>
           <div class="split-img"><div class="slide-img">
             <div class="proc-wrap">
               <div class="proc-steps">
-                <div style="grid-row:1;grid-column:1 / 4;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--accent);background:rgba(0,99,135,0.12);border-radius:8px;padding:12px;box-sizing:border-box;">Used data to default and streamline setting</div>
+                <div style="grid-row:1;grid-column:1 / 4;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--accent);background:rgba(29,29,31,0.12);border-radius:8px;padding:12px;box-sizing:border-box;">Used data to default and streamline setting</div>
                 <div class="proc-step" style="grid-row:2;grid-column:1;">
                   <div class="proc-step-header s1"><span class="proc-step-name">Entry point</span></div>
                   <div class="proc-tasks">
@@ -1552,82 +542,72 @@
 
       <section class="panel" id="slide-15" data-group="flow" data-nav="slide-15">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">15 • Entry Point</h2><p class="content-title">Users enter via the targeted upsell</p><p class="content-desc"><b class="desc-label-header">Why upsell</b></p><ul class="bullets"><li class="content-subtitle">Shows ad context</li><li class="content-subtitle">Reversible</li><li class="content-subtitle">System consistency</li></ul><p class="content-desc gap-top"><b class="desc-label-header">Why custom style</b></p><ul class="bullets"><li class="content-subtitle">User awareness</li><li class="content-subtitle">Personalized/AI-suggested</li></ul></div>
+          <div class="split-text"><h2 class="content-slidesection">Entry point</h2><p class="content-title">Users enter via the targeted upsell</p><p class="content-desc"><b class="desc-label-header">Why upsell</b></p><ul class="bullets"><li class="content-subtitle">Shows ad context</li><li class="content-subtitle">Reversible</li><li class="content-subtitle">System consistency</li></ul><p class="content-desc gap-top"><b class="desc-label-header">Why custom style</b></p><ul class="bullets"><li class="content-subtitle">User awareness</li><li class="content-subtitle">Personalized/AI-suggested</li></ul></div>
           <div class="split-img"><div class="slide-img"><img src="img_project/14/15.jpg" alt="Entry point"></div></div>
         </div></div>
       </section>
 
       <section class="panel" id="slide-16" data-group="flow" data-nav="slide-16">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">16 • Tool Setup</h2><p class="content-title">Users land with smart defaults</p><p class="content-desc"><b class="desc-label-header">Past learning</b>Targeted upsell + defaults drive 3x higher adoption than general upsell without defaults.</p><p class="content-desc gap-top"><b class="desc-label-header">Defaults</b></p><ul class="bullets"><li class="content-subtitle"><b class="desc-label">Ad campaign:</b> pre-selected to match the upsell</li><li class="content-subtitle"><b class="desc-label">Audience:</b> 2 preset groups, labeled</li><li class="content-subtitle"><b class="desc-label">Message:</b> pre-filled from the ad's context</li></ul></div>
+          <div class="split-text"><h2 class="content-slidesection">Tool setup</h2><p class="content-title">Users land with smart defaults</p><p class="content-desc"><b class="desc-label-header">Past learning</b></p><ul class="bullets"><li class="content-subtitle">Targeted upsell + defaults drive 3x higher adoption than general upsell without defaults.</li></ul><p class="content-desc gap-top"><b class="desc-label-header">Defaults</b></p><ul class="bullets"><li class="content-subtitle"><b class="desc-label">Ad campaign:</b> pre-selected to match the upsell</li><li class="content-subtitle"><b class="desc-label">Audience:</b> 2 preset groups, labeled</li><li class="content-subtitle"><b class="desc-label">Message:</b> pre-filled from the ad's context</li></ul></div>
           <div class="split-img"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/ubi-inbox/ubi-inbox-3.html" title="Bulk reply flow"></iframe></div><a class="embed-open" href="prototype/ubi-inbox/ubi-inbox-3.html" target="_blank" rel="noopener"><span class="embed-open-tag">Open HTML</span></a></div></div>
         </div></div>
       </section>
 
       <section class="panel" id="slide-17" data-group="flow" data-nav="slide-17">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">17 • Tool Setup</h2><p class="content-title">Moved Eng's proposal to future build</p><p class="content-desc"><b class="desc-label-header">Why future</b>Bigger scope and more user friction, risked delayed launch and higher dropoff.</p></div>
+          <div class="split-text"><h2 class="content-slidesection">Tool setup</h2><p class="content-title">Moved Eng's proposal to future build</p><p class="content-desc"><b class="desc-label-header">Why future</b></p><ul class="bullets"><li class="content-subtitle">Bigger scope and more user friction, risked delayed launch and higher dropoff.</li></ul></div>
           <div class="split-img"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/ubi-inbox/ubi-inbox-2.html" title="Bulk reply flow"></iframe></div><a class="embed-open" href="prototype/ubi-inbox/ubi-inbox-2.html" target="_blank" rel="noopener"><span class="embed-open-tag">Open HTML</span></a></div></div>
         </div></div>
       </section>
 
       <section class="panel" id="slide-18" data-group="flow" data-nav="slide-18">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">18 • A/B Test</h2><p class="content-title">Different copy and use cases for upsell variants</p><p class="content-desc"><b class="desc-label-header">What we can learn</b></p><ul class="bullets"><li class="content-subtitle">Which one has more clicks</li><li class="content-subtitle">Which one needs bulk replies</li><li class="content-subtitle">Which one drives outcome</li></ul><p class="content-desc gap-top"><b class="desc-label-header">What we can improve</b></p><ul class="bullets"><li class="content-subtitle">Upsell logic</li><li class="content-subtitle">Default labels</li></ul></div>
+          <div class="split-text"><h2 class="content-slidesection">A/B test</h2><p class="content-title">Different copy and use cases for upsell variants</p><p class="content-desc"><b class="desc-label-header">What we can learn</b></p><ul class="bullets"><li class="content-subtitle">Which one has more clicks</li><li class="content-subtitle">Which one needs bulk replies</li><li class="content-subtitle">Which one drives outcome</li></ul><p class="content-desc gap-top"><b class="desc-label-header">What we can improve</b></p><ul class="bullets"><li class="content-subtitle">Upsell logic</li><li class="content-subtitle">Default labels</li></ul></div>
           <div class="split-img"><div class="slide-img"><img src="img_project/14/14.jpg" alt="Upsell A/B test"></div></div>
         </div></div>
       </section>
 
-      <section class="panel" id="slide-19" data-group="measure">
-        <div class="panel-inner divider-page"><p class="divider-title">What we measured, learned, and planned for the future.</p></div>
+      <section class="panel" id="slide-19" data-group="measure" data-nav-head="Validation">
+        <div class="panel-inner divider-page"><h2 class="content-slidesection">Part 04 · Validation</h2><p class="divider-title">What we measured, what we learned, and where it goes next.</p></div>
       </section>
 
       <section class="panel" id="slide-20" data-group="measure" data-nav="slide-20">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">20 • Scoping</h2><p class="content-title">Targeted audience and use case with data</p><p class="content-desc"><b class="desc-label-header">Goals</b></p><ul class="bullets"><li class="content-subtitle">10% adoption rate</li><li class="content-subtitle">No ad revenue regression</li></ul><p class="content-desc gap-top"><b class="desc-label-header">Audience</b>Ad use cases and advertisers</p><p class="content-desc gap-top"><b class="desc-label-header">Surface</b>Desktop inbox, faster to build</p><p class="content-desc gap-top"><b class="desc-label-header">Guardrails</b></p><ul class="bullets"><li class="content-subtitle">Track NFRs</li><li class="content-subtitle">Exclude high spenders</li></ul></div>
+          <div class="split-text"><h2 class="content-slidesection">Scoping</h2><p class="content-title">Targeted audience and use case with data</p><p class="content-desc"><b class="desc-label-header">Goals</b></p><ul class="bullets"><li class="content-subtitle">10% adoption rate</li><li class="content-subtitle">No ad revenue regression</li></ul><p class="content-desc gap-top"><b class="desc-label-header">Audience</b></p><ul class="bullets"><li class="content-subtitle">Ad use cases and advertisers</li></ul><p class="content-desc gap-top"><b class="desc-label-header">Surface</b></p><ul class="bullets"><li class="content-subtitle">Desktop inbox, faster to build</li></ul><p class="content-desc gap-top"><b class="desc-label-header">Guardrails</b></p><ul class="bullets"><li class="content-subtitle">Track NFRs</li><li class="content-subtitle">Exclude high spenders</li></ul></div>
           <div class="split-img"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="inbox-ai-workflow.html#context-data" title="Data analysis"></iframe></div><a class="embed-open" href="inbox-ai-workflow.html" target="_blank" rel="noopener"><span class="embed-open-tag">Open HTML</span></a></div></div>
         </div></div>
       </section>
 
       <section class="panel" id="slide-21" data-group="measure" data-nav="slide-21">
-        <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">21 • Results</h2><p class="content-title">Results and learning</p><ul class="bullets"><li class="content-subtitle"><b class="desc-label">High adoption:</b> driven by targeted upsell + defaults.</li><li class="content-subtitle"><b class="desc-label">High dismiss:</b> driven by upsell frequency.</li><li class="content-subtitle"><b class="desc-label">Upsell variants:</b> "price" drove the most engagement.</li><li class="content-subtitle"><b class="desc-label">Audience:</b> lower adoption among advertisers selling high-priced products.</li></ul></div>
-          <div class="split-img">
-            <div class="metric-frame" style="width:80%;"><div style="background:transparent;border-radius:12px;padding:8px 32px 28px;display:flex;flex-direction:column;justify-content:center;width:100%;">
-              <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:end;gap:16px;padding:18px 0 16px;border-bottom:1px solid var(--border);">
-                <p style="font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.6px;text-transform:uppercase;color:var(--ink3);margin:0;">Primary tracking</p>
-                <p style="font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.6px;text-transform:uppercase;color:var(--accent);margin:0;text-align:right;">Result</p>
-                <p style="font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.6px;text-transform:uppercase;color:var(--ink3);margin:0;text-align:right;">Goal/Benchmark</p>
-              </div>
-              <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--border);">
-                <p style="font-size:20px;color:var(--ink);margin:0;"><b>Adoption Rate</b></p>
-                <p style="font-size:44px;font-weight:600;color:var(--accent);margin:0;text-align:right;letter-spacing:-0.02em;font-family:var(--mono);">27<span style="font-size:0.6em;margin-left:2px;">%</span></p>
-                <p style="font-size:44px;font-weight:400;color:var(--ink3);margin:0;text-align:right;letter-spacing:-0.02em;font-family:var(--mono);">10<span style="font-size:0.6em;margin-left:2px;">%</span></p>
-              </div>
-              <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--border);">
-                <p style="font-size:20px;color:var(--ink);margin:0;"><b>Ad Conversion Lift</b></p>
-                <p style="font-size:44px;font-weight:600;color:var(--accent);margin:0;text-align:right;letter-spacing:-0.02em;font-family:var(--mono);">23<span style="font-size:0.6em;margin-left:2px;">%</span></p>
-                <p style="font-size:44px;font-weight:400;color:var(--ink3);margin:0;text-align:right;letter-spacing:-0.02em;font-family:var(--mono);">9<span style="font-size:0.6em;margin-left:2px;">%</span></p>
-              </div>
-              <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--border);">
-                <p style="font-size:20px;color:var(--ink);margin:0;"><b>Ad Spend</b></p>
-                <p style="font-size:44px;font-weight:600;color:var(--accent);margin:0;text-align:right;letter-spacing:-0.02em;font-family:var(--mono);">7<span style="font-size:0.6em;margin-left:2px;">%</span></p>
-                <p style="font-size:44px;font-weight:400;color:var(--ink3);margin:0;text-align:right;letter-spacing:-0.02em;font-family:var(--mono);">&gt;0<span style="font-size:0.6em;margin-left:2px;">%</span></p>
-              </div>
-              <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center;gap:16px;padding:18px 0;">
-                <p style="font-size:20px;color:var(--ink);margin:0;"><b>Dismiss Rate</b></p>
-                <p style="font-size:44px;font-weight:600;color:var(--accent);margin:0;text-align:right;letter-spacing:-0.02em;font-family:var(--mono);">18<span style="font-size:0.6em;margin-left:2px;">%</span></p>
-                <p style="font-size:44px;font-weight:400;color:var(--ink3);margin:0;text-align:right;letter-spacing:-0.02em;font-family:var(--mono);">12<span style="font-size:0.6em;margin-left:2px;">%</span></p>
-              </div>
-              <p style="font-size:14px;line-height:1.4em;color:var(--ink4);padding-top:16px;border-top:1px solid var(--border);"><b>Also measured:</b> upsell CTR, clicks on ad dropdown/audience filters, message editing, customer engagement</p>
-            </div></div>
+        <div class="panel-inner">
+          <div class="split-text">
+            <h2 class="content-slidesection">Results</h2>
+            <p class="content-title">Beat every goal, with learnings for next</p>
           </div>
-        </div></div>
+          <div class="bigstats">
+            <div class="bigstat">
+              <div class="bs-num">27%</div>
+              <div class="bs-label">Adoption rate</div>
+              <div class="bs-goal">Goal 10%</div>
+            </div>
+            <div class="bigstat">
+              <div class="bs-num">23%</div>
+              <div class="bs-label">Ad conversion lift</div>
+              <div class="bs-goal">Goal 9%</div>
+            </div>
+            <div class="bigstat">
+              <div class="bs-num">7%</div>
+              <div class="bs-label">Ad spend</div>
+              <div class="bs-goal">No regression</div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="panel" id="slide-22" data-group="measure" data-nav="slide-22">
         <div class="panel-inner"><div class="split-top">
-          <div class="split-text"><h2 class="content-slidesection">22 • Next Move</h2><p class="content-title">Supported two paths: targeted upsell, organic discovery</p><ul class="bullets"><li class="content-subtitle"><b class="desc-label">Upsell trigger:</b> &gt;5 unread messages, for groups 1 and 2 (price, keyword).</li><li class="content-subtitle"><b class="desc-label">Upsell frequency:</b> once every 3 days after a dismiss or no-click.</li><li class="content-subtitle"><b class="desc-label">Permanent button:</b> top of the page, always visible.</li></ul></div>
+          <div class="split-text"><h2 class="content-slidesection">Next move</h2><p class="content-title">Supported two paths: targeted upsell, organic discovery</p><ul class="bullets"><li class="content-subtitle"><b class="desc-label">Upsell trigger:</b> &gt;5 unread messages, for groups 1 and 2 (price, keyword).</li><li class="content-subtitle"><b class="desc-label">Upsell frequency:</b> once every 3 days after a dismiss or no-click.</li><li class="content-subtitle"><b class="desc-label">Permanent button:</b> top of the page, always visible.</li></ul></div>
           <div class="split-img"><div class="slide-img embed-wrap"><div class="embed-box"><iframe class="embed-frame" src="prototype/ubi-inbox/ubi-inbox-6.html" title="Bulk reply flow"></iframe></div><a class="embed-open" href="prototype/ubi-inbox/ubi-inbox-6.html" target="_blank" rel="noopener"><span class="embed-open-tag">Open HTML</span></a></div></div>
         </div></div>
       </section>
@@ -2241,7 +1221,7 @@
     .edge-nav { scrollbar-width: none; -ms-overflow-style: none; }
     .edge-nav::-webkit-scrollbar { display: none; }
     .edge-nav a { display: block; flex-shrink: 0; padding: 7px 24px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink3); text-decoration: none; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .edge-nav a:hover { color: var(--accent); background: rgba(0,99,135,0.06); }
+    .edge-nav a:hover { color: var(--accent); background: rgba(29,29,31,0.06); }
   </style>
   <div class="edge-nav-zone"></div>
   <nav class="edge-nav" id="edgeNav"></nav>
@@ -2267,4 +1247,5 @@
     });
   })();
   </script>
+  <script src="deck-nav.js"></script>
 </body></html>

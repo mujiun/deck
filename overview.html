@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en"><head>
   <link rel="icon" type="image/png" href="../portfolio/projects/favicons/mu.png">
   <meta charset="UTF-8">
@@ -150,43 +150,6 @@
       line-height: 1.4;
     }
 
-    #cover .overview-left li { color: var(--ink1) !important; font-size: 16px !important; }
-    #cover .overview-left li .desc-label {
-      color: var(--ink3) !important;
-      font-family: var(--mono);
-      text-transform: uppercase;
-      font-weight: 600;
-      font-size: 11px;
-      margin-bottom: 8px !important;
-      letter-spacing: 0.05em;
-    }
-
-    .kbd-hint {
-      margin-top: auto;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding-left: 2px;
-    }
-    .kbd-keys { display: inline-flex; gap: 4px; }
-    .kbd-key {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 22px;
-      height: 22px;
-      border: 1px solid var(--border);
-      border-bottom-width: 2px;
-      border-radius: 5px;
-      background: var(--surface);
-      color: var(--ink4);
-    }
-    .kbd-hint-text {
-      font-size: 12px;
-      color: var(--ink3);
-      letter-spacing: 0;
-    }
-
     .overview-body {
       display: grid;
       grid-template-columns: 3fr 6fr;
@@ -223,268 +186,12 @@
       border-radius: var(--radius);
     }
 
-    /* ── Overview layers ── */
-    .overview-layer {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-      pointer-events: none;
-    }
-
-    .overview-layer.active {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    .overview-layer .meta-block {
-      padding: 16px 0;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .overview-layer.active .meta-block {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .overview-layer.active .meta-block:nth-child(1) { transition-delay: 0.1s; }
-    .overview-layer.active .meta-block:nth-child(2) { transition-delay: 0.2s; }
-    .overview-layer.active .meta-block:nth-child(3) { transition-delay: 0.3s; }
-
-    /* ── Role timeline ── */
-    .role-timeline {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      margin: 8px 0;
-    }
-
-    .role-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 5px 0;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0s;
-    }
-
-    .overview-layer.active .role-item {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .role-icon {
-      font-size: 16px;
-      flex-shrink: 0;
-      width: 20px;
-      text-align: center;
-    }
-
-    .role-text {
-      font-size: 20px;
-      font-weight: 400;
-      color: var(--ink);
-      line-height: 1.35;
-    }
-
-    .overview-layer.active .role-timeline > .role-item:nth-child(1) { transition-delay: 0.1s; }
-    .overview-layer.active .role-timeline > .role-item:nth-child(2) { transition-delay: 0.15s; }
-    .overview-layer.active .role-timeline > .role-item:nth-child(3) { transition-delay: 0.2s; }
-    .overview-layer.active .role-timeline > .role-item:nth-child(4) { transition-delay: 0.25s; }
-    .overview-layer.active .role-timeline > .role-item:nth-child(5) { transition-delay: 0.3s; }
-
-    /* ── Stat numbers ── */
-    .stat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      row-gap: 24px;
-    }
-
-    .stat-card {
-      padding: 0;
-      background: transparent;
-      border-radius: var(--radius);
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .overview-layer.active .stat-card {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .overview-layer.active .stat-card:nth-child(1) { transition-delay: 0.15s; }
-    .overview-layer.active .stat-card:nth-child(2) { transition-delay: 0.25s; }
-    .overview-layer.active .stat-card:nth-child(3) { transition-delay: 0.35s; }
-
-    .stat-number {
-      font-size: 56px;
-      font-weight: 400;
-      color: var(--ink);
-      line-height: 1.1;
-      margin-bottom: 6px;
-      letter-spacing: -0.02em;
-    }
-
-    .stat-desc {
-      font-size: 16px;
-      font-weight: 400;
-      color: var(--ink);
-      line-height: 1.4;
-    }
-
-    .meta-block-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      /* margin-bottom: 6px; */
-    }
-
-    /* ── CONTENT ELEMENTS ── */
-    .slide-img {
-      width: 100%;
-      background: var(--surface);
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin: 16px 0;
-      display: flex;
-      align-items: center;
-    }
-
-    .slide-img img,
-    .slide-img video {
-      width: 100%;
-      display: block;
-      margin: 0 auto;
-    }
-
-    /* ── Divider slide ── */
-    .divider-page {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-    }
-
-    .divider-title {
-      font-size: 48px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
-
-    .divider-desc {
-      font-size: 20px;
-      font-weight: 400;
-      color: var(--ink4);
-      line-height: 1.4;
-      letter-spacing: -0.01em;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s;
-    }
-
-    .focus-bar.revealed .focus-bar-label { display: none !important; }
-    .focus-bar.revealed .focus-bar-detail { display: block !important; }
-
-    /* ── Focus bar staggered entrance ── */
-    .focus-bar-row {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-    .inbox-growth-focused .focus-bar-row { opacity: 1; transform: translateY(0); }
-    .inbox-growth-focused .focus-bar-row:nth-child(1) { transition-delay: 0.1s; }
-    .inbox-growth-focused .focus-bar-row:nth-child(2) { transition-delay: 0.25s; }
-    .inbox-growth-focused .focus-bar-row:nth-child(3) { transition-delay: 0.4s; }
-
-    /* ── Inbox focuses revealed state ── */
-    .inbox-growth-focused .inbox-step-card { padding: 20px !important; }
-    .inbox-growth-focused .inbox-step-title { font-size: 20px !important; }
-    .inbox-growth-focused .inbox-focuses-area {
-      max-height: 400px !important;
-      opacity: 1 !important;
-    }
-
-    .divider-page { justify-content: flex-start; padding-top: 40px; }
-    .divider-title { color: var(--accent); font-size: 62px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; text-transform: capitalize; max-width: 80%; margin-bottom: 0; }
-
-    .divider-page.visible .divider-desc {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .section-title {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-
-    .content-slidesection {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin: 24px 0 12px;
-    }
-
-    .content-slidesection:first-child { margin-top: 0; }
-
-    /* Page counter fixed at top-left of content, above content-slidesection */
-    .page-paginator {
-      position: fixed;
-      top: 32px;
-      left: calc(var(--nav-w) + 64px);
-      z-index: 50;
-    }
-    .page-paginator .page-counter {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 400;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: var(--ink2);
-    }
-
-
-    .content-title {
-      font-size: 24px;
-      font-weight: 400;
-      color: var(--ink);
-      line-height: 1.35;
-      max-width: 720px;
-    }
+    /* base .slide-img (+img/video), .content-slidesection, .content-title,
+       .split-text, .split-img, .divider-page are governed by shared.css */
 
     .single-col .content-desc {
       padding-top: 4px;
     }
-
-    /* ── 2-COL PANEL LAYOUT ── */
-    .split-text { display: flex; flex-direction: column; justify-content: center; }
-
-    .split-img { display: flex; align-items: center; height: 75%; }
 
     .split-img .slide-img {
       margin: 0;
@@ -496,515 +203,10 @@
       object-fit: contain;
     }
 
-    /* ── Overview hero: dedicated layout (image cropped on the right) ── */
-    .overview-hero {
-      display: grid;
-      grid-template-columns: 2fr 3fr;   /* content : image, matches #cover */
-      grid-template-rows: 1fr;
-      gap: 40px;
-      flex: 1;
-      align-items: flex-start;
-      min-height: 0;
-      box-sizing: border-box;
-    }
-    .overview-hero .overview-hero-text {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-self: stretch;
-      min-height: 0;
-    }
-    .overview-hero .overview-hero-text > .content-title {
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-      line-height: 1.2;
-      max-width: none;
-      padding-bottom: 16px;
-    }
-    .overview-hero .overview-hero-text .content-desc {
-      color: var(--ink1);
-      font-size: 20px;
-      padding-top: 8px;
-      line-height: 1.4;
-    }
-    .overview-hero .overview-hero-media {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-    }
-    .overview-hero .overview-hero-media .slide-img {
-      margin: 0;
-      height: 75%;
-      padding: 24px;
-      box-sizing: border-box;
-    }
-    .overview-hero .overview-hero-media .slide-img img {
-      object-fit: cover;
-      border-radius: var(--radius);
-    }
     /* Top-aligned split layouts (.split-top / .split-top-img) now live in shared.css */
-
-    /* ── 1-col layout ── */
-    .single-col {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      justify-content: center;
-      gap: 36px;
-    }
-    .single-col:has(.tab-card) {
-      gap: 16px;
-    }
-
-
-    /* ── Process Diagram ── */
-    .process-diagram {
-      width: 100%;
-    }
-    .process-steps {
-      display: flex;
-      align-items: flex-start;
-      gap: 0;
-    }
-    .process-step {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-    .process-step-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
-      border-radius: 8px;
-      margin-bottom: 12px;
-    }
-    .process-step-header { background: rgba(213,108,0,0.08); }
-    .process-step-num {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      color: var(--accent);
-    }
-    .process-step-name {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .process-arrow {
-      font-size: 20px;
-      color: var(--ink3);
-      flex-shrink: 0;
-      padding: 0 12px;
-      height: 44px;
-      display: flex;
-      align-items: center;
-    }
-    .process-tasks {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 0 4px;
-    }
-    .process-task {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding: 8px 12px;
-      background: #fff;
-      border-radius: 6px;
-    }
-    .process-task-text {
-      font-size: 13px;
-      font-weight: 450;
-      color: var(--ink);
-    }
-    .process-task-tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-    .process-tool {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 500;
-      padding: 3px 8px;
-      border-radius: 10px;
-      background: #fff;
-      color: var(--ink);
-      border: 1px solid var(--border);
-      width: fit-content;
-      flex-shrink: 0;
-    }
-    .process-tool img {
-      width: 12px;
-      height: 12px;
-      object-fit: contain;
-    }
-
-    .process-fullbar {
-      margin-top: 12px;
-      width: 100%;
-    }
-    .process-fullbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 16px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-    }
-    .process-fullbar-label {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink);
-    }
-    .process-fullbar-inner:hover {
-      background: rgba(213,108,0,0.06);
-      border-color: var(--accent);
-    }
-    .process-fullbar-tools {
-      display: flex;
-      gap: 6px;
-    }
-
-    .single-col .content-title {
-      max-width: none;
-    }
-
-    .single-col .slide-img {
-      margin: 0;
-    }
-
-    .single-col .slide-img img {
-      width: 100%;
-    }
-
-    /* ── Feedback ── */
-    .feedback {
-      margin-top: 8px;
-      border-top: 1px solid var(--border);
-      padding-top: 8px;
-      flex-shrink: 0;
-    }
-    .feedback-title {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--ink3);
-      margin-bottom: 12px;
-    }
-    .feedback-composer {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .feedback-input {
-      flex: 1;
-      padding: 8px 12px;
-      font-family: var(--sans);
-      font-size: 13px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--ink);
-      outline: none;
-    }
-    .feedback-input:focus {
-      border-color: var(--ink3);
-    }
-    .feedback-input::placeholder {
-      color: var(--ink2);
-    }
-    .feedback-btn {
-      padding: 8px 16px;
-      font-family: var(--sans);
-      font-size: 13px;
-      font-weight: 600;
-      border: none;
-      border-radius: 8px;
-      background: var(--ink);
-      color: var(--bg);
-      cursor: pointer;
-    }
-    .feedback-btn:hover {
-      opacity: 0.85;
-    }
-    .feedback-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .feedback-item {
-      display: flex;
-      gap: 10px;
-      padding: 10px 12px;
-      background: var(--surface);
-      border-radius: 8px;
-      font-size: 13px;
-      line-height: 1.4;
-      color: var(--ink);
-    }
-    .feedback-avatar {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--border);
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--ink3);
-    }
-    .feedback-content {
-      flex: 1;
-    }
-    .feedback-author {
-      font-weight: 600;
-      font-size: 12px;
-      color: var(--ink3);
-      margin-bottom: 2px;
-    }
-
-    /* ── Tab Card ── */
-    .page-header {
-      margin-bottom: 12px;
-    }
-    .page-header:has(+ .tab-card) .page-title {
-      margin-bottom: 0;
-    }
-    .page-title {
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-      line-height: 1.25;
-      /* margin-bottom: 0; */
-    }
-    .page-desc {
-      font-size: 16px;
-      font-weight: 400;
-      color: var(--ink2);
-      line-height: 1.4;
-      padding-top: 4px;
-    }
-    .tab-card {
-      background: var(--surface);
-      border-radius: 12px;
-      overflow: hidden;
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-    }
-    .tab-bar {
-      display: flex;
-      gap: 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .tab-btn {
-      padding: 12px 24px;
-      font-family: var(--sans);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink2);
-      background: none;
-      border: none;
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      margin-bottom: -1px;
-    }
-    .tab-btn.active {
-      color: var(--accent);
-      font-weight: 600;
-      border-bottom-color: var(--accent);
-    }
-    .tab-btn:hover {
-      color: var(--ink);
-    }
-    .tab-content {
-      display: none;
-      flex: 1;
-      min-height: 0;
-      padding: 24px;
-      align-items: center;
-      justify-content: center;
-    }
-    .tab-content.active {
-      display: flex;
-    }
-    .tab-content img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-    .tab-placeholder {
-      font-size: 14px;
-      color: var(--ink2);
-    }
-
-    /* ── Step badges (flow descriptions) ── */
-    .step-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: rgba(213, 108, 0, 0.12);
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 700;
-      flex-shrink: 0;
-      vertical-align: middle;
-      margin-right: 8px;
-    }
-    .step-arrow {
-      color: var(--ink3);
-      margin: 0 6px;
-      font-size: 14px;
-      vertical-align: middle;
-    }
-    .step-text {
-      vertical-align: middle;
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--ink);
-    }
-    .step-text b {
-      font-weight: 500;
-    }
-    .proto-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      background: var(--accent-light);
-      border-radius: 6px;
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 500;
-      text-decoration: none;
-      margin-left: 8px;
-      vertical-align: middle;
-    }
-    .proto-link:hover { background: #F9E8D4; }
-    .proto-link svg { flex-shrink: 0; }
-    #ai-workflow .proto-link {
-      align-self: center;
-      margin-left: 0;
-      margin-top: 0;
-    }
 
     /* AI Workflow process diagram (.proc-*) now lives in shared.css */
 
-    /* ── Journey card ── */
-    .journey-card {
-      background: #ffffff;
-      border: 1px solid transparent;
-      transition: all 0.25s ease;
-    }
-    .journey-card.highlighted {
-      background: var(--accent-light);
-      border: 1px solid var(--accent);
-    }
-    .journey-pill {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 500;
-      color: #fff;
-      background: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 99px;
-      padding: 2px 8px;
-      margin-left: 6px;
-    }
-
-    /* ── Impact grid ── */
-    .impact-grid {
-      display: grid;
-      grid-template-columns: 6fr 4fr;
-      width: 100%;
-    }
-    .impact-stats {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 32px;
-      border: none;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 0.9fr;
-      gap: 12px 32px;
-      justify-content: stretch;
-      align-content: center;
-    }
-    .impact-stat {
-      text-align: left;
-    }
-    .impact-number {
-      font-size: 55px;
-      font-weight: 400;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-    .impact-label {
-      font-size: 14px;
-      color: var(--ink2);
-      margin-top: 6px;
-    }
-    .impact-quotes {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 28px 32px;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 24px;
-    }
-    .impact-quote + .impact-quote {
-      border-top: 1px solid var(--border);
-      padding-top: 24px;
-    }
-    .quote-text {
-      font-size: 17px;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-    .quote-author {
-      font-size: 14px;
-      color: var(--ink2);
-      margin-top: 6px;
-    }
-
-    .panel[id^="shape-"] .single-col,
-    .panel[id^="mvp-"] .single-col,
-    #smart-defaults .single-col,
-    .panel[id^="wrapup-"] .single-col {
-      height: 100%;
-    }
-    .panel[id^="shape-"] .tab-card,
-    .panel[id^="mvp-"] .tab-card {
-      max-height: 80%;
-    }
-    #mvp-final .tab-card {
-      max-height: none;
-    }
-    #mvp-final .split-top-img {
-      height: 90%;
-      margin: auto 0;
-    }
     .split-top-img .split-img {
       padding: 0;
     }
@@ -1019,257 +221,32 @@
       max-width: 100%;
       object-fit: cover;
     }
-    #mvp-final .split-top-img .split-img {
-      padding: 0;
-      border: 1px solid var(--border);
-    }
-    #mvp-scope .split-top-img .split-img {
-      padding: 0;
-      background: transparent;
-    }
-    #mvp-scope .proc-wrap {
-      height: 100%;
-    }
-    #wrapup-learning .split-top-img .split-img {
-      padding: 48px;
-    }
-    #wrapup-impact .split-top-img .split-img {
-      padding: 48px;
-    }
-    #overview .proc-arrow,
-    #mvp-scope .proc-arrow {
-      height: 40px;
-    }
-    #overview .proc-arrow,
-    #mvp-scope .proc-arrow {
-      margin-top: 25px;
-    }
-
-    /* ── One-Pager PRD ── */
-    .prd {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      overflow-y: auto;
-      padding: 40px 0 8px;
-      gap: 0;
-      max-width: 960px;
-    }
-
-    .prd-header {
-      border-bottom: none;
-    }
-
-    .prd-title {
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-      line-height: 1.3;
-      margin-bottom: 12px;
-    }
-
-    .prd-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-family: var(--sans);
-      font-size: 13px;
-      color: var(--ink2);
-    }
-
-    .prd-meta-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .prd-meta-label {
-      font-weight: 600;
-      color: var(--ink3);
-      min-width: 60px;
-    }
-
-    .prd-meta-value {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .prd-step {
-      font-size: 10px;
-      font-weight: 500;
-      color: var(--ink3);
-      padding: 3px 8px;
-      background: var(--surface);
-      border-radius: 4px;
-      white-space: nowrap;
-    }
-
-    .prd-step.active {
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-    }
-
-    .prd-step.done {
-      background: var(--accent);
-      color: #fff;
-      opacity: 0.5;
-    }
-
-    .prd-step-arrow {
-      font-size: 9px;
-      color: var(--ink3);
-    }
-
-    .prd-check {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .prd-body {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-top: 24px;
-    }
-
-    .prd-card {
-      background: var(--surface);
-      border-radius: 12px;
-      padding: 20px 24px;
-    }
-
-    .prd-section-title {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .prd-text {
-      font-size: 20px;
-      font-weight: 400;
-      color: var(--ink);
-      line-height: 1.3;
-      padding-bottom: 4px;
-      letter-spacing: 0.003em;
-    }
-
-    .prd-text b {
-      font-weight: 600;
-    }
-
-    .prd-metrics {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .prd-metric {
-      background: var(--bg);
-      border-radius: 10px;
-      padding: 16px 18px;
-    }
-
-    .prd-metric-number {
-      font-size: 40px;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 6px;
-    }
-
-    .prd-metric-label {
-      font-size: 13px;
-      color: var(--ink2);
-      line-height: 1.4;
-    }
-
-    .prd-target-metrics {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .prd-target {
-      background: var(--bg);
-      border-radius: 10px;
-      padding: 16px 18px;
-    }
-
-    .prd-target-number {
-      font-size: 36px;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 6px;
-    }
-
-    .prd-target-label {
-      font-size: 13px;
-      color: var(--ink2);
-      line-height: 1.4;
-    }
-
-    /* ── Ecosystem map: uniform task-card height across both columns ── */
-    #ecosystem-map .proc-task { min-height: 52px; justify-content: center; }
-
     /* ── overview.html custom slides ── */
     #cover.panel { background: #16323A; padding: 80px 64px 40px 64px; }
     #cover .panel-inner.cover-dark { position: relative; justify-content: flex-start; }
     .cover-hero-title { font-size: 144px; font-weight: 600; letter-spacing: -0.025em; line-height: 0.9; }
     .cover-hero-title .w { color: #FFFFFF; display: block; }
-    .cover-hero-title .g { color: #7C8A90; display: block; }
+    .cover-hero-title .g { color: #b0b0b6; display: block; }
     .cover-sign { position: absolute; left: 0; bottom: 8px; font-family: var(--mono); font-size: 18px; letter-spacing: 0.5px; color: rgba(255,255,255,1); }
-
-    .slide-title { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1.2; margin-top: 12px; max-width: 920px; }
 
     .intro-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1 1 auto; min-height: 0; }
     .intro-card { background: var(--surface); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 16px; min-height: 0; overflow: hidden; }
-    .intro-card-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1 1 auto; min-height: 0; }
-    .intro-photo { background: #E6E4E0; border-radius: 10px; min-height: 0; }
-    .intro-card-title { font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
-    .intro-card-sub { font-size: 14px; color: var(--ink4); line-height: 1.5; }
-    .intro-card-sub b { font-weight: 600; color: var(--ink); }
 
-    .tools-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 20px; flex: 1 1 auto; min-height: 0; margin-top: 20px; }
-    .tool-card { display: grid; grid-template-columns: 34% 66%; gap: 16px; background: var(--surface); border-radius: var(--radius); padding: 20px; min-height: 0; overflow: hidden; }
-    .tool-text { display: flex; flex-direction: column; }
-    .tool-name { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
-    .tool-sub { font-size: 14px; color: var(--ink4); line-height: 1.4; }
-    .tool-img { background: #E6E4E0; border-radius: 8px; min-height: 0; }
-
-    /* split-top-img image grids (slides 1 & 2) */
-    .split-top-img .split-img:has(.img-grid) { background: transparent; border: none; padding: 0; }
-    .split-top-img .img-grid { display: grid; gap: 16px; width: 100%; height: 100%; min-height: 0; }
-    .split-top-img .img-grid.two { grid-template-columns: 1fr 1fr; }
-    .split-top-img .img-grid.four { grid-template-columns: repeat(4, 1fr); }
-    .split-top-img .img-grid.quad { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
-    .split-top-img .img-box { background: var(--surface); border: 1px solid #E7E7E7; border-radius: var(--radius); min-height: 0; overflow: hidden; }
+    /* .img-box used by #slide-1/#slide-2 intro-photos below */
+    .split-top-img .img-box { background: var(--surface); border: none; border-radius: var(--radius); min-height: 0; overflow: hidden; }
     .split-top-img .img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     #slide-1 .intro-cards, #slide-2 .intro-cards { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; gap: 12px; }
-    #slide-1 .intro-card, #slide-2 .intro-card { background: var(--surface); border: 1px solid #E7E7E7; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; min-height: 0; }
+    #slide-1 .intro-card, #slide-2 .intro-card { background: var(--surface); border: none; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; min-height: 0; }
     #slide-1 .intro-photos, #slide-2 .intro-photos { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     #slide-1 .intro-photos .img-box, #slide-2 .intro-photos .img-box { background: transparent; border: none; border-radius: 10px; overflow: hidden; min-height: 0; }
     #slide-1 .intro-photos .img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    #slide-1 .intro-cap, #slide-2 .intro-cap { padding: 8px 12px 16px 12px; }
+    #slide-1 .intro-cap, #slide-2 .intro-cap { padding: 8px 12px 24px 12px; }
     #slide-1 .intro-cap-title, #slide-2 .intro-cap-title { font-size: 24px; font-weight: 600; color: var(--ink); padding-bottom: 12px; }
     #slide-1 .intro-cap-sub, #slide-2 .intro-cap-sub { font-size: 18px; color: var(--ink4); line-height: 1.4; }
     #slide-1 .intro-cap-sub b, #slide-2 .intro-cap-sub b { font-weight: 600; color: var(--ink); }
     #slide-3 .ov-grid, #slide-2s .ov-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; }
-    #slide-3 .ov-card, #slide-2s .ov-card { position: relative; overflow: hidden; border: 1px solid #E7E7E7; border-radius: 20px; background: var(--surface); min-height: 0; transition: border-color 0.2s, background-color 0.2s; }
-    #slide-3 .ov-card:hover, #slide-2s .ov-card:hover { border-color: var(--accent) !important; background-color: rgba(0,99,135,0.06) !important; }
+    #slide-3 .ov-card, #slide-2s .ov-card { position: relative; overflow: hidden; border: none; border-radius: 20px; background: var(--surface); min-height: 0; transition: border-color 0.2s, background-color 0.2s; }
+    #slide-3 .ov-card:hover, #slide-2s .ov-card:hover { border-color: var(--accent) !important; background-color: rgba(29,29,31,0.06) !important; }
     #slide-3 .ov-card p, #slide-2s .ov-card p { opacity: 0; max-height: 0; margin-top: 0 !important; overflow: hidden; transition: opacity 0.2s, max-height 0.25s, margin-top 0.25s; }
     #slide-3 .ov-card:hover p, #slide-2s .ov-card:hover p { opacity: 1; max-height: 80px; margin-top: 10px !important; }
     #slide-3 .ov-bg, #slide-2s .ov-bg { position: absolute; inset: 0; }
@@ -1278,64 +255,9 @@
     #slide-3 .ov-name, #slide-2s .ov-name { font-size: 18px; font-weight: 600; letter-spacing: 0.01em; color: var(--ink); padding-bottom: 6px; padding-top: 12px; }
     #slide-3 .ov-sub, #slide-2s .ov-sub { font-size: 14px; color: var(--ink4); line-height: 1.35; }
     #slide-4 .split-img { flex: 1 1 auto; min-height: 0; }
-    #slide-4 .proc-wrap { padding: 0; background: transparent; }
-    #slide-4 .proc-step-header { background: var(--accent); }
-    #slide-4 .proc-step-name { font-size: 15px; font-weight: 500; }
-    #slide-4 .proc-task-text { font-size: 14px; font-weight: 500; }
-    #slide-4 .proc-steps { align-items: stretch; gap: 28px; justify-content: center; }
-    #slide-4 .proc-step { flex: 0 1 170px; }
-    #slide-4 .proc-tasks { flex: 1; }
-    #slide-4 .proc-task { flex: 1; padding: 12px; padding-bottom: 16px; }
-    #slide-4 .proc-step { position: relative; }
-    #slide-4 .proc-step + .proc-step::before { content: '→'; position: absolute; left: -21px; top: 13px; font-size: 16px; color: var(--ink3); }
-    #slide-4 .proc-timebar { display: flex; gap: 28px; justify-content: center; }
-    #slide-4 .proc-timebar .tb-spacer { flex: 0 1 170px; min-width: 0; }
-    #slide-4 .proc-timebar .tb-span { min-width: 0; display: flex; align-items: center; justify-content: center; padding: 12px 0; background: rgba(0,99,135,0.1); color: var(--accent); border-radius: 8px; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; }
-    #slide-4 .proc-timebar .tb-span3 { flex: 0 1 566px; }
-    #slide-4 .proc-timebar a.tb-span:hover { background: rgba(0,99,135,0.16); }
-    #slide-4 .proc-timebar .tb-span2 { flex: 0 1 368px; }
-    #slide-4 .proc-task ul { list-style: none; padding-left: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
-    #slide-5 .ov-table-wrap { flex: 1 1 auto; min-height: 0; box-sizing: border-box; border: 1px solid #E7E7E7; border-radius: 20px; background: var(--surface); overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 6px 48px; }
-    #slide-5 .ovr { display: grid; grid-template-columns: 1fr 1.45fr 1.85fr 1.2fr; align-items: center; gap: 18px; padding: 24px 8px; border-bottom: 1px solid var(--border); }
-    #slide-5 .ovr:last-child { border-bottom: none; }
-    #slide-5 .ov-head { align-items: end; padding: 10px 8px; }
-    #slide-5 .ov-h { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--ink3); margin: 0; }
-    #slide-5 .ov-h.imp { color: var(--ink3); }
-    #slide-5 .ov-name2 { font-size: 16px; font-weight: 400; color: var(--ink); margin: 0; line-height: 1.45; }
-    #slide-5 .ov-role { font-size: 16px; font-weight: 600; color: var(--ink); margin: 0; line-height: 1.45; }
-    #slide-5 .ov-metric { font-size: 16px; font-weight: 400; color: var(--ink); margin: 0; line-height: 1.45; }
-    #slide-5 .ov-metric span { display: block; }
-    #slide-5 .ov-metric.muted { color: var(--ink); }
-    #slide-8 .split-top .split-text, #slide-4 .split-top .split-text, #slide-5 .split-top .split-text, #slide-11 .split-top .split-text, #slide-6 .split-top .split-text, #slide-7 .split-top .split-text, #slide-8 .split-top .split-text, #slide-17 .split-top .split-text { align-self: stretch; }
+    #slide-8 .split-top .split-text, #slide-4 .split-top .split-text, #slide-5 .split-top .split-text, #slide-6 .split-top .split-text, #slide-7 .split-top .split-text { align-self: stretch; }
 
-    #slide-11 .slide-img.embed-wrap::after, #slide-17 .slide-img.embed-wrap::after { content: none; }
-    #slide-11 .embed-frame { width: calc(142.857% + 150px); margin-left: -110px; }
-    #slide-11 .slide-img.embed-wrap { justify-content: flex-start; }
-    #slide-11 .embed-box { width: 95%; height: 85%; border-radius: 0 16px 16px 0; }
-
-    /* slide-4 tool carousel */
-    #slide-4 .tool-carousel { position: relative; height: 92%; margin: auto 0; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; display: flex; align-items: center; }
-    #slide-4 .tc-viewport { width: 100%; height: 100%; overflow: hidden; }
-    #slide-4 .tc-track { display: flex; height: 100%; transition: transform 0.5s cubic-bezier(0.22,1,0.36,1); }
-    #slide-4 .tc-slide { flex: 0 0 100%; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 44px 80px 0; box-sizing: border-box; }
-    #slide-4 .tc-text { flex: 0 0 auto; text-align: center; margin-bottom: 28px; }
-    #slide-4 .tc-title { font-family: var(--title); font-size: 24px; font-weight: 600; color: var(--ink); margin: 0; letter-spacing: -0.01em; }
-    #slide-4 .tc-sub { font-family: var(--title); font-size: 16px; font-weight: 400; color: var(--ink4); margin: 3px 0 0; line-height: 1.4; }
-    #slide-4 .tc-img { flex: 1; min-height: 0; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
-    #slide-4 .tc-img img { max-width: 100%; max-height: 100%; object-fit: contain; object-position: bottom; border-radius: 14px 14px 0 0; box-shadow: 0 8px 34px rgba(0,0,0,0.12); display: block; }
-    #slide-4 .tc-dots { position: absolute; bottom: 20px; left: 0; right: 0; z-index: 3; display: flex; gap: 8px; justify-content: center; }
-    #slide-4 .tc-dot { width: 8px; height: 8px; border-radius: 50%; border: none; background: var(--border); cursor: pointer; padding: 0; transition: background 0.2s, width 0.2s; }
-    #slide-4 .tc-dot.is-active { background: var(--accent); width: 22px; border-radius: 4px; }
-
-    /* shared tool menu (slide-4/10/13/14) */
-    .tool-menu { display: flex; flex-direction: column; padding-top: 8px; }
-    .tool-menu .tm-item { display: block; text-decoration: none; padding: 12px 0; }
-    .tool-menu .tm-name { font-family: var(--title); font-size: 22px; font-weight: 500; color: color-mix(in srgb, var(--ink4) 50%, transparent); letter-spacing: -0.01em; transition: color 0.2s; }
-    .tool-menu .tm-item:hover .tm-name { color: var(--ink); }
-    .tool-menu .tm-item.active .tm-name { color: var(--ink); font-weight: 600; }
-    .tool-menu .tm-sub { font-family: var(--title); font-size: 14px; font-weight: 400; color: var(--ink4); line-height: 1.4; margin: 0; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.35s ease, opacity 0.3s ease, margin 0.35s ease; }
-    .tool-menu .tm-item.active .tm-sub { max-height: 160px; opacity: 1; margin: 10px 0 0; line-height: 1.4; }
-    .tool-menu .tm-sub b { font-weight: 600; color: var(--ink); }
+    /* tool-menu styling lives in shared.css (single source of truth) */
 
     .cs-card:hover { border-color: var(--accent) !important; box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
 
@@ -1346,10 +268,10 @@
     .edge-nav { scrollbar-width: none; -ms-overflow-style: none; }
     .edge-nav::-webkit-scrollbar { display: none; }
     .edge-nav a { display: block; flex-shrink: 0; padding: 7px 24px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink3); text-decoration: none; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .edge-nav a:hover { color: var(--accent); background: rgba(0,99,135,0.06); }
+    .edge-nav a:hover { color: var(--accent); background: rgba(29,29,31,0.06); }
 
     #slide-4 .slide-img, #slide-5 .slide-img, #slide-6 .slide-img, #slide-7 .slide-img { height: 100%; padding: 0; overflow: hidden; }
-    #slide-4 .slide-img video, #slide-5 .slide-img video, #slide-6 .slide-img video, #slide-7 .slide-img video { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transform: scale(1.1); }
+    #slide-4 .slide-img video, #slide-5 .slide-img video, #slide-6 .slide-img video, #slide-7 .slide-img video { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transform: scale(1); }
     #slide-5 .slide-img, #slide-9 .slide-img, #slide-7 .slide-img { position: relative; overflow: hidden; }
     #slide-5 .ba-toggle, #slide-9 .ba-toggle, #slide-7 .ba-toggle, #slide-8 .ba-toggle { position: absolute; top: 16px; left: 0; right: 0; z-index: 5; display: flex; justify-content: center; align-items: center; gap: 12px; }
     #slide-5 .ba-btn, #slide-9 .ba-btn, #slide-7 .ba-btn, #slide-8 .ba-btn { border: none; background: transparent; font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink3); cursor: pointer; padding: 0; }
@@ -1370,7 +292,7 @@
     #slide-8 .st8-embed { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 12px; border: 1px solid var(--border); background: #fff; box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
     #slide-8 .st8-frame { width: 117.647%; height: 117.647%; transform: scale(0.85); transform-origin: top left; border: 0; display: block; }
   </style>
-</head>
+<style id="dl-inject-style">.dl-excluded{display:none!important}</style></head>
 <body>
   <div class="shell">
 
@@ -1400,7 +322,7 @@
               <div class="intro-card">
                 <div class="intro-photos" style="grid-template-columns:1fr;"><div class="img-box"><img src="img_project/overview/1-1.png" alt="" style="object-position:top;transform:translateY(-5px) scale(1.1);transform-origin:top center;"></div></div>
                 <div class="intro-cap">
-                  <p class="intro-cap-sub">8 years in product design<br>Growth, developer and business tools, AI-powered experiences</p>
+                  <p class="intro-cap-sub">8 years in product design<br>Growth, developer/ business tools, AI-powered experiences</p>
                 </div>
               </div>
               <div class="intro-card">
@@ -1418,7 +340,7 @@
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
-              <h2 class="content-slidesection">Intro</h2>
+              <h2 class="content-slidesection">Side Projects</h2>
               <p class="content-title">Product builder with AI and front-end skills</p>
             </div>
             <div class="intro-cards">
@@ -1428,7 +350,7 @@
                   <p class="intro-cap-sub">Used AI and front-end skills to design, build, and ship<br>Piano Day is now on the <a href="https://apps.apple.com/us/app/piano-day-sheet-practice/id6812560461" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">App Store</a></p>
                 </div>
               </div>
-              <div class="intro-card"><video src="img_project/overview/video-piano-mobile.mp4" autoplay muted loop playsinline style="flex:1;min-height:0;width:100%;height:100%;object-fit:contain;background:#F6F6F6;border-radius:10px;display:block;transform:scale(1.2);transform-origin:center;"></video></div>
+              <div class="intro-card"><video src="img_project/overview/video-piano-mobile.mp4" autoplay="" muted="" loop="" playsinline="" style="flex:1;min-height:0;width:100%;height:100%;object-fit:contain;background:#F6F6F6;border-radius:10px;display:block;transform:scale(1.2);transform-origin:center;"></video></div>
             </div>
           </div>
         </div>
@@ -1436,24 +358,9 @@
 
       <!-- ═══ OVERVIEW ═══ -->
 
-      <section class="panel" id="slide-10" data-group="focus" data-nav="focus">
-        <div class="panel-inner">
-          <div class="split-top-img">
-            <div class="split-text">
-              <h2 class="content-slidesection">Today's Focus</h2>
-              
-            </div>
-            <div style="flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;"><a class="cs-card" href="project2.html" target="_blank" rel="noopener" style="display:flex;flex-direction:column;border:1px solid #E7E7E7;border-radius:20px;background:var(--surface);padding:22px;box-sizing:border-box;text-decoration:none;overflow:hidden;transition:border-color 0.2s, box-shadow 0.2s;"><div style="flex:0 0 auto;aspect-ratio:12/9;width:100%;position:relative;overflow:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;"><img src="img_project/01/a7.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px;"></div><h3 style="font-family:var(--title);font-size:23px;font-weight:600;color:var(--ink);margin:24px 0 0;letter-spacing:-0.01em;">Paid adoption framework</h3><p style="font-family:var(--title);font-size:17px;font-weight:400;color:var(--ink4);margin:6px 0 0;line-height:1.4;">Defined a framework to close the adoption/revenue gap and scaled it to 3 products</p><span style="margin-top:auto;padding-top:12px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;color:var(--accent);">View case study &rarr;</span></a><a class="cs-card" href="project7.html" target="_blank" rel="noopener" style="display:flex;flex-direction:column;border:1px solid #E7E7E7;border-radius:20px;background:var(--surface);padding:22px;box-sizing:border-box;text-decoration:none;overflow:hidden;transition:border-color 0.2s, box-shadow 0.2s;"><div style="flex:0 0 auto;aspect-ratio:12/9;width:100%;position:relative;overflow:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;"><img src="img_project/01/a8.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px;"></div><h3 style="font-family:var(--title);font-size:23px;font-weight:600;color:var(--ink);margin:24px 0 0;letter-spacing:-0.01em;">WhatsApp API setup flow</h3><p style="font-family:var(--title);font-size:17px;font-weight:400;color:var(--ink4);margin:6px 0 0;line-height:1.4;">Revamped content, capabilities, and structure to lift setup completion 3x</p><span style="margin-top:auto;padding-top:12px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;color:var(--accent);">View case study &rarr;</span></a></div>
-          </div>
-        </div>
-      </section>
+      
 
-      <section class="panel" id="slide-11" data-group="archive" data-nav="archive">
-        <div class="panel-inner divider-page">
-          <p class="divider-title">Archive</p>
-          <p class="divider-desc">Earlier work and additional case studies.</p>
-        </div>
-      </section>
+      
       <section class="panel" id="slide-3" data-group="overview2" data-nav="overview">
         <div class="panel-inner">
           <div class="split-top-img">
@@ -1461,7 +368,7 @@
               <h2 class="content-slidesection">Skills</h2>
               <p class="content-title">I drove product impact through these skills</p>
             </div>
-            <div class="ov-grid"><div class="ov-card" style="position:relative;overflow:hidden;border:1px solid #E7E7E7;border-radius:20px;background:var(--surface);display:flex;flex-direction:column;justify-content:center;padding:36px 44px;box-sizing:border-box;align-items:center;text-align:center;align-items:center;text-align:center;"><h3 style="font-family:var(--title);font-size:28px;font-weight:600;color:var(--ink);margin:0;letter-spacing:-0.01em;">Clarifying ambiguity</h3><p style="font-family:var(--title);font-size:17px;font-weight:400;color:var(--ink4);margin:10px 0 0;line-height:1.45;">Research API adoption &rarr; define problem and framework &rarr; MVP lifted revenue ~20% in A/B test</p></div><div class="ov-card" style="position:relative;overflow:hidden;border:1px solid #E7E7E7;border-radius:20px;background:var(--surface);display:flex;flex-direction:column;justify-content:center;padding:36px 44px;box-sizing:border-box;align-items:center;text-align:center;align-items:center;text-align:center;"><h3 style="font-family:var(--title);font-size:28px;font-weight:600;color:var(--ink);margin:0;letter-spacing:-0.01em;">Systems thinking</h3><p style="font-family:var(--title);font-size:17px;font-weight:400;color:var(--ink4);margin:10px 0 0;line-height:1.45;">Define (UI) modular systems and (UX) frameworks that scale</p></div><div class="ov-card" style="position:relative;overflow:hidden;border:1px solid #E7E7E7;border-radius:20px;background:var(--surface);display:flex;flex-direction:column;justify-content:center;padding:36px 44px;box-sizing:border-box;align-items:center;text-align:center;align-items:center;text-align:center;"><h3 style="font-family:var(--title);font-size:28px;font-weight:600;color:var(--ink);margin:0;letter-spacing:-0.01em;">Rapid ideation</h3><p style="font-family:var(--title);font-size:17px;font-weight:400;color:var(--ink4);margin:10px 0 0;line-height:1.45;">Prototype ideas in hours, ship in days</p></div><div class="ov-card" style="position:relative;overflow:hidden;border:1px solid #E7E7E7;border-radius:20px;background:var(--surface);display:flex;flex-direction:column;justify-content:center;padding:36px 44px;box-sizing:border-box;align-items:center;text-align:center;align-items:center;text-align:center;"><h3 style="font-family:var(--title);font-size:28px;font-weight:600;color:var(--ink);margin:0;letter-spacing:-0.01em;">Experiment-driven iteration</h3><p style="font-family:var(--title);font-size:17px;font-weight:400;color:var(--ink4);margin:10px 0 0;line-height:1.45;">20+ experiments &rarr; build product growth intuition</p></div></div>
+            <div class="ov-grid"><div class="ov-card" style="position:relative;overflow:hidden;border: none;border-radius:20px;background:var(--surface);display:flex;flex-direction:column;justify-content:center;padding:36px 44px;box-sizing:border-box;align-items:center;text-align:center;align-items:center;text-align:center;"><h3 style="font-family:var(--serif);font-size:28px;font-weight:600;color:var(--ink);margin:0;letter-spacing:-0.01em;">Clarifying ambiguity</h3><p style="font-family:var(--font);font-size:17px;font-weight:400;color:var(--ink4);margin:10px 0 0;line-height:1.45;">Research API adoption → define problem and framework → MVP lifted revenue ~20% in A/B test</p></div><div class="ov-card" style="position:relative;overflow:hidden;border: none;border-radius:20px;background:var(--surface);display:flex;flex-direction:column;justify-content:center;padding:36px 44px;box-sizing:border-box;align-items:center;text-align:center;align-items:center;text-align:center;"><h3 style="font-family:var(--serif);font-size:28px;font-weight:600;color:var(--ink);margin:0;letter-spacing:-0.01em;">Systems thinking</h3><p style="font-family:var(--font);font-size:17px;font-weight:400;color:var(--ink4);margin:10px 0 0;line-height:1.45;">Define (UI) modular systems and (UX) frameworks that scale</p></div><div class="ov-card" style="position:relative;overflow:hidden;border: none;border-radius:20px;background:var(--surface);display:flex;flex-direction:column;justify-content:center;padding:36px 44px;box-sizing:border-box;align-items:center;text-align:center;align-items:center;text-align:center;"><h3 style="font-family:var(--serif);font-size:28px;font-weight:600;color:var(--ink);margin:0;letter-spacing:-0.01em;">Rapid ideation</h3><p style="font-family:var(--font);font-size:17px;font-weight:400;color:var(--ink4);margin:10px 0 0;line-height:1.45;">Prototype ideas in hours, ship in days</p></div><div class="ov-card" style="position:relative;overflow:hidden;border: none;border-radius:20px;background:var(--surface);display:flex;flex-direction:column;justify-content:center;padding:36px 44px;box-sizing:border-box;align-items:center;text-align:center;align-items:center;text-align:center;"><h3 style="font-family:var(--serif);font-size:28px;font-weight:600;color:var(--ink);margin:0;letter-spacing:-0.01em;">Experiment-driven iteration</h3><p style="font-family:var(--font);font-size:17px;font-weight:400;color:var(--ink4);margin:10px 0 0;line-height:1.45;">20+ experiments → build product growth intuition</p></div></div>
           </div>
         </div>
       </section>
@@ -1485,11 +392,25 @@
           <div class="split-top">
             <div class="split-text">
               <h2 class="content-slidesection">Strategy</h2>
-              <p class="content-title">Growth framework for WhatsApp Business ecosystem</p>
-              <p class="content-subtitle">My most impactful work — the MVP lifted <b style="font-weight:600;color:var(--ink);">20% revenue</b>, the framework scaled to <b style="font-weight:600;color:var(--ink);">3 products</b>.</p>
-              <p class="content-subtitle">Led research to set adoption priorities across <b style="font-weight:600;color:var(--ink);">16 tools/features</b>, secured <b style="font-weight:600;color:var(--ink);">5 teams and leadership</b> buy-in, defined the MVP and metrics, and exceeded our targets.</p>
+              <p class="content-title">Rebuilt user journey for WhatsApp Business paid adoption</p>
+              <p class="content-subtitle"><b class="desc-label">Challenge:</b> Growing demand with fragmented journeys → activation challenge.</p>
+              <p class="content-subtitle"><b class="desc-label">Work:</b> Rebuilt the journey from sign-up to paid adoption. Reversed a declining funnel, lifted adoption 9% and revenue 20%, and scaled to 3 products.</p>
             </div>
-            <div class="split-img"><div class="slide-img" style="background:var(--surface);border:1px solid #E7E7E7;border-radius:20px;overflow:hidden;"><img src="img_project/01/1.jpg" alt="" style="width:100%;height:100%;object-fit:contain;display:block;"></div></div>
+            <div class="split-img"><div class="slide-img" style="background:var(--surface);border: none;border-radius:20px;overflow:hidden;"><img src="img_project/01/1.jpg" alt="" style="width:100%;height:100%;object-fit:contain;display:block;"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-3b" data-group="overview2" data-nav="framework">
+        <div class="panel-inner">
+          <div class="split-top">
+            <div class="split-text">
+              <h2 class="content-slidesection">Strategy</h2>
+              <p class="content-title">Expanded Meta business platforms with new tools</p>
+              <p class="content-subtitle"><b class="desc-label">Challenge:</b> Saturated growth with limited tools → retention challenge.</p>
+              <p class="content-subtitle"><b class="desc-label">Work:</b> Used research to find a new opportunity and an MVP to validate it. The key was focusing on the right use case and keeping the flow simple.</p>
+            </div>
+            <div class="split-img"><div class="slide-img" style="background:var(--surface);border: none;border-radius:20px;overflow:hidden;"><img src="img_project/01/2-1.jpg" alt="" style="width:100%;height:100%;object-fit:contain;display:block;"></div></div>
           </div>
         </div>
       </section>
@@ -1498,7 +419,7 @@
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text"><h2 class="content-slidesection">Business Tools</h2><nav class="tool-menu"><a class="tm-item active" href="#slide-4"><span class="tm-name">Account tool</span><p class="tm-sub">Gave <b>800+ partners</b> one place to track and support the full client lifecycle. Drove <b>4-team</b> collaboration and alignment.</p></a><a class="tm-item" href="#slide-5"><span class="tm-name">Developer tool</span><p class="tm-sub">Rebuilt the API setup flow with clearer steps and better tooling. Completion grew from <b>3.5% to 12%</b>.</p></a><a class="tm-item" href="#slide-6"><span class="tm-name">Inbox tool</span><p class="tm-sub">Led the 0→1 design of an inbox tool and pushed for a simple flow powered by AI and data. Landed <b>2.7× the adoption goal</b>.</p></a><a class="tm-item" href="#slide-7"><span class="tm-name">Broadcast tool</span><p class="tm-sub">Designed for adoption at scale. Reached a <b>96% submission rate</b>.</p></a></nav></div>
-            <div class="split-img"><div class="slide-img"><video src="img_project/overview/video-insight-1.mp4" autoplay muted loop playsinline></video></div></div>
+            <div class="split-img"><div class="slide-img"><video src="img_project/overview/video-insight-1.mp4" autoplay="" muted="" loop="" playsinline=""></video></div></div>
           </div>
         </div>
       </section>
@@ -1507,7 +428,7 @@
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text"><h2 class="content-slidesection">Business Tools</h2><nav class="tool-menu"><a class="tm-item" href="#slide-4"><span class="tm-name">Account tool</span><p class="tm-sub">Gave <b>800+ partners</b> one place to track and support the full client lifecycle.</p></a><a class="tm-item active" href="#slide-5"><span class="tm-name">Developer tool</span><p class="tm-sub">Rebuilt the API setup flow with clearer steps and better tooling. Completion grew from <b>3.5% to 12%</b>.</p></a><a class="tm-item" href="#slide-6"><span class="tm-name">Inbox tool</span><p class="tm-sub">Led the 0→1 design of an inbox tool and pushed for a simple flow powered by AI and data. Landed <b>2.7× the adoption goal</b>.</p></a><a class="tm-item" href="#slide-7"><span class="tm-name">Broadcast tool</span><p class="tm-sub">Designed for adoption at scale. Reached a <b>96% submission rate</b>.</p></a></nav></div>
-            <div class="split-img"><div class="slide-img"><div class="ba-toggle"><button type="button" class="ba-btn" data-ba="before" onclick="var w=this.closest('.slide-img');w.querySelector('.ba-before').style.display='block';w.querySelector('.ba-after').style.display='none';w.querySelectorAll('.ba-btn').forEach(function(b){b.classList.toggle('active',b===this)}.bind(this));">Before</button><span class="ba-sep">|</span><button type="button" class="ba-btn active" data-ba="after" onclick="var w=this.closest('.slide-img');w.querySelector('.ba-before').style.display='none';w.querySelector('.ba-after').style.display='block';w.querySelectorAll('.ba-btn').forEach(function(b){b.classList.toggle('active',b===this)}.bind(this));">After</button></div><div class="ba-scroll"><video class="ba-after" src="img_project/overview/video-dev.mp4" autoplay muted loop playsinline></video><img class="ba-before" src="img_project/13/11-1.png" alt="" style="display:none;cursor:pointer;" onclick="this.dataset.i=((+this.dataset.i||0)+1)%4;this.src='img_project/13/11-'+((+this.dataset.i)+1)+'.png';"></div></div></div>
+            <div class="split-img"><div class="slide-img"><div class="ba-toggle"><button type="button" class="ba-btn" data-ba="before" onclick="var w=this.closest('.slide-img');w.querySelector('.ba-before').style.display='block';w.querySelector('.ba-after').style.display='none';w.querySelectorAll('.ba-btn').forEach(function(b){b.classList.toggle('active',b===this)}.bind(this));">Before</button><span class="ba-sep">|</span><button type="button" class="ba-btn active" data-ba="after" onclick="var w=this.closest('.slide-img');w.querySelector('.ba-before').style.display='none';w.querySelector('.ba-after').style.display='block';w.querySelectorAll('.ba-btn').forEach(function(b){b.classList.toggle('active',b===this)}.bind(this));">After</button></div><div class="ba-scroll"><video class="ba-after" src="img_project/overview/video-dev.mp4" autoplay="" muted="" loop="" playsinline=""></video><img class="ba-before" src="img_project/13/11-1.png" alt="" style="display:none;cursor:pointer;" onclick="this.dataset.i=((+this.dataset.i||0)+1)%4;this.src='img_project/13/11-'+((+this.dataset.i)+1)+'.png';"></div></div></div>
           </div>
         </div>
       </section>
@@ -1520,7 +441,7 @@
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text"><h2 class="content-slidesection">Business Tools</h2><nav class="tool-menu"><a class="tm-item" href="#slide-4"><span class="tm-name">Account tool</span><p class="tm-sub">Gave <b>800+ partners</b> one place to track and support the full client lifecycle.</p></a><a class="tm-item" href="#slide-5"><span class="tm-name">Developer tool</span><p class="tm-sub">Rebuilt the API setup flow with clearer steps and better tooling. Completion grew from <b>3.5% to 12%</b>.</p></a><a class="tm-item active" href="#slide-6"><span class="tm-name">Inbox tool</span><p class="tm-sub">Led the 0→1 design of an inbox tool and pushed for a simple flow powered by AI and data. Landed <b>2.7× the adoption goal</b>.</p></a><a class="tm-item" href="#slide-7"><span class="tm-name">Broadcast tool</span><p class="tm-sub">Designed for adoption at scale. Reached a <b>96% submission rate</b>.</p></a></nav></div>
-            <div class="split-img"><div class="slide-img"><video src="img_project/overview/video-inbox.mp4" autoplay muted loop playsinline></video></div></div>
+            <div class="split-img"><div class="slide-img"><video src="img_project/overview/video-inbox.mp4" autoplay="" muted="" loop="" playsinline=""></video></div></div>
           </div>
         </div>
       </section>
@@ -1529,7 +450,7 @@
         <div class="panel-inner">
           <div class="split-top">
             <div class="split-text"><h2 class="content-slidesection">Business Tools</h2><nav class="tool-menu"><a class="tm-item" href="#slide-4"><span class="tm-name">Account tool</span><p class="tm-sub">Gave <b>800+ partners</b> one place to track and support the full client lifecycle.</p></a><a class="tm-item" href="#slide-5"><span class="tm-name">Developer tool</span><p class="tm-sub">Rebuilt the API setup flow with clearer steps and better tooling. Completion grew from <b>3.5% to 12%</b>.</p></a><a class="tm-item" href="#slide-6"><span class="tm-name">Inbox tool</span><p class="tm-sub">Led the 0→1 design of an inbox tool and pushed for a simple flow powered by AI and data. Landed <b>2.7× the adoption goal</b>.</p></a><a class="tm-item active" href="#slide-7"><span class="tm-name">Broadcast tool</span><p class="tm-sub">Designed for adoption at scale. Reached a <b>96% submission rate</b>.</p></a></nav></div>
-            <div class="split-img"><div class="slide-img"><video src="img_project/overview/video-4.mp4" autoplay muted loop playsinline></video></div></div>
+            <div class="split-img"><div class="slide-img"><video src="img_project/overview/video-4.mp4" autoplay="" muted="" loop="" playsinline=""></video></div></div>
           </div>
         </div>
       </section>
@@ -1552,6 +473,18 @@
           <div class="split-top">
             <div class="split-text"><h2 class="content-slidesection">Modular System</h2><nav class="tool-menu"><a class="tm-item" href="#slide-8"><span class="tm-name">Desktop tool</span><p class="tm-sub">Unified <b>7 configuration flows</b>, built design guidance, reduced build cost by <b>75%</b>.</p></a><a class="tm-item active" href="#slide-9"><span class="tm-name">Mobile tool</span><p class="tm-sub">Unified <b>4 messaging tools</b>, reduced build cost by <b>50%</b>.</p></a></nav></div>
             <div class="split-img"><div class="slide-img"><div class="ba-toggle"><button type="button" class="ba-btn" data-ba="before" onclick="var w=this.closest('.slide-img');w.querySelector('.ba-before').style.display='block';w.querySelector('.ba-after').style.display='none';w.querySelectorAll('.ba-btn').forEach(function(b){b.classList.toggle('active',b===this)}.bind(this));">Before</button><span class="ba-sep">|</span><button type="button" class="ba-btn active" data-ba="after" onclick="var w=this.closest('.slide-img');w.querySelector('.ba-before').style.display='none';w.querySelector('.ba-after').style.display='block';w.querySelectorAll('.ba-btn').forEach(function(b){b.classList.toggle('active',b===this)}.bind(this));">After</button></div><img class="ba-before" src="img_project/12/15.jpg" alt="Before" style="display:none;"><img class="ba-after" src="img_project/12/16.jpg" alt="After"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="slide-10" data-group="focus" data-nav="focus">
+        <div class="panel-inner">
+          <div class="split-top-img">
+            <div class="split-text">
+              <h2 class="content-slidesection">Today's Focus</h2>
+              
+            </div>
+            <div style="flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;"><a class="cs-card" href="project2.html" target="_blank" rel="noopener" style="display:flex;flex-direction:column;border: none;border-radius:20px;background:var(--surface);padding:22px;box-sizing:border-box;text-decoration:none;overflow:hidden;transition:border-color 0.2s, box-shadow 0.2s;"><div style="flex:0 0 auto;aspect-ratio:12/9;width:100%;position:relative;overflow:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;"><img src="img_project/01/a7.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px;"></div><h3 style="font-family:var(--serif);font-size:23px;font-weight:600;color:var(--ink);margin:24px 0 0;letter-spacing:-0.01em;">Paid adoption framework</h3><p style="font-family:var(--font);font-size:17px;font-weight:400;color:var(--ink4);margin:6px 0 0;line-height:1.4;">Defined a framework to close the adoption/revenue gap and scaled it to 3 products</p><span style="margin-top:auto;padding-top:12px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;color:var(--accent);">View case study →</span></a><a class="cs-card" href="project7.html" target="_blank" rel="noopener" style="display:flex;flex-direction:column;border: none;border-radius:20px;background:var(--surface);padding:22px;box-sizing:border-box;text-decoration:none;overflow:hidden;transition:border-color 0.2s, box-shadow 0.2s;"><div style="flex:0 0 auto;aspect-ratio:12/9;width:100%;position:relative;overflow:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;"><img src="img_project/01/a8.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px;"></div><h3 style="font-family:var(--serif);font-size:23px;font-weight:600;color:var(--ink);margin:24px 0 0;letter-spacing:-0.01em;">WhatsApp API setup flow</h3><p style="font-family:var(--font);font-size:17px;font-weight:400;color:var(--ink4);margin:6px 0 0;line-height:1.4;">Revamped content, capabilities, and structure to lift setup completion 3x</p><span style="margin-top:auto;padding-top:12px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;color:var(--accent);">View case study →</span></a></div>
           </div>
         </div>
       </section>
@@ -2187,4 +1120,5 @@
       });
     })();
   </script>
+<script id="dl-state-data" type="application/json">{"notes":{}}</script>  <script src="deck-nav.js"></script>
 </body></html>
