@@ -80,13 +80,44 @@
     if (Date.now() < navLock) return;
     render(d.id);
   });
-  // parent -> deck
+  // parent -> deck. Drive the deck's own scroll container DIRECTLY (same-origin on GitHub Pages and
+  // the local server) so we never depend on the embedded deck-nav.js carrying the deckGo handler —
+  // that script is cached independently and was going stale, leaving the deck stuck on the cover while
+  // the narrative advanced. The slide ids were renumbered by deck-nav.js on load (present in older
+  // caches too), so getElementById(id) resolves. Falls back to postMessage for cross-origin (file://).
+  function scrollDeckTo(id) {
+    try {
+      var doc = frame.contentWindow.document;
+      var el = doc.getElementById(id);
+      var m = doc.getElementById('main') || doc.querySelector('.main');
+      if (el && m) { m.scrollTop = el.offsetTop; return true; }  // set scrollTop (native) — bypasses deck-nav.js's scrollTo() cross-fade override, which doesn't land precisely on rapid calls
+    } catch (e) {}
+    try { frame.contentWindow.postMessage({ type: 'deckGo', id: id }, '*'); } catch (e) {}
+    return false;
+  }
   function go(step) {
     navLock = Date.now() + 900;
     cur = Math.max(0, Math.min(STEPS.length - 1, step));
     var id = STEPS[cur];
-    try { frame.contentWindow.postMessage({ type: 'deckGo', id: id }, '*'); } catch (err) {}
+    scrollDeckTo(id);
     render(id);
+  }
+  // Same-origin: watch the deck's own scrolling so a manual swipe updates the narrative, WITHOUT
+  // depending on deck-nav.js's broadcast (also cacheable). Cross-origin throws → we keep the
+  // postMessage 'deckSlide' listener above as the fallback.
+  function attachDeckScrollSync() {
+    try {
+      var doc = frame.contentWindow.document;
+      var m = doc.getElementById('main') || doc.querySelector('.main');
+      if (!m) return;
+      var secs = [].slice.call(doc.querySelectorAll('section.panel[id]'));
+      m.addEventListener('scroll', function () {
+        if (Date.now() < navLock) return;                 // user is driving with buttons
+        var center = m.scrollTop + m.clientHeight / 2, best = null, bd = 1e9;
+        secs.forEach(function (s) { var d = Math.abs(s.offsetTop + s.offsetHeight / 2 - center); if (d < bd) { bd = d; best = s; } });
+        if (best) render(best.id);
+      }, { passive: true });
+    } catch (e) {}
   }
   $('prev').onclick = function () { go(cur - 1); };
   $('next').onclick = function () { go(cur + 1); };
@@ -107,8 +138,8 @@
       window.addEventListener(ev, function () { stop = true; }, { once: true, passive: true });
     });
     [0, 300, 600, 1000].forEach(function (ms) { setTimeout(function () { if (!stop) window.scrollTo(0, 0); }, ms); });
-    // nudge the deck to the first slide a moment after its own nav initializes
-    setTimeout(function () { try { frame.contentWindow.postMessage({ type: 'deckGo', id: STEPS[0] }, '*'); } catch (e) {} }, 400);
+    // once the deck's own nav + id-renumber has run: start it on the first slide, wire swipe->narrative
+    setTimeout(function () { scrollDeckTo(STEPS[0]); attachDeckScrollSync(); if (!stop) window.scrollTo(0, 0); }, 450);
   });
   render(STEPS[0]);
 })();
