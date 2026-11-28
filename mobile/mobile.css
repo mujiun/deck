@@ -50,6 +50,16 @@ a{color:inherit}
 .n-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;padding-top:18px;border-top:1px solid var(--border)}
 .tag{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:5px 11px}
 
+/* per-slide user note */
+.n-mynote{margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
+.mynote-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.mynote-head span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.mynote-export{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--ink2);background:none;border:1px solid var(--border);border-radius:999px;padding:4px 11px;cursor:pointer}
+.mynote-export:hover{border-color:var(--ink);color:var(--ink)}
+.mynote{width:100%;min-height:92px;resize:vertical;box-sizing:border-box;font-family:var(--font);font-size:14.5px;line-height:1.55;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.mynote:focus{outline:none;border-color:var(--ink3)}
+.mynote::placeholder{color:var(--ink3)}
+
 .legend{margin-top:22px;border-top:1px dashed var(--border);padding-top:14px}
 .legend summary{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);cursor:pointer}
 .legend .leg-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:12px}

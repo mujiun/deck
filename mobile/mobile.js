@@ -14,6 +14,10 @@
   var frame = $('deck');
   frame.src = D.src;
 
+  /* ---- per-slide user notes (persist in localStorage, keyed by deck + slide) ---- */
+  var myNote = $('myNote'), curNoteKey = null;
+  function noteKey(id) { return 'mynote::' + (D.title || D.src) + '::' + id; }
+
   /* ---- scale the real (desktop) deck to fit the device screen ---- */
   var device = document.querySelector('.device'), screen = document.querySelector('.screen');
   function fit() {
@@ -67,9 +71,19 @@
       var s = document.createElement('span'); s.className = 'tag'; s.textContent = t; tg.appendChild(s);
     });
     tg.style.display = (n.tags && n.tags.length) ? '' : 'none';
+    if (myNote) { curNoteKey = noteKey(k); try { myNote.value = localStorage.getItem(curNoteKey) || ''; } catch (e) { myNote.value = ''; } }
     $('prev').disabled = cur === 0;
     $('next').disabled = cur === STEPS.length - 1;
   }
+  // auto-save the user's note for the current slide as they type; Export downloads all notes as JSON
+  if (myNote) myNote.addEventListener('input', function () { if (curNoteKey) { try { localStorage.setItem(curNoteKey, myNote.value); } catch (e) {} } });
+  (function () {
+    var btn = $('exportNotes'); if (!btn) return;
+    btn.addEventListener('click', function () {
+      var out = {}; try { for (var i = 0; i < localStorage.length; i++) { var kk = localStorage.key(i); if (kk && kk.indexOf('mynote::') === 0) out[kk] = localStorage.getItem(kk); } } catch (e) {}
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' })); a.download = 'deck-notes.json'; a.click();
+    });
+  })();
 
   // deck -> parent. When the user is driving with Prev/Next we briefly ignore the deck's
   // broadcasts: as the deck scrolls to the new target it re-reports intermediate/old slides,

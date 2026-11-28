@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Paid Adoption — mobile narrative</title>
 <link rel="icon" type="image/png" href="../../portfolio/projects/favicons/mu.png">
-<link rel="stylesheet" href="mobile.css?v=4">
+<link rel="stylesheet" href="mobile.css?v=5">
 </head>
 <body>
 <div class="wrap">
@@ -25,6 +25,10 @@
       <h2 id="nTitle" class="n-title"></h2>
       <ul id="nPoints" class="n-points"></ul>
       <div id="nTags" class="n-tags"></div>
+      <div class="n-mynote">
+        <div class="mynote-head"><span>My note</span><button id="exportNotes" class="mynote-export" title="Download all your notes as a file">⤓ Export</button></div>
+        <textarea id="myNote" class="mynote" placeholder="Type your own note for this slide — auto-saved, editable anytime"></textarea>
+      </div>
     </aside>
   </div>
 </div>
@@ -138,6 +142,6 @@ window.DECK = {
   }
 };
 </script>
-<script src="mobile.js?v=4"></script>
+<script src="mobile.js?v=5"></script>
 </body>
 </html>
