@@ -49,7 +49,6 @@ a{color:inherit}
 
 .n-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;padding-top:18px;border-top:1px solid var(--border)}
 .tag{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:5px 11px}
-.tag::before{content:"◦ ";color:var(--ink3)}
 
 .legend{margin-top:22px;border-top:1px dashed var(--border);padding-top:14px}
 .legend summary{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);cursor:pointer}
