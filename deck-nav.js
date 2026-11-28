@@ -29,26 +29,11 @@
        distinct-label child is its own slide = clean sequential slide-1, slide-2, ... A data-nav-skip
        / dl-excluded / label-less transition, or a child repeating the previous child's label, is a
        REVEAL that folds into the current slide as slide-Na / slide-Nb. Runs for both depth decks. */
-    var map = {}, pairs = [];
-    var counter = 0, curNum = 0, revIdx = 0, lastLabel = null;
+    /* Every panel gets a clean sequential number — no suffixes, no classification. Re-runs on every
+       load, so reordering pages auto-renumbers. (cover keeps its id.) */
+    var map = {}, pairs = [], n = 0;
     panels.forEach(function (p) {
-      var old = p.id, nw;
-      if (old === 'cover') { nw = 'cover'; lastLabel = null; }
-      else {
-        var isDivider = !!p.querySelector('.divider-title') && !p.hasAttribute('data-nav-child');
-        var isSkip = p.hasAttribute('data-nav-skip') || p.classList.contains('dl-excluded');
-        var transNoLabel = false;
-        if (p.querySelector('.divider-page.transition, .transition-title')) {
-          var tEy = p.querySelector('.content-slidesection');
-          if (!((tEy && clean(tEy.textContent)) || p.getAttribute('data-nav-label'))) transNoLabel = true;
-        }
-        var reveal;
-        if (isDivider) { reveal = false; lastLabel = null; }
-        else if (isSkip || transNoLabel) { reveal = true; }
-        else { var lbl = childLabel(p); if (lbl && lbl === lastLabel) reveal = true; else { reveal = false; lastLabel = lbl; } }
-        if (reveal) { nw = 'slide-' + (curNum || 1) + letter(revIdx); revIdx++; }   /* reveal → slide-Na */
-        else { counter++; curNum = counter; revIdx = 0; nw = 'slide-' + counter; }  /* presented → sequential */
-      }
+      var old = p.id, nw = (old === 'cover') ? 'cover' : 'slide-' + (++n);
       map[old] = nw; pairs.push({ el: p, old: old, nw: nw });
     });
     /* tag the 4 diagram slides by their STABLE original id (survives title/text edits,
