@@ -71,12 +71,18 @@
     $('next').disabled = cur === STEPS.length - 1;
   }
 
-  // deck -> parent
+  // deck -> parent. When the user is driving with Prev/Next we briefly ignore the deck's
+  // broadcasts: as the deck scrolls to the new target it re-reports intermediate/old slides,
+  // which would yank the narrative backward (the "stuck at 4/43" bug). Button nav wins.
+  var navLock = 0;
   window.addEventListener('message', function (e) {
-    var d = e.data || {}; if (d.type === 'deckSlide' && d.id) render(d.id);
+    var d = e.data || {}; if (d.type !== 'deckSlide' || !d.id) return;
+    if (Date.now() < navLock) return;
+    render(d.id);
   });
   // parent -> deck
   function go(step) {
+    navLock = Date.now() + 900;
     cur = Math.max(0, Math.min(STEPS.length - 1, step));
     var id = STEPS[cur];
     try { frame.contentWindow.postMessage({ type: 'deckGo', id: id }, '*'); } catch (err) {}
