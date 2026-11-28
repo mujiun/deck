@@ -130,16 +130,26 @@
   frame.addEventListener('load', function () {
     fit();
     render(STEPS[0]);
-    // The embedded deck may restore focus/scroll on load, which can yank THIS page down (a parent
-    // frame scrolls to reveal a focused descendant). Pin the parent to the top for ~1s, but bail the
-    // instant the user scrolls so we never fight them.
+    // Same-origin (GitHub Pages / local server): wipe the embedded deck's OWN saved scroll + focus so
+    // it can't restore a prior position and yank the page. (A cached deck-nav.js may not clear them;
+    // we do it from here where it always works.) Cross-origin (file://) throws → the forced scrolls below
+    // still override.
+    try {
+      var w = frame.contentWindow;
+      for (var i = w.localStorage.length - 1; i >= 0; i--) { var k = w.localStorage.key(i); if (k && k.indexOf('__deckScroll__') === 0) w.localStorage.removeItem(k); }
+      w.sessionStorage.removeItem('__deckFocus__');
+    } catch (e) {}
+    // The deck may still restore focus/scroll (yanking this page down). Pin the parent to the top for
+    // ~1s, bailing the instant the user scrolls.
     var stop = false;
     ['touchstart', 'wheel', 'keydown'].forEach(function (ev) {
       window.addEventListener(ev, function () { stop = true; }, { once: true, passive: true });
     });
-    [0, 300, 600, 1000].forEach(function (ms) { setTimeout(function () { if (!stop) window.scrollTo(0, 0); }, ms); });
-    // once the deck's own nav + id-renumber has run: start it on the first slide, wire swipe->narrative
-    setTimeout(function () { scrollDeckTo(STEPS[0]); attachDeckScrollSync(); if (!stop) window.scrollTo(0, 0); }, 450);
+    [0, 200, 400, 700, 1000].forEach(function (ms) { setTimeout(function () { if (!stop) window.scrollTo(0, 0); }, ms); });
+    attachDeckScrollSync();
+    // Force the deck onto the first page AFTER its own restore window (deck restores at load+300ms),
+    // and again later in case a late restore fires.
+    [450, 800, 1200].forEach(function (ms) { setTimeout(function () { scrollDeckTo(STEPS[0]); if (!stop) window.scrollTo(0, 0); }, ms); });
   });
   render(STEPS[0]);
 })();

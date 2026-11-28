@@ -29,11 +29,16 @@
        distinct-label child is its own slide = clean sequential slide-1, slide-2, ... A data-nav-skip
        / dl-excluded / label-less transition, or a child repeating the previous child's label, is a
        REVEAL that folds into the current slide as slide-Na / slide-Nb. Runs for both depth decks. */
-    /* Every panel gets a clean sequential number — no suffixes, no classification. Re-runs on every
-       load, so reordering pages auto-renumbers. (cover keeps its id.) */
-    var map = {}, pairs = [], n = 0;
+    /* Number only the panels that actually RENDER, sequentially — no suffixes. Parked/hidden pages
+       (class "dl-excluded", display:none) are set aside so the visible pages read slide-1, slide-2, …
+       with no gaps (they were the "slide-4/slide-5 that don't show" causing the 3→6 jump). Parked
+       pages get a non-colliding parked-N id. Re-runs on every load, so reordering auto-renumbers. */
+    var map = {}, pairs = [], n = 0, px = 0;
     panels.forEach(function (p) {
-      var old = p.id, nw = (old === 'cover') ? 'cover' : 'slide-' + (++n);
+      var old = p.id, nw;
+      if (old === 'cover') nw = 'cover';
+      else if (p.classList.contains('dl-excluded')) nw = 'parked-' + (++px);
+      else nw = 'slide-' + (++n);
       map[old] = nw; pairs.push({ el: p, old: old, nw: nw });
     });
     /* tag the 4 diagram slides by their STABLE original id (survives title/text edits,
