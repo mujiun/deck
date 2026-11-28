@@ -14,18 +14,43 @@
    nav. (Pairs with the title-targeted diagram injector at the bottom of this file.) ── */
 (function () {
   try {
-    if (!/paid-adoption/i.test(location.pathname)) return;
-    function parse(id) { var m = /^slide-(\d+)([a-z]*)$/.exec(id || ''); return m ? { n: +m[1], s: m[2] } : null; }
-    var pairs = [];
-    [].forEach.call(document.querySelectorAll('section.panel[id^="slide-"]'), function (el) {
-      var p = parse(el.id); if (p) pairs.push({ el: el, old: el.id, p: p });
+    if (!/paid-adoption|broadcast/i.test(location.pathname)) return;
+    var panels = [].slice.call(document.querySelectorAll('section.panel[id]'));
+    if (!panels.length) return;
+    function clean(s) { return (s || '').replace(/\s+/g, ' ').trim().replace(/^\d+\s*[•·]\s*/, ''); }
+    function childLabel(p) {
+      var h = p.querySelector('.content-slidesection'); if (h) { var hs = clean(h.textContent); if (hs) return hs; }
+      var nl = p.getAttribute('data-nav-label'); if (nl) return clean(nl);
+      var d = p.querySelector('.divider-title'), t = p.querySelector('.content-title, .cvr-title'), fp = p.querySelector('p');
+      return clean(h ? h.textContent : (d ? d.textContent : (t ? t.textContent : (fp ? fp.textContent : p.id))));
+    }
+    function letter(i) { var s = ''; i++; while (i > 0) { s = String.fromCharCode(97 + (i - 1) % 26) + s; i = Math.floor((i - 1) / 26); } return s; }
+    /* Number by PRESENTED slide, mirroring the left-nav grouping: cover + dividers are heads, each
+       distinct-label child is its own slide = clean sequential slide-1, slide-2, ... A data-nav-skip
+       / dl-excluded / label-less transition, or a child repeating the previous child's label, is a
+       REVEAL that folds into the current slide as slide-Na / slide-Nb. Runs for both depth decks. */
+    var map = {}, pairs = [];
+    var counter = 0, curNum = 0, revIdx = 0, lastLabel = null;
+    panels.forEach(function (p) {
+      var old = p.id, nw;
+      if (old === 'cover') { nw = 'cover'; lastLabel = null; }
+      else {
+        var isDivider = !!p.querySelector('.divider-title') && !p.hasAttribute('data-nav-child');
+        var isSkip = p.hasAttribute('data-nav-skip') || p.classList.contains('dl-excluded');
+        var transNoLabel = false;
+        if (p.querySelector('.divider-page.transition, .transition-title')) {
+          var tEy = p.querySelector('.content-slidesection');
+          if (!((tEy && clean(tEy.textContent)) || p.getAttribute('data-nav-label'))) transNoLabel = true;
+        }
+        var reveal;
+        if (isDivider) { reveal = false; lastLabel = null; }
+        else if (isSkip || transNoLabel) { reveal = true; }
+        else { var lbl = childLabel(p); if (lbl && lbl === lastLabel) reveal = true; else { reveal = false; lastLabel = lbl; } }
+        if (reveal) { nw = 'slide-' + (curNum || 1) + letter(revIdx); revIdx++; }
+        else { counter++; curNum = counter; revIdx = 0; nw = 'slide-' + counter; }
+      }
+      map[old] = nw; pairs.push({ el: p, old: old, nw: nw });
     });
-    if (!pairs.length) return;
-    var order = [];
-    pairs.forEach(function (x) { if (order.indexOf(x.p.n) < 0) order.push(x.p.n); });
-    var base = {}; order.forEach(function (n, i) { base[n] = i + 1; });
-    var map = {};
-    pairs.forEach(function (x) { x.nw = 'slide-' + base[x.p.n] + x.p.s; map[x.old] = x.nw; });
     /* tag the 4 diagram slides by their STABLE original id (survives title/text edits,
        reorders, and the tool's reverts) so the injector below targets the tag, never the
        editable title. Done here while the old ids are still present (before the rename). */
