@@ -29,7 +29,7 @@ a{color:inherit}
 @media (max-width:860px){ .phone{position:sticky;top:0;z-index:5;align-self:stretch;width:100%;background:var(--surface);padding:2px 0 4px} }
 .device{background:#111113;border-radius:18px;padding:4px;margin:0 auto;width:max-content;max-width:100%}
 .screen{position:relative;overflow:hidden;border-radius:15px;background:#fff;line-height:0}
-.screen iframe{border:0;transform-origin:top left;display:block}
+.screen iframe{position:absolute;top:0;left:0;border:0;transform-origin:top left;display:block}
 
 /* narrative */
 .narr{flex:1 1 auto;min-width:0;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px 26px}

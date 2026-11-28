@@ -26,7 +26,9 @@
     // width self-reinforce. .wrap inner width = min(vw,1120) - 40 (padding 20×2); leave 8px for the
     // device edge (4px ×2). Scaling makes the screen fill the frame exactly.
     var narrow = window.matchMedia('(max-width:860px)').matches;
-    var vw = window.innerWidth || document.documentElement.clientWidth;
+    // visualViewport.width = the TRUE visible width on iOS; innerWidth can be inflated by any
+    // horizontal overflow, which would over-scale the deck and crop its right side.
+    var vw = (window.visualViewport && window.visualViewport.width) || window.innerWidth || document.documentElement.clientWidth;
     var content = Math.min(vw, 1120) - 40;
     var tw = narrow ? (content - 8) : Math.min(480, Math.round(content * 0.46));
     tw = Math.max(240, Math.min(tw, content - 8));
@@ -40,6 +42,8 @@
   fit();
   if (window.requestAnimationFrame) requestAnimationFrame(fit);   // re-measure once layout settles
   window.addEventListener('resize', fit);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+  setTimeout(fit, 300); setTimeout(fit, 1000);   // iOS reports the viewport late on first load
 
   /* ---- narrative sync ---- */
   var SECTIONS = D.sections, STEPS = D.steps, NARR = D.narr;
