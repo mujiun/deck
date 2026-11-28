@@ -126,30 +126,31 @@
     if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); go(cur - 1); }
   });
 
-  // initial state (deck will also broadcast once it settles)
+  // initial state
   frame.addEventListener('load', function () {
     fit();
+    // Hold the swipe-sync OFF during the load settle: the deck scrolls around while it restores/forces,
+    // and those intermediate scrolls would drag the narrative to a late page (the "counter = 25/27 while
+    // the deck is on cover" desync). navLock makes attachDeckScrollSync ignore them.
+    navLock = Date.now() + 1700;
     render(STEPS[0]);
-    // Same-origin (GitHub Pages / local server): wipe the embedded deck's OWN saved scroll + focus so
-    // it can't restore a prior position and yank the page. (A cached deck-nav.js may not clear them;
-    // we do it from here where it always works.) Cross-origin (file://) throws → the forced scrolls below
-    // still override.
+    // Same-origin (GitHub Pages / local server): wipe the embedded deck's OWN saved scroll + focus so it
+    // can't restore a prior position. (A cached deck-nav.js may not clear them; we do it from here.)
     try {
       var w = frame.contentWindow;
       for (var i = w.localStorage.length - 1; i >= 0; i--) { var k = w.localStorage.key(i); if (k && k.indexOf('__deckScroll__') === 0) w.localStorage.removeItem(k); }
       w.sessionStorage.removeItem('__deckFocus__');
     } catch (e) {}
-    // The deck may still restore focus/scroll (yanking this page down). Pin the parent to the top for
-    // ~1s, bailing the instant the user scrolls.
     var stop = false;
     ['touchstart', 'wheel', 'keydown'].forEach(function (ev) {
       window.addEventListener(ev, function () { stop = true; }, { once: true, passive: true });
     });
-    [0, 200, 400, 700, 1000].forEach(function (ms) { setTimeout(function () { if (!stop) window.scrollTo(0, 0); }, ms); });
+    [0, 200, 400, 700, 1000, 1300].forEach(function (ms) { setTimeout(function () { if (!stop) window.scrollTo(0, 0); }, ms); });
     attachDeckScrollSync();
-    // Force the deck onto the first page AFTER its own restore window (deck restores at load+300ms),
-    // and again later in case a late restore fires.
+    // Force the deck onto the first page after its restore window (load+300ms), repeatedly, then settle
+    // the narrative explicitly on page 1 once the churn is over (just before navLock lifts).
     [450, 800, 1200].forEach(function (ms) { setTimeout(function () { scrollDeckTo(STEPS[0]); if (!stop) window.scrollTo(0, 0); }, ms); });
+    setTimeout(function () { if (!stop) { scrollDeckTo(STEPS[0]); cur = 0; render(STEPS[0]); if (!stop) window.scrollTo(0, 0); } }, 1600);
   });
   render(STEPS[0]);
 })();
