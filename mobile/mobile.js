@@ -93,6 +93,14 @@
   frame.addEventListener('load', function () {
     fit();
     render(STEPS[0]);
+    // The embedded deck may restore focus/scroll on load, which can yank THIS page down (a parent
+    // frame scrolls to reveal a focused descendant). Pin the parent to the top for ~1s, but bail the
+    // instant the user scrolls so we never fight them.
+    var stop = false;
+    ['touchstart', 'wheel', 'keydown'].forEach(function (ev) {
+      window.addEventListener(ev, function () { stop = true; }, { once: true, passive: true });
+    });
+    [0, 300, 600, 1000].forEach(function (ms) { setTimeout(function () { if (!stop) window.scrollTo(0, 0); }, ms); });
     // nudge the deck to the first slide a moment after its own nav initializes
     setTimeout(function () { try { frame.contentWindow.postMessage({ type: 'deckGo', id: STEPS[0] }, '*'); } catch (e) {} }, 400);
   });

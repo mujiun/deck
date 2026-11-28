@@ -86,9 +86,15 @@
      No opening hash → we touch nothing, so "restore where I left off" is intact. */
   var openHash = location.hash;            // captured before scroll-spy can drift it
   var hasOpenHash = openHash && openHash.length > 1;
-  if (hasOpenHash) {
-    /* kill the deck's own restore sources (harmless belt-and-suspenders): the saved-scroll
-       localStorage key and the sessionStorage focus key the deck's 300ms timer reads. */
+  var isFramed = false; try { isFramed = !!(window.parent && window.parent !== window); } catch (e) { isFramed = true; }
+  if (hasOpenHash || isFramed) {
+    /* kill the deck's own restore sources: the saved-scroll localStorage key and the
+       sessionStorage focus key the deck's 300ms timer reads. When FRAMED (the mobile
+       narrative view) this is essential, not just belt-and-suspenders: the focus restore
+       calls .focus() on a descendant, and a parent frame scrolls to reveal a focused
+       descendant across the frame boundary — which yanked the whole mobile page down on
+       load. Framed, the parent drives navigation via postMessage, so the deck just starts
+       at the top and obeys deckGo. */
     try { localStorage.removeItem('__deckScroll__:' + location.pathname); } catch (e) {}
     try { sessionStorage.removeItem('__deckFocus__'); } catch (e) {}
   }
