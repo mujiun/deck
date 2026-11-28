@@ -683,7 +683,7 @@
 
     // ── Page counter ──
     const pageCounter = document.getElementById('pageCounter');
-    const visiblePanels = Array.from(panels).filter(p => p.style.display !== 'none');
+    const visiblePanels = Array.from(panels).filter(p => !p.classList.contains('dl-excluded') && p.style.display !== 'none' && getComputedStyle(p).display !== 'none');
 
     // Each fixed-layer within a panel counts as its own page
     const panelSlideCount = p => Math.max(1, p.querySelectorAll('.fixed-layer').length);
@@ -1175,6 +1175,9 @@
             var el = document.getElementById(focus);
             if (el) { main.scrollTop = el.offsetTop; return; }
           }
+          // Don't restore saved scroll when the URL carries a hash (e.g. arriving
+          // from the project switcher's #cover link) — the hash target wins.
+          if (location.hash.length > 1) return;
           var v = localStorage.getItem(SKEY);
           if (v !== null) main.scrollTop = parseFloat(v);
         }, 300);

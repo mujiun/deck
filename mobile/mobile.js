@@ -1,0 +1,100 @@
+/* Mobile narrative view engine — shared by paid-adoption.html and broadcast.html.
+   Reads window.DECK = { src, title, sub, baseW, baseH, sections:[ids in deck order],
+   steps:[primary ids for prev/next], narr:{ id:{ kicker, title, points:[...], quiet:[idx], tags:[...] } } }.
+   The live deck (an iframe of the real file) broadcasts its active slide via postMessage
+   (added in deck-nav.js: {type:'deckSlide', id}); we map that id to the nearest preceding
+   narrative entry and render it. Prev/Next drive the deck back via {type:'deckGo', id}. */
+(function () {
+  var D = window.DECK; if (!D) return;
+  var BASE_W = D.baseW || 1512, BASE_H = D.baseH || 982;
+  var $ = function (id) { return document.getElementById(id); };
+
+  document.title = (D.title || 'Deck') + ' — mobile narrative';
+
+  var frame = $('deck');
+  frame.src = D.src;
+
+  /* ---- scale the real (desktop) deck to fit the device screen ---- */
+  var device = document.querySelector('.device'), screen = document.querySelector('.screen');
+  function fit() {
+    // Size the deck preview off the stable window width, NOT a container measurement — the scaled
+    // iframe keeps its full 1512px layout box, which can inflate the container and make a measured
+    // width self-reinforce. .wrap inner width = min(vw,1120) - 40 (padding 20×2); leave 8px for the
+    // device edge (4px ×2). Scaling makes the screen fill the frame exactly.
+    var narrow = window.matchMedia('(max-width:860px)').matches;
+    var vw = window.innerWidth || document.documentElement.clientWidth;
+    var content = Math.min(vw, 1120) - 40;
+    var tw = narrow ? (content - 8) : Math.min(480, Math.round(content * 0.46));
+    tw = Math.max(240, Math.min(tw, content - 8));
+    var scale = tw / BASE_W;
+    screen.style.width = tw + 'px';
+    screen.style.height = Math.round(BASE_H * scale) + 'px';
+    frame.style.width = BASE_W + 'px';
+    frame.style.height = BASE_H + 'px';
+    frame.style.transform = 'scale(' + scale + ')';
+  }
+  fit();
+  if (window.requestAnimationFrame) requestAnimationFrame(fit);   // re-measure once layout settles
+  window.addEventListener('resize', fit);
+
+  /* ---- narrative sync ---- */
+  var SECTIONS = D.sections, STEPS = D.steps, NARR = D.narr;
+  var idxInSections = {}; SECTIONS.forEach(function (id, i) { idxInSections[id] = i; });
+
+  function keyFor(id) {
+    if (NARR[id]) return id;
+    var i = idxInSections[id]; if (i == null) return STEPS[0];
+    for (var j = i; j >= 0; j--) { if (NARR[SECTIONS[j]]) return SECTIONS[j]; }
+    return STEPS[0];
+  }
+  var cur = 0; // index into STEPS
+
+  function render(id) {
+    var k = keyFor(id), n = NARR[k]; if (!n) return;
+    cur = Math.max(0, STEPS.indexOf(k));
+    $('counter').textContent = (cur + 1) + ' / ' + STEPS.length;
+    $('kicker').textContent = n.kicker || '';
+    $('kicker').style.display = n.kicker ? '' : 'none';
+    $('nTitle').textContent = n.title || '';
+    var ul = $('nPoints'); ul.innerHTML = '';
+    (n.points || []).forEach(function (p, i) {
+      var li = document.createElement('li');
+      if (n.quiet && n.quiet.indexOf(i) >= 0) li.className = 'quiet';
+      li.textContent = p; ul.appendChild(li);
+    });
+    var tg = $('nTags'); tg.innerHTML = '';
+    (n.tags || []).forEach(function (t) {
+      var s = document.createElement('span'); s.className = 'tag'; s.textContent = t; tg.appendChild(s);
+    });
+    tg.style.display = (n.tags && n.tags.length) ? '' : 'none';
+    $('prev').disabled = cur === 0;
+    $('next').disabled = cur === STEPS.length - 1;
+  }
+
+  // deck -> parent
+  window.addEventListener('message', function (e) {
+    var d = e.data || {}; if (d.type === 'deckSlide' && d.id) render(d.id);
+  });
+  // parent -> deck
+  function go(step) {
+    cur = Math.max(0, Math.min(STEPS.length - 1, step));
+    var id = STEPS[cur];
+    try { frame.contentWindow.postMessage({ type: 'deckGo', id: id }, '*'); } catch (err) {}
+    render(id);
+  }
+  $('prev').onclick = function () { go(cur - 1); };
+  $('next').onclick = function () { go(cur + 1); };
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); go(cur - 1); }
+  });
+
+  // initial state (deck will also broadcast once it settles)
+  frame.addEventListener('load', function () {
+    fit();
+    render(STEPS[0]);
+    // nudge the deck to the first slide a moment after its own nav initializes
+    setTimeout(function () { try { frame.contentWindow.postMessage({ type: 'deckGo', id: STEPS[0] }, '*'); } catch (e) {} }, 400);
+  });
+  render(STEPS[0]);
+})();

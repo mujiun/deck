@@ -271,14 +271,15 @@
     .edge-nav a:hover { color: var(--accent); background: rgba(29,29,31,0.06); }
 
     #slide-4 .slide-img, #slide-5 .slide-img, #slide-6 .slide-img, #slide-7 .slide-img { height: 100%; padding: 0; overflow: hidden; }
-    #slide-4 .slide-img video, #slide-5 .slide-img video, #slide-6 .slide-img video, #slide-7 .slide-img video { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transform: scale(1); }
+    #slide-4 .slide-img video, #slide-5 .slide-img video, #slide-6 .slide-img video, #slide-7 .slide-img video { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transform: scale(1.1); }
     #slide-5 .slide-img, #slide-9 .slide-img, #slide-7 .slide-img { position: relative; overflow: hidden; }
     #slide-5 .ba-toggle, #slide-9 .ba-toggle, #slide-7 .ba-toggle, #slide-8 .ba-toggle { position: absolute; top: 16px; left: 0; right: 0; z-index: 5; display: flex; justify-content: center; align-items: center; gap: 12px; }
     #slide-5 .ba-btn, #slide-9 .ba-btn, #slide-7 .ba-btn, #slide-8 .ba-btn { border: none; background: transparent; font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink3); cursor: pointer; padding: 0; }
     #slide-5 .ba-btn.active, #slide-9 .ba-btn.active, #slide-7 .ba-btn.active, #slide-8 .ba-btn.active { color: var(--accent); }
     #slide-5 .ba-sep, #slide-9 .ba-sep, #slide-7 .ba-sep, #slide-8 .ba-sep { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.5px; color: var(--ink3); }
-    #slide-5 .ba-scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; }
-    #slide-5 .ba-before { display: block; width: 85%; height: auto; margin: 48px auto; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+    #slide-5 .ba-scroll { position: absolute; inset: 0; overflow: hidden; }
+    #slide-5 .ba-before { display: block; width: 100%; height: auto; margin: 0; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+    #slide-5 .ba-toggle, #slide-5 .ba-before { display: none; }
     #slide-9 .slide-img { display: flex; align-items: center; justify-content: center; }
     #slide-9 .ba-before, #slide-9 .ba-after { max-width: 100%; max-height: 100%; object-fit: contain; transform: scale(1.2); }
     #slide-8 .slide-img, #slide-7 .slide-img, #slide-8 .slide-img { height: 100%; }
@@ -316,19 +317,19 @@
           <div class="split-top-img">
             <div class="split-text">
               <h2 class="content-slidesection">Intro</h2>
-              <p class="content-title"><span style="margin-right:0.35em;">👋</span> I’m Mu, a product designer in tech</p>
+              <p class="content-title">👋 I’m Mu, a product designer in tech</p>
             </div>
             <div class="intro-cards">
               <div class="intro-card">
                 <div class="intro-photos" style="grid-template-columns:1fr;"><div class="img-box"><img src="img_project/overview/1-1.png" alt="" style="object-position:top;transform:translateY(-5px) scale(1.1);transform-origin:top center;"></div></div>
                 <div class="intro-cap">
-                  <p class="intro-cap-sub">8 years in product design<br>Growth, developer/ business tools, AI-powered experiences</p>
+                  <p class="intro-cap-sub">8 years in product design. Focused on growth strategy, enterprise tools, AI-powered experiences</p>
                 </div>
               </div>
               <div class="intro-card">
                 <div class="intro-photos"><div class="img-box"><img src="img_project/overview/1-3.png" alt=""></div><div class="img-box"><img src="img_project/overview/1-4.png" alt=""></div></div>
                 <div class="intro-cap">
-                                    <p class="intro-cap-sub"><b>Google</b>, Search Ads<br><b>Meta</b>, Monetization, Business Messaging</p>
+                                    <p class="intro-cap-sub">Worked at <b>Google</b> (Search Ads), <b>Meta</b> (Monetization, Business Messaging), and a <b>start-up</b></p>
                 </div>
               </div>
             </div>
@@ -336,32 +337,14 @@
         </div>
       </section>
 
-      <section class="panel" id="slide-2" data-group="intro" data-nav="intro-a">
-        <div class="panel-inner">
-          <div class="split-top-img">
-            <div class="split-text">
-              <h2 class="content-slidesection">Side Projects</h2>
-              <p class="content-title">Product builder with AI and front-end skills</p>
-            </div>
-            <div class="intro-cards">
-              <div class="intro-card">
-                <div class="intro-photos" style="grid-template-columns:1fr;"><div class="img-box" style="padding-top:24px;box-sizing:border-box;"><img src="img_project/overview/5.png" alt="" style="object-position:center;transform:scale(1.1);transform-origin:center;"></div></div>
-                <div class="intro-cap">
-                  <p class="intro-cap-sub">Used AI and front-end skills to design, build, and ship<br>Piano Day is now on the <a href="https://apps.apple.com/us/app/piano-day-sheet-practice/id6812560461" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">App Store</a></p>
-                </div>
-              </div>
-              <div class="intro-card"><video src="img_project/overview/video-piano-mobile.mp4" autoplay="" muted="" loop="" playsinline="" style="flex:1;min-height:0;width:100%;height:100%;object-fit:contain;background:#F6F6F6;border-radius:10px;display:block;transform:scale(1.2);transform-origin:center;"></video></div>
-            </div>
-          </div>
-        </div>
-      </section>
+      
 
       <!-- ═══ OVERVIEW ═══ -->
 
       
 
       
-      <section class="panel" id="slide-3" data-group="overview2" data-nav="overview">
+      <section class="panel dl-excluded" id="slide-3" data-group="overview2" data-nav="overview">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
@@ -387,32 +370,22 @@
 
       
 
-      <section class="panel" id="slide-3a" data-group="overview2" data-nav="framework">
-        <div class="panel-inner">
-          <div class="split-top">
-            <div class="split-text">
+      <section class="panel" id="slide-11"><div class="panel-inner divider-page transition"><div class="content-slidesection"><span style="letter-spacing: 0.4px; background-color: rgb(255, 255, 255);">Strategy</span></div><p class="transition-title">At Meta, I shaped the strategy and design that grew business messaging.</p></div></section><section class="panel" id="slide-3a" data-group="overview2" data-nav="framework">
+        <div class="panel-inner"><div class="split-top-img"><div class="split-text">
               <h2 class="content-slidesection">Strategy</h2>
-              <p class="content-title">Rebuilt user journey for WhatsApp Business paid adoption</p>
-              <p class="content-subtitle"><b class="desc-label">Challenge:</b> Growing demand with fragmented journeys → activation challenge.</p>
-              <p class="content-subtitle"><b class="desc-label">Work:</b> Rebuilt the journey from sign-up to paid adoption. Reversed a declining funnel, lifted adoption 9% and revenue 20%, and scaled to 3 products.</p>
-            </div>
-            <div class="split-img"><div class="slide-img" style="background:var(--surface);border: none;border-radius:20px;overflow:hidden;"><img src="img_project/01/1.jpg" alt="" style="width:100%;height:100%;object-fit:contain;display:block;"></div></div>
-          </div>
-        </div>
+              <p class="content-title">Turned competing adoption goals into a clear priority that drove paid adoption</p>
+              
+              
+            </div><div class="split-img"><div class="slide-img" style="background:var(--surface);border: none;border-radius:20px;overflow:hidden;"><img src="img_project/overview/1overview.jpg" alt="" style="width:100%;height:100%;object-fit:contain;display:block;"></div></div></div></div>
       </section>
 
       <section class="panel" id="slide-3b" data-group="overview2" data-nav="framework">
-        <div class="panel-inner">
-          <div class="split-top">
-            <div class="split-text">
+        <div class="panel-inner"><div class="split-top-img"><div class="split-text">
               <h2 class="content-slidesection">Strategy</h2>
-              <p class="content-title">Expanded Meta business platforms with new tools</p>
-              <p class="content-subtitle"><b class="desc-label">Challenge:</b> Saturated growth with limited tools → retention challenge.</p>
-              <p class="content-subtitle"><b class="desc-label">Work:</b> Used research to find a new opportunity and an MVP to validate it. The key was focusing on the right use case and keeping the flow simple.</p>
-            </div>
-            <div class="split-img"><div class="slide-img" style="background:var(--surface);border: none;border-radius:20px;overflow:hidden;"><img src="img_project/01/2-1.jpg" alt="" style="width:100%;height:100%;object-fit:contain;display:block;"></div></div>
-          </div>
-        </div>
+              <p class="content-title">Built tools behind business messaging across multiple platforms</p>
+              
+              
+            </div><div class="split-img"><div class="slide-img" style="background:var(--surface);border: none;border-radius:20px;overflow:hidden;"><img src="img_project/overview/2overview.jpg" alt="" style="width:100%;height:100%;object-fit:contain;display:block;"></div></div></div></div>
       </section>
 
       <section class="panel" id="slide-4" data-group="partner" data-nav="partner">
@@ -477,7 +450,9 @@
         </div>
       </section>
 
-      <section class="panel" id="slide-10" data-group="focus" data-nav="focus">
+      <section class="panel" id="slide-12"><div class="panel-inner divider-page transition"><div class="content-slidesection">App</div><p class="transition-title">Outside of work, I design and build my own products end to end, using AI to move fast while keeping every decision my own.</p></div></section><section class="panel" id="slide-13"><div class="panel-inner"><div class="split-top-img"><div class="split-text"><h2 class="content-slidesection">Tool</h2><p class="content-title">Built my own deck tool to create all slides from one source of truth</p></div><div class="split-img"><div class="slide-img"><img src="img_project/overview/11.jpg" alt=""></div></div></div></div></section><section class="panel" id="slide-2" data-group="intro" data-nav="intro-a">
+        <div class="panel-inner"><div class="split-top-img"><div class="split-text"><h2 class="content-slidesection">App</h2><p class="content-title">Vibe coding to build app from scratch</p></div><div class="split-img two"><div class="slide-img cap-box"><img src="img_project/overview/5.png" alt=""><p class="img-cap"></p></div><div class="slide-img cap-box"><video src="img_project/overview/video-piano-mobile.mp4" autoplay="" loop="" muted="" playsinline=""></video><p class="img-cap"></p></div></div></div></div>
+      </section><section class="panel" id="slide-10" data-group="focus" data-nav="focus">
         <div class="panel-inner">
           <div class="split-top-img">
             <div class="split-text">
@@ -487,7 +462,7 @@
             <div style="flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;"><a class="cs-card" href="project2.html" target="_blank" rel="noopener" style="display:flex;flex-direction:column;border: none;border-radius:20px;background:var(--surface);padding:22px;box-sizing:border-box;text-decoration:none;overflow:hidden;transition:border-color 0.2s, box-shadow 0.2s;"><div style="flex:0 0 auto;aspect-ratio:12/9;width:100%;position:relative;overflow:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;"><img src="img_project/01/a7.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px;"></div><h3 style="font-family:var(--serif);font-size:23px;font-weight:600;color:var(--ink);margin:24px 0 0;letter-spacing:-0.01em;">Paid adoption framework</h3><p style="font-family:var(--font);font-size:17px;font-weight:400;color:var(--ink4);margin:6px 0 0;line-height:1.4;">Defined a framework to close the adoption/revenue gap and scaled it to 3 products</p><span style="margin-top:auto;padding-top:12px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;color:var(--accent);">View case study →</span></a><a class="cs-card" href="project7.html" target="_blank" rel="noopener" style="display:flex;flex-direction:column;border: none;border-radius:20px;background:var(--surface);padding:22px;box-sizing:border-box;text-decoration:none;overflow:hidden;transition:border-color 0.2s, box-shadow 0.2s;"><div style="flex:0 0 auto;aspect-ratio:12/9;width:100%;position:relative;overflow:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;"><img src="img_project/01/a8.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px;"></div><h3 style="font-family:var(--serif);font-size:23px;font-weight:600;color:var(--ink);margin:24px 0 0;letter-spacing:-0.01em;">WhatsApp API setup flow</h3><p style="font-family:var(--font);font-size:17px;font-weight:400;color:var(--ink4);margin:6px 0 0;line-height:1.4;">Revamped content, capabilities, and structure to lift setup completion 3x</p><span style="margin-top:auto;padding-top:12px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;color:var(--accent);">View case study →</span></a></div>
           </div>
         </div>
-      </section>
+      </section><section class="panel dl-excluded" id="slide-15"><div class="panel-inner"><div class="split-top"><div class="split-text"><h2 class="content-slidesection">App</h2><p class="content-title">Piano practice app with elegant interface and powerful editor</p><p class="content-subtitle">Add subtext…</p></div><div class="split-img"><div class="slide-img"><video src="img_project/overview/fun_b.mp4" autoplay="" loop="" muted="" playsinline=""></video></div></div></div></div></section><section class="panel dl-excluded" id="slide-16"><div class="panel-inner"><div class="split-top"><div class="split-text"><h2 class="content-slidesection">App</h2><p class="content-title">Journal app with interactive experience and powerful editor</p><p class="content-subtitle">Add subtext…</p></div><div class="split-img"><div class="slide-img"><video src="img_project/overview/fun_a.mp4" autoplay="" loop="" muted="" playsinline=""></video></div></div></div></div></section><section class="panel dl-excluded" id="slide-14"><div class="panel-inner"><div class="split-top"><div class="split-text"><h2 class="content-slidesection">game</h2><p class="content-title">Mini game to celebrate my life event</p><p class="content-subtitle">Add subtext…</p></div><div class="split-img"><div class="slide-img"><video src="img_project/overview/fun_c.mp4" autoplay="" loop="" muted="" playsinline=""></video></div></div></div></div></section>
 
     </div>
   </div>
@@ -560,7 +535,7 @@
 
     // ── Page counter ──
     const pageCounter = document.getElementById('pageCounter');
-    const visiblePanels = Array.from(panels).filter(p => p.style.display !== 'none');
+    const visiblePanels = Array.from(panels).filter(p => !p.classList.contains('dl-excluded') && p.style.display !== 'none' && getComputedStyle(p).display !== 'none');
 
     // Each fixed-layer within a panel counts as its own page
     const panelSlideCount = p => Math.max(1, p.querySelectorAll('.fixed-layer').length);
@@ -1051,6 +1026,9 @@
             var el = document.getElementById(focus);
             if (el) { main.scrollTop = el.offsetTop; return; }
           }
+          // Don't restore saved scroll when the URL carries a hash (e.g. arriving
+          // from the project switcher's #cover link) — the hash target wins.
+          if (location.hash.length > 1) return;
           var v = localStorage.getItem(SKEY);
           if (v !== null) main.scrollTop = parseFloat(v);
         }, 300);

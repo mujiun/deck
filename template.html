@@ -123,7 +123,7 @@
   /* "transition" — a lighter in-section sub-divider: vertically centered page + its own
      title class (.transition-title) so it never fights .divider-title / .op-title. */
   .divider-page.transition{justify-content:center;}
-  .transition-title{font-family:var(--serif);color:var(--ink);font-weight:600;font-size:44px;line-height:1.1;letter-spacing:-.022em;max-width:60%;}
+  .transition-title{font-family:var(--serif);color:var(--ink);font-weight:600;font-size:44px;line-height:1.1;letter-spacing:-.022em;max-width:70%;}
 
   /* ───────────────────────── AGENDA (rows with dividers + title) ───────────────────────── */
   .agenda-list{display:flex;flex-direction:column;margin-top:24px;border-top:1px solid var(--border);}
@@ -133,9 +133,14 @@
   .ag-desc{margin-top:5px;}
 
   /* ───────────────────────── SPLIT LAYOUTS ───────────────────────── */
-  .split-top{display:grid;grid-template-columns:24fr 76fr;gap:48px;align-items:stretch;flex:1;min-height:0;}
+  .split-top{display:grid;grid-template-columns:minmax(0,20fr) minmax(0,80fr);gap:48px;align-items:stretch;flex:1;min-height:0;}
+  .split-top.split-top-37{grid-template-columns:minmax(0,30fr) minmax(0,70fr);}
   .split-text{display:flex;flex-direction:column;justify-content:flex-start;min-height:0;}
   .split-img{display:flex;align-items:center;justify-content:center;min-height:0;}
+  /* split-bulletpoint: title left (like split-top), 3 agenda-style points right */
+  .split-top.split-bulletpoint{grid-template-columns:minmax(0,30fr) minmax(0,70fr);}
+  .split-bulletpoint .bullet-right{min-width:0;display:flex;flex-direction:column;justify-content:flex-start;}
+  .split-bulletpoint .agenda-list{margin-top:0;width:100%;}
   .slide-img{width:100%;height:100%;background:#f6f6f6;border-radius:var(--radius-xl);
     display:flex;align-items:center;justify-content:center;overflow:hidden;}
   .slide-img img{max-width:100%;max-height:100%;object-fit:contain;display:block;}
@@ -152,8 +157,13 @@
   /* ── before / after: two grey containers, image + caption (subtext) inside ── */
   .split-img.two .ba-box{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:22px;gap:16px;overflow:hidden;}
   .split-img.two .ba-box .ph{flex:1;min-height:0;background:var(--mu-white);border-radius:var(--radius);}
-  .ba-cap{flex:0 0 auto;font-family:var(--font);font-size:15px;font-weight:400;color:var(--ink);line-height:1.5;}
+  .ba-cap{flex:0 0 auto;font-family:var(--font);font-size:15px;font-weight:400;color:var(--ink);line-height:1.5;text-align:center;}
   .ba-tag{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;}
+  /* split-top-img-1 per-image captions (neutral) */
+  .split-img.two .cap-box{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:22px;gap:16px;overflow:hidden;}
+  .split-img.two .cap-box .ph{flex:1;min-height:0;background:var(--mu-white);border-radius:var(--radius);}
+  .split-img.two .cap-box img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:top;border-radius:var(--radius);display:block;}
+  .img-cap{flex:0 0 auto;font-family:var(--font);font-size:15px;font-weight:400;color:var(--ink);line-height:1.5;}
 
   .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:9px;
     font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu-gray-400);}
@@ -328,6 +338,7 @@
       <div class="nav-head"><span class="gnum">01</span> Content Layout</div>
       <div class="nav-sub">
         <a class="nav-link" href="#split-top">split-top</a>
+        <a class="nav-link" href="#split-top-37">split-top-37</a>
         <a class="nav-link" href="#split-top-1">split-top-1</a>
         <a class="nav-link" href="#split-top-tab">split-top-tab</a>
         <a class="nav-link" href="#switcher">switcher</a>
@@ -337,6 +348,7 @@
         <a class="nav-link" href="#focus-mode">focus-mode</a>
         <a class="nav-link" href="#focus-img">focus-img</a>
         <a class="nav-link" href="#transition">transition</a>
+        <a class="nav-link" href="#split-bulletpoint">split-bulletpoint</a>
       </div>
     </div>
     <div class="nav-group" data-group="validation" data-divider="div2">
@@ -441,6 +453,38 @@
       </div>
     </section>
 
+    <section class="panel" id="split-top-37" data-group="strategy">
+      <div class="panel-inner">
+        <div class="split-top split-top-37">
+          <div class="split-text">
+            <h2 class="content-slidesection">Solution</h2>
+            <p class="content-title">A unified table to track the full client lifecycle</p>
+            <p class="content-subtitle">Same as split-top, but a fixed 3:7 column grid (30fr / 70fr) so the text gets a little more room and the split is consistent across slides.</p>
+          </div>
+          <div class="split-img"><div class="slide-img"><div class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 4 3 3-3 4 4"/></svg>Screenshot</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- split-bulletpoint -->
+    <section class="panel" id="split-bulletpoint" data-group="strategy">
+      <div class="panel-inner">
+        <div class="split-top split-bulletpoint">
+          <div class="split-text">
+            <h2 class="content-slidesection">Key points</h2>
+            <p class="content-title">Three things that mattered most</p>
+          </div>
+          <div class="bullet-right">
+            <div class="agenda-list">
+              <div class="agenda-row"><span class="ag-num">01</span><div><div class="ag-title">First point</div><div class="ag-desc">A fuller description of the first point — a sentence or two explaining what it is and why it mattered.</div></div></div>
+              <div class="agenda-row"><span class="ag-num">02</span><div><div class="ag-title">Second point</div><div class="ag-desc">A fuller description of the second point, with enough room for a line or two of supporting detail.</div></div></div>
+              <div class="agenda-row"><span class="ag-num">03</span><div><div class="ag-title">Third point</div><div class="ag-desc">A fuller description of the third point, adding a bit of context so the takeaway reads clearly.</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- split-top-1 -->
     <section class="panel" id="split-top-1" data-group="strategy">
       <div class="panel-inner">
@@ -527,8 +571,8 @@
             <p class="content-title">Realigned the team on the partner workflow</p>
           </div>
           <div class="split-img two">
-            <div class="slide-img"><div class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 4 3 3-3 4 4"/></svg>Image A</div></div>
-            <div class="slide-img"><div class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 4 3 3-3 4 4"/></svg>Image B</div></div>
+            <div class="slide-img cap-box"><div class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 4 3 3-3 4 4"/></svg>Image A</div><p class="img-cap">A short caption describing the first image.</p></div>
+            <div class="slide-img cap-box"><div class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 4 3 3-3 4 4"/></svg>Image B</div><p class="img-cap">A short caption describing the second image.</p></div>
           </div>
         </div>
       </div>

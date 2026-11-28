@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap');
+
+:root{
+  --surface:#f6f6f6; --card:#fff; --ink:#1d1d1f; --ink2:#6e6e73; --ink3:#8e8e93;
+  --border:#e8e8ea; --border2:#dfdfe2; --accent:#1d1d1f;
+  --font:'Commissioner',system-ui,sans-serif; --serif:'Fraunces',Georgia,serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden;max-width:100%}
+body{font-family:var(--font);background:var(--surface);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit}
+
+.wrap{max-width:1120px;margin:0 auto;padding:20px 20px 120px}
+
+/* header */
+.top{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px}
+.back{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink2);text-decoration:none;white-space:nowrap}
+.back:hover{color:var(--ink)}
+.htext h1{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.02em;margin:0;line-height:1.1}
+.htext .sub{margin:4px 0 0;color:var(--ink2);font-size:14px}
+
+/* stage */
+.stage{display:flex;gap:24px;align-items:flex-start;max-width:100%;min-width:0}
+@media (max-width:860px){ .stage{flex-direction:column;gap:10px} }
+
+/* phone / device preview */
+.phone{flex:0 0 auto;align-self:flex-start;position:sticky;top:16px;max-width:100%;overflow:hidden}
+@media (max-width:860px){ .phone{position:sticky;top:0;z-index:5;align-self:stretch;width:100%;background:var(--surface);padding:2px 0 4px} }
+.device{background:#111113;border-radius:18px;padding:4px;margin:0 auto;width:max-content;max-width:100%}
+.screen{position:relative;overflow:hidden;border-radius:15px;background:#fff;line-height:0}
+.screen iframe{border:0;transform-origin:top left;display:block}
+
+/* narrative */
+.narr{flex:1 1 auto;min-width:0;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px 26px}
+.narr-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.counter{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--ink3);font-variant-numeric:tabular-nums}
+.nav{display:flex;gap:8px}
+.nav button{font-family:var(--mono);font-size:12px;letter-spacing:.03em;color:var(--ink);background:var(--card);border:1px solid var(--border2);border-radius:999px;padding:7px 14px;cursor:pointer}
+.nav button:hover:not(:disabled){border-color:var(--ink)}
+.nav button:disabled{opacity:.35;cursor:default}
+
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:0 0 6px}
+.n-title{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-.016em;line-height:1.24;margin:0 0 14px;text-wrap:balance}
+.n-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.n-points li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.55;color:var(--ink)}
+.n-points li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--ink)}
+.n-points li.quiet{color:var(--ink2)}
+
+.n-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;padding-top:18px;border-top:1px solid var(--border)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:5px 11px}
+.tag::before{content:"◦ ";color:var(--ink3)}
+
+.legend{margin-top:22px;border-top:1px dashed var(--border);padding-top:14px}
+.legend summary{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);cursor:pointer}
+.legend .leg-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:12px}
+.legend .leg-grid div{font-size:12.5px;color:var(--ink2);line-height:1.4}
+.legend .leg-grid b{color:var(--ink);font-weight:600}
+@media (max-width:520px){ .legend .leg-grid{grid-template-columns:1fr} }

@@ -1,0 +1,1463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Deck Narrative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Commissioner:wght@300..700&display=swap" rel="stylesheet" />
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#f6f6f7; --surface:#fff; --surface2:#f2f2f3; --ink:#1d1d1f; --ink2:#6e6e73; --ink3:#9a9aa0;
+    --border:#e7e7ea; --border2:#efeff1; --accent:#1d1d1f;
+    --font:'Commissioner',-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    --serif:'Fraunces',Georgia,serif;
+    --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+    --ease:cubic-bezier(.25,.1,.25,1);
+    --radius:12px;
+  }
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{font-family:var(--font);font-size:14px;line-height:1.5;color:var(--ink);background:var(--bg);height:100vh;overflow:hidden}
+  .app{display:flex;height:100vh}
+  button{font-family:inherit;cursor:pointer}
+  .btn{border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:500;transition:background .15s}
+  .btn:hover{background:var(--surface2)}
+  .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.primary:hover{background:#000}
+  .btn.primary:disabled,.btn:disabled{opacity:.4;cursor:default}
+  .btn.sm{padding:5px 10px;font-size:12px}
+
+  /* ───── sidebar ───── */
+  .side{width:264px;flex:none;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;height:100vh}
+  .side-top{padding:18px 18px 12px;display:flex;align-items:center;justify-content:space-between}
+  .brand{font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--ink)}
+  .folder-row{margin:0 14px 10px;padding:10px 12px;background:var(--surface2);border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .folder-name{font-size:12px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .nav-scroll{flex:1;overflow-y:auto;padding:4px 10px 16px}
+  .nav-sec-head{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 4px}
+  .nsh-label{font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--ink3)}
+  .deck-list{display:flex;flex-direction:column;gap:2px}
+  .deck-item{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:8px;cursor:pointer;transition:background .12s}
+  .deck-item:hover{background:var(--surface2)}
+  .deck-item.on{background:var(--ink);color:#fff}
+  .deck-item.on .di-kebab{color:#fff}
+  .di-grip{flex:none;color:var(--ink3);cursor:grab;font-size:12px;line-height:1}
+  .di-grip:active{cursor:grabbing}
+  .deck-item.on .di-grip{color:rgba(255,255,255,.6)}
+  .deck-item.di-dragging{opacity:.4}
+  .deck-item.di-drop{background:var(--surface2);box-shadow:inset 0 2px 0 var(--ink)}
+  .nsh-label2{font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--ink3);margin:16px 0 3px;padding:0 8px}
+  .nav-drop{display:flex;flex-direction:column;gap:2px;border-radius:8px;min-height:8px;transition:box-shadow .1s}
+  .nav-drop.di-drop{box-shadow:inset 0 0 0 2px var(--ink);background:var(--surface2)}
+  .nav-hint{font-size:11px;color:var(--ink3);padding:7px 10px;font-style:italic}
+  .di-name{flex:1;font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .deck-item.dirty .di-name::after{content:"•";color:#e2a53b;margin-left:5px}
+  .di-kebab{border:none;background:transparent;color:var(--ink3);font-size:15px;padding:2px 6px;border-radius:6px;line-height:1}
+  .di-kebab:hover{background:rgba(0,0,0,.06)}
+  .side-empty{font-size:12px;color:var(--ink3);line-height:1.5;padding:12px 10px}
+
+  /* ───── main ───── */
+  .main{flex:1;display:flex;flex-direction:column;height:100vh;min-width:0;overflow-y:auto}
+  .main-head{flex:none;display:flex;align-items:center;gap:12px;padding:16px 28px;border-bottom:1px solid var(--border);background:var(--surface)}
+  .mh-title{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-.01em}
+  .mh-meta{font-size:12px;color:var(--ink3)}
+  .mh-spacer{flex:1}
+  .saved-pill{font-size:11px;color:#2a8a4a;opacity:0;transition:opacity .2s}
+  .saved-pill.on{opacity:1}
+  .main-body{flex:1;padding:24px 28px 80px}
+  .blank{max-width:560px;margin:10vh auto 0;text-align:center}
+  .blank h2{font-family:var(--serif);font-weight:600;font-size:26px;margin-bottom:12px}
+  .blank p{color:var(--ink2);line-height:1.6;margin-bottom:22px}
+  .hint{font-size:12px;color:var(--ink3);line-height:1.6;margin-bottom:18px;max-width:900px}
+
+  /* ───── sidebar collapse ───── */
+  .app.side-collapsed .side{display:none}
+  .side-toggle{border:none;background:transparent;color:var(--ink2);border-radius:7px;flex:none;width:30px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+  .side-toggle:hover{background:var(--surface2);color:var(--ink)}
+
+  /* ───── column filter bar ───── */
+  .cols-bar{display:flex;align-items:center;gap:7px;max-width:none;margin:0 0 14px;padding:2px 0}
+  .cols-label{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--ink3);margin-right:3px}
+  .col-chip{border:1px solid var(--border);background:var(--surface);color:var(--ink2);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:500;transition:all .12s}
+  .col-chip:hover{background:var(--surface2)}
+  .col-chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* ───── accordion (sections) ───── */
+  .acc{max-width:none;margin:0;display:flex;flex-direction:column;gap:12px}
+  .sec{border:1px solid var(--border);border-radius:14px;background:var(--surface);overflow:hidden;transition:opacity .12s}
+  .sec.dragging{opacity:.4}
+  .sec.drop-above{box-shadow:0 -3px 0 var(--ink)}
+  .sec.drop-below{box-shadow:0 3px 0 var(--ink)}
+  .sec.drop-into .sec-add{background:var(--surface2);box-shadow:inset 0 3px 0 var(--ink);color:var(--ink)}
+  .sec-head{display:flex;align-items:center;gap:9px;padding:14px 18px;cursor:pointer;user-select:none;background:var(--surface)}
+  .sec-head:hover{background:var(--surface2)}
+  .sec-grip{flex:none;color:var(--ink3);cursor:grab;font-size:13px;line-height:1;margin-right:1px}
+  .sec-grip:active{cursor:grabbing}
+  .sec-caret{color:var(--ink3);transition:transform .18s,color .12s;flex:none;display:inline-flex;align-items:center;justify-content:center;margin-left:4px;transform:rotate(180deg)}
+  .sec-head:hover .sec-caret{color:var(--ink)}
+  .sec.collapsed .sec-caret{transform:rotate(0deg)}
+  .sec-part{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.3px;color:var(--ink3);flex:none}
+  .sec-eyebrow{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--ink);outline:none;flex:none}
+  .sec-eyebrow[contenteditable]:focus{box-shadow:0 1px 0 var(--ink)}
+  .sec-pipe{color:var(--ink3);opacity:.5;flex:none}
+  .sec-name{flex:0 1 auto;min-width:0;font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:-.01em;outline:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sec-name[contenteditable]:focus{box-shadow:0 1px 0 var(--ink);white-space:normal}
+  .sec-spacer{flex:1}
+  .sec-count{font-size:11px;color:var(--ink3);font-family:var(--mono);flex:none}
+  .sec-body{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--border2)}
+  .sec.collapsed .sec-body{display:none}
+  .sec-add{display:flex;align-items:center;gap:6px;border:none;background:transparent;color:var(--ink3);font-size:12px;font-weight:500;padding:12px 18px;text-align:left;border-top:1px dashed var(--border)}
+  .sec-add:hover{background:var(--surface2);color:var(--ink)}
+  .sec.archive{background:#fafafa}
+  .sec.archive .sec-name{color:var(--ink2)}
+  .sec-note{font-size:10px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--ink3);border:1px solid var(--border);border-radius:999px;padding:2px 8px}
+  .sec-sub{flex:0 1 auto;min-width:40px;font-size:13px;color:var(--ink2);outline:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sec-sub[contenteditable]:focus{box-shadow:0 1px 0 var(--ink);white-space:normal}
+  .sec-sub:empty::before{content:attr(data-ph);color:var(--ink3)}
+  .sec-arch-hint{font-size:12px;color:var(--ink3);font-style:italic;padding:16px 18px}
+
+  /* ───── page card (stacked long card) ───── */
+  .pg{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;border-bottom:1px solid var(--border2);transition:background .12s}
+  .pg:last-child{border-bottom:none}
+  .pg:hover{background:#fbfbfc}
+  /* dotted connector linking sibling switcher pages */
+  .pg.link-up,.pg.link-down{position:relative}
+  .pg.link-up::before{content:"";position:absolute;left:25px;top:0;height:25px;border-left:2px dotted var(--ink3)}
+  .pg.link-down::after{content:"";position:absolute;left:25px;top:25px;bottom:0;border-left:2px dotted var(--ink3)}
+  .pg.link-up .pg-grip,.pg.link-down .pg-grip{position:relative;z-index:1}
+  .pg.dragging{opacity:.4}
+  .pg.drop{background:var(--surface2);box-shadow:inset 0 3px 0 var(--ink)}
+  .pg.ex{opacity:.45}
+  .pg.pg-div{background:#fafafa}
+  .pg.pg-div .pg-title{font-style:italic}
+  .pg-grip{flex:0 0 16px;color:var(--ink3);cursor:grab;font-size:15px;line-height:1.4;padding-top:2px;text-align:center}
+  .pg-grip:active{cursor:grabbing}
+  .pg-layout{flex:0 0 130px;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding-top:1px}
+  .lay-badge{display:inline-block;max-width:100%;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.2px;color:var(--ink2);background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:4px 6px;text-align:center;line-height:1.3;word-break:break-word}
+  .lay-select{width:100%;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.2px;color:var(--ink);background:var(--surface2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 24 24' fill='none' stroke='%239a9aa0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 5px center;border:1px solid var(--border);border-radius:7px;padding:4px 15px 4px 7px;text-align:left;text-overflow:ellipsis;-webkit-appearance:none;appearance:none;cursor:pointer}
+  .lay-select:hover{background-color:#ececee;border-color:var(--ink3)}
+  .pg-eyebrow{flex:0 0 104px;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--ink2);line-height:1.5;padding-top:4px;outline:none;word-break:break-word}
+  .pg-eyebrow:empty::before{content:"label";color:var(--ink3);text-transform:none;letter-spacing:0}
+  .pg-eyebrow[contenteditable]:focus{box-shadow:0 1px 0 var(--ink)}
+  .pg-title{flex:1.9 1 0;min-width:0;font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.28;letter-spacing:-.01em;color:var(--ink);outline:none;min-height:1.2em}
+  .pg-title:empty::before{content:"Untitled";color:var(--ink3)}
+  .pg-title[contenteditable]:focus{box-shadow:0 1px 0 var(--ink)}
+  .pg-title.multi{display:flex;flex-direction:column;gap:12px}
+  .pg-title-line{outline:none}
+  .pg-title-line[contenteditable]:focus{box-shadow:0 1px 0 var(--ink)}
+  .pg-sub{flex:2 1 0;min-width:0;display:flex;flex-direction:column;gap:4px}
+  .sub-line{font-size:13px;line-height:1.5;color:var(--ink2);outline:none}
+  .sub-line.sub-head{font-weight:600;color:var(--ink)}
+  .sub-line:empty::before{content:"—";color:var(--ink3)}
+  .sub-line.sw-embed{font-family:var(--mono);font-size:11.5px;color:var(--ink3)}
+  .sw-move{font-family:inherit;font-size:11px;line-height:1;margin-left:3px;padding:1px 5px;border:1px solid var(--border);border-radius:4px;background:#fff;color:var(--ink2);cursor:pointer;vertical-align:middle}
+  .sw-move:hover{background:var(--surface);color:var(--ink)}
+  .sw-add{display:inline-block;margin-top:6px;font-family:inherit;font-size:12px;padding:3px 9px;border:1px dashed var(--border);border-radius:5px;background:#fff;color:var(--ink2);cursor:pointer}
+  .sw-add:hover{border-color:var(--ink3);color:var(--ink)}
+  .sub-line.sw-embed:empty::before{content:attr(data-ph);color:var(--ink3)}
+  .sub-line[contenteditable]:focus{box-shadow:0 1px 0 var(--ink)}
+  /* .sub-one: single composer for split-top subtext — each line is a bullet/paragraph (Enter = new line) */
+  .sub-one{min-height:1.5em}
+  .sub-one>div{min-height:1.5em}
+  .sub-one>div:empty::before{content:"\00a0"}
+  .sub-one:empty::before{content:attr(data-ph);color:var(--ink3);pointer-events:none}
+  .vtag{display:inline-block;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--ink3);background:var(--surface2);border-radius:4px;padding:1px 5px;margin-bottom:3px}
+  .tm-head{display:flex;align-items:baseline;gap:6px;margin-top:4px}
+  .tm-head:first-child{margin-top:0}
+  .tm-nm{flex:1;min-width:0}
+  .tm-del{flex:none;border:none;background:transparent;color:var(--ink3);font-size:11px;cursor:pointer;padding:1px 5px;border-radius:4px;opacity:0;transition:opacity .1s}
+  .pg:hover .tm-del{opacity:.7}
+  .tm-del:hover{background:rgba(0,0,0,.06);color:#c23b3b;opacity:1}
+  .pg-thumb{flex:0 0 96px;width:96px;height:62px;border-radius:8px;overflow:hidden;border:1px solid var(--border);background:var(--surface2)}
+  .pg-thumb img,.pg-thumb video{width:100%;height:100%;object-fit:cover;display:block}
+  .pg-thumb.embed{display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--ink2);text-align:center;padding:4px;font-family:var(--mono)}
+  .pg-thumb.embed-prev{background:#fff}
+  .pg-thumb.embed-prev iframe{width:384px;height:248px;border:0;transform:scale(.25);transform-origin:top left;pointer-events:none}
+  .pg-thumb.none{border-style:dashed;display:flex;align-items:center;justify-content:center;color:var(--ink3);font-size:11px}
+  .pg-kebab{flex:0 0 24px;border:none;background:transparent;color:var(--ink3);font-size:16px;line-height:1;border-radius:6px;padding:3px 5px;align-self:start}
+  .pg-kebab:hover{background:rgba(0,0,0,.06)}
+
+  /* column filter visibility */
+  .col-off-template .pg-layout,
+  .col-off-label .pg-eyebrow,
+  .col-off-title .pg-title,
+  .col-off-subtext .pg-sub,
+  .col-off-image .pg-thumb{display:none}
+
+  /* row menu */
+  .rowmenu{position:fixed;z-index:60;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.14);padding:5px;min-width:168px}
+  .rowmenu-item{display:block;width:100%;text-align:left;border:none;background:transparent;padding:8px 10px;font-size:13px;border-radius:7px;color:var(--ink)}
+  .rowmenu-item:hover{background:var(--surface2)}
+  .rowmenu-item.danger{color:#c23b3b}
+
+  /* modal */
+  .modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;z-index:80}
+  .modal-ov.on{display:flex}
+  .modal{background:var(--surface);border-radius:16px;padding:22px;width:400px;max-width:92vw;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  .modal h3{font-family:var(--serif);font-size:18px;margin-bottom:6px}
+  .modal p{font-size:13px;color:var(--ink2);margin-bottom:16px;line-height:1.5}
+  .modal label{display:block;font-size:12px;color:var(--ink2);margin:10px 0 4px}
+  .modal input,.modal select{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:14px}
+  .modal-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+
+  /* toast */
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(14px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:all .25s;z-index:90}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast.err{background:#c23b3b}
+
+  /* image picker */
+  .pg-thumb.pick{cursor:pointer}
+  .pg-thumb.pick:hover{box-shadow:0 0 0 2px var(--ink)}
+  .pg-thumb-multi{flex:0 0 96px;display:flex;flex-direction:column;gap:6px}
+  .pg-thumb-multi .pg-thumb{width:96px;height:44px}
+  .col-off-image .pg-thumb-multi{display:none}
+  .img-tabs{display:flex;gap:6px;margin-bottom:12px}
+  .img-tab{border:1px solid var(--border);background:var(--surface);color:var(--ink2);border-radius:999px;padding:5px 14px;font-size:12px;font-weight:500;cursor:pointer}
+  .img-tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .img-cell-prev{position:relative;height:170px;overflow:hidden;background:#fff;display:block}
+  .img-cell-prev iframe{position:absolute;top:0;left:0;width:400%;height:680px;transform:scale(.25);transform-origin:top left;border:0;background:#fff;pointer-events:none}
+  .img-ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:100}
+  .img-modal{background:var(--surface);border-radius:16px;padding:20px;width:780px;max-width:92vw;max-height:84vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  .img-modal-head{font-family:var(--serif);font-size:18px;margin-bottom:12px}
+  .img-count{font-family:var(--mono);font-size:12px;color:var(--ink3);margin-left:6px}
+  .img-search{padding:9px 11px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:14px;margin-bottom:12px;flex:none}
+  .img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-auto-rows:max-content;align-items:start;align-content:start;gap:14px;overflow-y:auto;padding:2px;flex:1 1 auto;min-height:0}
+  .img-cell{border:1px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--surface2);transition:box-shadow .12s}
+  .img-cell:hover{box-shadow:0 0 0 2px var(--ink)}
+  .img-cell.sel{box-shadow:0 0 0 3px var(--ink);border-color:var(--ink)}
+  .img-cell.sel .img-cell-name{background:var(--ink);color:#fff}
+  .img-cell img,.img-cell video{width:100%;height:170px;object-fit:cover;object-position:top center;display:block;background:#fff}
+  .img-cell-name{font-size:10px;color:var(--ink2);padding:5px 7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono)}
+  .img-empty{grid-column:1/-1;color:var(--ink3);padding:24px;text-align:center}
+  .img-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:12px;flex:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="side-top">
+      <div class="brand"><span class="dot"></span>Deck Narrative</div>
+    </div>
+    <div class="folder-row">
+      <div class="folder-name" id="folderName">Not opened yet</div>
+      <button class="btn sm" id="btnConnect">Open</button>
+    </div>
+    <div class="nav-scroll">
+      <div class="nav-sec-head">
+        <span class="nsh-label">Projects</span>
+      </div>
+      <div class="deck-list" id="deckList">
+        <div class="side-empty">Click <b>Open</b> and choose the folder that holds your decks (e.g. <b>deck-11</b>). It's a one-time grant, then remembered.</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="main-head">
+      <button class="side-toggle" id="btnSide" title="Toggle sidebar" aria-label="Toggle sidebar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <div class="mh-title" id="mhTitle">Deck Narrative</div>
+      <div class="mh-meta" id="mhMeta"></div>
+      <div class="mh-spacer"></div>
+      <span class="saved-pill" id="savedPill">saved</span>
+      <button class="btn sm" id="btnPreview" disabled>Preview ↗</button>
+      <button class="btn primary sm" id="btnSave" disabled>Save</button>
+    </div>
+    <div class="main-body" id="mainBody">
+      <div class="blank" id="blank">
+        <h2>Review your deck as a narrative</h2>
+        <p>Open the folder with your decks, pick one, and review it <b>section by section</b> — each page shows its layout, title, and subtext. Edit text inline, drag to reorder, duplicate a deck for a new company, then Save back to the file. Chrome / Edge.</p>
+        <button class="btn primary" id="btnConnect2">Open folder</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-ov" id="modalOv">
+  <div class="modal">
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+    <div id="modalFields"></div>
+    <div class="modal-btns">
+      <button class="btn" id="modalCancel">Cancel</button>
+      <button class="btn primary" id="modalOk">OK</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var SELF = "deck-narrative.html";
+  var $ = function(id){ return document.getElementById(id); };
+  function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+  /* paste as PLAIN TEXT into any editable field — strip the source's formatting (blockquotes,
+     nested <p>s, <span style>, data-pm-slice, dir attrs, empty <p>s, etc.) so pasted copy keeps
+     OUR deck's styling, not whatever it came from. Capture phase so it beats the default paste. */
+  document.addEventListener("paste", function(e){
+    var t=e.target; if(!t||!t.isContentEditable) return;
+    e.preventDefault();
+    var txt=((e.clipboardData||window.clipboardData).getData("text/plain")||"").replace(/\r\n?/g,"\n").replace(/\n{2,}/g,"\n").replace(/^\s+|\s+$/g,"");
+    if(txt) document.execCommand("insertText", false, txt);
+  }, true);
+  /* read a contentEditable "one composer" as an array of line HTMLs (block children + <br> splits) */
+  function readLines(box){
+    var blocks=Array.prototype.filter.call(box.childNodes,function(n){ return n.nodeType===1 && /^(DIV|P|LI)$/.test(n.tagName); });
+    var lines;
+    if(blocks.length && blocks.length===box.childNodes.length){
+      lines=[]; blocks.forEach(function(b){ lines=lines.concat(b.innerHTML.split(/<br\s*\/?>/i)); });
+    } else {
+      lines=box.innerHTML.replace(/<\/(div|p|li)>/gi,"\n").replace(/<(div|p|li)[^>]*>/gi,"").replace(/<br\s*\/?>/gi,"\n").split("\n");
+    }
+    while(lines.length>1 && lines[lines.length-1].replace(/<[^>]+>|&nbsp;| |\s/g,"").length===0) lines.pop();
+    return lines.length?lines:[""];
+  }
+  /* Serialize flat composer lines back into the deck's canonical bullet structure:
+     a line carrying a .desc-label-header → a `<p class="content-desc[ gap-top]">` group header
+     (gap-top on every header except the first element); any plain line → an `<li class="content-subtitle">`
+     collected into a single `<ul class="bullets">`. This is structure-driven, not position-driven, so
+     adding / removing / reordering lines can never mis-map a header into an <li> (the scramble). It also
+     self-heals prior corruption by stripping all <b> wrappers from a header and re-wrapping exactly once. */
+  function serializeBulletLines(lines){
+    var out=[], inUl=false, first=true;
+    lines.forEach(function(ln){
+      if(ln.replace(/<[^>]+>|&nbsp;|\s/g,"").length===0) return;   // skip blank lines
+      if(/desc-label-header/.test(ln)){                            // group header
+        if(inUl){ out.push("</ul>"); inUl=false; }
+        var label=ln.replace(/<\/?b[^>]*>/gi,"").trim();           // drop every <b> (incl. nested/corrupt)
+        out.push('<p class="content-desc'+(first?"":" gap-top")+'"><b class="desc-label-header">'+label+"</b></p>");
+      } else {                                                     // bullet
+        if(!inUl){ out.push('<ul class="bullets">'); inUl=true; }
+        out.push('<li class="content-subtitle">'+ln+"</li>");
+      }
+      first=false;
+    });
+    if(inUl) out.push("</ul>");
+    return out.join("");
+  }
+  var CHEVRON='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+
+  /* ---------- resolve deck-relative URLs (tool may live in a subfolder of the deck folder) ---------- */
+  function deckBase(){
+    var dir=location.href.replace(/[^\/]*$/,"");              // folder holding this tool
+    var name=dirHandle&&dirHandle.name;
+    if(name){ var i=dir.lastIndexOf("/"+name+"/"); if(i>=0) return dir.slice(0,i+name.length+2); }
+    return dir;
+  }
+  function isAbs(s){ return /^(https?:|data:|blob:|file:|mailto:|#|\/\/|\/)/i.test(s); }
+  function resolveSrc(s){ if(!s) return s; return isAbs(s)?s:(deckBase()+s); }
+  function isVideo(p){ return /\.(mp4|mov|webm|m4v)$/i.test((p||"").split("#")[0].split("?")[0]); }
+  /* build the media element for a picked path — <video> (deck convention: autoplay/muted/loop/playsinline) for videos, else <img> */
+  function makeMedia(path){
+    if(isVideo(path)){ var v=cur.doc.createElement("video"); v.setAttribute("src",path); ["autoplay","loop","muted","playsinline"].forEach(function(a){ v.setAttribute(a,""); }); return v; }
+    var ni=cur.doc.createElement("img"); ni.setAttribute("src",path); ni.setAttribute("alt",""); return ni;
+  }
+
+  var dirHandle=null, decks=[], cur=null, collapsed={};
+
+  /* ---------- IndexedDB: remember folder handle ---------- */
+  var _db=null;
+  function idb(cb){
+    if(_db){ cb(_db); return; }
+    var r=indexedDB.open("deck-narrative",1);
+    r.onupgradeneeded=function(){ r.result.createObjectStore("kv"); };
+    r.onsuccess=function(){ _db=r.result; cb(_db); };
+    r.onerror=function(){ cb(null); };
+  }
+  function idbSet(k,v){ idb(function(db){ if(db) db.transaction("kv","readwrite").objectStore("kv").put(v,k); }); }
+  function idbGet(k,cb){ idb(function(db){ if(!db){cb(null);return;} var g=db.transaction("kv","readonly").objectStore("kv").get(k); g.onsuccess=function(){cb(g.result||null);}; g.onerror=function(){cb(null);}; }); }
+
+  /* ---------- toast / saved ---------- */
+  var toTO;
+  function toast(msg,err){ var t=$("toast"); t.textContent=msg; t.className="toast on"+(err?" err":""); clearTimeout(toTO); toTO=setTimeout(function(){ t.className="toast"; },2600); }
+  var pillTO;
+  function flashSaved(){ var p=$("savedPill"); p.classList.add("on"); clearTimeout(pillTO); pillTO=setTimeout(function(){ p.classList.remove("on"); },1400); }
+
+  /* ---------- connect + restore ---------- */
+  async function connect(){
+    try{ dirHandle=await window.showDirectoryPicker({mode:"readwrite"}); idbSet("dir",dirHandle); await afterConnect(); }
+    catch(e){ if(e&&e.name!=="AbortError") toast("Could not open folder: "+e.message,true); }
+  }
+  function tryRestore(){
+    idbGet("dir", async function(h){
+      if(!h) return;
+      try{
+        var perm=await h.queryPermission({mode:"readwrite"});
+        if(perm!=="granted"){ showReconnect(h); return; }
+        dirHandle=h; await afterConnect();
+      }catch(e){}
+    });
+  }
+  function showReconnect(h){
+    var list=$("deckList"); list.innerHTML="";
+    var b=el("button","btn primary","Reconnect “"+h.name+"”"); b.style.margin="12px 10px";
+    b.onclick=async function(){ try{ var p=await h.requestPermission({mode:"readwrite"}); if(p==="granted"){ dirHandle=h; await afterConnect(); } }catch(e){ toast("Permission denied",true); } };
+    list.appendChild(b);
+  }
+  async function afterConnect(){
+    $("folderName").textContent=dirHandle.name;
+    deckOrder=await new Promise(function(res){ idbGet("order:"+dirHandle.name,function(o){ res(o||null); }); });
+    deckSection=await new Promise(function(res){ idbGet("sections:"+dirHandle.name,function(o){ res(o||{}); }); })||{};
+    await scanDecks();
+    imageFiles=[]; htmlFiles=[]; scanImages(dirHandle,"");   // populate picker in the background
+  }
+
+  /* ---------- image / html picker (choose from the folder) ---------- */
+  var imageFiles=[], htmlFiles=[];
+  async function scanImages(handle, prefix){
+    try{
+      for await (var entry of handle.values()){
+        if(entry.kind==="file"){
+          if(/\.(png|jpe?g|webp|gif|svg|mp4|mov|webm|m4v)$/i.test(entry.name)) imageFiles.push(prefix+entry.name);   // images + videos share the "Images" tab
+          else if(/\.html?$/i.test(entry.name) && prefix) htmlFiles.push(prefix+entry.name);   // prototypes in subfolders
+        } else if(entry.kind==="directory"){
+          if(/^(backup|node_modules|\.)/i.test(entry.name)) continue;
+          await scanImages(entry, prefix+entry.name+"/");
+        }
+      }
+    }catch(e){}
+  }
+  /* folder(s) this deck references for a given media selector (e.g. img → "img_project/13/") */
+  function deckRefDirs(selector){
+    if(!cur) return [];
+    var dirs={};
+    slidesIn(cur.container).forEach(function(s){
+      Array.prototype.forEach.call(s.querySelectorAll(selector),function(el){
+        var src=(el.getAttribute("src")||"").split("#")[0].split("?")[0]; if(isAbs(src)||!src) return;
+        var i=src.lastIndexOf("/"); if(i>0) dirs[src.slice(0,i+1)]=1;
+      });
+    });
+    return Object.keys(dirs);
+  }
+  function openImagePicker(onPick){
+    var tab="img";
+    var dirsBy={img:deckRefDirs("img"), html:deckRefDirs("iframe")};
+    var showAll={img:!dirsBy.img.length, html:!dirsBy.html.length};
+    var ov=el("div","img-ov"), box=el("div","img-modal");
+    var head=el("div","img-modal-head"); box.appendChild(head);
+    var tabs=el("div","img-tabs");
+    var tabImg=el("button","img-tab on","Images"), tabHtml=el("button","img-tab","HTML embeds");
+    tabs.appendChild(tabImg); tabs.appendChild(tabHtml); box.appendChild(tabs);
+    var search=el("input","img-search"); search.type="text"; search.placeholder="Filter by name…"; box.appendChild(search);
+    var grid=el("div","img-grid"); box.appendChild(grid);
+    var selected=null;
+    var foot=el("div","img-foot"); var tog=el("button","btn sm"); var cancel=el("button","btn sm","Cancel"); var useBtn=el("button","btn primary sm","Use this image"); useBtn.disabled=true;
+    foot.appendChild(tog); foot.appendChild(cancel); foot.appendChild(useBtn); box.appendChild(foot);
+    cancel.onclick=function(){ document.body.removeChild(ov); };
+    function apply(){ if(selected==null) return; document.body.removeChild(ov); onPick(selected,tab); }
+    useBtn.onclick=apply;
+    function selectCell(cell,p){ Array.prototype.forEach.call(grid.querySelectorAll(".img-cell.sel"),function(c){ c.classList.remove("sel"); }); cell.classList.add("sel"); selected=p; useBtn.disabled=false; useBtn.textContent=(tab==="img"?"Use this image":"Embed this page"); }
+    function files(){ return tab==="img"?imageFiles:htmlFiles; }
+    function dirs(){ return dirsBy[tab]; }
+    function inScope(p){ return showAll[tab]||!dirs().length||dirs().some(function(d){ return p.indexOf(d)===0; }); }
+    function fill(){
+      var q=search.value.trim().toLowerCase();
+      var base=files().filter(inScope);
+      var list=base.filter(function(p){ return !q||p.toLowerCase().indexOf(q)>=0; });
+      head.innerHTML=(tab==="img"?"Choose an image":"Choose an HTML page to embed")+" <span class='img-count'>"+base.length+(showAll[tab]||!dirs().length?"":" in this project")+"</span>";
+      tog.style.display=dirs().length?"":"none";
+      tog.textContent=showAll[tab]?"This project only":("Show all ("+files().length+")");
+      grid.innerHTML="";
+      if(!list.length){ grid.appendChild(el("div","img-empty",files().length?"No match.":("No "+(tab==="img"?"images":"HTML files")+" found."))); return; }
+      list.slice(0,300).forEach(function(p){
+        var cell=el("div","img-cell"); cell.title=p;
+        if(tab==="img"){
+          if(isVideo(p)){ var mv=el("video"); mv.src=resolveSrc(p); ["muted","loop","playsinline","autoplay"].forEach(function(a){ mv.setAttribute(a,""); }); cell.appendChild(mv); }
+          else { var mi=el("img"); mi.src=resolveSrc(p); cell.appendChild(mi); }
+        }
+        else { var box=el("div","img-cell-prev"); var fr=el("iframe"); fr.src=resolveSrc(p); fr.setAttribute("scrolling","no"); box.appendChild(fr); cell.appendChild(box); }
+        cell.appendChild(el("div","img-cell-name",p.split("/").pop()));
+        if(selected===p) cell.classList.add("sel");
+        cell.onclick=function(){ selectCell(cell,p); };
+        cell.ondblclick=function(){ document.body.removeChild(ov); onPick(p,tab); };
+        grid.appendChild(cell);
+      });
+    }
+    function setTab(t){ tab=t; selected=null; useBtn.disabled=true; tabImg.classList.toggle("on",t==="img"); tabHtml.classList.toggle("on",t==="html"); grid.classList.toggle("html",t==="html"); fill(); }
+    tabImg.onclick=function(){ setTab("img"); }; tabHtml.onclick=function(){ setTab("html"); };
+    tog.onclick=function(){ showAll[tab]=!showAll[tab]; fill(); };
+    search.addEventListener("input",fill);
+    ov.appendChild(box);
+    ov.onclick=function(e){ if(e.target===ov) document.body.removeChild(ov); };
+    document.body.appendChild(ov); fill(); setTimeout(function(){ search.focus(); },30);
+  }
+  function embedBox(path){ return '<div class="embed-box"><iframe class="embed-frame" src="'+path+'" scrolling="no" title="Embed"></iframe></div>'; }
+  function setPageEmbed(group,path){
+    var primary=group.primary;
+    /* already an embed → just swap the source */
+    var ifr=primary.querySelector(".embed-box iframe, .embed-full iframe, iframe.embed-frame");
+    if(ifr){ ifr.setAttribute("src",path); setDirty(); render(); return; }
+    /* otherwise drop a deck-convention embed-box into the image container (.split-img > .embed-box) */
+    var cont=primary.querySelector(".split-img")||primary.querySelector(".slide-img");
+    if(!cont){ toast("This layout has no image area to embed into",true); return; }
+    cont.innerHTML=embedBox(path);
+    setDirty(); render();
+  }
+  function setSlideImgEmbed(si,path){ var cap=si.querySelector(".img-cap, .ba-cap"); si.classList.add("embed-wrap"); si.innerHTML=embedBox(path)+(cap?cap.outerHTML:""); setDirty(); render(); }
+  function setPageImage(group,path){
+    var primary=group.primary;
+    var si=primary.querySelector(".slide-img");
+    if(si){ setSlideImgImage(si,path); return; }
+    /* no slide-img wrapper: swap whatever media element is there, matching img↔video to the path */
+    var media=primary.querySelector("img,video");
+    if(media){ if((media.tagName==="VIDEO")===isVideo(path)){ media.setAttribute("src",path); } else { media.parentNode.replaceChild(makeMedia(path),media); } setDirty(); render(); }
+  }
+  /* set the image/video on ONE slide-img, preserving its caption (.ph → media). Swaps
+     the element type when switching between an image and a video. */
+  function setSlideImgImage(si,path){
+    var media=si.querySelector("img,video"), wantVideo=isVideo(path);
+    if(media && (media.tagName==="VIDEO")===wantVideo){ media.setAttribute("src",path); }
+    else {
+      var ni=makeMedia(path);
+      if(media){ media.parentNode.replaceChild(ni,media); }
+      else { var ph=si.querySelector(".ph"); if(ph){ ph.parentNode.replaceChild(ni,ph); } else { si.insertBefore(ni, si.firstChild); } }
+    }
+    setDirty(); render();
+  }
+  /* four-cards: set one card's background image (in its .ex-bg) */
+  function setCardImage(card,path){
+    var bg=card.querySelector(".ex-bg");
+    if(!bg){ bg=cur.doc.createElement("div"); bg.className="ex-bg"; card.insertBefore(bg,card.firstChild); }
+    var media=bg.querySelector("img,video"), wantVideo=isVideo(path);
+    if(media && (media.tagName==="VIDEO")===wantVideo){ media.setAttribute("src",path); }
+    else { var ni=makeMedia(path); if(media){ media.parentNode.replaceChild(ni,media); } else { bg.innerHTML=""; bg.appendChild(ni); } }
+    setDirty(); render();
+  }
+
+  /* ---------- scan folder (+ archive subfolder) ---------- */
+  async function scanDir(handle, archived, embeddedBy){
+    var out=[];
+    for await (var entry of handle.values()){
+      if(entry.kind!=="file") continue;
+      var nm=entry.name;
+      if(!/\.html?$/i.test(nm)) continue;
+      if(nm===SELF || nm==="deck-studio.html") continue;
+      try{
+        var f=await entry.getFile(); var text=await f.text();
+        var pdoc=new DOMParser().parseFromString(text,"text/html");
+        if(embeddedBy){ var re=/<iframe[^>]*\bsrc\s*=\s*["']([^"'#?]+\.html?)(?:[#?][^"']*)?["']/gi,mm; while((mm=re.exec(text))){ embeddedBy[mm[1].split("/").pop().toLowerCase()]=true; } }
+        if(pdoc.querySelectorAll("section.panel").length) out.push({name:nm,handle:entry,archived:archived});
+      }catch(e){}
+    }
+    return out;
+  }
+  async function scanDecks(){
+    decks=[]; var embeddedBy={};
+    var top=await scanDir(dirHandle,false,embeddedBy);
+    var arch=[];
+    try{ var ah=await dirHandle.getDirectoryHandle("archive"); arch=await scanDir(ah,true,null); }catch(e){}
+    decks=top.concat(arch);
+    decks.forEach(function(d){ d.embedded=!d.archived && !!embeddedBy[d.name.toLowerCase()]; });
+    decks.sort(function(a,b){ return a.name.localeCompare(b.name); });
+    applyOrder();
+    renderDeckList();
+  }
+  /* ---------- custom project order + section (left nav drag) ---------- */
+  var deckOrder=null, deckSection={}, dragDeck=null;
+  function sectionOf(d){ if(d.archived) return "archive"; return deckSection[d.name]||(d.embedded?"other":"project"); }
+  function deckByName(n){ for(var i=0;i<decks.length;i++) if(decks[i].name===n) return decks[i]; return null; }
+  function applyOrder(){
+    if(!deckOrder||!deckOrder.length) return;
+    decks.sort(function(a,b){
+      var ia=deckOrder.indexOf(a.name), ib=deckOrder.indexOf(b.name);
+      if(ia<0&&ib<0) return a.name.localeCompare(b.name);
+      if(ia<0) return 1; if(ib<0) return -1; return ia-ib;
+    });
+  }
+  function clearDeckDrop(){ Array.prototype.forEach.call(document.querySelectorAll(".deck-item.di-drop,.nav-drop.di-drop"),function(i){ i.classList.remove("di-drop"); }); }
+  function persistNav(){ idbSet("order:"+dirHandle.name,deckOrder); idbSet("sections:"+dirHandle.name,deckSection); }
+  /* place dragged deck into targetSection, before beforeName (or at that section's end) */
+  function placeDeck(src,targetSection,beforeName){
+    var d=deckByName(src); if(!d) return;
+    if(targetSection==="archive"){ moveDeck(d,true); return; }            // dropping into Archive = archive the file
+    if(d.archived){ moveDeck(d,false); deckSection[src]=targetSection; return; } // out of archive = unarchive
+    deckSection[src]=targetSection;
+    var all=decks.filter(function(x){return !x.archived;}).map(function(x){return x.name;});
+    all=all.filter(function(n){return n!==src;});
+    var idx;
+    if(beforeName){ idx=all.indexOf(beforeName); if(idx<0) idx=all.length; }
+    else { var last=-1; all.forEach(function(n,i){ var dd=deckByName(n); if(dd&&sectionOf(dd)===targetSection) last=i; }); idx=last+1; }
+    all.splice(idx,0,src);
+    deckOrder=all; persistNav(); applyOrder(); renderDeckList();
+  }
+  var showEmbedded=false, showArchive=false;
+  function renderDeckList(){
+    var list=$("deckList"); list.innerHTML="";
+    if(!decks.length){ list.appendChild(el("div","side-empty","No decks (.html with <b>section.panel</b> slides) in this folder.")); return; }
+    function add(d,toList){
+      var item=el("div","deck-item"+(cur&&cur.name===d.name?" on":"")+(cur&&cur.name===d.name&&cur.dirty?" dirty":""));
+      var grip=el("span","di-grip","⠿"); grip.draggable=true;
+      grip.addEventListener("dragstart",function(e){ e.stopPropagation(); dragDeck=d.name; item.classList.add("di-dragging"); });
+      grip.addEventListener("dragend",function(){ dragDeck=null; item.classList.remove("di-dragging"); clearDeckDrop(); });
+      item.addEventListener("dragover",function(e){ if(!dragDeck||dragDeck===d.name) return; e.preventDefault(); e.stopPropagation(); clearDeckDrop(); item.classList.add("di-drop"); });
+      item.addEventListener("drop",function(e){ if(!dragDeck||dragDeck===d.name) return; e.preventDefault(); e.stopPropagation(); placeDeck(dragDeck,sectionOf(d),d.name); });
+      item.appendChild(grip);
+      item.appendChild(el("span","di-name",d.name.replace(/\.html?$/i,"")));
+      var kb=el("button","di-kebab","⋯"); kb.title="Project actions";
+      kb.onclick=function(e){ e.stopPropagation(); openFileMenu(kb,d); };
+      item.appendChild(kb);
+      item.onclick=function(){ openDeck(d); };
+      toList.appendChild(item);
+    }
+    /* a section group that accepts drops (→ move dragged deck to this section's end) */
+    function group(sectionKey){
+      var wrap=el("div","nav-drop"); wrap.dataset.section=sectionKey;
+      wrap.addEventListener("dragover",function(e){ if(!dragDeck) return; e.preventDefault(); clearDeckDrop(); wrap.classList.add("di-drop"); });
+      wrap.addEventListener("dragleave",function(e){ if(e.target===wrap) wrap.classList.remove("di-drop"); });
+      wrap.addEventListener("drop",function(e){ if(!dragDeck) return; e.preventDefault(); wrap.classList.remove("di-drop"); placeDeck(dragDeck,sectionKey,null); });
+      return wrap;
+    }
+    var projWrap=group("project");
+    decks.filter(function(d){return sectionOf(d)==="project";}).forEach(function(d){ add(d,projWrap); });
+    list.appendChild(projWrap);
+
+    list.appendChild(el("div","nsh-label2","Other pages"));
+    var otherWrap=group("other");
+    var others=decks.filter(function(d){return sectionOf(d)==="other";});
+    if(others.length) others.forEach(function(d){ add(d,otherWrap); });
+    else otherWrap.appendChild(el("div","nav-hint","Drag a project here"));
+    list.appendChild(otherWrap);
+
+    var arch=decks.filter(function(d){return d.archived;});
+    var ah=el("div","nav-sec-head"); ah.style.cursor="pointer"; ah.style.marginTop="14px";
+    ah.appendChild(el("span","nsh-label",(showArchive?"&#9662; ":"&#9656; ")+"Archive ("+arch.length+")"));
+    ah.onclick=function(){ showArchive=!showArchive; renderDeckList(); };
+    list.appendChild(ah);
+    var archWrap=group("archive");
+    if(showArchive){ if(arch.length) arch.forEach(function(d){ add(d,archWrap); }); else archWrap.appendChild(el("div","nav-hint","Drag a project here to archive")); }
+    list.appendChild(archWrap);
+  }
+
+  /* ---------- open deck ---------- */
+  async function openDeck(d){
+    if(cur&&cur.dirty&&!confirm("Discard unsaved changes to “"+cur.name+"”?")) return;
+    try{
+      var f=await d.handle.getFile(); var text=await f.text();
+      var doc=new DOMParser().parseFromString(text,"text/html");
+      normalizeDeck(doc);
+      var first=doc.querySelector("section.panel");
+      if(!first){ toast("No slides in this deck",true); return; }
+      var container=first.parentNode;
+      slidesIn(container).forEach(function(s,i){ if(!s.id) s.id="dn-slide-"+i; });
+      cur={name:d.name,handle:d.handle,doc:doc,container:container,dirty:false,archived:!!d.archived,path:(d.archived?"archive/":"")+d.name,loadedText:text};
+      $("mhTitle").textContent=d.name.replace(/\.html?$/i,"");
+      $("btnSave").disabled=false; $("btnPreview").disabled=false;
+      renderDeckList(); render();
+    }catch(e){ toast("Open failed: "+e.message,true); }
+  }
+  /* repair flattened layouts so they render AND can receive an image:
+     a .split-top whose content items are direct children (no .split-text wrapper, no .split-img)
+     scatters across the grid columns in the real deck. Wrap text in .split-text + add a .split-img. */
+  function normalizeDeck(doc){
+    Array.prototype.forEach.call(doc.querySelectorAll(".split-top, .split-top-img"),function(st){
+      if(st.querySelector(":scope > .split-text")) return;
+      var kids=Array.prototype.filter.call(st.children,function(c){ return c.nodeType===1&&!(c.classList&&(c.classList.contains("split-img")||c.classList.contains("split-text"))); });
+      if(!kids.length) return;
+      var stext=doc.createElement("div"); stext.className="split-text";
+      kids.forEach(function(k){ stext.appendChild(k); });
+      st.insertBefore(stext, st.firstChild);
+      if(!st.querySelector(":scope > .split-img")){
+        var simg=doc.createElement("div"); simg.className="split-img";
+        simg.innerHTML='<div class="slide-img"><div class="ph">Image</div></div>';
+        st.appendChild(simg);
+      }
+    });
+    /* wrap a bare .split-top (direct child of section) in .panel-inner for consistent padding */
+    Array.prototype.forEach.call(doc.querySelectorAll("section.panel > .split-top, section.panel > .split-top-img"),function(st){
+      var pi=doc.createElement("div"); pi.className="panel-inner";
+      st.parentNode.insertBefore(pi, st); pi.appendChild(st);
+    });
+    normalizeSplitText(doc);
+  }
+
+  /* ── Clean contenteditable / paste cruft out of every .split-text at LOAD ──
+     ROOT CAUSE this fixes: the page editor only recognizes elements via subEls()/titleEl()/
+     eyebrowEl() (specific classes). A bare classless <div>/<p dir="ltr"> (what contenteditable
+     leaves when you paste or split a paragraph) is INVISIBLE to the editor but still lives in
+     the slide DOM, so serialize() writes it back on every Save — resurrecting old copy you
+     thought you deleted. We normalize it into cur.doc at parse so it's never invisible-but-kept:
+     drop empty orphans, promote text-bearing orphans to a real (visible, editable) subtitle,
+     and unwrap style-only <span> cruft inside eyebrows/titles/subtitles. */
+  var ST_KEEP = ".content-slidesection,.content-title,.content-subtitle,.content-desc,.divider-desc,.divider-title,.transition-title,.desc-label-header,.desc-label,.agenda-list,.bullets,.bullet-right,.tool-menu,.split-tab-bar,.split-tab-pane,.cvr-eyebrow,.cvr-title,.cvr-sub,.cvr-meta,.op-eyebrow,.op-title,.ba-cap,.img-cap";
+  function normalizeSplitText(doc){
+    Array.prototype.forEach.call(doc.querySelectorAll(".split-text"),function(st){
+      Array.prototype.slice.call(st.children).forEach(function(c){
+        if(c.nodeType!==1) return;
+        if(c.matches&&c.matches(ST_KEEP)) return;                 // recognized structural element → keep as-is
+        var hasText=(c.textContent||"").replace(/ /g," ").trim().length>0;
+        if(!hasText){ c.remove(); return; }                        // empty orphan (<p></p>, <p><br></p>, <div><b><br></b></div>, <br>) → drop
+        var p=doc.createElement("p"); p.className="content-subtitle"; p.innerHTML=c.innerHTML;   // text orphan → real subtitle
+        c.parentNode.replaceChild(p,c);
+      });
+      /* unwrap style-only <span> cruft inside the recognized text elements (letter-spacing /
+         background-color spans contenteditable injects) so the saved file is clean too */
+      Array.prototype.forEach.call(st.querySelectorAll(".content-slidesection span[style], .content-title span[style], .content-subtitle span[style], .content-desc span[style]"),function(sp){
+        if(sp.getAttribute("class")) return;                       // only unwrap classless style spans
+        while(sp.firstChild) sp.parentNode.insertBefore(sp.firstChild, sp);
+        sp.remove();
+      });
+      /* collapse a <p class="content-subtitle"> that only wraps block children (p/div) — HTML
+         parsing can leave an empty one + sibling orphans; the orphan pass above already promoted
+         the siblings, so an empty subtitle remnant here is safe to drop */
+      Array.prototype.forEach.call(st.querySelectorAll(".content-subtitle, .content-desc"),function(cs){
+        if(!(cs.textContent||"").replace(/ /g," ").trim() && !cs.querySelector("img,video,iframe")) cs.remove();
+      });
+    });
+  }
+  function slidesIn(container){ return Array.prototype.filter.call(container.children,function(c){ return c.nodeType===1&&c.matches("section.panel"); }); }
+  function setDirty(){ if(cur&&!cur.dirty){ cur.dirty=true; renderDeckList(); } updateMeta(); }
+  function updateMeta(){ $("mhMeta").textContent=cur?(slidesIn(cur.container).length+" pages"+(cur.dirty?" · unsaved":"")):""; }
+
+  /* ---------- parse helpers ---------- */
+  function titleEl(sec){ return sec.querySelector(".content-title, .op-title, .cover-hero-title, .cvr-title, .divider-title, .transition-title, .tm-item.active .tm-name"); }
+  function eyebrowEl(sec){ return sec.querySelector(".content-slidesection, .op-eyebrow, .cvr-eyebrow, .divider-eyebrow"); }
+  function subEls(sec){
+    var all=Array.prototype.slice.call(sec.querySelectorAll(".content-subtitle, .content-desc, .divider-desc, .cvr-sub, .desc-label-header, .tm-sub, .ag-title, .ag-desc, .ba-cap, li"));
+    return all.filter(function(e){ return !all.some(function(o){ return o!==e&&o.contains(e); }); });
+  }
+  function isSubHead(e){ return e.classList.contains("desc-label-header")||e.classList.contains("ag-title")||!!e.querySelector(".desc-label-header"); }
+  function isDivider(sec){ var dp=sec.querySelector(".divider-page, .divider-title"); if(!dp) return false; if(dp.classList&&dp.classList.contains("transition")) return false; return true; }
+  function isCover(sec){ return sec.id==="cover"||!!sec.querySelector(".cover-hero-title, .cvr-title, .cover-dark"); }
+  function isEx(sec){ return sec.classList.contains("dl-excluded"); }
+  function primaryMedia(sec){
+    var img=sec.querySelector("img"); if(img&&img.getAttribute("src")) return {type:"img",src:img.getAttribute("src")};
+    var vid=sec.querySelector("video"); if(vid){ var s=vid.getAttribute("src")||(vid.querySelector("source")&&vid.querySelector("source").getAttribute("src")); if(s) return {type:"video",src:s}; }
+    var ifr=sec.querySelector("iframe"); if(ifr&&ifr.getAttribute("src")) return {type:"embed",src:ifr.getAttribute("src")};
+    return null;
+  }
+  /* template detection → real content-layout name + template.html anchor (see template.html nav 01/02/03) */
+  var TEMPLATE_BASE="../template.html";
+  function templateOf(sec){
+    if(isDivider(sec)) return {name:"divider",anchor:"div1"};
+    if(isCover(sec)) return {name:"cover",anchor:"cover"};
+    var has=function(s){ return !!sec.querySelector(s); };
+    if(has(".transition-title")||(has(".divider-page.transition"))) return {name:"transition",anchor:"transition"};
+    if(has(".bigstats")||has(".bs-num")) return {name:"metrics",anchor:"metrics"};
+    if(has(".dtable")||has(".dt-row")) return {name:"compare",anchor:"compare"};
+    if(has(".roadmap")||has(".rm-track")) return {name:"roadmap",anchor:"roadmap"};
+    if(has(".proc-wrap")) return {name:"proc-wrap",anchor:"process"};
+    if(has(".four-cards")) return {name:"four-cards",anchor:"cards"};
+    if(has(".split-bulletpoint")||has(".bullet-right")) return {name:"split-bulletpoint",anchor:"split-bulletpoint"};
+    if(has(".agenda-row")) return {name:"agenda",anchor:"agenda"};
+    if(has(".tool-menu")) return {name:"switcher",anchor:"switcher"};
+    if(has(".embed-full")) return {name:"focus-mode",anchor:"focus-mode"};
+    if(has(".full-img")) return {name:"focus-img",anchor:"focus-img"};
+    if(has(".split-top-tab")) return {name:"split-top-tab",anchor:"split-top-tab"};
+    if(has(".ba-box")||has(".ba-cap")) return {name:"before-after",anchor:"before-after"};
+    if(has(".split-top-img")) return has(".split-img.two") ? {name:"split-top-img-1",anchor:"split-top-img-1"} : {name:"split-top-img",anchor:"split-top-img"};
+    if(has(".split-top-37")) return {name:"split-top-37",anchor:"split-top-37"};
+    /* a split-top with bullets is still just a split-top (switchable) — bullets are content, not a locked layout */
+    if(has(".split-top")) return {name:"split-top",anchor:has(".bullets")?"split-top-1":"split-top"};
+    if(has(".embed-box")||has("iframe")) return {name:"embed-box",anchor:"embed"};
+    return {name:"custom",anchor:""};
+  }
+  function slideNumLabel(sec){ var m=/-(\d+[a-z]*)$/i.exec(sec.id||""); return m?("#"+m[1]):""; }
+
+  /* ---------- switchable content layouts (dropdown rebuilds the layout, keeps content) ---------- */
+  var LAYOUTS=["split-top","split-top-37","split-bulletpoint","split-top-img","split-top-img-1","split-top-tab","before-after","four-cards","switcher","focus-mode","focus-img","transition"];
+  function hasContentWrap(sec){ return !!sec.querySelector(".split-top, .split-top-img, .embed-full, .full-img"); }
+  function grabParts(sec){
+    var tw=sec.querySelector(".split-text"), textHTML;
+    if(tw){
+      var clone=tw.cloneNode(true);
+      // strip layout-specific widgets so the converted layout isn't re-detected as the old template
+      Array.prototype.forEach.call(clone.querySelectorAll(".tool-menu, .split-tab-bar, .split-tab-pane"),function(n){ n.remove(); });
+      if(sec.querySelector(".tool-menu")){ // switcher → carry the active option as title/subtitle
+        var an=sec.querySelector(".tool-menu .tm-item.active .tm-name")||sec.querySelector(".tool-menu .tm-name");
+        var as=sec.querySelector(".tool-menu .tm-item.active .tm-sub")||sec.querySelector(".tool-menu .tm-sub");
+        if(an&&!clone.querySelector(".content-title")){ var p=cur.doc.createElement("p"); p.className="content-title"; p.innerHTML=an.innerHTML; clone.appendChild(p); }
+        if(as&&!clone.querySelector(".content-subtitle")){ var p2=cur.doc.createElement("p"); p2.className="content-subtitle"; p2.innerHTML=as.innerHTML; clone.appendChild(p2); }
+      }
+      textHTML=clone.innerHTML;
+    } else {
+      var e=eyebrowEl(sec), t=titleEl(sec);
+      textHTML='<h2 class="content-slidesection">'+(e?e.innerHTML:"Section")+'</h2><p class="content-title">'+(t?t.innerHTML:"Title")+'</p>';
+    }
+    var si=sec.querySelector(".split-img");
+    var splitImgStyle=si?si.getAttribute("style"):null;
+    var splitImgInner=(si && !si.querySelector(".split-tab-bar") && !si.querySelector(".tool-menu"))?si.innerHTML:null;
+    var slideImg=sec.querySelector(".slide-img"), img=sec.querySelector("img"), vid=sec.querySelector("video"), ifr=sec.querySelector("iframe");
+    var mediaBlock=slideImg?slideImg.outerHTML:(img?('<div class="slide-img">'+img.outerHTML+'</div>'):(vid?('<div class="slide-img">'+vid.outerHTML+'</div>'):'<div class="slide-img"><div class="ph">Image</div></div>'));
+    var iframeHTML=ifr?ifr.outerHTML:'<iframe class="embed-frame" scrolling="no" src="" title="Embed"></iframe>';
+    // title-only (eyebrow + title, no subtitle) — for layouts that don't use a subtitle
+    var tmp=cur.doc.createElement("div"); tmp.innerHTML=textHTML;
+    var cs=tmp.querySelector(".content-slidesection"), ct=tmp.querySelector(".content-title");
+    var titleOnly=(cs?cs.outerHTML:"")+(ct?ct.outerHTML:'<p class="content-title">Title</p>');
+    return {textHTML:textHTML,titleOnly:titleOnly,splitImgStyle:splitImgStyle,splitImgInner:splitImgInner,mediaBlock:mediaBlock,iframeHTML:iframeHTML};
+  }
+  function simgDiv(p,extraCls){ return '<div class="split-img'+(extraCls?" "+extraCls:"")+'"'+(p.splitImgStyle?' style="'+p.splitImgStyle.replace(/"/g,"&quot;")+'"':"")+'>'; }
+  function defaultTabs(){ return '<div class="split-tab-bar"><button class="split-tab-btn active" data-tab="t1">Tab 1</button><button class="split-tab-btn" data-tab="t2">Tab 2</button></div><div class="split-tab-pane active" id="t1"><div class="ph">Variant A</div></div><div class="split-tab-pane" id="t2"><div class="ph">Variant B</div></div>'; }
+  function layoutHTML(name,p){
+    var simg=p.splitImgInner||p.mediaBlock;
+    switch(name){
+      case "split-top": return '<div class="split-top"><div class="split-text">'+p.textHTML+'</div>'+simgDiv(p,"")+simg+'</div></div>';
+      case "split-top-37": return '<div class="split-top split-top-37"><div class="split-text">'+p.textHTML+'</div>'+simgDiv(p,"")+simg+'</div></div>';
+      case "split-bulletpoint": return '<div class="split-top split-bulletpoint"><div class="split-text">'+p.titleOnly+'</div><div class="bullet-right"><div class="agenda-list">'
+        +'<div class="agenda-row"><span class="ag-num">01</span><div><div class="ag-title">First point</div><div class="ag-desc">A fuller description of the first point.</div></div></div>'
+        +'<div class="agenda-row"><span class="ag-num">02</span><div><div class="ag-title">Second point</div><div class="ag-desc">A fuller description of the second point.</div></div></div>'
+        +'<div class="agenda-row"><span class="ag-num">03</span><div><div class="ag-title">Third point</div><div class="ag-desc">A fuller description of the third point.</div></div></div>'
+        +'</div></div></div>';
+      case "split-top-img": return '<div class="split-top-img"><div class="split-text">'+p.titleOnly+'</div>'+simgDiv(p,"")+simg+'</div></div>';
+      case "split-top-img-1": return '<div class="split-top-img"><div class="split-text">'+p.titleOnly+'</div><div class="split-img two"><div class="slide-img cap-box"><div class="ph">Image</div><p class="img-cap"></p></div><div class="slide-img cap-box"><div class="ph">Image</div><p class="img-cap"></p></div></div></div>';
+      case "split-top-tab": return '<div class="split-top split-top-tab"><div class="split-text">'+p.textHTML+'</div><div class="split-img">'+(/split-tab-bar/.test(simg)?simg:defaultTabs())+'</div></div>';
+      case "before-after": return '<div class="split-top-img"><div class="split-text">'+p.titleOnly+'</div><div class="split-img two"><div class="slide-img ba-box"><div class="ph">Before</div><p class="ba-cap"><span class="ba-tag">Before</span>Describe the before state</p></div><div class="slide-img ba-box"><div class="ph">After</div><p class="ba-cap"><span class="ba-tag">After</span>Describe the after state</p></div></div></div>';
+      case "switcher": return '<div class="split-top"><div class="split-text">'+p.textHTML+'</div><div class="split-img plain"><div class="embed-wrap"><div class="embed-box"><div class="embed-body">'+p.iframeHTML+'</div></div></div></div></div>';
+      case "focus-mode": return '<div class="embed-full"><div class="embed-box"><div class="embed-body">'+p.iframeHTML+'</div></div></div>';
+      case "focus-img": return '<div class="full-img">'+p.mediaBlock+'</div>';
+      case "four-cards": return '<div class="split-top-img"><div class="split-text">'+p.titleOnly+'</div><div class="split-img"><div class="four-cards">'
+        +'<div class="ex-card"><div class="ex-bg"></div><div class="ex-text"><p class="ex-name">Card one</p><p class="ex-sub">A short description.</p></div></div>'
+        +'<div class="ex-card"><div class="ex-bg"></div><div class="ex-text"><p class="ex-name">Card two</p><p class="ex-sub">A short description.</p></div></div>'
+        +'<div class="ex-card"><div class="ex-bg"></div><div class="ex-text"><p class="ex-name">Card three</p><p class="ex-sub">A short description.</p></div></div>'
+        +'<div class="ex-card"><div class="ex-bg"></div><div class="ex-text"><p class="ex-name">Card four</p><p class="ex-sub">A short description.</p></div></div>'
+        +'</div></div></div>';
+    }
+    return null;
+  }
+  function switchLayout(group,name){
+    if(!name||name==="__cur") return;
+    group.members.forEach(function(sec){
+      if(isDivider(sec)||isCover(sec)) return;   /* transition IS switchable (it's a page card), dividers/cover are not */
+      var pi=sec.querySelector(".panel-inner");
+      var parts=grabParts(sec);
+      if(name==="transition"){
+        var tmp=cur.doc.createElement("div"); tmp.innerHTML=parts.titleOnly;
+        var ct=tmp.querySelector(".content-title"); var title=ct?ct.innerHTML:"Transition title";
+        /* keep the eyebrow label if the page had one — a labeled transition shows as a nav child */
+        var cs=tmp.querySelector(".content-slidesection");
+        var eyeHTML=(cs&&cs.textContent.trim())?('<div class="content-slidesection">'+cs.innerHTML+'</div>'):"";
+        var inner=eyeHTML+'<p class="transition-title">'+title+'</p>';
+        if(pi){ pi.classList.add("divider-page","transition"); pi.innerHTML=inner; }
+        else { sec.innerHTML='<div class="panel-inner divider-page transition">'+inner+'</div>'; }
+        return;
+      }
+      var html=layoutHTML(name,parts); if(html==null) return;
+      if(pi){ pi.classList.remove("divider-page","transition"); pi.innerHTML=html; }   /* strip transition classes when leaving it */
+      else sec.innerHTML='<div class="panel-inner">'+html+'</div>';
+    });
+    setDirty(); render();
+  }
+
+  /* ---------- variant grouping (6 / 6a / 6b = one card) ---------- */
+  function baseKeyOf(sec){ var m=/^(?:slide|dn-slide)-(\d+)([a-z]*)$/i.exec(sec.id); return m?("n"+m[1]):sec.id; }
+  function variantOf(sec){ var m=/^(?:slide|dn-slide)-(\d+)([a-z]+)$/i.exec(sec.id); return m?m[2]:""; }
+  function isTransition(sec){ return !!sec.querySelector(".divider-page.transition, .transition-title"); }
+  /* signature of a switcher's option set — sibling switcher pages share it (used to link them) */
+  function switcherSig(sec){ var it=sec.querySelector(".tool-menu")?sec.querySelectorAll(".tool-menu .tm-name"):null; if(!it||!it.length) return null; return Array.prototype.map.call(it,function(n){return n.textContent.trim();}).join("|"); }
+  /* every slide is its own page — no variant merging (e.g. overview vs agenda are distinct pages, not variants) */
+  function groupSlides(){
+    return slidesIn(cur.container).map(function(sec){ return {base:sec.id,members:[sec],primary:sec}; });
+  }
+
+  /* ---------- section grouping (divider-delimited) ---------- */
+  function buildSections(){
+    var groups=groupSlides();
+    var sections=[], sec=null, n=0, part=0;
+    function label(g){ var e=titleEl(g.primary); return e?(e.textContent.trim()||"Divider"):"Divider"; }
+    var archived=[];
+    groups.forEach(function(g,i){
+      // excluded (hidden-from-agenda) non-divider pages collect into the Archive section
+      if(!isDivider(g.primary) && g.members.every(isEx)){ archived.push(g); return; }
+      if(isDivider(g.primary)){
+        sec={id:"sec-"+(n++),label:label(g),divider:g,part:(++part),pages:[]};
+        sections.push(sec);
+      }else{
+        if(!sec){ sec={id:"sec-"+(n++),label:"Overview",divider:null,cover:null,part:null,pages:[]}; sections.push(sec); }
+        if(!sec.divider && !sec.cover && isCover(g.primary)){ sec.cover=g; sec.label=label(g); }  // cover heads the Overview section
+        else sec.pages.push(g);
+      }
+    });
+    if(archived.length) sections.push({id:"sec-archive",archive:true,label:"Archive",divider:null,cover:null,part:null,pages:archived});
+    return sections;
+  }
+
+  /* ---------- column filter ---------- */
+  var cols={template:true,label:true,title:true,subtext:true,image:true};
+  var COL_DEFS=[{k:"template",name:"Template"},{k:"label",name:"Label"},{k:"title",name:"Title"},{k:"subtext",name:"Subtext"},{k:"image",name:"Image"}];
+  function applyCols(){ var b=$("mainBody"); COL_DEFS.forEach(function(c){ b.classList.toggle("col-off-"+c.k,!cols[c.k]); }); }
+  function buildColsBar(){
+    var bar=el("div","cols-bar");
+    bar.appendChild(el("span","cols-label","Columns"));
+    COL_DEFS.forEach(function(c){
+      var chip=el("button","col-chip"+(cols[c.k]?" on":""),c.name);
+      chip.onclick=function(){ cols[c.k]=!cols[c.k]; chip.classList.toggle("on",cols[c.k]); applyCols(); };
+      bar.appendChild(chip);
+    });
+    return bar;
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    var body=$("mainBody"); body.innerHTML="";
+    body.appendChild(buildColsBar());
+    var acc=el("div","acc");
+    buildSections().forEach(function(section){ acc.appendChild(buildSection(section)); });
+    body.appendChild(acc);
+    applyCols();
+    updateMeta();
+  }
+
+  function buildSection(section){
+    var isColl=!!collapsed[section.id];
+    var wrap=el("div","sec"+(isColl?" collapsed":"")+(section.archive?" archive":""));
+    var head=el("div","sec-head");
+    if(!section.archive){
+      // drag handle to reorder the whole section
+      var sgrip=el("span","sec-grip","⠿"); sgrip.draggable=true; sgrip.title="Drag to reorder section";
+      sgrip.addEventListener("click",function(e){ e.stopPropagation(); });
+      sgrip.addEventListener("dragstart",function(e){ e.stopPropagation(); dragSecSlides=sectionSlides(section); dragSecId=section.id; wrap.classList.add("dragging"); });
+      sgrip.addEventListener("dragend",function(){ dragSecSlides=null; dragSecId=null; wrap.classList.remove("dragging"); clearSecDrop(); });
+      head.appendChild(sgrip);
+    }
+    var headG=section.divider||section.cover;
+    if(headG){
+      // EYEBROW (e.g. "Part 01 · Context", or cover's "META · Partner Tool") | title
+      var eyEl=eyebrowEl(headG.primary);
+      if(eyEl){
+        var eb=el("span","sec-eyebrow"); eb.textContent=eyEl.textContent.trim();
+        eb.contentEditable="true";
+        eb.addEventListener("click",function(e){ e.stopPropagation(); });
+        eb.addEventListener("input",function(){ eyEl.textContent=eb.textContent; setDirty(); });
+        head.appendChild(eb);
+      } else if(section.divider){
+        head.appendChild(el("span","sec-part","Part "+("0"+section.part).slice(-2)));
+      }
+      head.appendChild(el("span","sec-pipe","|"));
+      var tEl=titleEl(headG.primary);
+      var nameEl=el("div","sec-name"); nameEl.textContent=section.label;
+      if(tEl){
+        nameEl.contentEditable="true";
+        nameEl.addEventListener("input",function(){ tEl.textContent=nameEl.textContent; setDirty(); });
+        nameEl.addEventListener("click",function(e){ e.stopPropagation(); });
+      }
+      head.appendChild(nameEl);
+      /* cover: its subtext (.cvr-sub) isn't a page card, so expose it as an editable field here */
+      if(section.cover){
+        var covSub=headG.primary.querySelector(".cvr-sub");
+        if(covSub){
+          head.appendChild(el("span","sec-pipe","·"));
+          var sv=el("div","sec-sub"); sv.textContent=covSub.textContent.trim();
+          sv.contentEditable="true"; sv.setAttribute("data-ph","Add cover subtext…");
+          sv.addEventListener("click",function(e){ e.stopPropagation(); });
+          sv.addEventListener("input",function(){ covSub.textContent=sv.textContent; setDirty(); });
+          head.appendChild(sv);
+        }
+      }
+    } else {
+      var nameEl2=el("div","sec-name"); nameEl2.textContent=section.label;
+      head.appendChild(nameEl2);
+    }
+    if(section.archive) head.appendChild(el("span","sec-note","hidden from agenda"));
+    head.appendChild(el("span","sec-spacer"));
+    head.appendChild(el("span","sec-count",section.pages.length+" page"+(section.pages.length===1?"":"s")));
+    head.appendChild(el("span","sec-caret",CHEVRON));
+    head.onclick=function(){ collapsed[section.id]=!collapsed[section.id]; wrap.classList.toggle("collapsed"); };
+    wrap.appendChild(head);
+    var bd=el("div","sec-body");
+    var sigs=section.pages.map(function(g){ return switcherSig(g.primary); });
+    section.pages.forEach(function(g,i){
+      bd.appendChild(buildPage(g,{ linkUp:!!sigs[i]&&sigs[i]===sigs[i-1], linkDown:!!sigs[i]&&sigs[i]===sigs[i+1] }));
+    });
+    if(section.archive){
+      if(!section.pages.length) bd.appendChild(el("div","sec-arch-hint","Drag pages here to hide them from the agenda"));
+    } else {
+      var addBtn=el("button","sec-add","＋ Add page");
+      addBtn.onclick=function(e){ e.stopPropagation(); addPage(section); };
+      bd.appendChild(addBtn);
+    }
+    wrap.appendChild(bd);
+    // section-level drop target (reorder sections)
+    wrap.addEventListener("dragover",function(e){
+      if(dragSecSlides&&dragSecId!==section.id&&!section.archive){
+        e.preventDefault();
+        var r=wrap.getBoundingClientRect(); var after=e.clientY>r.top+r.height/2;
+        clearSecDrop(); wrap.classList.add(after?"drop-below":"drop-above"); wrap._after=after;
+      } else if(dragBase){
+        e.preventDefault(); clearDrop(); wrap.classList.add("drop-into");   // drop a page into this section (→ end of section)
+      }
+    });
+    wrap.addEventListener("dragleave",function(e){ if(e.target===wrap) wrap.classList.remove("drop-into"); });
+    wrap.addEventListener("drop",function(e){
+      if(dragSecSlides&&dragSecId!==section.id&&!section.archive){
+        e.preventDefault();
+        var slides=sectionSlides(section);
+        var ref=wrap._after?(slides[slides.length-1].nextElementSibling):slides[0];
+        dragSecSlides.forEach(function(s){ if(ref) cur.container.insertBefore(s,ref); else cur.container.appendChild(s); });
+        setDirty(); render();
+      } else if(dragBase){
+        e.preventDefault(); wrap.classList.remove("drop-into");
+        setExcluded(dragBase,!!section.archive);
+        if(section.archive){ groupSlides().forEach(function(g){ if(g.base===dragBase) g.members.forEach(function(s){ cur.container.appendChild(s); }); }); }
+        else { var sl=sectionSlides(section); var ref=sl.length?sl[sl.length-1].nextElementSibling:null; moveGroupBefore(dragBase,ref); }
+        setDirty(); render();
+      }
+    });
+    return wrap;
+  }
+
+  /* ---------- add a page under a section ---------- */
+  function newPanel(){
+    var s=cur.doc.createElement("section"); s.className="panel";
+    s.innerHTML='<div class="panel-inner"><div class="split-top"><div class="split-text"><h2 class="content-slidesection">Section</h2><p class="content-title">New page</p><p class="content-subtitle">Add subtext…</p></div><div class="split-img"><div class="slide-img"><div class="ph">Image</div></div></div></div></div>';
+    return s;
+  }
+  function addPage(section){
+    var node=newPanel(); node.id="slide-"+(maxSlideNum()+1);
+    var ref=null;
+    if(section.pages.length){ var lastG=section.pages[section.pages.length-1]; ref=lastG.members[lastG.members.length-1].nextElementSibling; }
+    else if(section.divider||section.cover){ var dm=(section.divider||section.cover).members; ref=dm[dm.length-1].nextElementSibling; }
+    else { ref=slidesIn(cur.container)[0]||null; }
+    if(ref) cur.container.insertBefore(node,ref); else cur.container.appendChild(node);
+    collapsed[section.id]=false;
+    setDirty(); render(); toast("Page added");
+  }
+
+  function buildPage(group,opts){
+    opts=opts||{};
+    var primary=group.primary, multi=group.members.length>1;
+    var row=el("div","pg"+(opts.linkUp?" link-up":"")+(opts.linkDown?" link-down":"")+(group.members.every(isEx)?" ex":""));
+    row.dataset.base=group.base;
+
+    /* grip (drag to reorder) */
+    var grip=el("div","pg-grip","⠿"); grip.draggable=true;
+    grip.addEventListener("dragstart",function(){ dragBase=group.base; row.classList.add("dragging"); });
+    grip.addEventListener("dragend",function(){ dragBase=null; row.classList.remove("dragging"); clearDrop(); });
+    row.appendChild(grip);
+
+    /* template — dropdown that applies the layout (fixed badge for non-swappable templates) */
+    var tpl=templateOf(primary);
+    var lc=el("div","pg-layout"); lc.title=tpl.name;
+    var showSel=!isDivider(primary)&&!isCover(primary);   /* transition keeps the dropdown — it's a switchable page card */
+    if(showSel){
+      var sel=el("select","lay-select");
+      if(LAYOUTS.indexOf(tpl.name)<0){ var oc=el("option",null,tpl.name); oc.value="__cur"; oc.selected=true; sel.appendChild(oc); }
+      LAYOUTS.forEach(function(nm){ var o=el("option",null,nm); o.value=nm; if(nm===tpl.name) o.selected=true; sel.appendChild(o); });
+      sel.onmousedown=function(e){ e.stopPropagation(); };
+      sel.onclick=function(e){ e.stopPropagation(); };
+      sel.onchange=function(){ var v=sel.value; switchLayout(group,v); if(v!=="__cur") toast("Layout → "+v); };
+      lc.appendChild(sel);
+    } else {
+      lc.appendChild(el("div","lay-badge",tpl.name));
+    }
+    row.appendChild(lc);
+
+    /* eyebrow / content slide-label (editable, left of title) */
+    var eyEl=eyebrowEl(primary);
+    var ec=el("div","pg-eyebrow"); ec.contentEditable="true";
+    if(eyEl) ec.innerHTML=eyEl.innerHTML;
+    ec.addEventListener("input",function(){
+      if(!eyEl){ var t=titleEl(primary); eyEl=cur.doc.createElement("div"); eyEl.className="content-slidesection"; if(t&&t.parentNode) t.parentNode.insertBefore(eyEl,t); else primary.insertBefore(eyEl,primary.firstChild); }
+      eyEl.innerHTML=ec.innerHTML; setDirty();
+    });
+    row.appendChild(ec);
+
+    /* title (Fraunces, editable) — switcher uses the active option's name */
+    var tmItems=primary.querySelectorAll(".tool-menu .tm-item");
+    var tc=el("div","pg-title");
+    if(tmItems.length){
+      var activeNm=primary.querySelector(".tool-menu .tm-item.active .tm-name")||primary.querySelector(".tool-menu .tm-name");
+      if(activeNm){ tc.contentEditable="true"; tc.innerHTML=activeNm.innerHTML; tc.addEventListener("input",function(){ activeNm.innerHTML=tc.innerHTML; setDirty(); }); }
+    } else {
+      var tEl=titleEl(primary);
+      if(tEl){ tc.contentEditable="true"; tc.innerHTML=tEl.innerHTML; tc.addEventListener("input",function(){ tEl.innerHTML=tc.innerHTML; setDirty(); }); }
+      else tc.innerHTML="<span style='color:var(--ink3)'>—</span>";
+    }
+    row.appendChild(tc);
+
+    /* subtext */
+    var sub=el("div","pg-sub"), seen={}, any=false;
+    if(tmItems.length){
+      /* switcher: expose EVERY option — name, content (.tm-sub), and its embed/image HTML file.
+         The embed file lives in each option's onclick="<fn>(this,'FILE');…"; editing it rewrites
+         the onclick, and for the ACTIVE option also updates the live iframe src. */
+      var swIframe=primary.querySelector("iframe");
+      function swLeadFirst(){ var its=primary.querySelectorAll(".tool-menu .tm-item"); if(!its.length) return; Array.prototype.forEach.call(its,function(a,idx){ a.classList.toggle("active", idx===0); }); var fm=/\(this,\s*'([^']*)'/.exec(its[0].getAttribute("onclick")||""); if(swIframe&&fm){ var s=swIframe.getAttribute("src")||"",h=s.indexOf("#"),hh=h>=0?s.slice(h):"",bb=h>=0?s.slice(0,h):s,dd=bb.slice(0,bb.lastIndexOf("/")+1); swIframe.setAttribute("src",dd+fm[1]+hh); } }
+      Array.prototype.forEach.call(tmItems,function(item,i){
+        var nm=item.querySelector(".tm-name"), sb=item.querySelector(".tm-sub");
+        var vt=el("span","vtag","Option "+(i+1)+(item.classList.contains("active")?" · active":"")+" ");
+        if(i>0){ var up=el("button","sw-move","↑"); up.title="Move up"; up.onclick=function(e){ e.stopPropagation(); var p=item.previousElementSibling; if(p&&p.classList.contains("tm-item")){ item.parentNode.insertBefore(item,p); swLeadFirst(); setDirty(); render(); } }; vt.appendChild(up); }
+        if(i<tmItems.length-1){ var dn=el("button","sw-move","↓"); dn.title="Move down"; dn.onclick=function(e){ e.stopPropagation(); var n=item.nextElementSibling; if(n&&n.classList.contains("tm-item")){ item.parentNode.insertBefore(n,item); swLeadFirst(); setDirty(); render(); } }; vt.appendChild(dn); }
+        sub.appendChild(vt);
+        if(nm){ var nd=el("div","sub-line sub-head"); nd.contentEditable="true"; nd.innerHTML=nm.innerHTML; nd.addEventListener("input",function(){ nm.innerHTML=nd.innerHTML; setDirty(); }); sub.appendChild(nd); }
+        if(sb){ var sd=el("div","sub-line"); sd.contentEditable="true"; sd.innerHTML=sb.innerHTML; sd.addEventListener("input",function(){ sb.innerHTML=sd.innerHTML; setDirty(); }); sub.appendChild(sd); }
+        var oc=item.getAttribute("onclick")||"";
+        var fn=(/([\w$]+)\(this,/.exec(oc)||[])[1]||"";
+        var fm=/\(this,\s*['"]([^'"]*)['"]/.exec(oc);
+        var ed=el("div","sub-line sw-embed"); ed.contentEditable="true"; ed.setAttribute("data-ph","embed html file…"); ed.textContent=fm?fm[1]:"";
+        ed.addEventListener("input",function(){
+          var v=ed.textContent.trim().replace(/['"<>]/g,"");
+          if(fn) item.setAttribute("onclick",fn+"(this,'"+v+"');return false;");
+          if(item.classList.contains("active")&&swIframe&&v){
+            var src=swIframe.getAttribute("src")||"", h=src.indexOf("#"), hash=h>=0?src.slice(h):"", base=h>=0?src.slice(0,h):src, dir=base.slice(0,base.lastIndexOf("/")+1);
+            swIframe.setAttribute("src",dir+v+hash);
+          }
+          setDirty();
+        });
+        sub.appendChild(ed);
+      });
+      any=true;
+      // any subtitle/desc that sits outside the tool-menu
+      subEls(primary).forEach(function(sEl){ if(sEl.closest&&sEl.closest(".tool-menu")) return; var sd=el("div","sub-line"+(isSubHead(sEl)?" sub-head":"")); sd.contentEditable="true"; sd.innerHTML=sEl.innerHTML; sd.addEventListener("input",function(){ sEl.innerHTML=sd.innerHTML; setDirty(); }); sub.appendChild(sd); });
+    } else if(templateOf(primary).name==="four-cards"){
+      // four-cards: one editable name (bold) + sub per card
+      var fcards=primary.querySelectorAll(".ex-card");
+      Array.prototype.forEach.call(fcards,function(card,i){
+        var nm=card.querySelector(".ex-name"), sb=card.querySelector(".ex-sub");
+        sub.appendChild(el("span","vtag","Card "+(i+1)));
+        if(nm){ var nd=el("div","sub-line sub-head"); nd.contentEditable="true"; nd.innerHTML=nm.innerHTML; nd.addEventListener("input",function(){ nm.innerHTML=nd.innerHTML; setDirty(); }); sub.appendChild(nd); }
+        if(sb){ var sbd=el("div","sub-line"); sbd.contentEditable="true"; sbd.innerHTML=sb.innerHTML; sbd.addEventListener("input",function(){ sb.innerHTML=sbd.innerHTML; setDirty(); }); sub.appendChild(sbd); }
+      });
+      if(fcards.length) any=true;
+    } else if(templateOf(primary).name==="split-top-img-1"){
+      // split-top-img-1: one editable caption per image (creates .img-cap if missing)
+      var two=primary.querySelector(".split-img.two");
+      var imgs=two?Array.prototype.filter.call(two.children,function(c){return c.classList&&c.classList.contains("slide-img");}):[];
+      imgs.forEach(function(si,i){
+        sub.appendChild(el("span","vtag","Image "+(i+1)));
+        var cap=si.querySelector(".img-cap");
+        var sd=el("div","sub-line"); sd.contentEditable="true"; if(cap) sd.innerHTML=cap.innerHTML;
+        sd.addEventListener("input",function(){ var c=si.querySelector(".img-cap"); if(!c){ si.classList.add("cap-box"); c=cur.doc.createElement("p"); c.className="img-cap"; si.appendChild(c); } c.innerHTML=sd.innerHTML; setDirty(); });
+        sub.appendChild(sd);
+      });
+      if(imgs.length) any=true;
+    } else if(templateOf(primary).name==="before-after"){
+      // before-after: one editable caption per image (keeps its Before/After tag as the label)
+      var caps=primary.querySelectorAll(".ba-cap");
+      Array.prototype.forEach.call(caps,function(cap,i){
+        var tag=cap.querySelector(".ba-tag"), tagHTML=tag?tag.outerHTML:"";
+        sub.appendChild(el("span","vtag",tag?tag.textContent.trim():("Image "+(i+1))));
+        var tmp=cap.cloneNode(true); var t2=tmp.querySelector(".ba-tag"); if(t2) t2.remove();
+        var sd=el("div","sub-line"); sd.contentEditable="true"; sd.innerHTML=tmp.innerHTML.trim();
+        sd.addEventListener("input",function(){ cap.innerHTML=tagHTML+sd.innerHTML; setDirty(); });
+        sub.appendChild(sd);
+      });
+      if(caps.length) any=true;
+    } else if(templateOf(primary).name==="split-bulletpoint"||templateOf(primary).name==="agenda"){
+      /* split-bulletpoint / agenda: edit each row's title + description, with add / remove controls */
+      var agList=primary.querySelector(".agenda-list")||primary.querySelector(".bullet-right");
+      function agRenumber(){ Array.prototype.forEach.call(primary.querySelectorAll(".agenda-row .ag-num"),function(n,i){ n.textContent=("0"+(i+1)).slice(-2); }); }
+      var agRows=primary.querySelectorAll(".agenda-row");
+      Array.prototype.forEach.call(agRows,function(rowEl,i){
+        var title=rowEl.querySelector(".ag-title"), desc=rowEl.querySelector(".ag-desc");
+        var vt=el("span","vtag","Item "+(i+1)+" ");
+        if(i>0){ var up=el("button","sw-move","↑"); up.title="Move up"; up.onclick=function(e){ e.stopPropagation(); var p=rowEl.previousElementSibling; while(p&&!p.classList.contains("agenda-row")) p=p.previousElementSibling; if(p){ rowEl.parentNode.insertBefore(rowEl,p); agRenumber(); setDirty(); render(); } }; vt.appendChild(up); }
+        if(i<agRows.length-1){ var dn=el("button","sw-move","↓"); dn.title="Move down"; dn.onclick=function(e){ e.stopPropagation(); var n=rowEl.nextElementSibling; while(n&&!n.classList.contains("agenda-row")) n=n.nextElementSibling; if(n){ rowEl.parentNode.insertBefore(n,rowEl); agRenumber(); setDirty(); render(); } }; vt.appendChild(dn); }
+        var rm=el("button","sw-move","✕"); rm.title="Remove item"; rm.onclick=function(e){ e.stopPropagation(); rowEl.parentNode.removeChild(rowEl); agRenumber(); setDirty(); render(); }; vt.appendChild(rm);
+        sub.appendChild(vt);
+        if(title){ var td=el("div","sub-line sub-head"); td.contentEditable="true"; td.innerHTML=title.innerHTML; td.addEventListener("input",function(){ title.innerHTML=td.innerHTML; setDirty(); }); sub.appendChild(td); }
+        if(desc){ var dd=el("div","sub-line"); dd.contentEditable="true"; dd.innerHTML=desc.innerHTML; dd.addEventListener("input",function(){ desc.innerHTML=dd.innerHTML; setDirty(); }); sub.appendChild(dd); }
+      });
+      if(agList){ var addBtn=el("button","sw-add","+ Add item"); addBtn.onclick=function(e){ e.stopPropagation(); var rowsNow=primary.querySelectorAll(".agenda-row"); var nr; if(rowsNow.length){ nr=rowsNow[rowsNow.length-1].cloneNode(true); var t=nr.querySelector(".ag-title"); if(t) t.textContent="New point"; var d=nr.querySelector(".ag-desc"); if(d) d.textContent="A fuller description."; } else { nr=cur.doc.createElement("div"); nr.className="agenda-row"; nr.innerHTML='<span class="ag-num">01</span><div><div class="ag-title">New point</div><div class="ag-desc">A fuller description.</div></div>'; } (primary.querySelector(".agenda-list")||agList).appendChild(nr); agRenumber(); setDirty(); render(); }; sub.appendChild(addBtn); }
+      any=true;
+    } else if(!multi && /^(split-top|split-top-37|split-top-tab|divider|transition|embed-box|focus-mode|custom)$/.test(templateOf(primary).name) && primary.querySelector(".split-text")){
+      /* .split-top family: ONE composer — all subtext in a single editable box; each line is a
+         bullet/paragraph (Enter = new line). Lines map back to the slide's <li>/<p> elements;
+         adding/removing lines clones/removes the underlying element. Shows even when the slide
+         has NO subtext yet (e.g. just converted from transition) so you can type to create it. */
+      any=true;
+      var box=el("div","sub-line sub-one"); box.contentEditable="true"; box.setAttribute("data-ph","Add subtext…");
+      var init0=subEls(primary);
+      box.innerHTML=init0.length ? init0.map(function(e){ return "<div>"+(e.innerHTML||"<br>")+"</div>"; }).join("") : "";
+      /* bullet layouts (header groups + <ul class="bullets">) must rebuild from structure, never by
+         position — otherwise add/remove/reorder scrambles headers into <li>s. See serializeBulletLines. */
+      var isBulleted=!!(primary.querySelector(".split-text ul.bullets")||primary.querySelector(".split-text li"));
+      box.addEventListener("input",function(){
+        var lines=readLines(box), list=subEls(primary);
+        if(isBulleted){
+          var bHost=primary.querySelector(".split-text");
+          Array.prototype.slice.call(bHost.children).forEach(function(c){           // keep eyebrow + title, drop old subtext region
+            if(c.classList&&(c.classList.contains("content-slidesection")||c.classList.contains("content-title")||c.classList.contains("op-eyebrow")||c.classList.contains("cvr-title"))) return;
+            bHost.removeChild(c);
+          });
+          var frag=cur.doc.createElement("div"); frag.innerHTML=serializeBulletLines(lines);
+          while(frag.firstChild) bHost.appendChild(frag.firstChild);
+          setDirty(); return;
+        }
+        if(!list.length){
+          /* no subtext element yet → create content-subtitle paragraphs in the split-text */
+          var host=primary.querySelector(".split-text");
+          lines.forEach(function(ln){ if(ln.replace(/<[^>]+>|&nbsp;| |\s/g,"").length===0) return; var p=cur.doc.createElement("p"); p.className="content-subtitle"; p.innerHTML=ln; host.appendChild(p); });
+          setDirty(); return;
+        }
+        var n=Math.min(lines.length,list.length);
+        for(var i=0;i<n;i++) list[i].innerHTML=lines[i];
+        if(lines.length>list.length){
+          var proto=list[list.length-1];
+          for(var j=list.length;j<lines.length;j++){ var cl=proto.cloneNode(false); cl.innerHTML=lines[j]; proto.parentNode.insertBefore(cl,proto.nextSibling); proto=cl; }
+        } else if(lines.length<list.length){
+          for(var k=lines.length;k<list.length;k++) list[k].parentNode.removeChild(list[k]);
+        }
+        setDirty();
+      });
+      sub.appendChild(box);
+    } else {
+      group.members.forEach(function(sec){
+        var ses=subEls(sec); if(!ses.length) return;
+        var sig=ses.map(function(x){return x.innerHTML;}).join("||");
+        if(seen[sig]) return; seen[sig]=1; any=true;
+        if(multi) sub.appendChild(el("span","vtag",(variantOf(sec)||"main").toUpperCase()));
+        ses.forEach(function(sEl){
+          var sd=el("div","sub-line"+(isSubHead(sEl)?" sub-head":""));
+          sd.contentEditable="true"; sd.innerHTML=sEl.innerHTML;
+          sd.addEventListener("input",function(){ sEl.innerHTML=sd.innerHTML; setDirty(); });
+          sub.appendChild(sd);
+        });
+      });
+    }
+    if(!any) sub.appendChild(el("div","sub-line","<span style='color:var(--ink3)'>No subtext</span>"));
+    row.appendChild(sub);
+
+    /* image / live embed preview */
+    var tn=templateOf(primary).name, twoImgs=null, fcCards=null;
+    if(tn==="before-after"||tn==="split-top-img-1"){ var two=primary.querySelector(".split-img.two"); if(two){ twoImgs=Array.prototype.filter.call(two.children,function(c){ return c.classList&&c.classList.contains("slide-img"); }); } }
+    if(tn==="four-cards"){ var fc=primary.querySelectorAll(".ex-card"); if(fc.length) fcCards=fc; }
+    var swItems=tn==="switcher"?primary.querySelectorAll(".tool-menu .tm-item"):null;
+    if(swItems&&swItems.length){
+      // one pickable live-embed preview per switcher option (not just the active one)
+      var swMulti=el("div","pg-thumb-multi");
+      var swIfr=primary.querySelector("iframe");
+      var swBase=swIfr?(swIfr.getAttribute("src")||""):"";
+      var swH=swBase.indexOf("#"), swHash=swH>=0?swBase.slice(swH):"", swB=swH>=0?swBase.slice(0,swH):swBase, swDir=swB.slice(0,swB.lastIndexOf("/")+1);
+      Array.prototype.forEach.call(swItems,function(item,i){
+        var fm=/\(this,\s*['"]([^'"]*)['"]/.exec(item.getAttribute("onclick")||"");
+        var file=fm?fm[1]:"", t2;
+        if(file){ t2=el("div","pg-thumb embed-prev"); t2.title="Option "+(i+1)+": "+file; var fr=el("iframe"); fr.src=resolveSrc(swDir+file+swHash); fr.loading="lazy"; fr.setAttribute("scrolling","no"); t2.appendChild(fr); }
+        else { t2=el("div","pg-thumb none","no embed"); t2.title="Option "+(i+1); }
+        t2.classList.add("pick");
+        t2.onclick=(function(item){ return function(e){ e.stopPropagation(); openImagePicker(function(path,type){
+          var f=(path||"").split("/").pop(); if(!f) return;
+          var oc=item.getAttribute("onclick")||"", fn=(/([\w$]+)\(this,/.exec(oc)||[])[1]||"s14sel";
+          item.setAttribute("onclick",fn+"(this,'"+f+"');return false;");
+          if(item.classList.contains("active")&&swIfr){ var s=swIfr.getAttribute("src")||"",h=s.indexOf("#"),hh=h>=0?s.slice(h):"",bb2=h>=0?s.slice(0,h):s,dd=bb2.slice(0,bb2.lastIndexOf("/")+1); swIfr.setAttribute("src",dd+f+hh); }
+          setDirty(); render();
+        }); }; })(item);
+        swMulti.appendChild(t2);
+      });
+      row.appendChild(swMulti);
+    } else if(fcCards){
+      // one pickable thumbnail per card background image
+      var fmulti=el("div","pg-thumb-multi");
+      Array.prototype.forEach.call(fcCards,function(card,i){
+        var cimg=card.querySelector(".ex-bg img,.ex-bg video"), src=cimg&&cimg.getAttribute("src"), t2;
+        if(src){ t2=el("div","pg-thumb"); var mi; if(isVideo(src)){ mi=el("video"); ["muted","loop","playsinline","autoplay"].forEach(function(a){ mi.setAttribute(a,""); }); } else { mi=el("img"); mi.loading="lazy"; } mi.src=resolveSrc(src); t2.appendChild(mi); }
+        else { t2=el("div","pg-thumb none","no image"); }
+        t2.classList.add("pick"); t2.title="Card "+(i+1)+" image";
+        t2.onclick=(function(card){ return function(e){ e.stopPropagation(); openImagePicker(function(path,type){ setCardImage(card,path); }); }; })(card);
+        fmulti.appendChild(t2);
+      });
+      row.appendChild(fmulti);
+    } else if(twoImgs&&twoImgs.length){
+      // one pickable thumbnail per image
+      var multi=el("div","pg-thumb-multi");
+      twoImgs.forEach(function(si){
+        var sImg=si.querySelector("img,video"), src=sImg&&sImg.getAttribute("src"), t2;
+        if(src){ t2=el("div","pg-thumb"); var mi; if(isVideo(src)){ mi=el("video"); ["muted","loop","playsinline","autoplay"].forEach(function(a){ mi.setAttribute(a,""); }); } else { mi=el("img"); mi.loading="lazy"; } mi.src=resolveSrc(src); t2.appendChild(mi); }
+        else { t2=el("div","pg-thumb none","no image"); }
+        t2.classList.add("pick"); t2.title="Choose an image";
+        t2.onclick=(function(si){ return function(e){ e.stopPropagation(); openImagePicker(function(path,type){ if(type==="html") setSlideImgEmbed(si,path); else setSlideImgImage(si,path); }); }; })(si);
+        multi.appendChild(t2);
+      });
+      row.appendChild(multi);
+    } else {
+      var m=primaryMedia(primary), th;
+      if(m&&m.type==="img"){ th=el("div","pg-thumb"); var im=el("img"); im.src=resolveSrc(m.src); im.loading="lazy"; th.appendChild(im); }
+      else if(m&&m.type==="video"){ th=el("div","pg-thumb"); var v=el("video"); v.src=resolveSrc(m.src); ["muted","autoplay","loop","playsinline"].forEach(function(a){v.setAttribute(a,"");}); th.appendChild(v); }
+      else if(m&&m.type==="embed"){ th=el("div","pg-thumb embed-prev"); th.title=m.src; var fr=el("iframe"); fr.src=resolveSrc(m.src); fr.loading="lazy"; fr.setAttribute("scrolling","no"); th.appendChild(fr); }
+      else { th=el("div","pg-thumb none","no image"); }
+      if(!m||m.type==="img"||m.type==="video"||m.type==="embed"){ th.classList.add("pick"); th.title="Choose image / embed"; th.onclick=function(e){ e.stopPropagation(); openImagePicker(function(path,type){ if(type==="html") setPageEmbed(group,path); else setPageImage(group,path); }); }; }
+      row.appendChild(th);
+    }
+
+    /* kebab */
+    var kb=el("button","pg-kebab","⋯"); kb.title="Page actions";
+    kb.onclick=function(e){ e.stopPropagation(); openRowMenu(kb,group); };
+    row.appendChild(kb);
+
+    /* drop target */
+    row.addEventListener("dragover",function(e){ if(!dragBase) return; e.preventDefault(); e.stopPropagation(); if(dragBase===group.base) return; clearDrop(); row.classList.add("drop"); });
+    row.addEventListener("drop",function(e){ if(!dragBase) return; e.preventDefault(); e.stopPropagation(); if(dragBase===group.base) return; setExcluded(dragBase,group.members.every(isEx)); moveGroupBefore(dragBase,group.members[0]); setDirty(); render(); });
+    return row;
+  }
+
+  /* ---------- reorder ---------- */
+  var dragBase=null;
+  function clearDrop(){
+    Array.prototype.forEach.call(document.querySelectorAll(".pg.drop"),function(r){ r.classList.remove("drop"); });
+    Array.prototype.forEach.call(document.querySelectorAll(".sec.drop-into"),function(s){ s.classList.remove("drop-into"); });
+  }
+  function moveGroupBefore(srcBase,targetFirst){
+    groupSlides().forEach(function(g){ if(g.base===srcBase) g.members.forEach(function(sec){ cur.container.insertBefore(sec,targetFirst); }); });
+  }
+  function setExcluded(base,flag){ groupSlides().forEach(function(g){ if(g.base===base) g.members.forEach(function(s){ s.classList.toggle("dl-excluded",flag); }); }); }
+  /* ---------- section reorder (drag whole section block) ---------- */
+  var dragSecSlides=null, dragSecId=null;
+  function sectionSlides(section){ var out=[]; var head=section.divider||section.cover; if(head) head.members.forEach(function(s){out.push(s);}); section.pages.forEach(function(g){ g.members.forEach(function(s){out.push(s);}); }); return out; }
+  function clearSecDrop(){ Array.prototype.forEach.call(document.querySelectorAll(".sec.drop-above,.sec.drop-below"),function(s){ s.classList.remove("drop-above"); s.classList.remove("drop-below"); }); }
+
+  /* ---------- page menu ---------- */
+  function maxSlideNum(){ var mx=0; slidesIn(cur.container).forEach(function(s){ var m=/-(\d+)[a-z]*$/i.exec(s.id||""); if(m) mx=Math.max(mx,+m[1]); }); return mx; }
+  function duplicateGroup(group){
+    var newNum=maxSlideNum()+1, last=group.members[group.members.length-1], after=last.nextElementSibling;
+    group.members.forEach(function(sec){ var c=sec.cloneNode(true); c.id="slide-"+newNum+variantOf(sec); if(after) cur.container.insertBefore(c,after); else cur.container.appendChild(c); });
+    setDirty(); render(); toast("Page duplicated");
+  }
+  function closeRowMenu(){ var m=document.querySelector(".rowmenu"); if(m) m.remove(); }
+  function openRowMenu(anchor,group){
+    closeRowMenu();
+    var ae=group.members.every(isEx);
+    var menu=el("div","rowmenu");
+    [
+      {label:"View page ↗",fn:function(){ if(cur.dirty) toast("Save to see latest edits"); window.open(resolveSrc(cur.path)+"#"+group.primary.id,"_blank"); }},
+      {label:"Duplicate",fn:function(){ duplicateGroup(group); }},
+      {label:ae?"Remove from archive":"Move to archive",fn:function(){ group.members.forEach(function(s){ s.classList.toggle("dl-excluded",!ae); }); setDirty(); render(); }},
+      {label:"Delete page",danger:true,fn:function(){ if(!confirm("Delete this page?")) return; group.members.forEach(function(s){ s.remove(); }); setDirty(); render(); }}
+    ].forEach(function(it){ var b=el("button","rowmenu-item"+(it.danger?" danger":""),it.label); b.onclick=function(e){ e.stopPropagation(); closeRowMenu(); it.fn(); }; menu.appendChild(b); });
+    document.body.appendChild(menu);
+    var r=anchor.getBoundingClientRect();
+    menu.style.top=(r.bottom+4)+"px";
+    menu.style.left=Math.max(8,Math.min(r.right-168,window.innerWidth-176))+"px";
+    setTimeout(function(){ document.addEventListener("mousedown",onDown,true); },0);
+    function onDown(e){ if(!menu.contains(e.target)){ closeRowMenu(); document.removeEventListener("mousedown",onDown,true); } }
+  }
+
+  /* ---------- file menu (duplicate / rename / delete deck) ---------- */
+  function openFileMenu(anchor,d){
+    closeRowMenu();
+    var menu=el("div","rowmenu");
+    var items = d.archived ? [
+      {label:"Open",fn:function(){ openDeck(d); }},
+      {label:"Unarchive",fn:function(){ moveDeck(d,false); }},
+      {label:"Delete",danger:true,fn:function(){ deleteDeck(d); }}
+    ] : [
+      {label:"Open",fn:function(){ openDeck(d); }},
+      {label:"Duplicate deck",fn:function(){ duplicateDeck(d); }},
+      {label:"Rename",fn:function(){ renameDeck(d); }},
+      {label:"Archive",fn:function(){ moveDeck(d,true); }},
+      {label:"Delete",danger:true,fn:function(){ deleteDeck(d); }}
+    ];
+    items.forEach(function(it){ var b=el("button","rowmenu-item"+(it.danger?" danger":""),it.label); b.onclick=function(e){ e.stopPropagation(); closeRowMenu(); it.fn(); }; menu.appendChild(b); });
+    document.body.appendChild(menu);
+    var r=anchor.getBoundingClientRect();
+    menu.style.top=(r.bottom+4)+"px";
+    menu.style.left=Math.max(8,Math.min(r.left,window.innerWidth-186))+"px";
+    setTimeout(function(){ document.addEventListener("mousedown",onDown,true); },0);
+    function onDown(e){ if(!menu.contains(e.target)){ closeRowMenu(); document.removeEventListener("mousedown",onDown,true); } }
+  }
+  function normName(n){ n=n.replace(/\.html?$/i,"").replace(/[^\w .\-]+/g,"").trim(); return n?n+".html":""; }
+  function exists(n){ return decks.some(function(d){ return d.name.toLowerCase()===n.toLowerCase(); }); }
+  async function writeFile(handle,text){ var w=await handle.createWritable(); await w.write(text); await w.close(); }
+  function duplicateDeck(d){
+    var baseNm=d.name.replace(/\.html?$/i,"");
+    modal({title:"Duplicate deck",desc:"Copies “"+baseNm+"” to a new file you can tailor.",
+      fields:[{key:"name",label:"New deck name",value:baseNm+"-copy"}],
+      onOk:async function(v){
+        var nm=normName(v.name); if(!nm){ toast("Enter a name",true); return false; }
+        if(exists(nm)){ toast("A deck with that name exists",true); return false; }
+        try{
+          var text=await (await d.handle.getFile()).text();
+          var nh=await dirHandle.getFileHandle(nm,{create:true}); await writeFile(nh,text);
+          await scanDecks();
+          var nd=decks.find(function(x){return x.name===nm;}); if(nd) openDeck(nd);
+          toast("Created “"+nm+"”");
+        }catch(e){ toast("Duplicate failed: "+e.message,true); }
+      }});
+  }
+  function renameDeck(d){
+    var baseNm=d.name.replace(/\.html?$/i,"");
+    modal({title:"Rename deck",fields:[{key:"name",label:"New name",value:baseNm}],
+      onOk:async function(v){
+        var nm=normName(v.name); if(!nm){ toast("Enter a name",true); return false; }
+        if(nm.toLowerCase()!==d.name.toLowerCase()&&exists(nm)){ toast("Name taken",true); return false; }
+        try{
+          var text=await (await d.handle.getFile()).text();
+          var nh=await dirHandle.getFileHandle(nm,{create:true}); await writeFile(nh,text);
+          await dirHandle.removeEntry(d.name);
+          if(cur&&cur.name===d.name) cur=null, $("mhTitle").textContent="Deck Narrative", $("mhMeta").textContent="", $("btnSave").disabled=true, $("mainBody").innerHTML='<div class="blank"><h2>Renamed</h2></div>';
+          await scanDecks(); toast("Renamed to “"+nm+"”");
+        }catch(e){ toast("Rename failed: "+e.message,true); }
+      }});
+  }
+  function clearIfCurrent(d){ if(cur&&cur.name===d.name){ cur=null; $("mhTitle").textContent="Deck Narrative"; $("mhMeta").textContent=""; $("btnSave").disabled=true; $("btnPreview").disabled=true; $("mainBody").innerHTML=""; } }
+  async function deleteDeck(d){
+    if(!confirm("Delete “"+d.name+"” from the folder? (A backup won't be kept.)")) return;
+    try{
+      var src = d.archived ? await dirHandle.getDirectoryHandle("archive") : dirHandle;
+      await src.removeEntry(d.name);
+      clearIfCurrent(d); await scanDecks(); toast("Deleted");
+    }catch(e){ toast("Delete failed: "+e.message,true); }
+  }
+  /* archive = move to /archive subfolder (hidden from the main agenda); unarchive = move back */
+  async function moveDeck(d,toArchive){
+    try{
+      var text=await (await d.handle.getFile()).text();
+      var target = toArchive ? await dirHandle.getDirectoryHandle("archive",{create:true}) : dirHandle;
+      var source = toArchive ? dirHandle : await dirHandle.getDirectoryHandle("archive");
+      var nh=await target.getFileHandle(d.name,{create:true}); await writeFile(nh,text);
+      await source.removeEntry(d.name);
+      clearIfCurrent(d); await scanDecks();
+      toast(toArchive?"Archived · hidden from agenda":"Unarchived");
+    }catch(e){ toast((toArchive?"Archive":"Unarchive")+" failed: "+e.message,true); }
+  }
+
+  /* ---------- save (with backup) ---------- */
+  function serialize(doc){
+    if(!doc.getElementById("dl-inject-style")){ var st=doc.createElement("style"); st.id="dl-inject-style"; st.textContent=".dl-excluded{display:none!important}"; doc.head.appendChild(st); }
+    /* Single source of truth for section names = the slide eyebrow (.content-slidesection).
+       Strip the stale data-nav-head overrides so the left nav (deck-nav.js) always reads the eyebrow
+       you edit here — otherwise a leftover data-nav-head silently reverts a renamed section on save. */
+    Array.prototype.forEach.call(doc.querySelectorAll("[data-nav-head]"),function(el){ el.removeAttribute("data-nav-head"); });
+    return (doc.doctype?"<!doctype html>\n":"")+doc.documentElement.outerHTML;
+  }
+  async function backup(name,text){
+    try{ var bdir=await dirHandle.getDirectoryHandle("backup",{create:true}); var ts=new Date().toISOString().replace(/[-:T]/g,"").slice(0,14); var bh=await bdir.getFileHandle(name.replace(/\.html?$/i,"")+"."+ts+".bak.html",{create:true}); await writeFile(bh,text); }catch(e){}
+  }
+  async function save(){
+    if(!cur) return;
+    try{
+      var existing=await (await cur.handle.getFile()).text();
+      /* staleness guard: the file changed on disk since we opened it here (e.g. edited
+         directly / by another tool). Saving would silently overwrite those edits. */
+      if(cur.loadedText!=null && existing!==cur.loadedText){
+        if(!confirm("⚠️ “"+cur.name+"” was changed on disk since you opened it here.\n\n"+
+          "Saving now OVERWRITES those external edits with this tool's version.\n\n"+
+          "OK = overwrite anyway (the on-disk file is first backed up to /backup)\n"+
+          "Cancel = keep the disk version — then re-open this deck to load it")){
+          toast("Save cancelled — re-open the deck to load the newer file",true);
+          return;
+        }
+      }
+      await backup(cur.name,existing);
+      var out=serialize(cur.doc);
+      await writeFile(cur.handle,out);
+      cur.loadedText=out; /* new baseline so the next save compares against what we just wrote */
+      cur.dirty=false; renderDeckList(); updateMeta(); flashSaved(); toast("Saved · backup in /backup");
+    }catch(e){ toast("Save failed: "+e.message,true); }
+  }
+  function preview(){ if(!cur) return; if(cur.dirty) toast("Save first to preview latest edits",true); window.open(resolveSrc(cur.path),"_blank"); }
+
+  /* ---------- modal ---------- */
+  function modal(opts){
+    $("modalTitle").textContent=opts.title; $("modalDesc").textContent=opts.desc||"";
+    var mf=$("modalFields"); mf.innerHTML=""; var inputs={};
+    (opts.fields||[]).forEach(function(fld){ mf.appendChild(el("label",null,fld.label)); var inp=el("input"); inp.type="text"; inp.value=fld.value||""; mf.appendChild(inp); inputs[fld.key]=inp; });
+    $("modalOv").classList.add("on");
+    setTimeout(function(){ var f=mf.querySelector("input"); if(f){ f.focus(); f.select(); } },30);
+    $("modalOk").onclick=function(){ var vals={}; Object.keys(inputs).forEach(function(k){ vals[k]=inputs[k].value.trim(); }); if(opts.onOk(vals)!==false) $("modalOv").classList.remove("on"); };
+    $("modalCancel").onclick=function(){ $("modalOv").classList.remove("on"); };
+  }
+
+  /* ---------- wire ---------- */
+  $("btnConnect").onclick=connect;
+  $("btnConnect2").onclick=connect;
+  $("btnSide").onclick=function(){ document.querySelector(".app").classList.toggle("side-collapsed"); };
+  $("btnSave").onclick=save;
+  $("btnPreview").onclick=preview;
+  window.addEventListener("beforeunload",function(e){ if(cur&&cur.dirty){ e.preventDefault(); e.returnValue=""; } });
+  if("showDirectoryPicker" in window) tryRestore();
+  else { $("mainBody").innerHTML='<div class="blank"><h2>Use Chrome or Edge</h2><p>This tool needs the File System Access API to read and save your deck files. Please open it in Chrome or Edge.</p></div>'; }
+})();
+</script>
+</body>
+</html>

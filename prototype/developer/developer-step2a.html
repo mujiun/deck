@@ -1056,6 +1056,7 @@
     .token-sub li { margin-bottom: 4px; }
     .token-sub ul { list-style: disc; margin: 4px 0; padding-left: 22px; }
   </style>
+  <style id="dn-hide-scrollbar">html{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}</style>
 </head>
 <body>
 
@@ -1283,7 +1284,7 @@
         </div>
 
         <!-- Task 4: Test your production number (open) -->
-        <div class="task-item collapsed" id="testTask">
+        <div class="task-item" id="testTask">
           <div class="task-header" onclick="toggleTask(this)">
             <div class="task-check"></div>
             <div class="task-info"><span class="task-title">Test your production number</span><div class="task-subtitle">About 5 minutes</div></div>
@@ -1744,6 +1745,19 @@
         document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
         link.classList.add('active');
       });
+    });
+  </script>
+  <script>
+    /* slide-37 embed: start with the 4th task (Test) open and scrolled to the bottom */
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        try {
+          var t = document.getElementById('testTask');
+          if (t) t.scrollIntoView({ block: 'end' });
+          window.scrollTo(0, document.body.scrollHeight);
+          (document.scrollingElement || document.documentElement).scrollTop = 1e7;
+        } catch (e) {}
+      }, 150);
     });
   </script>
 

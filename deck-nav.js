@@ -4,7 +4,138 @@
    Styling lives in shared.css (.lnav …). Include once per deck:
      <script src="deck-nav.js"></script>
 ----------------------------------------------------------------------------- */
+
+/* ── paid-adoption-framework ONLY: renumber slide anchor IDs to clean document order
+   (slide-1, slide-2, … keeping a/b reveal-variant suffixes) on every load, remapping
+   data-nav / data-nav-active / #hrefs to match. Runs BEFORE the nav IIFE below so the
+   nav + hash logic see the clean IDs. SAVE-PROOF: the deck-narrative tool rewrites the
+   HTML (reverting the IDs) but never this file, so the clean IDs are re-applied here on
+   each load. Guarded to this deck + try/catch so it can never affect other decks or the
+   nav. (Pairs with the title-targeted diagram injector at the bottom of this file.) ── */
 (function () {
+  try {
+    if (!/paid-adoption/i.test(location.pathname)) return;
+    function parse(id) { var m = /^slide-(\d+)([a-z]*)$/.exec(id || ''); return m ? { n: +m[1], s: m[2] } : null; }
+    var pairs = [];
+    [].forEach.call(document.querySelectorAll('section.panel[id^="slide-"]'), function (el) {
+      var p = parse(el.id); if (p) pairs.push({ el: el, old: el.id, p: p });
+    });
+    if (!pairs.length) return;
+    var order = [];
+    pairs.forEach(function (x) { if (order.indexOf(x.p.n) < 0) order.push(x.p.n); });
+    var base = {}; order.forEach(function (n, i) { base[n] = i + 1; });
+    var map = {};
+    pairs.forEach(function (x) { x.nw = 'slide-' + base[x.p.n] + x.p.s; map[x.old] = x.nw; });
+    /* tag the 4 diagram slides by their STABLE original id (survives title/text edits,
+       reorders, and the tool's reverts) so the injector below targets the tag, never the
+       editable title. Done here while the old ids are still present (before the rename). */
+    var DIAG = { 'slide-33': 'pa-funnel', 'slide-6': 'pa-grid', 'slide-7b': 'pa-hl', 'slide-8': 'pa-final', 'slide-37': 'pa-explore', 'slide-39': 'pa-explore', 'slide-42': 'pa-explore2' };
+    pairs.forEach(function (x) { if (DIAG[x.old]) x.el.classList.add(DIAG[x.old]); });
+    ['data-nav', 'data-nav-active'].forEach(function (attr) {
+      [].forEach.call(document.querySelectorAll('[' + attr + ']'), function (el) {
+        var v = el.getAttribute(attr); if (map[v]) el.setAttribute(attr, map[v]);
+      });
+    });
+    [].forEach.call(document.querySelectorAll('a[href^="#slide-"]'), function (a) {
+      var h = a.getAttribute('href').slice(1); if (map[h]) a.setAttribute('href', '#' + map[h]);
+    });
+    pairs.forEach(function (x) { if (x.el.id !== x.nw) x.el.id = x.nw; });
+    /* keep id-scoped CSS following the renumber: the inline <style> has many `#slide-N {…}` rules
+       (roadmap + framework reveals, `.s10-imgs` grid, embed scales…). Renaming ids without this
+       would orphan every one of them → broken layouts. Two-phase (old→placeholder→new) avoids
+       collisions when a new id equals another rule's old id. */
+    [].forEach.call(document.querySelectorAll('style'), function (st) {
+      var css = st.textContent;
+      if (!css || css.indexOf('#slide-') < 0) return;
+      var orig = css;
+      pairs.forEach(function (x, idx) { css = css.replace(new RegExp('#' + x.old + '(?![0-9a-z])', 'g'), '#' + idx + ''); });
+      pairs.forEach(function (x, idx) { css = css.replace(new RegExp('' + idx + '', 'g'), x.nw); });
+      if (css !== orig) st.textContent = css;
+    });
+    /* repair dangling data-nav-active: a slide whose nav target was removed (e.g. the
+       Ecosystem slides delegate to a deleted slide-3) lights up NO nav group. Repoint each
+       to the nearest preceding section divider / cover so it highlights its own group. */
+    var pnls = [].slice.call(document.querySelectorAll('section.panel'));
+    [].forEach.call(document.querySelectorAll('[data-nav-active]'), function (el) {
+      if (document.getElementById(el.getAttribute('data-nav-active'))) return;
+      var i = pnls.indexOf(el);
+      for (var j = i; j >= 0; j--) {
+        if (pnls[j].id === 'cover' || pnls[j].querySelector('.divider-title')) { el.setAttribute('data-nav-active', pnls[j].id); break; }
+      }
+    });
+  } catch (e) { /* cosmetic anchors must never break the deck */ }
+})();
+
+(function () {
+  /* Disable the browser's native scroll restoration so arriving at a #hash
+     (e.g. the project switcher's #cover link) isn't yanked back to the deck's
+     last scroll position. Runs the moment this shared script is parsed — before
+     the browser restores — and is Save-proof (the deck-narrative tool never
+     rewrites deck-nav.js). Some decks also set this inline; harmless to repeat. */
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+
+  /* Land on the #hash the deck was OPENED with (e.g. the project switcher's
+     `foo.html#cover` link) instead of the deck's last-saved scroll position.
+     ROOT CAUSE (measured, not guessed): each deck's inline script restores its
+     saved scroll from localStorage on a ~300ms timer; that fires AFTER the deck's
+     hash-restore put us on cover, yanking us to the old slide. The per-deck inline
+     `if(location.hash)return` guard is unreliable — the deck-narrative tool's Save
+     rewrites the deck HTML and strips it. So we neutralize it Save-proof from here:
+     when opened with a hash, DELETE the deck's saved-scroll key so its restore
+     reads nothing and simply stays on the hash target. No hiding, no flash.
+     No opening hash → we touch nothing, so "restore where I left off" is intact. */
+  var openHash = location.hash;            // captured before scroll-spy can drift it
+  var hasOpenHash = openHash && openHash.length > 1;
+  if (hasOpenHash) {
+    /* kill the deck's own restore sources (harmless belt-and-suspenders): the saved-scroll
+       localStorage key and the sessionStorage focus key the deck's 300ms timer reads. */
+    try { localStorage.removeItem('__deckScroll__:' + location.pathname); } catch (e) {}
+    try { sessionStorage.removeItem('__deckFocus__'); } catch (e) {}
+  }
+
+  /* Anti-flash. Measured facts: (1) the deck restores its old scroll position via a
+     mix of a ~300ms JS timer AND the browser's internal native restoration, the latter
+     firing only once layout settles — which on a TALL/heavy deck can be well after any
+     fixed timeout. (2) history.scrollRestoration='manual' doesn't cover nested overflow
+     scrollers, and hiding/locking #main either blanks the screen or loses the race on
+     heavy decks. So instead of trying to time a single correction, we simply PIN the
+     scroll to the hash target on EVERY animation frame for a couple seconds. The cover
+     stays visible the whole time; any stray restore is undone on the very next frame
+     (~16ms), far below the threshold of a visible flash. Save-proof (deck-nav.js).
+     No opening hash → we never pin, so "restore where I left off" is untouched. */
+  function targetTop() {
+    var el; try { el = document.getElementById(decodeURIComponent(openHash.slice(1))); } catch (e) { el = null; }
+    return el ? el.offsetTop : null;
+  }
+  function honorHash() {
+    if (!hasOpenHash) return;
+    var main = document.getElementById('main') || document.querySelector('.main');
+    var tt = main ? targetTop() : null;
+    if (main && tt != null && Math.abs(main.scrollTop - tt) > 1) main.scrollTo({ top: tt, behavior: 'instant' });
+  }
+  if (hasOpenHash) {
+    var startMs = 0, raf = (window.requestAnimationFrame || function (f) { setTimeout(f, 16); });
+    var scrollPinned = false;
+    (function pin(ts) {
+      if (!startMs) startMs = ts || 1;
+      honorHash();
+      /* also correct inside the scroll event (dispatched before paint) so a stray restore
+         is undone in the SAME frame it happens — kills the last 1–3 frame flicker */
+      if (!scrollPinned) {
+        var main = document.getElementById('main') || document.querySelector('.main');
+        if (main) { main.addEventListener('scroll', honorHash, { passive: true }); scrollPinned = true; }
+      }
+      var elapsed = (ts || startMs) - startMs;
+      if (elapsed < 2000) raf(pin);
+      else {
+        var m = document.getElementById('main') || document.querySelector('.main');
+        if (m) m.removeEventListener('scroll', honorHash);   // stop pinning; let the user scroll freely
+      }
+    })();
+    window.addEventListener('load', honorHash);
+    window.addEventListener('pageshow', honorHash);
+  }
+
   function init() {
     var shell = document.querySelector('.shell');
     var main = document.getElementById('main') || document.querySelector('.main');
@@ -12,24 +143,89 @@
     var panels = [].slice.call(document.querySelectorAll('.panel'));
     if (!panels.length) return;
 
+    /* ── Normalize paste / contenteditable cruft so content ALWAYS renders in the deck's format, no
+       matter what was typed or copied from elsewhere. A block element (<p>/<div>) pasted inside a text
+       element makes the browser split it — leaving an EMPTY .content-title/.content-subtitle/etc. and an
+       orphan sibling that lost its styling (e.g. <p class="content-title"><p data-pm-slice>…</p></p>).
+       Merge the orphan back and drop paste markers. Save-proof (deck-nav.js is never written by the tool). */
+    (function () {
+      [].forEach.call(document.querySelectorAll('.split-text > .content-title, .split-text > .content-slidesection, .split-text > .content-subtitle, .split-text > .content-desc'), function (el) {
+        var guard = 0;
+        while (!el.textContent.trim() && guard++ < 6) {
+          var n = el.nextElementSibling;
+          if (n && (n.tagName === 'P' || n.tagName === 'DIV') && !/\b(content-\w|ag-\w|desc-label|bullets|split-)\b/.test(n.className || '')) {
+            el.innerHTML = n.innerHTML; n.remove();
+          } else break;
+        }
+      });
+      [].forEach.call(document.querySelectorAll('[data-pm-slice]'), function (el) { el.removeAttribute('data-pm-slice'); });
+    })();
+
+    /* ── Save-proof in-section scroll behavior ───────────────────────────────
+       The deck's own keydown nav decides instant-vs-smooth from data-group, which is
+       unreliable (groups are jumbled across sections). Here we override it from the
+       authoritative divider-delimited section: force INSTANT when moving between two
+       panels in the SAME section (neither a divider/cover); otherwise leave the caller's
+       behavior alone. Lives here so the deck-narrative tool's Save can never revert it. */
+    (function () {
+      var visP = panels.filter(function (p) { return !p.classList.contains('dl-excluded') && getComputedStyle(p).display !== 'none'; });
+      var sectionIdx = {}, divId = {}, si = -1;
+      visP.forEach(function (p) { if (p.querySelector('.divider-page') || p.id === 'cover') { si++; divId[p.id] = true; } sectionIdx[p.id] = si; });
+      function nearestId(top) { var best = null, bd = Infinity; visP.forEach(function (p) { var dd = Math.abs(p.offsetTop - top); if (dd < bd) { bd = dd; best = p.id; } }); return best; }
+      var orig = main.scrollTo.bind(main);
+      main.scrollTo = function (opt) {
+        try {
+          if (opt && typeof opt.top === 'number') {
+            var from = nearestId(main.scrollTop), to = nearestId(opt.top);
+            if (from && to && sectionIdx[from] === sectionIdx[to] && !divId[from] && !divId[to]) {
+              return orig({ top: opt.top, behavior: 'instant' });
+            }
+          }
+        } catch (e) {}
+        return orig(opt);
+      };
+    })();
+
     /* disable the legacy navs (hover edge-nav + hidden side) */
     ['edgeNav'].forEach(function (id) { var e = document.getElementById(id); if (e) e.style.display = 'none'; });
     document.querySelectorAll('.edge-nav, .edge-nav-zone, .side').forEach(function (e) { e.style.display = 'none'; });
 
-    /* hide embedded-prototype scrollbars (content is scaled to fit the container) */
-    document.querySelectorAll('iframe.embed-frame:not([data-scroll])').forEach(function (f) { f.setAttribute('scrolling', 'no'); });
+    /* embeds: allow scrolling INSIDE the prototype, but hide the scrollbar by injecting a style into the
+       iframe doc. Works when the iframe is same-origin (deck served over http:// or deployed). On raw
+       file:// Chrome blocks cross-document access, so this is silently skipped — serve the deck, or add the
+       scrollbar-hide rule to the prototype files themselves (they're separate files the tool never writes). */
+    document.querySelectorAll('iframe.embed-frame').forEach(function (f) {
+      f.removeAttribute('scrolling');   /* scrolling="no" would block scroll — let the content scroll */
+      var hideBar = function () {
+        try {
+          var d = f.contentDocument; if (!d || !d.head || d.getElementById('__hidebar__')) return;
+          var st = d.createElement('style'); st.id = '__hidebar__';
+          st.textContent = 'html{scrollbar-width:none!important;-ms-overflow-style:none!important}' +
+            '::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}';
+          d.head.appendChild(st);
+        } catch (e) {}
+      };
+      f.addEventListener('load', hideBar); hideBar();
+    });
 
     function clean(s) { return (s || '').replace(/\s+/g, ' ').trim().replace(/^\d+\s*[••·]\s*/, ''); }
+    /* child labels use sentence case — force the FIRST character uppercase so "change #4" and
+       "Change #5" read consistently (keeps the rest as-is, so acronyms like "A/B" stay) */
+    function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+    function trunc(s) { return s.length > 42 ? s.slice(0, 40).trim() + '…' : s; }
     function titleOf(p) {
-      var nl = p.getAttribute('data-nav-label');
-      if (nl) return nl;
+      /* prefer the slide's OWN eyebrow (what the deck-narrative tool edits) over the data-nav-label
+         override, so a stale/mismatched nav-label can't show a wrong child label after a tool Save. */
       var h = p.querySelector('.content-slidesection');
+      if (h) { var hs = clean(h.textContent); if (hs) return cap(trunc(hs)); }
+      var nl = p.getAttribute('data-nav-label');
+      if (nl) return cap(nl);
       var d = p.querySelector('.divider-title');
       var t = p.querySelector('.content-title, .cvr-title, .cover-hero-title');
       var fp = p.querySelector('p');
       var s = h ? h.textContent : (d ? d.textContent : (t ? t.textContent : (fp ? fp.textContent : p.id)));
       s = clean(s);
-      return s.length > 42 ? s.slice(0, 40).trim() + '…' : (s || p.id);
+      return cap(trunc(s)) || p.id;
     }
 
     /* group: new group at cover and at every divider panel */
@@ -39,6 +235,18 @@
       /* data-nav-skip: excluded from the nav entirely (not a group head, not a child);
          the current group continues across it (e.g. a sub-transition divider) */
       if (p.hasAttribute('data-nav-skip')) return;
+      /* dl-excluded = parked/archived page (hidden from the deck) — keep it out of the nav too */
+      if (p.classList.contains('dl-excluded')) return;
+      /* a transition page is its own card. By default it does NOT get its own nav entry — the
+         following page's nav item covers it. EXCEPTION: if the user added a label (an eyebrow, or
+         a data-nav-label) to the transition, surface THAT label as a nav child so it shows up. */
+      if (p.querySelector('.divider-page.transition, .transition-title')) {
+        var tEy = p.querySelector('.content-slidesection');
+        var tHasLabel = (tEy && clean(tEy.textContent)) || p.getAttribute('data-nav-label');
+        if (!tHasLabel) return;           /* no label → skip, borrow the next page's entry */
+        /* has label → fall through; it nests as a child of the current group (transitions carry
+           .transition-title, not .divider-title, so they never start a new group below) */
+      }
       var isCover = p.id === 'cover';
       /* a divider with data-nav-child nests under the current group instead of
          starting a new one (e.g. sub-pages folded into one parent section) */
@@ -52,10 +260,15 @@
     });
 
     function headLabel(g) {
+      if (g.isCover) return 'Intro';
+      /* SINGLE SOURCE OF TRUTH = the divider's own eyebrow (the exact text the deck-narrative tool edits),
+         stripping a "Part NN · " prefix. We prefer this OVER data-nav-head so a stale override (which the
+         tool keeps re-writing on Save) can never revert a renamed section in the nav. */
+      var ey = g.head.querySelector('.content-slidesection');
+      if (ey) { var es = clean(ey.textContent).replace(/^part\s+\d+\s*[·••∙\-]\s*/i, '').trim(); if (es) return es.length > 42 ? es.slice(0, 40).trim() + '…' : es; }
+      /* fallbacks for dividers without an eyebrow */
       var nh = g.head.getAttribute('data-nav-head');
       if (nh) return nh;
-      if (g.isCover) return 'Intro';
-      /* use the divider TITLE (not the "Part NN ·" eyebrow, which titleOf would prefer) */
       var dt = g.head.querySelector('.divider-title');
       if (dt) { var s = clean(dt.textContent); return s.length > 42 ? s.slice(0, 40).trim() + '…' : s; }
       return clean(g.head.getAttribute('data-group') || 'Section') || 'Section';
@@ -82,6 +295,28 @@
         + '<div class="lnav-sub">' + links + '</div></div>';
     });
 
+    /* ── Keep the overview Agenda slide aligned with the section structure (Save-proof) ──
+       The agenda lists the deck's sections; derive each row's title from the section label and
+       its description from the section divider's title, so renaming a section in the tool keeps
+       the agenda in sync automatically. Only runs when the row count matches the section count. */
+    try {
+      var secGroups = groups.filter(function (g) { return g.isDivider && !g.isCover; });
+      var introPanels = groups[0] ? [groups[0].head].concat(groups[0].children) : [];
+      var agList = null;
+      introPanels.forEach(function (p) { if (!agList) { var a = p.querySelector('.agenda-list'); if (a) agList = a; } });
+      if (agList) {
+        var agRows = [].slice.call(agList.querySelectorAll('.agenda-row'));
+        if (agRows.length === secGroups.length) {
+          secGroups.forEach(function (g, i) {
+            var t = agRows[i].querySelector('.ag-title');
+            if (t) t.textContent = headLabel(g);
+            var dsc = agRows[i].querySelector('.ag-desc'), dt = g.head.querySelector('.divider-title');
+            if (dsc && dt) dsc.textContent = clean(dt.textContent);
+          });
+        }
+      }
+    } catch (e) {}
+
     /* project switcher (bottom) */
     var projects = [
       ['overview.html', 'Overview'], ['account-tool.html', 'Account Table'],
@@ -92,7 +327,7 @@
     var curProj = null;
     var opts = projects.map(function (p) {
       var isCur = p[0].toLowerCase() === here; if (isCur) curProj = p[1];
-      return '<a href="' + p[0] + '"' + (isCur ? ' class="current"' : '') + '>' + p[1] + '</a>';
+      return '<a href="' + p[0] + '#cover"' + (isCur ? ' class="current"' : '') + '>' + p[1] + '</a>';
     }).join('');
     html += '<div class="lnav-proj" id="lnavProj">'
       + '<button class="lnav-proj-toggle" id="lnavProjToggle"><span class="pt-name">' + (curProj || 'Projects') + '</span>'
@@ -144,7 +379,15 @@
         g.classList.toggle('open', !!active);
         g.querySelector('.lnav-head').classList.toggle('is-active', head === pid);
       });
+      /* broadcast the active slide to a parent frame (e.g. the mobile narrative view) so it can
+         sync its talking-points panel. Harmless when not framed. */
+      try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'deckSlide', id: pid }, '*'); } catch (e) {}
     }
+    /* let a parent frame drive the deck (prev/next in the mobile narrative view) */
+    window.addEventListener('message', function (e) {
+      var d = e.data || {}; if (d.type !== 'deckGo' || !d.id) return;
+      var el = document.getElementById(d.id); if (el) main.scrollTo({ top: el.offsetTop, behavior: 'instant' });
+    });
     var obs = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) activate(e.target.getAttribute('data-nav-active') || e.target.id); });
     }, { root: main, rootMargin: '-45% 0px -45% 0px', threshold: 0 });
@@ -188,4 +431,298 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+/* ── paid-adoption-framework diagram slides, rendered HERE (deck-nav.js) so the deck-narrative
+   tool can never revert them. Targeted by slide TITLE (stable across renumbering); reveal styles
+   live in shared.css (.pa-* classes). Both files are never written by the tool = save-proof. ── */
+(function () {
+  function build() {
+    var TB = 'background:rgba(29,29,31,0.08);border-radius:8px;padding:12px 8px;text-align:center;font-size:14px;font-weight:500;color:var(--ink);';
+    var TASKS = ['Account setup','Inbox','Broadcast','Business verification','Catalog','Flow','Utility','Authentication','Add phone number','Profile upgrade','Messaging ads','Chatbot','Automation','Audience list','Calling','Template'];
+    function head(cls) { return '<div' + (cls ? ' class="' + cls + '"' : '') + ' style="background:var(--accent);border-radius:8px;padding:12px 10px;text-align:center;color:#fff;"><div style="font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:0.5px;">Adoption</div><div style="font-family:var(--font);font-size:12px;font-weight:500;color:rgba(255,255,255,0.85);line-height:1.3;">Send 1st message</div></div>'; }
+    function grey(t, extra) { return '<div style="' + TB + (extra || '') + '">' + t + '</div>'; }
+    function card(inner, pad) { return '<div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:' + (pad || '48px 80px') + ';"><div style="display:flex;flex-direction:column;gap:8px;width:100%;max-width:1040px;">' + inner + '</div></div>'; }
+    function funnel() {
+      function col(num, name, def, n, dim) {
+        var numC = dim ? 'rgba(29,29,31,0.45)' : 'var(--ink)';
+        var pillBg = dim ? 'rgba(29,29,31,0.55)' : 'var(--accent)';
+        var tileBg = dim ? 'rgba(29,29,31,0.05)' : 'rgba(29,29,31,0.08)';
+        var tiles = ''; for (var i = 0; i < n; i++) tiles += '<div style="background:' + tileBg + ';border-radius:8px;height:40px;"></div>';
+        return '<div style="flex:1;display:flex;flex-direction:column;gap:10px;">'
+          + '<div style="font-family:var(--serif);font-size:44px;font-weight:600;color:' + numC + ';line-height:1;letter-spacing:-0.03em;text-align:center;">' + num + '<span style="font-size:0.46em;">%</span></div>'
+          + '<div style="background:' + pillBg + ';border-radius:8px;padding:12px 10px;text-align:center;color:#fff;"><div style="font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:0.5px;">' + name + '</div><div style="font-family:var(--font);font-size:12px;font-weight:500;color:rgba(255,255,255,0.85);line-height:1.3;">' + def + '</div></div>'
+          + '<div class="dgm-stack" style="display:flex;flex-direction:column;gap:10px;">' + tiles + '</div></div>';
+      }
+      var arw = '<div style="align-self:flex-start;padding-top:70px;font-family:var(--mono);font-size:18px;color:var(--ink3);">&#8594;</div>';
+      var row = '<div class="dgm-row" style="display:flex;align-items:flex-start;gap:12px;width:100%;max-width:820px;">' + col('80','Sign up','Account, phone number creation',2,true) + arw + col('22','Adoption','Send 1st message',7) + arw + col('9','Spending','Spend 1st dollar',7,true) + '</div>';
+      return '<div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 60px;">' + row + '</div>';
+    }
+    function grid16() {
+      var cells = ''; for (var i = 0; i < TASKS.length; i++) cells += grey(TASKS[i]);
+      return card(head('dgm-head') + '<div class="dgm-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">' + cells + '</div>');
+    }
+    function highlight() {
+      var hl = { 0:'dgm-hl dgm-hl-red',1:'dgm-hl dgm-hl-green',2:'dgm-hl dgm-hl-green',3:'dgm-hl dgm-hl-red' };
+      var cells = ''; for (var i = 0; i < TASKS.length; i++) cells += hl[i] ? '<div class="' + hl[i] + '" style="' + TB + '">' + TASKS[i] + '</div>' : grey(TASKS[i]);
+      return card(head('') + '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">' + cells + '</div>');
+    }
+    function final4() {
+      function tt(t) { return '<div style="flex:1;' + TB + '">' + t + '</div>'; }
+      var arw = '<div class="dgm10-arw" style="display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:22px;color:var(--ink);overflow:hidden;flex-shrink:0;">&#8594;</div>';
+      var top = '<div class="dgm10-top" style="display:flex;gap:8px;">' + tt('Account setup') + arw + tt('Inbox') + arw + tt('Broadcast') + arw + tt('Business verification') + '</div>';
+      var rest = ''; for (var i = 4; i < TASKS.length; i++) rest += grey(TASKS[i]);
+      var hd = '<div style="background:var(--accent);border-radius:8px;padding:12px 10px;text-align:center;color:#fff;"><div style="font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:0.5px;">Paid adoption journey</div></div>';
+      var inner = '<div class="dgm10" style="display:flex;flex-direction:column;gap:8px;width:100%;max-width:1040px;">' + hd + top + '<div class="dgm10-rest" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">' + rest + '</div></div>';
+      return '<div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 80px;">' + inner + '</div>';
+    }
+    return [
+      { cls: 'pa-funnel', sub: 'dropped off',     html: funnel() },
+      { cls: 'pa-grid',   sub: 'steps and paths', html: grid16() },
+      { cls: 'pa-hl',     sub: 'what converts',   html: highlight() },
+      { cls: 'pa-final',  sub: 'one journey',     html: final4() }
+    ];
+  }
+  /* Re-apply label styling at runtime so the deck-narrative tool stripping the
+     .desc-label-header class (e.g. "Finding" reverting to plain grey text) can't un-label
+     it. A label = a SHORT, unpunctuated subtitle line immediately followed by a longer
+     description line. Save-proof: runs on every load, the tool never touches this file. */
+  function styleLabels() {
+    [].forEach.call(document.querySelectorAll('.split-text'), function (st) {
+      var ps = [].filter.call(st.children, function (c) { return c.classList && c.classList.contains('content-subtitle'); });
+      for (var i = 0; i < ps.length; i++) {
+        var p = ps[i];
+        if (p.querySelector('.desc-label-header')) continue;
+        var t = (p.textContent || '').trim();
+        if (!t) continue;
+        var next = ps[i + 1];
+        var nt = next ? (next.textContent || '').trim() : '';
+        var isShort = t.length <= 26 && t.split(/\s+/).length <= 4;
+        var noEndPunct = !/[.,:;?!]$/.test(t);
+        var longerNext = next && nt.length > 20 && nt.length > t.length && !next.querySelector('.desc-label-header');
+        if (isShort && noEndPunct && longerNext) {
+          p.innerHTML = '<b class="desc-label-header">' + t.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</b>';
+        }
+      }
+    });
+  }
+  /* typo/grammar corrections re-applied every load, so a stale tool Save reverting the HTML
+     text can't bring the typos back on the live deck (keyed on the exact typo string; a no-op
+     once the text is corrected or edited further). */
+  var TYPO_FIX = {
+    'Big gap between sign-up to paid adoption.': 'Big gap from sign-up to paid adoption.',
+    'What were blockers vs. driver to paid adoption?': 'What were blockers vs. drivers to paid adoption?',
+    'Too many options for onboarding, led to many adoption paths.': 'Too many options for onboarding led to many adoption paths.',
+    'User research showed 4 tasks that converts': 'User research showed 4 tasks that convert',
+    'Recruited 12 businesses to 30-day user journey after sign-up, and compared successful vs. unsuccessful path.': 'Recruited 12 businesses to a 30-day user journey after sign-up, and compared successful vs. unsuccessful paths.',
+    'Setup sequence and tool choice were the key. Successful users know easiest path to try tool and build trust vs. unsuccessful users started with the wrong one and got stuck.': 'Setup sequence and tool choice were key. Successful users knew the easiest path to try the tool and build trust, vs. unsuccessful users started with the wrong one and got stuck.',
+    'Users need more guide to help them complete setup and explore tools, and most partners failed to resolve it.': 'Users need more guidance to help them complete setup and explore tools, and most partners failed to resolve it.',
+    'Meta defined paid adoption journey, 4 tasks to complete on day one, to best drive adoption goal.': 'Meta defined a paid adoption journey, 4 tasks to complete on day one, to best drive the adoption goal.',
+    '3 product directions to grow paid adoption, but which one first?': '4 product directions to grow paid adoption, but which has the most leverage?'
+  };
+  function applyTypoFix() {
+    [].forEach.call(document.querySelectorAll('.content-title, .content-subtitle'), function (el) {
+      var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (TYPO_FIX[t]) el.textContent = TYPO_FIX[t];
+    });
+  }
+  function mount() {
+    styleLabels();
+    applyTypoFix();
+    /* remove empty paste-artifact <p>s in split-text — an empty <p> between the title and the
+       subtitle breaks the .content-title + .content-subtitle adjacency (and its spacing). */
+    [].forEach.call(document.querySelectorAll('.split-text > p'), function (p) {
+      if (/content-(title|subtitle|desc)/.test(p.className)) return;
+      if (!p.textContent.trim() && !p.querySelector('img,iframe,video')) p.remove();
+    });
+    /* drop the "View HTML" subtitle link (removed per request; re-stripped here so a tool revert can't restore it) */
+    [].forEach.call(document.querySelectorAll('.content-subtitle'), function (el) { if ((el.textContent || '').trim() === 'View HTML') el.remove(); });
+    /* cover title: "Paid Adoption" on line 1, dimmed "Framework" on line 2. The tool flattens the
+       spans to "Paid AdoptionFramework" on Save — restore the structure here (only when flattened). */
+    var ct = document.querySelector('#cover .cvr-title');
+    if (ct && !ct.querySelector('.g') && ct.textContent.replace(/\s+/g, '') === 'PaidAdoptionFramework') {
+      ct.innerHTML = '<span class="w">Paid Adoption</span><span class="g">Framework</span>';
+    }
+    /* MVP banner: relabel "Scaled" → "Spending", and make the Onboarding/Spending endpoint
+       pills + the connector arrows dark (match the middle task pills). Save-proof. */
+    var bb = document.querySelector('.s10-banner-box');
+    if (bb) {
+      [].forEach.call(bb.querySelectorAll('div'), function (d) {
+        if (d.children.length) return;
+        if (d.textContent.trim() === 'Scaled') d.textContent = 'Spending';
+        if (/rgba\(0,\s*0,\s*0,\s*0?\.05\)/.test(d.getAttribute('style') || '')) { d.style.color = 'var(--ink)'; }
+      });
+      [].forEach.call(bb.querySelectorAll('svg[stroke]'), function (sv) { sv.setAttribute('stroke', 'var(--ink)'); });
+    }
+    /* rename WhatsApp task labels across every inline diagram (grid/highlight/final reveal variants,
+       the MVP flow banner, etc.) to match the injected diagrams. Save-proof; keyed on exact text so
+       each label renames exactly once (no chaining). */
+    [].forEach.call(document.querySelectorAll('.split-img div, .split-img span, .split-img text, .s10-banner-box div'), function (el) {
+      if (el.children.length) return;
+      var t = (el.textContent || '').trim();
+      if (t === 'Inbox') el.textContent = 'Calling';
+      else if (t === 'Service message') el.textContent = 'Inbox';
+      else if (t === 'Marketing message') el.textContent = 'Broadcast';
+    });
+    /* Meta iRev stat: $43M headline (small /year unit) over the 0.015% sub-line. Save-proof —
+       the bigstat/metrics slide is read-only in the tool, so direct HTML edits always revert. */
+    [].forEach.call(document.querySelectorAll('.bigstat'), function (st) {
+      var lab = st.querySelector('.bs-label');
+      if (!lab || lab.textContent.trim() !== 'Meta iRev') return;
+      var num = st.querySelector('.bs-num'), goal = st.querySelector('.bs-goal');
+      if (num) num.innerHTML = '$43M<span class="bs-unit">/year</span>';
+      if (goal) goal.textContent = '0.015%';
+    });
+    /* roadmap (slide-19): tighten the vertical gap between the task-bar rows (58px → 49px row
+       pitch, i.e. ~8px gap for the 41px bars). Idempotent; only the labelled task bars. */
+    [].forEach.call(document.querySelectorAll('.rm-tasks > div'), function (d) {
+      var st = d.getAttribute('style') || '';
+      if (!/padding:\s*16px/.test(st)) return;
+      var m = /top:\s*([\d.]+)px/.exec(st);
+      if (m) d.style.top = (Math.round(parseFloat(m[1]) / 58) * 49) + 'px';
+      d.style.height = '41px'; d.style.boxSizing = 'border-box';   /* match the Day 1 guide phasebar */
+    });
+    /* switcher: always land on the FIRST option (active + its embed). The first option is the
+       default — reorder in the deck-narrative tool to change which option leads. Save-proof. */
+    [].forEach.call(document.querySelectorAll('.tool-menu'), function (tm) {
+      var items = tm.querySelectorAll('.tm-item');
+      if (!items.length) return;
+      [].forEach.call(items, function (a, i) { a.classList.toggle('active', i === 0); });
+      var fm = /\(this,\s*'([^']*)'/.exec(items[0].getAttribute('onclick') || '');
+      var cont = tm.closest('.panel-inner'), ifr = cont && cont.querySelector('iframe');
+      if (ifr && fm) {
+        var src = ifr.getAttribute('src') || '', h = src.indexOf('#'), hash = h >= 0 ? src.slice(h) : '', base = h >= 0 ? src.slice(0, h) : src, dir = base.slice(0, base.lastIndexOf('/') + 1);
+        ifr.setAttribute('src', dir + fm[1] + hash);
+      }
+    });
+    /* Questions transition slide: re-add the supporting note below the questions. The tool
+       reverts HTML edits, so inject it here — save-proof, idempotent. */
+    [].forEach.call(document.querySelectorAll('.transition-title'), function (tt) {
+      if (!/Questions:/i.test(tt.textContent)) return;
+      var host = tt.parentNode;
+      if (!host || host.querySelector('.transition-sub')) return;
+      var p = document.createElement('p');
+      p.className = 'transition-sub';
+      p.innerHTML = '<b>Why validate before building:</b> 10+ past launches failed by building on assumptions. We needed real user evidence to get partner teams aligned.';
+      host.appendChild(p);
+    });
+    var specs = build();
+    var panels = document.querySelectorAll('section.panel');
+    specs.forEach(function (spec) {
+      /* primary: the stable tag added by the renumber step (keyed on original id).
+         fallback: a broad title substring, only if the tag is somehow absent. */
+      var slide = document.querySelector('section.panel.' + spec.cls);
+      if (!slide) {
+        for (var i = 0; i < panels.length; i++) {
+          var t = panels[i].querySelector('.content-title');
+          if (t && t.textContent.indexOf(spec.sub) >= 0) { slide = panels[i]; break; }
+        }
+      }
+      if (!slide) return;
+      var si = slide.querySelector('.split-img');
+      if (!si) return;
+      si.setAttribute('style', 'background:transparent;border:none;display:flex;align-items:stretch;');
+      si.innerHTML = spec.html;
+      slide.classList.add('pa-dgm'); slide.classList.add(spec.cls);
+    });
+    /* pa-explore: the "3 product directions" slide → split-top-img + a comparison table
+       (research method × the 4 scope dimensions). That slide uses .split-top + .bullet-right
+       (no .split-img), so the generic injector above skips it. Keyed on the pa-explore tag from
+       the renumber step; save-proof (the tool reverts the HTML, never this file). Idempotent. */
+    function injectXP(sel, impacts, hlIdx) {
+      [].forEach.call(document.querySelectorAll(sel), function (slide) {
+        var wrap = slide.querySelector('.split-top, .split-top-img, .split-top-tab');
+        if (!wrap || wrap.querySelector('.pa-xp')) return;
+        wrap.className = 'split-top-img';
+        var old = wrap.querySelector('.bullet-right, .split-img'); if (old) old.remove();
+        var ROWS = [
+          ['01', 'Feature gap',      'Introduce new features or tools',                   [1, 1, 1, 1], 'Large'],
+          ['02', 'Awareness gap',    'Add targeted upsell or notifications',              [0, 1, 0, 1], 'Small'],
+          ['03', 'Certain tool gap', 'Fix certain tool activation steps',                 [1, 1, 0, 1], 'Medium'],
+          ['04', 'Journey gap',      'Fix fragmented navigation or overwhelming options', [1, 1, 0, 0], 'Medium']
+        ];
+        function dot(on) { return '<td class="pa-xp-c"><i class="pa-xp-dot' + (on ? ' on' : '') + '"></i></td>'; }
+        var body = ROWS.map(function (r, i) {
+          return '<tr' + (i === hlIdx ? ' class="pa-xp-hl"' : '') + '><th class="pa-xp-dir"><div class="pa-xp-name">' + r[1] + '</div><div class="pa-xp-desc">' + r[2] + '</div></th>'
+            + '<td class="pa-xp-size">' + r[4] + '</td>' + r[3].map(dot).join('')
+            + '<td class="pa-xp-impact">' + impacts[i] + '</td>'
+            + '</tr>';
+        }).join('');
+        var si = document.createElement('div');
+        si.className = 'split-img pa-xp-wrap';
+        si.innerHTML = '<table class="pa-xp"><thead><tr>'
+          + '<th class="pa-xp-dir">Direction</th>'
+          + '<th class="pa-xp-size">Scope</th>'
+          + '<th class="pa-xp-c">Build</th><th class="pa-xp-c">Design</th><th class="pa-xp-c">Pricing</th><th class="pa-xp-c">Partner Impl.</th>'
+          + '<th class="pa-xp-impact">Impact</th>'
+          + '</tr></thead><tbody>' + body + '</tbody></table>';
+        wrap.appendChild(si);
+        slide.classList.add('pa-dgm');   /* observed below → toggles pa-in → highlight bg fades in */
+      });
+    }
+    injectXP('section.panel.pa-explore', ['Unknown', 'Unknown', 'Unknown', 'Unknown'], -1);
+    injectXP('section.panel.pa-explore2', ['Low', 'Low', 'Low', 'High'], 3);
+    if (!window.IntersectionObserver) return;
+    var main = document.getElementById('main') || document.querySelector('.main') || null;
+    var obs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('pa-in', e.isIntersecting && e.intersectionRatio > 0.35); });
+    }, { root: main, threshold: [0, 0.4] });
+    document.querySelectorAll('.pa-dgm').forEach(function (el) { obs.observe(el); });
+  }
+  window.__paDgmMount = mount;
+  if (!/paid-adoption/i.test(location.pathname)) return;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+})();
+
+
+/* ── overview.html ONLY: slide-3a "day-1 tasks" 3-phase animated diagram.
+   (1) show the 16-task grid → (2) highlight the top 4 with a solid border →
+   (3) collapse the other 12 and reveal a "4 tasks to complete on day one" header.
+   Save-proof: injected here (not in overview.html); phase CSS = shared.css .pa-ov rules. ── */
+(function () {
+  if (!/overview/i.test(location.pathname)) return;
+  function build() {
+    var TB = 'background:rgba(29,29,31,0.08);border-radius:8px;padding:12px 8px;text-align:center;font-size:14px;font-weight:500;color:var(--ink);';
+    var TASKS = ['Account setup','Inbox','Broadcast','Business verification','Catalog','Flow','Utility','Authentication','Add phone number','Profile upgrade','Messaging ads','Chatbot','Automation','Audience list','Calling','Template'];
+    function tile(t, cls) { return '<div' + (cls ? ' class="' + cls + '"' : '') + ' style="flex:1;' + TB + '">' + t + '</div>'; }
+    var head = '<div class="ov-head" style="position:relative;background:var(--accent);border-radius:8px;padding:14px 10px;text-align:center;color:#fff;font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:0.5px;">'
+      + '<div class="ov-head-a">16 tools, competing priorities for adoption</div>'
+      + '<div class="ov-head-b" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">4 tasks, day one to activate</div>'
+      + '</div>';
+    var arw = '<div class="ov-arw" style="display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:22px;color:var(--ink);overflow:hidden;flex-shrink:0;">&#8594;</div>';
+    var tt = TASKS.slice(0, 4).map(function (t) { return tile(t, 'ov-tile'); });
+    var top = '<div class="ov-top" style="display:flex;gap:8px;">' + tt[0] + arw + tt[1] + arw + tt[2] + arw + tt[3] + '</div>';
+    var rest = '<div class="ov-rest" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">' + TASKS.slice(4).map(function (t) { return '<div style="' + TB + '">' + t + '</div>'; }).join('') + '</div>';
+    var inner = '<div class="ov-dgm" style="display:flex;flex-direction:column;gap:8px;width:100%;max-width:1040px;">' + head + top + rest + '</div>';
+    return '<div class="split-img" style="background:transparent;border:none;display:flex;align-items:stretch;"><div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 80px;">' + inner + '</div></div>';
+  }
+  function mount() {
+    var sec = document.getElementById('slide-3a');
+    if (!sec) return;
+    var si = sec.querySelector('.split-img');
+    if (si) si.outerHTML = build();
+    sec.classList.add('pa-ov');
+    function play() {
+      clearTimeout(sec.__t2); clearTimeout(sec.__t3);
+      sec.classList.add('ov-noanim'); sec.classList.remove('ov-ph2', 'ov-ph3');  // reset to phase 1 instantly
+      void sec.offsetWidth;                                                       // flush (no reverse animation)
+      sec.classList.remove('ov-noanim'); sec.classList.add('pa-in');
+      sec.__t2 = setTimeout(function () { sec.classList.add('ov-ph2'); }, 1200);  // phase 2: highlight 4
+      sec.__t3 = setTimeout(function () { sec.classList.add('ov-ph3'); }, 2000);  // phase 3: collapse + arrows
+    }
+    function reset() { clearTimeout(sec.__t2); clearTimeout(sec.__t3); sec.classList.remove('pa-in', 'ov-ph2', 'ov-ph3'); }
+    var dgm = sec.querySelector('.split-img');                                    // click the diagram to replay
+    if (dgm) { dgm.style.cursor = 'pointer'; dgm.title = 'Click to replay'; dgm.addEventListener('click', play); }
+    if (!window.IntersectionObserver) { play(); return; }
+    var main = document.getElementById('main') || document.querySelector('.main') || null, shown = false;
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var vis = e.isIntersecting && e.intersectionRatio > 0.35;
+        if (vis && !shown) { shown = true; play(); }
+        else if (!vis && shown) { shown = false; reset(); }
+      });
+    }, { root: main, threshold: [0, 0.4] }).observe(sec);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();

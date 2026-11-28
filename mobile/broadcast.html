@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Broadcast Tool — mobile narrative</title>
+<link rel="icon" type="image/png" href="../../portfolio/projects/favicons/mu.png">
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="index.html">← Decks</a>
+  </header>
+  <div class="stage">
+    <div class="phone">
+      <div class="device"><div class="screen"><iframe id="deck" title="Broadcast Tool deck" loading="eager"></iframe></div></div>
+    </div>
+    <aside class="narr">
+      <div class="narr-top">
+        <span id="counter" class="counter"></span>
+        <div class="nav"><button id="prev">← Prev</button><button id="next">Next →</button></div>
+      </div>
+      <p id="kicker" class="kicker"></p>
+      <h2 id="nTitle" class="n-title"></h2>
+      <ul id="nPoints" class="n-points"></ul>
+      <div id="nTags" class="n-tags"></div>
+      <details class="legend">
+        <summary>What the panel is evaluating</summary>
+        <div class="leg-grid">
+          <div><b>Product Thinking</b> — the “why” behind decisions & tradeoffs</div>
+          <div><b>Research</b> — judgment on when to research vs. iterate</div>
+          <div><b>Visual Craft</b> — polish, typography, attention to detail</div>
+          <div><b>Speed</b> — move fast without sacrificing quality</div>
+          <div><b>Impact</b> — quantitative / qualitative / strategic</div>
+          <div><b>Collaboration</b> — drive work forward, align teams</div>
+          <div><b>Ownership</b> — challenges, failure, how you adapted</div>
+          <div><b>Breadth</b> — range across problem types</div>
+          <div><b>Depth</b> — one clear story that evolved end-to-end</div>
+          <div><b>Storytelling</b> — clear, compelling narrative</div>
+        </div>
+      </details>
+    </aside>
+  </div>
+</div>
+
+<script>
+window.DECK = {
+  src: "../Broadcast-tool-and-system.html",
+  title: "Broadcast Tool & System",
+  sub: "Depth case study · 0→1 tool + a scalable design system",
+  baseW: 1512, baseH: 982,
+  sections: ["cover","slide-1","slide-1a","slide-2","slide-3","slide-4","slide-5","slide-6","slide-7","slide-8","slide-9","slide-10","slide-10a","slide-11","slide-12b","slide-13","slide-14","slide-14a","slide-13a","slide-15","slide-16","slide-17","slide-18","slide-19","slide-20","slide-21","slide-22"],
+  steps: ["cover","slide-1","slide-1a","slide-2","slide-3","slide-4","slide-5","slide-6","slide-7","slide-8","slide-9","slide-10a","slide-12b","slide-13","slide-14","slide-14a","slide-15","slide-17","slide-19","slide-21","slide-22"],
+  narr: {
+    "cover": { kicker:"Open", title:"Broadcast Tool", points:[
+      "My second deep dive: a 0→1 broadcast tool AND the modular design system that lets it scale.",
+      "This one leans into systems thinking and visual craft. I led it as PM and designer across 4 eng teams."], tags:["Depth","Visual Craft"] },
+    "slide-1": { kicker:"Overview", title:"A new tool and a modular system that scales", points:[
+      "Frame: I designed the tool and the reusable system behind it.",
+      "Role: led as PM + designer with Eng across 4 teams; defined the user flow, tool layout, and shared components; shipped a broadcast tool with 7 offers and a design guide."], tags:["Product Thinking","Collaboration","Visual Craft"] },
+    "slide-1a": { kicker:"Overview", title:"What’s inside", points:[
+      "The arc: context → scope & flow → design system → impact → unification.",
+      "Questions for the end."], tags:["Storytelling"] },
+    "slide-2": { kicker:"Context", title:"The context — a tool for WhatsApp’s paid messaging", points:[
+      "Setting context: this is the tool for WhatsApp’s paid broadcast messaging."], tags:["Product Thinking"] },
+    "slide-3": { kicker:"Context", title:"WhatsApp launched with 3 broadcast categories", points:[
+      "Enterprises like Emirates, DHL, and Wells Fargo needed ONE tool to create these paid messages and preview how they’d look.",
+      "A clear user and business need, named up front."], tags:["Product Thinking"] },
+    "slide-4": { kicker:"Context", title:"One tool to create different broadcast types", points:[
+      "I set the scope and design goals explicitly before designing anything.",
+      "Defining success criteria is part of the work."], tags:["Product Thinking"] },
+    "slide-5": { kicker:"Scope", title:"Defined scope, direction, and the end-to-end flow", points:[
+      "How I defined scope, direction, and the full flow with the team."], tags:["Collaboration"] },
+    "slide-6": { kicker:"Scope", title:"Extended on WhatsApp Manager", points:[
+      "A key early decision: I extended WhatsApp Manager rather than building standalone.",
+      "Placement first — so we could estimate build effort, reuse the right design system, and surface dependencies. Pragmatic, build-aware design."], tags:["Product Thinking","Speed"] },
+    "slide-7": { kicker:"Scope", title:"Aligned on the steps and design considerations", points:[
+      "Aligned the team on the flow: discovery → configuration → submission → back to the management list.",
+      "From that I defined the 3 pages to build."], tags:["Collaboration","Product Thinking"] },
+    "slide-8": { kicker:"Scope", title:"Compared two flows — chose speed and low risk", points:[
+      "A real tradeoff: system-assigned vs. user-picked category selection. I chose user-picked for build speed and low risk.",
+      "Speed/quality judgment, explicitly reasoned."], tags:["Product Thinking","Speed","Ownership"] },
+    "slide-9": { kicker:"System", title:"Explored 3 page designs; defined a scalable system", points:[
+      "The heart of it: I explored 3 page designs and built a scalable system of reusable cards.",
+      "This is the systems-design core of the case study."], tags:["Visual Craft","Depth"] },
+    "slide-10a": { kicker:"System", title:"Category selection — compared 3 options, then decided", points:[
+      "For category selection I compared 3 options, then committed — showing the exploration, not just the pick.",
+      "The range of thinking the depth review wants."], tags:["Visual Craft","Depth"] },
+    "slide-12b": { kicker:"System", title:"The configuration pages", points:[
+      "Now the configuration pages — the hardest part, where the system really earns its keep."], tags:["Visual Craft"] },
+    "slide-13": { kicker:"System", title:"A scalable, card-based page structure", points:[
+      "The architecture decision: a card-based structure, built for consistent editing flows and easy learning across every page.",
+      "One pattern the whole tool inherits."], tags:["Visual Craft","Product Thinking"] },
+    "slide-14": { kicker:"System", title:"7 reusable cards cover 12 config needs", points:[
+      "The system in one line: 7 reusable cards cover 12 configuration needs.",
+      "I aligned 4 teams on current and future needs, then defined the IA, shared cards, and sequence — so it stays consistent as it grows."], tags:["Visual Craft","Collaboration","Product Thinking"] },
+    "slide-14a": { kicker:"System", title:"Room for customization: conditional setup", points:[
+      "Craft detail: conditional setup and progressive disclosure.",
+      "3 templates needed extra setup, so I placed it as the 3rd card because it impacts the editing that follows — sequencing by dependency."], tags:["Visual Craft","Product Thinking"] },
+    "slide-15": { kicker:"Components", title:"Components designed for usability and efficiency", points:[
+      "Zooming into the components — designed for usability, efficiency, and consistency."], tags:["Visual Craft"] },
+    "slide-17": { kicker:"Impact", title:"Then we launched — here’s the impact", points:[
+      "Transition to outcomes."], tags:["Impact","Storytelling"] },
+    "slide-19": { kicker:"Impact", title:"Shipped faster, with broader impact", points:[
+      "Outcomes: 96% submission rate, 75% build cost saved by the reusable system, 70% revenue growth.",
+      "Impact across user, business, AND engineering efficiency — the system itself was the leverage."], tags:["Impact","Speed"] },
+    "slide-21": { kicker:"Beyond", title:"Led unification for tools that had drifted apart", points:[
+      "Beyond the tool: I led unification for messaging tools that had drifted apart.",
+      "Strategic, self-initiated scope — I found the opportunity."], tags:["Collaboration","Product Thinking"] },
+    "slide-22": { kicker:"Close", title:"Unified Instagram messaging tools", points:[
+      "I unified Instagram messaging tools with a one-page IA and 4 shared components.",
+      "Ends on systems thinking applied to a new surface — breadth within depth."], tags:["Breadth","Visual Craft"] }
+  }
+};
+</script>
+<script src="mobile.js"></script>
+</body>
+</html>

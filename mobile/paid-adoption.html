@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paid Adoption — mobile narrative</title>
+<link rel="icon" type="image/png" href="../../portfolio/projects/favicons/mu.png">
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="index.html">← Decks</a>
+  </header>
+  <div class="stage">
+    <div class="phone">
+      <div class="device"><div class="screen"><iframe id="deck" title="Paid Adoption deck" loading="eager"></iframe></div></div>
+    </div>
+    <aside class="narr">
+      <div class="narr-top">
+        <span id="counter" class="counter"></span>
+        <div class="nav"><button id="prev">← Prev</button><button id="next">Next →</button></div>
+      </div>
+      <p id="kicker" class="kicker"></p>
+      <h2 id="nTitle" class="n-title"></h2>
+      <ul id="nPoints" class="n-points"></ul>
+      <div id="nTags" class="n-tags"></div>
+      <details class="legend">
+        <summary>What the panel is evaluating</summary>
+        <div class="leg-grid">
+          <div><b>Product Thinking</b> — the “why” behind decisions & tradeoffs</div>
+          <div><b>Research</b> — judgment on when to research vs. iterate</div>
+          <div><b>Visual Craft</b> — polish, typography, attention to detail</div>
+          <div><b>Speed</b> — move fast without sacrificing quality</div>
+          <div><b>Impact</b> — quantitative / qualitative / strategic</div>
+          <div><b>Collaboration</b> — drive work forward, align teams</div>
+          <div><b>Ownership</b> — challenges, failure, how you adapted</div>
+          <div><b>Breadth</b> — range across problem types</div>
+          <div><b>Depth</b> — one clear story that evolved end-to-end</div>
+          <div><b>Storytelling</b> — clear, compelling narrative</div>
+        </div>
+      </details>
+    </aside>
+  </div>
+</div>
+
+<script>
+window.DECK = {
+  src: "../paid-adoption-framework.html",
+  title: "Paid Adoption Framework",
+  sub: "Depth case study · $43M annual revenue · 0→1 across 3 products",
+  baseW: 1512, baseH: 982,
+  sections: ["cover","slide-1","slide-1a","slide-2","slide-3a","slide-4a","slide-5","slide-6","slide-7","slide-8","slide-9","slide-10","slide-11","slide-12","slide-13","slide-13a","slide-13b","slide-14","slide-14a","slide-15","slide-14b","slide-16","slide-17","slide-16a","slide-18","slide-19","slide-19a","slide-20","slide-21","slide-22","slide-23","slide-24","slide-23a","slide-25","slide-26","slide-27","slide-28","slide-29","slide-30","slide-31","slide-32","slide-33","slide-34","slide-35","slide-36","slide-37","slide-37a","slide-38","slide-39","slide-39a","slide-40","slide-41"],
+  steps: ["cover","slide-1","slide-1a","slide-2","slide-3a","slide-4a","slide-5","slide-6","slide-7","slide-8","slide-9","slide-10","slide-11","slide-12","slide-13","slide-14","slide-15","slide-16","slide-17","slide-18","slide-19","slide-20","slide-21","slide-22","slide-23","slide-24","slide-25","slide-26","slide-27","slide-28","slide-29","slide-30","slide-31","slide-32","slide-33","slide-35","slide-36","slide-37","slide-37a","slide-38","slide-39","slide-40","slide-41"],
+  narr: {
+    "cover": { kicker:"Open", title:"Paid Adoption", points:[
+      "This is my deep dive: a 0→1 initiative that grew WhatsApp Business paid adoption into $43M in annual revenue.",
+      "I led it end-to-end as both PM and product designer. I’ll walk through how the work evolved — framing, research, the key bets, and the outcomes."], tags:["Depth","Storytelling"] },
+    "slide-1": { kicker:"Overview", title:"Redefined success as 4 tasks driving paid adoption", points:[
+      "I set the frame up front: I redefined success from vague activation to 4 concrete tasks that drive paid adoption.",
+      "My role: led as PM + product designer with Eng, UXR, DS, and 5 partner teams. I owned problem → strategy → PRD → MVP → roadmap → metrics, and shipped 3 products driving $43M (projected $250M by 2030)."], tags:["Product Thinking","Collaboration","Impact"] },
+    "slide-1a": { kicker:"Overview", title:"What’s inside", points:[
+      "Quick arc so the panel knows where we’re going: context → research → strategy → two launches → takeaways.",
+      "I’ll tell this as one continuous story and keep questions for the end."], tags:["Storytelling"] },
+    "slide-2": { kicker:"Context", title:"The context — WhatsApp Business runs on partner platforms", points:[
+      "WhatsApp Business mostly reaches customers through third-party partner platforms, not Meta directly.",
+      "That structure shapes where the leverage — and the constraints — actually are."], tags:["Product Thinking"] },
+    "slide-3a": { kicker:"Context", title:"Businesses send WhatsApp messaging through these tools", points:[
+      "Orienting the panel on the ecosystem: a layer of partner tools sits on top of WhatsApp.",
+      "I ground the problem before I name it."], tags:["Product Thinking"] },
+    "slide-4a": { kicker:"Context", title:"80% of revenue is driven by partner platforms", points:[
+      "The structural fact that framed my whole strategy: ~80% of revenue flows through partners.",
+      "So any growth bet has to work through partners, not around them."], tags:["Product Thinking","Impact"] },
+    "slide-5": { kicker:"Context", title:"Most revenue comes from partner platforms", points:[
+      "Reinforcing the revenue concentration with the data — this is the ‘why it matters to the business’ beat."], tags:["Product Thinking","Impact"] },
+    "slide-6": { kicker:"Context", title:"100K businesses sign up monthly through partners", points:[
+      "Huge top of funnel: 100K businesses sign up every month.",
+      "So the opportunity isn’t acquisition — it’s converting those signups into paying, active senders."], tags:["Product Thinking"] },
+    "slide-7": { kicker:"Context", title:"Four possible levers — which is worth it?", points:[
+      "I laid out four levers to grow paid adoption and pushed on which was actually worth pursuing.",
+      "Shows I navigate tradeoffs instead of chasing every option."], tags:["Product Thinking"] },
+    "slide-8": { kicker:"Context", title:"3 product directions — but which one first?", points:[
+      "Narrowed to three directions, and the real question: which first, given limited engineering.",
+      "Prioritization under constraint, not a wish list."], tags:["Product Thinking","Speed"] },
+    "slide-9": { kicker:"Research", title:"Clarified the problem and shaped the solution", points:[
+      "Into the research phase — how I clarified the problem before committing to a solution."], tags:["Research"] },
+    "slide-10": { kicker:"Research", title:"From hypothesis to proven solution", points:[
+      "The spine of the project: I’ll show the path from hypothesis to a solution I could prove."], tags:["Research"] },
+    "slide-11": { kicker:"Research", title:"Data showed where businesses stalled, but not why", points:[
+      "Quant told me WHERE: most businesses completed signup but never sent a first message.",
+      "But it couldn’t tell me WHY or how to close it — so I knew analytics alone wasn’t enough. Good judgment on when to go qualitative."], tags:["Research","Product Thinking"] },
+    "slide-12": { kicker:"Research", title:"Comparable flows guided setup — WhatsApp partners didn’t", points:[
+      "Resourceful when I couldn’t get ideal inputs: I audited the top 10 WhatsApp partners and found 9 had no linear guidance.",
+      "Comparable onboarding flows elsewhere DID guide setup — a strong signal the gap was real and fixable."], tags:["Research","Speed"] },
+    "slide-13": { kicker:"Research", title:"Partners offered too many ways to begin", points:[
+      "Root cause made concrete: 16 tools and tasks, no clear starting point — businesses got stuck on where to begin.",
+      "This is the reframe: the problem isn’t missing features, it’s a missing path."], tags:["Product Thinking","Research"] },
+    "slide-14": { kicker:"Research", title:"Pushed for a user study — and it validated the gap", points:[
+      "Data couldn’t answer ‘why’, so I pushed for a user study; I drove it, it wasn’t handed to me.",
+      "It validated the gap and answered which tasks matter: completing 4 tasks in the right order built trust and converted — wrong tool or wrong order lost them."], tags:["Research","Collaboration"] },
+    "slide-15": { kicker:"Research", title:"Businesses need a clear, linear path to start", points:[
+      "The synthesized insight, and the pivot from research into strategy."], tags:["Product Thinking","Storytelling"] },
+    "slide-16": { kicker:"Strategy", title:"Redefined success around 4 critical tasks", points:[
+      "The reframe the whole case study hinges on: success = 4 critical tasks, defined from proven paths.",
+      "Then I built products to deliver that journey."], tags:["Product Thinking","Depth"] },
+    "slide-17": { kicker:"Strategy", title:"Validated the journey gap with audit and user research", points:[
+      "The evidence base behind the reframe — audit and user research triangulated.",
+      "I validate claims, I don’t just assert them."], tags:["Research"] },
+    "slide-18": { kicker:"Strategy", title:"From strategy to roadmap: MVPs, scope, milestones", points:[
+      "Moving from insight to execution."], tags:["Speed"] },
+    "slide-19": { kicker:"Strategy", title:"2 product ideas to validate the journey", points:[
+      "I scoped two product ideas to validate the paid-adoption journey — one for end businesses, one for partners.",
+      "Not everyone agreed at first, so I escalated to leadership to get alignment — I drove the bet forward rather than waiting for consensus."], tags:["Product Thinking","Collaboration","Ownership"] },
+    "slide-20": { kicker:"Strategy", title:"Roadmapped and prioritized the build with the tech lead", points:[
+      "Partnered with the tech lead to sequence by build effort vs. impact so we could ship fast under real eng constraints."], tags:["Collaboration","Speed"] },
+    "slide-21": { kicker:"Launch 1", title:"A linear setup guide for end businesses", points:[
+      "Launch 1: the Day-1 linear setup guide — the first validation of the 4-task journey."], tags:["Depth"] },
+    "slide-22": { kicker:"Launch 1", title:"From no clear priority to one guided path", points:[
+      "The before/after: from 16 scattered tools to one guided path.",
+      "Framing the design intent before the craft."], tags:["Product Thinking","Visual Craft"] },
+    "slide-23": { kicker:"Launch 1", title:"Linear guide for 4-task completion on day one", points:[
+      "Design scope, considerations, success metrics, and the A/B plan laid out — how I ship, not just screens.",
+      "I set measurable targets up front and an experiment to prove causation."], tags:["Product Thinking","Research","Visual Craft"] },
+    "slide-24": { kicker:"Launch 1", title:"From explorations to decisions", points:[
+      "Walking through explorations → decisions so the panel sees the reasoning and tradeoffs, not just the final UI."], tags:["Depth","Visual Craft"] },
+    "slide-25": { kicker:"Launch 1", title:"Iterated to a 6-step guide", points:[
+      "The iteration story: I landed on a 6-step guide that leads businesses through setup.",
+      "Showing how the work evolved across versions, not a single reveal."], tags:["Visual Craft","Depth"] },
+    "slide-26": { kicker:"Launch 1", title:"New patterns for requirements and sequence", points:[
+      "Craft detail: patterns that make requirements and sequence legible.",
+      "Typographic and compositional decisions in service of clarity."], tags:["Visual Craft"] },
+    "slide-27": { kicker:"Launch 1", title:"New patterns for troubleshooting and action", points:[
+      "More pattern work for the harder states — troubleshooting and taking action.",
+      "The non-happy-path is where craft really shows."], tags:["Visual Craft"] },
+    "slide-28": { kicker:"Launch 1", title:"Made a trade-off on ideal navigation for build speed", points:[
+      "An explicit tradeoff: I gave up the ideal navigation to hit build speed.",
+      "Honest about the compromise and why — balancing user, business, and technical constraints."], tags:["Product Thinking","Speed","Ownership"] },
+    "slide-29": { kicker:"Launch 1", title:"Expanded scope to 4 entry points to drive traffic", points:[
+      "I expanded scope to add 4 entry points so the guide actually got traffic — distribution, not just the artifact.",
+      "Thinking past the feature to adoption."], tags:["Product Thinking","Impact"] },
+    "slide-30": { kicker:"Launch 1 · Impact", title:"Exceeded goals with a clear funnel lift", points:[
+      "Outcomes, quantified: 40% guidance usage (goal 5%), 19.7% revenue lift in the A/B test (goal >0%), 9% paid adoption with no regression, ~$43M/year.",
+      "Quantitative impact, proven causally through the experiment."], tags:["Impact","Research"] },
+    "slide-31": { kicker:"Launch 2", title:"An account tool with insight for partners", points:[
+      "Launch 2: the partner-facing account tool — same journey insight, different system."], tags:["Depth"] },
+    "slide-32": { kicker:"Launch 2", title:"From tracking 1 task to tracking and supporting 4", points:[
+      "Before/after for partners: from tracking a single task to tracking and supporting all four.",
+      "Applying the 4-task frame to a second surface."], tags:["Product Thinking"] },
+    "slide-33": { kicker:"Launch 2", title:"One unified tool for the full client lifecycle", points:[
+      "Design scope, considerations, metrics, and A/B test for the partner tool — the same rigor as Launch 1.",
+      "Shows the frame generalizes across products."], tags:["Product Thinking","Visual Craft"] },
+    "slide-35": { kicker:"Developers", title:"From information overload to a clear setup path", points:[
+      "A third surface — developers. Before/after: from information overload to a clear setup path.",
+      "Breadth inside the depth: same principle, new audience."], tags:["Product Thinking","Breadth"] },
+    "slide-36": { kicker:"Developers", title:"Developers lacked clarity on where to start and finish", points:[
+      "The problem, quantified: only 3.5% of developers completed API setup.",
+      "Same root cause as end businesses — no clear path."], tags:["Research","Product Thinking"] },
+    "slide-37": { kicker:"Developers · Impact", title:"A clear setup path — API completion tripled", points:[
+      "Outcome: API setup completion tripled once the Day-1 4-task framework focused them.",
+      "The framework paid off a third time — evidence it’s a real pattern, not a one-off."], tags:["Impact"] },
+    "slide-37a": { kicker:"Developers", title:"Scaled it into an AI agent", points:[
+      "Then I scaled further: defined entry points and conversation flows and wired the setup flow into an AI agent.",
+      "Forward-looking, and it connects to their interest in AI-driven products."], tags:["Product Thinking","Breadth"] },
+    "slide-38": { kicker:"Takeaways", title:"Two takeaways", points:[
+      "Closing with the thinking I’d carry to the next problem."], tags:["Storytelling"] },
+    "slide-39": { kicker:"Takeaways", title:"Correlation ≠ causation — use first principles", points:[
+      "Takeaway 1: I used first-principles thinking and an experiment to find the real driver, not the convenient metric.",
+      "A reusable decision framework."], tags:["Product Thinking","Research"] },
+    "slide-40": { kicker:"Takeaways", title:"Different systems need different growth strategies", points:[
+      "Takeaway 2: the linear setup guide and the account table were deliberate, not interchangeable — match the solution to the system and its funnel.",
+      "Judgment about fit, not a template."], tags:["Product Thinking","Depth"] },
+    "slide-41": { kicker:"Close", title:"Pushing a new cross-team bet forward", points:[
+      "Final beat: how I align teams and manage ambiguity to push a new, cross-team bet.",
+      "Ends on ownership and leadership — which the panel weights heavily."], tags:["Collaboration","Ownership"] }
+  }
+};
+</script>
+<script src="mobile.js"></script>
+</body>
+</html>

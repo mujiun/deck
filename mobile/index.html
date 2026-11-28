@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio Panel — prep</title>
+<link rel="icon" type="image/png" href="../../portfolio/projects/favicons/mu.png">
+<link rel="stylesheet" href="mobile.css">
+<style>
+  .lead{max-width:640px}
+  .lead .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin:0 0 10px}
+  .lead h1{font-family:var(--serif);font-weight:600;font-size:34px;letter-spacing:-.022em;line-height:1.08;margin:0}
+  .lead p.intro{color:var(--ink2);font-size:16px;line-height:1.6;margin:14px 0 0}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:30px 0 8px}
+  @media (max-width:620px){ .cards{grid-template-columns:1fr} }
+  .card{display:block;text-decoration:none;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 22px 20px;transition:border-color .15s,transform .15s}
+  .card:hover{border-color:var(--ink);transform:translateY(-2px)}
+  .card .role{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+  .card h2{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:-.018em;margin:10px 0 6px;line-height:1.15}
+  .card p{margin:0;color:var(--ink2);font-size:14px;line-height:1.55}
+  .card .go{margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--ink)}
+  .rubric{margin-top:30px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:8px 22px}
+  .rubric details{border-bottom:1px solid var(--border);padding:15px 0}
+  .rubric details:last-child{border-bottom:0}
+  .rubric summary{font-family:var(--font);font-weight:600;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  .rubric summary::-webkit-details-marker{display:none}
+  .rubric summary::after{content:"+";font-family:var(--mono);color:var(--ink3)}
+  .rubric details[open] summary::after{content:"–"}
+  .rubric .body{font-size:14px;line-height:1.65;color:var(--ink2);margin-top:10px}
+  .rubric .body b{color:var(--ink);font-weight:600}
+  .rubric .body ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+  .pill{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);border:1px solid var(--border);border-radius:999px;padding:3px 9px;margin:2px 4px 2px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="lead">
+    <p class="eyebrow">Portfolio Panel Presentation · prep</p>
+    <h1>Two deep dives, built to the rubric.</h1>
+    <p class="intro">60 min: 45 present + 15 Q&amp;A. Open with 2–3 breadth pieces from the intro deck, then go deep on these two. Each page below is the live deck in a phone frame with per-slide talking points, tagged to exactly what the panel is evaluating.</p>
+  </div>
+
+  <div class="cards">
+    <a class="card" href="paid-adoption.html">
+      <div class="role">Depth · PM + Product Design</div>
+      <h2>Paid Adoption Framework</h2>
+      <p>0→1 across 3 products; reframed success to 4 tasks; $43M/year, proven with an A/B test.</p>
+      <div class="go">Open narrative →</div>
+    </a>
+    <a class="card" href="broadcast.html">
+      <div class="role">Depth · PM + Design across 4 teams</div>
+      <h2>Broadcast Tool &amp; System</h2>
+      <p>0→1 tool plus a modular card system; 96% submission, 75% build cost saved, 70% revenue growth.</p>
+      <div class="go">Open narrative →</div>
+    </a>
+  </div>
+
+  <div class="rubric">
+    <details open>
+      <summary>Format &amp; timing</summary>
+      <div class="body"><b>60 minutes</b> — 45 present, 15 Q&amp;A. You have the floor; questions mostly saved for the end.
+        <ul>
+          <li><b>Breadth (15–20 min):</b> 2–3 smaller projects — different problem types, visual + comms range, brand touchpoints (especially presentations).</li>
+          <li><b>Depth (25–30 min):</b> 1 case study — framing, research, decisions &amp; tradeoffs, iterations, outcomes, learnings. Tell a clear story of how it evolved.</li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary>What they’re evaluating</summary>
+      <div class="body">
+        <span class="pill">Product Thinking</span><span class="pill">Research</span><span class="pill">Visual Craft</span><span class="pill">Speed</span><span class="pill">Impact</span><span class="pill">Collaboration</span><span class="pill">Ownership</span>
+        <ul>
+          <li><b>Product thinking:</b> clear “why”; navigate user / business / tech tradeoffs.</li>
+          <li><b>Research &amp; validation:</b> judgment on research vs. iterate; resourceful when inputs are limited.</li>
+          <li><b>Visual craft:</b> high bar for polish, usability, typography, detail.</li>
+          <li><b>Speed &amp; execution:</b> move fast without sacrificing quality; deliver under tight timelines.</li>
+          <li><b>Impact:</b> quantitative (metrics), qualitative (feedback), or strategic (direction).</li>
+          <li><b>Collaboration:</b> own your vertical; drive work independently; align teams through disagreement.</li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary>Challenges, failure &amp; impact</summary>
+      <div class="body">Share what didn’t work, then how you adapted. Avoid blaming teammates — demonstrate ownership and problem-solving. Show clear decision-making frameworks and the ability to turn ambiguity into shipped product.</div>
+    </details>
+    <details>
+      <summary>Presentation &amp; logistics</summary>
+      <div class="body">Use well-crafted slides, not raw files — presentation design and communication are part of the evaluation. Present via Zoom/Hangout; test screen sharing; preload files/links; don’t show NDA-protected work.</div>
+    </details>
+    <details>
+      <summary>What stands out most</summary>
+      <div class="body">Clear thinking, strong storytelling, high craft, and the ability to turn ambiguity into shipped product. Curiosity about AI-driven products matters most; domain experience is a plus, not required.</div>
+    </details>
+  </div>
+</div>
+</body>
+</html>
