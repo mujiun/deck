@@ -41,7 +41,7 @@ a{color:inherit}
 .nav button:disabled{opacity:.35;cursor:default}
 
 .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:0 0 6px}
-.n-title{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-.016em;line-height:1.24;margin:0 0 14px;text-wrap:balance}
+.n-title{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:-.012em;line-height:1.26;margin:0 0 13px;text-wrap:balance}
 .n-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .n-points li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.55;color:var(--ink)}
 .n-points li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--ink)}
