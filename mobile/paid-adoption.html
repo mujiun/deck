@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Paid Adoption — mobile narrative</title>
 <link rel="icon" type="image/png" href="../../portfolio/projects/favicons/mu.png">
-<link rel="stylesheet" href="mobile.css?v=8">
+<link rel="stylesheet" href="mobile.css?v=9">
 </head>
 <body>
 <div class="wrap">
@@ -19,7 +19,13 @@
     </div>
     <aside class="narr">
       <div class="narr-top">
-        <span id="counter" class="counter"></span>
+        <div class="narr-top-left">
+          <span id="counter" class="counter"></span>
+          <div class="jump-wrap">
+            <button id="jumpBtn" class="jump" type="button" aria-label="Jump to slide" aria-haspopup="true" aria-expanded="false"></button>
+            <div id="jumpMenu" class="jump-menu" hidden></div>
+          </div>
+        </div>
         <div class="nav"><button id="prev">← Prev</button><button id="next">Next →</button></div>
       </div>
       <p id="kicker" class="kicker"></p>
@@ -56,43 +62,46 @@ window.DECK = {
     "slide-3": { kicker:"Intro", title:"What’s inside", points:[
       "So next, I'll walk you through the context, and then show how I led this end-to-end — from an ambiguous problem all the way to the products and their impact."], tags:["Storytelling"] },
     "slide-4": { kicker:"Context", title:"First, the context — the WhatsApp Business ecosystem", points:[
-      "First, let's start with the WhatsApp Business ecosystem — the tools businesses use to send WhatsApp messages, and where the revenue comes from."], tags:["Product Thinking"] },
+      "First, let's start with the WhatsApp Business ecosystem — the tools and revenue."], tags:["Product Thinking"] },
     "slide-5": { kicker:"Context", title:"Most revenue comes from partner platforms", points:[
-      "It reaches them mostly through third-party partner platforms — and about 80% of revenue comes through that layer.",
-      "So that was the biggest opportunity for revenue, and where we chose to focus."], tags:["Product Thinking","Impact"] },
+      "Businesses send WhatsApp messages three ways — Meta's own platform, their own tool via API, or partner platforms like Twilio and AiSensy.",
+      "80% of WhatsApp Business revenue came from partner platforms."], tags:["Product Thinking","Impact"] },
     "slide-6": { kicker:"Context", title:"100K businesses sign up with partners monthly", points:[
-      "Looking at the data, the real opportunity was conversion, not acquisition.",
-      "A hundred thousand businesses sign up through partners every month, but only about 9% become paying customers. So our main focus was closing that gap."], tags:["Product Thinking","Research"] },
+      "However, the conversion rate was only 9%. Every 1% lift could drive millions in revenue — so our goal was to find opportunities to grow conversion."], tags:["Product Thinking","Research"] },
     "slide-7": { kicker:"Context", title:"Four possible levers — which one’s worth it?", points:[
-      "I mapped out four possible ways to grow paid adoption, and I asked the team one clear question: which one is actually worth doing?"], tags:["Product Thinking","Speed"] },
+      "So how do we grow that conversion? From my experience, there are four common levers for product adoption. The hard part isn't listing them — it's deciding which one to invest in first."], tags:["Product Thinking","Speed"] },
     "slide-8": { kicker:"Research", title:"Clarified the problem and shaped the solution", points:[
       "That question led me into research, because I wanted to understand the real problem before choosing a solution."], tags:["Research"] },
     "slide-9": { kicker:"Research", title:"From hypothesis to proven solution", points:[
-      "My goal here was to move from an assumption to real proof. So I started with the data."], tags:["Research"] },
+      "My research moved from hypothesis to a proven solution. I started with desk research because it's fast and low-effort.",
+      "But desk research didn't give me enough insight into the problem and solution, so I ran user research.",
+      "When I planned the research, we had a clear intention — to understand the user journey and the problems — so we could get the insight we needed to inform product decisions and, eventually, land strong results."], tags:["Research"] },
     "slide-10": { kicker:"Research", title:"Data showed where businesses stalled, but not why", points:[
-      "The data clearly showed where businesses stopped — they finished signup but never sent a first message. But it could not tell me why.",
-      "So I needed to find that out."], tags:["Research","Product Thinking"] },
-    "slide-11": { kicker:"Research", title:"Comparable flows guided setup — WhatsApp partners didn’t", points:[
-      "I did my own research: I reviewed the top ten partners, and nine of them had no step-by-step guidance.",
-      "Meanwhile, similar onboarding flows in other products did guide users. So the gap was real, and it could be fixed."], tags:["Research","Speed"] },
-    "slide-12": { kicker:"Research", title:"Partners offered too many ways to begin", points:[
-      "Here is the gap in concrete terms: businesses faced sixteen tools, with no clear place to start.",
-      "That changed how I saw the problem — it was not about missing features, it was about a missing path."], tags:["Product Thinking","Research"] },
+      "I started with the data, because it's fast. It pointed to one clear drop-off — businesses signed up, but never sent a first message.",
+      "But data only tells you where people stall, not why. So to understand the why, I audited the products myself."], tags:["Research","Product Thinking"] },
+    "slide-11": { kicker:"Research", title:"Partners offered too many ways to begin", points:[
+      "So I audited the products with Eng to figure out why. We signed up with the top 10 partner platforms to see which tools businesses use to send messages.",
+      "We found too many ways to begin. Businesses faced 16 tools or tasks to start, so we still didn't know which one blocked them."], tags:["Product Thinking","Research"] },
+    "slide-12": { kicker:"Research", title:"Comparable flows guided setup — WhatsApp partners didn’t", points:[
+      "Then I audited a comparable flow — Shopify integrating with TikTok. This was where I found a clear gap.",
+      "Shopify guided users step by step through setup — while WhatsApp partners left them on their own."], tags:["Research","Speed"] },
     "slide-13": { kicker:"Research", title:"Businesses need a clear, linear path to start", points:[
-      "So the insight, in one sentence: businesses need a clear, step-by-step path to begin. And that is where strategy started."], tags:["Product Thinking","Storytelling"] },
+      "From the audit, I shaped my hypothesis: businesses need a clear, linear path to get started. The question was — which tasks, in what order, drive conversion?",
+      "To clarify which tasks mattered, and to get more evidence to convince the partner teams, I ran user research."], tags:["Product Thinking","Storytelling"] },
     "slide-14": { kicker:"Research", title:"User research validated the gap", points:[
-      "To be sure before building, I ran a user study — and it confirmed the insight: completing four tasks in the right order built trust and led to conversion.",
-      "The wrong tool, or the wrong order, and we lost them."], tags:["Research","Collaboration"] },
+      "This is the evidence behind the hypothesis. The research confirmed two things — businesses wanted a linear guide, and it was four specific tasks, in the right order, that built trust and drove conversion.",
+      "The wrong tools, or the wrong order, lost them. So now I had proof, not a guess."], tags:["Research","Collaboration"] },
     "slide-15": { kicker:"Research", title:"Redefined success around 4 critical tasks", points:[
-      "That gave me the reframe the whole project is built on: success means four key tasks, taken directly from the paths that worked."], tags:["Product Thinking","Depth"] },
+      "So the user research showed me the proven paths. I used them to define the paid adoption journey around completing four key tasks — and built the products to deliver it."], tags:["Product Thinking","Depth"] },
     "slide-16": { kicker:"Research", title:"Validated the journey gap with audit and research", points:[
-      "Here is the evidence together — the partner review and the user study, both pointing the same way. This was proof, not a guess."], tags:["Research"] },
+      "From the audit and user research, I validated that the journey gap was where we should invest first.",
+      "Since conversion takes multiple steps, fixing one tool or improving awareness alone wasn't enough."], tags:["Research"] },
     "slide-17": { kicker:"Strategy", title:"From strategy to roadmap: MVPs, scope, milestones", points:[
       "With the problem proven, the next step was turning that insight into a roadmap."], tags:["Speed"] },
     "slide-18": { kicker:"Strategy", title:"2 product ideas to validate the journey", points:[
       "I scoped two products to test the journey in the real world — one for end businesses, one for partners."], tags:["Product Thinking","Speed"] },
     "slide-19": { kicker:"Strategy", title:"Escalated to leadership for alignment", points:[
-      "Not everyone agreed at first. So I raised it with leadership, got alignment, and moved the project forward instead of waiting for full agreement."], tags:["Collaboration","Ownership"] },
+      "This part wasn't smooth. The teams didn't agree on which idea to build first, so instead of waiting for full consensus, I escalated to leadership, aligned on a direction, and kept us moving."], tags:["Collaboration","Ownership"] },
     "slide-20": { kicker:"Strategy", title:"Roadmapped and prioritized with the tech lead", points:[
       "Then I worked with the tech lead to order the build by effort and impact, so we could ship quickly within real constraints."], tags:["Collaboration","Speed"] },
     "slide-21": { kicker:"Launch 1", title:"A linear setup guide for end businesses", points:[
@@ -121,7 +130,7 @@ window.DECK = {
     "slide-32": { kicker:"Launch 2", title:"An account tool with insight for partners", points:[
       "Now Launch 2 — the same journey insight, this time for partners, in a different kind of system."], tags:["Depth"] },
     "slide-33": { kicker:"Launch 2", title:"From tracking 1 task to tracking and supporting 4", points:[
-      "The change for partners: from tracking one task to tracking and supporting all four."], tags:["Product Thinking"] },
+      "For partners, the shift was from tracking just one task to tracking and supporting all four — so they could actively guide businesses through the journey, not just watch it."], tags:["Product Thinking"] },
     "slide-34": { kicker:"Launch 2", title:"One unified tool for the full client lifecycle", points:[
       "I held it to the same standard as Launch 1 — scope, metrics, an A/B test — which showed the framework works across products, not only once."], tags:["Product Thinking","Visual Craft"] },
     "slide-35": { kicker:"Launch 2", title:"The partner tool itself", points:[
@@ -146,6 +155,6 @@ window.DECK = {
   }
 };
 </script>
-<script src="mobile.js?v=8"></script>
+<script src="mobile.js?v=9"></script>
 </body>
 </html>

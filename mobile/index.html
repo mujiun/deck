@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Portfolio Panel — prep</title>
 <link rel="icon" type="image/png" href="../../portfolio/projects/favicons/mu.png">
-<link rel="stylesheet" href="mobile.css?v=8">
+<link rel="stylesheet" href="mobile.css?v=9">
 <style>
   .lead{max-width:640px}
   .lead .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin:0 0 10px}
@@ -15,7 +15,9 @@
   @media (max-width:620px){ .cards{grid-template-columns:1fr} }
   .card{display:block;text-decoration:none;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 22px 20px;transition:border-color .15s,transform .15s}
   .card:hover{border-color:var(--ink);transform:translateY(-2px)}
+  .card-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
   .card .role{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+  .card .est{flex:0 0 auto;font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--ink);background:var(--surface);border:1px solid var(--border2);border-radius:999px;padding:3px 9px;white-space:nowrap}
   .card h2{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:-.018em;margin:10px 0 6px;line-height:1.15}
   .card p{margin:0;color:var(--ink2);font-size:14px;line-height:1.55}
   .card .go{margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--ink)}
@@ -42,13 +44,13 @@
 
   <div class="cards">
     <a class="card" href="paid-adoption.html">
-      <div class="role">Depth · PM + Product Design</div>
+      <div class="card-top"><span class="role">Depth · PM + Product Design</span><span class="est" title="Approx. time to present all 44 pages">⏱ ~20 min</span></div>
       <h2>Paid Adoption Framework</h2>
       <p>0→1 across 3 products; reframed success to 4 tasks; $43M/year, proven with an A/B test.</p>
       <div class="go">Open narrative →</div>
     </a>
     <a class="card" href="broadcast.html">
-      <div class="role">Depth · PM + Design across 4 teams</div>
+      <div class="card-top"><span class="role">Depth · PM + Design across 4 teams</span><span class="est" title="Approx. time to present all 27 pages">⏱ ~12 min</span></div>
       <h2>Broadcast Tool &amp; System</h2>
       <p>0→1 tool plus a modular card system; 96% submission, 75% build cost saved, 70% revenue growth.</p>
       <div class="go">Open narrative →</div>

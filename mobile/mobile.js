@@ -59,10 +59,31 @@
   }
   var cur = 0; // index into STEPS
 
+  // Jump dropdown: a custom number-grid popover (the native <select> opened an ugly full-height OS
+  // list). Chevron button toggles a grid of page numbers that drops below it.
+  var jumpBtn = $('jumpBtn'), jumpMenu = $('jumpMenu'), jumpCells = [];
+  function closeJump() { if (jumpMenu) { jumpMenu.setAttribute('hidden', ''); jumpBtn.setAttribute('aria-expanded', 'false'); } }
+  function openJump() { if (!jumpMenu) return; jumpMenu.removeAttribute('hidden'); jumpBtn.setAttribute('aria-expanded', 'true'); var a = jumpCells[cur]; if (a && a.scrollIntoView) a.scrollIntoView({ block: 'nearest' }); }
+  if (jumpBtn && jumpMenu) {
+    STEPS.forEach(function (id, i) {
+      var c = document.createElement('button');
+      c.type = 'button'; c.className = 'jump-cell'; c.textContent = (i + 1);
+      c.addEventListener('click', function () { closeJump(); go(i); });
+      jumpMenu.appendChild(c); jumpCells.push(c);
+    });
+    jumpBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (jumpMenu.hasAttribute('hidden')) openJump(); else closeJump();
+    });
+    document.addEventListener('click', function (e) { if (!jumpMenu.contains(e.target) && e.target !== jumpBtn) closeJump(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeJump(); });
+  }
+
   function render(id) {
     var k = keyFor(id), n = NARR[k]; if (!n) return;
     cur = Math.max(0, STEPS.indexOf(k));
     $('counter').textContent = (cur + 1) + ' / ' + STEPS.length;
+    jumpCells.forEach(function (c, i) { c.classList.toggle('on', i === cur); });
     $('kicker').textContent = n.kicker || '';
     $('kicker').style.display = n.kicker ? '' : 'none';
     $('nTitle').textContent = n.title || '';

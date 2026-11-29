@@ -580,6 +580,7 @@
       [].forEach.call(bb.querySelectorAll('div'), function (d) {
         if (d.children.length) return;
         if (d.textContent.trim() === 'Scaled') d.textContent = 'Spending';
+        if (d.textContent.trim() === 'Onboarding') d.textContent = 'Sign up';
         if (/rgba\(0,\s*0,\s*0,\s*0?\.05\)/.test(d.getAttribute('style') || '')) { d.style.color = 'var(--ink)'; }
       });
       [].forEach.call(bb.querySelectorAll('svg[stroke]'), function (sv) { sv.setAttribute('stroke', 'var(--ink)'); });

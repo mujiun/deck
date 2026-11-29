@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Broadcast Tool — mobile narrative</title>
 <link rel="icon" type="image/png" href="../../portfolio/projects/favicons/mu.png">
-<link rel="stylesheet" href="mobile.css?v=8">
+<link rel="stylesheet" href="mobile.css?v=9">
 </head>
 <body>
 <div class="wrap">
@@ -19,7 +19,13 @@
     </div>
     <aside class="narr">
       <div class="narr-top">
-        <span id="counter" class="counter"></span>
+        <div class="narr-top-left">
+          <span id="counter" class="counter"></span>
+          <div class="jump-wrap">
+            <button id="jumpBtn" class="jump" type="button" aria-label="Jump to slide" aria-haspopup="true" aria-expanded="false"></button>
+            <div id="jumpMenu" class="jump-menu" hidden></div>
+          </div>
+        </div>
         <div class="nav"><button id="prev">← Prev</button><button id="next">Next →</button></div>
       </div>
       <p id="kicker" class="kicker"></p>
@@ -106,6 +112,6 @@ window.DECK = {
   }
 };
 </script>
-<script src="mobile.js?v=8"></script>
+<script src="mobile.js?v=9"></script>
 </body>
 </html>
