@@ -17,6 +17,8 @@ a{color:inherit}
 .top{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px}
 .back{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink2);text-decoration:none;white-space:nowrap}
 .back:hover{color:var(--ink)}
+.present-btn{margin-left:auto;font-family:var(--mono);font-size:12px;letter-spacing:.03em;color:var(--ink);background:var(--card);border:1px solid var(--border2);border-radius:999px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.present-btn:hover{border-color:var(--ink)}
 .htext h1{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.02em;margin:0;line-height:1.1}
 .htext .sub{margin:4px 0 0;color:var(--ink2);font-size:14px}
 

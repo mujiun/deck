@@ -17,6 +17,8 @@
   /* ---- per-slide user notes (persist in localStorage, keyed by deck + slide) ---- */
   var myNote = $('myNote'), curNoteKey = null;
   function noteKey(id) { return 'mynote::' + (D.title || D.src) + '::' + id; }
+  /* presenter mode: drive a standalone full-screen deck window (same browser) via BroadcastChannel */
+  var presentCh; try { presentCh = new BroadcastChannel('deck-present'); } catch (e) {}
 
   /* ---- scale the real (desktop) deck to fit the device screen ---- */
   var device = document.querySelector('.device'), screen = document.querySelector('.screen');
@@ -118,6 +120,7 @@
     cur = Math.max(0, Math.min(STEPS.length - 1, step));
     var id = STEPS[cur];
     scrollDeckTo(id);
+    if (presentCh) { try { presentCh.postMessage({ type: 'deckGo', id: id }); } catch (e) {} }
     render(id);
   }
   // Same-origin: watch the deck's own scrolling so a manual swipe updates the narrative, WITHOUT
@@ -139,6 +142,8 @@
   }
   $('prev').onclick = function () { go(cur - 1); };
   $('next').onclick = function () { go(cur + 1); };
+  // Present: open the deck full-screen in its own window; Prev/Next here then drive it via BroadcastChannel
+  (function () { var b = $('present'); if (b) b.addEventListener('click', function () { window.open(D.src, 'deckPresent'); go(cur); }); })();
   document.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); go(cur + 1); }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); go(cur - 1); }

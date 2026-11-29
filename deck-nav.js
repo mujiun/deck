@@ -409,6 +409,15 @@
       var d = e.data || {}; if (d.type !== 'deckGo' || !d.id) return;
       var el = document.getElementById(d.id); if (el) main.scrollTo({ top: el.offsetTop, behavior: 'instant' });
     });
+    /* presenter mode: the notes page (same browser) drives this deck window via BroadcastChannel,
+       so you can share only this window and keep your notes private. */
+    try {
+      var presentCh = new BroadcastChannel('deck-present');
+      presentCh.onmessage = function (e) {
+        var d = e.data || {}; if (d.type !== 'deckGo' || !d.id) return;
+        var el = document.getElementById(d.id); if (el) main.scrollTo({ top: el.offsetTop, behavior: 'instant' });
+      };
+    } catch (e) {}
     var obs = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) activate(e.target.getAttribute('data-nav-active') || e.target.id); });
     }, { root: main, rootMargin: '-45% 0px -45% 0px', threshold: 0 });
