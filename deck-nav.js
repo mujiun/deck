@@ -44,7 +44,7 @@
     /* tag the 4 diagram slides by their STABLE original id (survives title/text edits,
        reorders, and the tool's reverts) so the injector below targets the tag, never the
        editable title. Done here while the old ids are still present (before the rename). */
-    var DIAG = { 'slide-33': 'pa-funnel', 'slide-6': 'pa-grid', 'slide-7b': 'pa-hl', 'slide-8': 'pa-final', 'slide-37': 'pa-explore', 'slide-39': 'pa-explore', 'slide-42': 'pa-explore2' };
+    var DIAG = { 'slide-33': 'pa-funnel', 'slide-6': 'pa-morph', 'slide-7b': 'pa-hl', 'slide-8': 'pa-final', 'slide-37': 'pa-explore', 'slide-39': 'pa-explore', 'slide-42': 'pa-explore2' };
     pairs.forEach(function (x) { if (DIAG[x.old]) x.el.classList.add(DIAG[x.old]); });
     ['data-nav', 'data-nav-active'].forEach(function (attr) {
       [].forEach.call(document.querySelectorAll('[' + attr + ']'), function (el) {
@@ -470,22 +470,38 @@
   function build() {
     var TB = 'background:rgba(29,29,31,0.08);border-radius:8px;padding:12px 8px;text-align:center;font-size:14px;font-weight:500;color:var(--ink);';
     var TASKS = ['Account setup','Inbox','Broadcast','Business verification','Catalog','Flow','Utility','Authentication','Add phone number','Profile upgrade','Messaging ads','Chatbot','Automation','Audience list','Calling','Template'];
-    function head(cls) { return '<div' + (cls ? ' class="' + cls + '"' : '') + ' style="background:var(--accent);border-radius:8px;padding:12px 10px;text-align:center;color:#fff;"><div style="font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:0.5px;">Adoption</div><div style="font-family:var(--font);font-size:12px;font-weight:500;color:rgba(255,255,255,0.85);line-height:1.3;">Send 1st message</div></div>'; }
+    function head(cls) { return '<div' + (cls ? ' class="' + cls + '"' : '') + ' style="background:var(--accent);border-radius:8px;padding:12px 10px;text-align:center;color:#fff;"><div style="font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:0.5px;">Activation</div><div style="font-family:var(--font);font-size:12px;font-weight:500;color:rgba(255,255,255,0.85);line-height:1.3;">Send 1st message</div></div>'; }
     function grey(t, extra) { return '<div style="' + TB + (extra || '') + '">' + t + '</div>'; }
     function card(inner, pad) { return '<div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:' + (pad || '48px 80px') + ';"><div style="display:flex;flex-direction:column;gap:8px;width:100%;max-width:1040px;">' + inner + '</div></div>'; }
     function funnel() {
-      function col(num, name, def, n, dim) {
-        var numC = dim ? 'rgba(29,29,31,0.45)' : 'var(--ink)';
-        var pillBg = dim ? 'rgba(29,29,31,0.55)' : 'var(--accent)';
-        var tileBg = dim ? 'rgba(29,29,31,0.05)' : 'rgba(29,29,31,0.08)';
-        var tiles = ''; for (var i = 0; i < n; i++) tiles += '<div style="background:' + tileBg + ';border-radius:8px;height:40px;"></div>';
+      function col(num, name, def, n, dim, extra) {
+        var fade = dim ? 'opacity:0.25;' : '';   // fade the 80% / 9% side columns (number + box) so the middle Activation stage stands out
+        var tiles = ''; for (var i = 0; i < n; i++) tiles += '<div style="background:rgba(29,29,31,0.08);border-radius:8px;height:40px;"></div>';
+        tiles += (extra || '');
         return '<div style="flex:1;display:flex;flex-direction:column;gap:10px;">'
-          + '<div style="font-family:var(--serif);font-size:44px;font-weight:600;color:' + numC + ';line-height:1;letter-spacing:-0.03em;text-align:center;">' + num + '<span style="font-size:0.46em;">%</span></div>'
-          + '<div style="background:' + pillBg + ';border-radius:8px;padding:12px 10px;text-align:center;color:#fff;"><div style="font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:0.5px;">' + name + '</div><div style="font-family:var(--font);font-size:12px;font-weight:500;color:rgba(255,255,255,0.85);line-height:1.3;">' + def + '</div></div>'
-          + '<div class="dgm-stack" style="display:flex;flex-direction:column;gap:10px;">' + tiles + '</div></div>';
+          + '<div style="font-family:var(--serif);font-size:44px;font-weight:600;color:var(--ink);line-height:1;letter-spacing:-0.03em;text-align:center;' + fade + '">' + num + '<span style="font-size:0.46em;">%</span></div>'
+          + '<div style="background:var(--accent);border-radius:8px;padding:12px 10px;text-align:center;color:#fff;' + fade + '"><div style="font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:0.1px;">' + name + '</div><div style="font-family:var(--font);font-size:12px;font-weight:500;color:rgba(255,255,255,0.85);line-height:1.3;">' + def + '</div></div>'
+          + (tiles ? '<div class="dgm-stack" style="display:flex;flex-direction:column;gap:10px;">' + tiles + '</div>' : '') + '</div>';
       }
       var arw = '<div style="align-self:flex-start;padding-top:70px;font-family:var(--mono);font-size:18px;color:var(--ink3);">&#8594;</div>';
-      var row = '<div class="dgm-row" style="display:flex;align-items:flex-start;gap:12px;width:100%;max-width:820px;">' + col('80','Sign up','Account, phone number creation',2,true) + arw + col('22','Adoption','Send 1st message',7) + arw + col('9','Spending','Spend 1st dollar',7,true) + '</div>';
+      // just the % + header box per stage (no placeholder stacks); side stages faded so Activation stands out.
+      var row = '<div class="dgm-row" style="display:flex;align-items:flex-start;gap:12px;width:100%;max-width:820px;">' + col('80','Sign up','Account, phone number creation',0) + arw + col('22','Activation','Send 1st message',0) + arw + col('9','Spending','Spend 1st dollar',0) + '</div>';
+      return '<div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 60px;">' + row + '</div>';
+    }
+    function funnelTools() {
+      function col(num, name, def, tiles, dim) {
+        var fade = dim ? 'opacity:0.25;' : '';   // fade the 80% / 9% side columns so the middle Activation stage stands out
+        return '<div style="flex:1;display:flex;flex-direction:column;gap:10px;">'
+          + '<div style="font-family:var(--serif);font-size:44px;font-weight:600;color:var(--ink);line-height:1;letter-spacing:-0.03em;text-align:center;' + fade + '">' + num + '<span style="font-size:0.46em;">%</span></div>'
+          + '<div style="background:var(--accent);border-radius:8px;padding:12px 10px;text-align:center;color:#fff;' + fade + '"><div style="font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:0.1px;">' + name + '</div><div style="font-family:var(--font);font-size:12px;font-weight:500;color:rgba(255,255,255,0.85);line-height:1.3;">' + def + '</div></div>'
+          + '<div style="display:flex;flex-direction:column;gap:10px;">' + tiles + '</div></div>';
+      }
+      function blank(n) { var t = ''; for (var i = 0; i < n; i++) t += '<div style="background:rgba(29,29,31,0.08);border-radius:8px;height:40px;"></div>'; return t; }
+      var labels = ['Account setup', 'Inbox', 'Broadcast', 'Business verification', 'Messaging ads', 'Chatbot', 'Audience list'];
+      var mid = ''; for (var i = 0; i < labels.length; i++) mid += '<div style="background:rgba(29,29,31,0.08);border-radius:8px;min-height:40px;display:flex;align-items:center;justify-content:center;padding:6px 10px;font-size:13px;font-weight:500;color:var(--ink);text-align:center;line-height:1.2;">' + labels[i] + '</div>';
+      mid += '<div style="text-align:center;font-size:13px;color:var(--ink3);">10+ tools</div>';
+      var arw = '<div style="align-self:flex-start;padding-top:70px;font-family:var(--mono);font-size:18px;color:var(--ink3);">&#8594;</div>';
+      var row = '<div class="dgm-row" style="display:flex;align-items:flex-start;gap:12px;width:100%;max-width:820px;">' + col('80', 'Sign up', 'Account, phone number creation', blank(2)) + arw + col('22', 'Activation', 'Send 1st message', mid) + arw + col('9', 'Spending', 'Spend 1st dollar', blank(2)) + '</div>';
       return '<div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 60px;">' + row + '</div>';
     }
     function grid16() {
@@ -594,6 +610,14 @@
       if (t === 'Inbox') el.textContent = 'Calling';
       else if (t === 'Service message') el.textContent = 'Inbox';
       else if (t === 'Marketing message') el.textContent = 'Broadcast';
+    });
+    /* Bold the lead sentence of the Finding #1 / #2 subtitles (e.g. "Finding #1: Activation is the
+       blocker."). Save-proof; skips any subtitle already wrapped. */
+    [].forEach.call(document.querySelectorAll('.content-subtitle'), function (p) {
+      var html = p.innerHTML;
+      if (html.charAt(0) === '<') return;
+      var m = html.match(/^(Finding #[12]:[^.]*\.)/);
+      if (m) p.innerHTML = '<strong>' + m[1] + '</strong>' + html.slice(m[1].length);
     });
     /* Meta iRev stat: $43M headline (small /year unit) over the 0.015% sub-line. Save-proof —
        the bigstat/metrics slide is read-only in the tool, so direct HTML edits always revert. */
@@ -746,6 +770,54 @@
     var dgm = sec.querySelector('.split-img');                                    // click the diagram to replay
     if (dgm) { dgm.style.cursor = 'pointer'; dgm.title = 'Click to replay'; dgm.addEventListener('click', play); }
     if (!window.IntersectionObserver) { play(); return; }
+    var main = document.getElementById('main') || document.querySelector('.main') || null, shown = false;
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var vis = e.isIntersecting && e.intersectionRatio > 0.35;
+        if (vis && !shown) { shown = true; play(); }
+        else if (!vis && shown) { shown = false; reset(); }
+      });
+    }, { root: main, threshold: [0, 0.4] }).observe(sec);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+})();
+
+/* ── slide-11 (pa-morph): starts as slide-10's full funnel, then animates:
+   p1 fade out the 80% / 9% columns + arrows → p2 collapse them so Activation widens to full →
+   p3 the 16-tool grid drops in below and Activation moves up. Save-proof; replays on scroll-in. ── */
+(function () {
+  if (!/paid-adoption/i.test(location.pathname)) return;
+  function morphHTML() {
+    /* classes only — NO inline layout styles, so the pm-p1/p2/p3 phase rules in shared.css can
+       override flex/gap/width (inline styles would win over the cascade and break the collapse). */
+    var TASKS = ['Account setup', 'Inbox', 'Broadcast', 'Business verification', 'Catalog', 'Flow', 'Utility', 'Authentication', 'Add phone number', 'Profile upgrade', 'Messaging ads', 'Chatbot', 'Automation', 'Audience list', 'Calling', 'Template'];
+    function boxEl(t, s) { return '<div class="pm-box"><div class="pm-box-t">' + t + '</div><div class="pm-box-s">' + s + '</div></div>'; }
+    function numEl(n, mid) { return '<div class="pm-num' + (mid ? ' pm-num-mid' : '') + '">' + n + '<span>%</span></div>'; }
+    function side(n, t, s) { return '<div class="pm-col pm-side">' + numEl(n) + boxEl(t, s) + '</div>'; }
+    var mid = '<div class="pm-col pm-mid">' + numEl('22', true) + boxEl('Activation', 'Send 1st message') + '</div>';
+    var arw = '<div class="pm-arw">&#8594;</div>';
+    var tiles = ''; for (var i = 0; i < TASKS.length; i++) tiles += '<div class="pm-tile">' + TASKS[i] + '</div>';
+    var row = '<div class="pm-row">' + side('80', 'Sign up', 'Account, phone number creation') + arw + mid + arw + side('9', 'Spending', 'Spend 1st dollar') + '</div>';
+    return '<div class="split-img pm-split"><div class="pm-card"><div class="pm-wrap">' + row + '<div class="pm-grid">' + tiles + '</div></div></div></div>';
+  }
+  function mount() {
+    var sec = document.querySelector('section.panel.pa-morph');
+    if (!sec) return;
+    var si = sec.querySelector('.split-img');
+    if (si) si.outerHTML = morphHTML();
+    function play() {
+      clearTimeout(sec.__m1); clearTimeout(sec.__m2); clearTimeout(sec.__m3);
+      sec.classList.add('pm-noanim'); sec.classList.remove('pm-p1', 'pm-p2', 'pm-p3');
+      void sec.offsetWidth;                                   // flush so the reset snaps (no reverse anim)
+      sec.classList.remove('pm-noanim');
+      sec.__m1 = setTimeout(function () { sec.classList.add('pm-p1'); }, 800);   // step 1: fade out 80% / 9% + arrows
+      sec.__m2 = setTimeout(function () { sec.classList.add('pm-p2'); }, 1500);  // step 2: collapse them → Activation widens
+      sec.__m3 = setTimeout(function () { sec.classList.add('pm-p3'); }, 2300);  // step 3: grid drops in, Activation moves up
+    }
+    function reset() { clearTimeout(sec.__m1); clearTimeout(sec.__m2); clearTimeout(sec.__m3); sec.classList.remove('pm-p1', 'pm-p2', 'pm-p3'); }
+    var dgm = sec.querySelector('.split-img');
+    if (dgm) { dgm.style.cursor = 'pointer'; dgm.title = 'Click to replay'; dgm.addEventListener('click', play); }
+    if (!window.IntersectionObserver) { sec.classList.add('pm-p1', 'pm-p2', 'pm-p3'); return; }
     var main = document.getElementById('main') || document.querySelector('.main') || null, shown = false;
     new IntersectionObserver(function (es) {
       es.forEach(function (e) {
