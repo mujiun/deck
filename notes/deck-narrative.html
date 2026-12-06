@@ -681,7 +681,7 @@
      thought you deleted. We normalize it into cur.doc at parse so it's never invisible-but-kept:
      drop empty orphans, promote text-bearing orphans to a real (visible, editable) subtitle,
      and unwrap style-only <span> cruft inside eyebrows/titles/subtitles. */
-  var ST_KEEP = ".content-slidesection,.content-title,.content-subtitle,.content-desc,.divider-desc,.divider-title,.transition-title,.desc-label-header,.desc-label,.agenda-list,.bullets,.bullet-right,.tool-menu,.split-tab-bar,.split-tab-pane,.cvr-eyebrow,.cvr-title,.cvr-sub,.cvr-meta,.op-eyebrow,.op-title,.ba-cap,.img-cap";
+  var ST_KEEP = ".content-slidesection,.content-title,.content-subtitle,.content-desc,.divider-desc,.divider-title,.transition-title,.transition-sub,.desc-label-header,.desc-label,.agenda-list,.bullets,.bullet-right,.tool-menu,.split-tab-bar,.split-tab-pane,.cvr-eyebrow,.cvr-title,.cvr-sub,.cvr-meta,.op-eyebrow,.op-title,.ba-cap,.img-cap";
   function normalizeSplitText(doc){
     Array.prototype.forEach.call(doc.querySelectorAll(".split-text"),function(st){
       Array.prototype.slice.call(st.children).forEach(function(c){
@@ -715,7 +715,7 @@
   function titleEl(sec){ return sec.querySelector(".content-title, .op-title, .cover-hero-title, .cvr-title, .divider-title, .transition-title, .tm-item.active .tm-name"); }
   function eyebrowEl(sec){ return sec.querySelector(".content-slidesection, .op-eyebrow, .cvr-eyebrow, .divider-eyebrow"); }
   function subEls(sec){
-    var all=Array.prototype.slice.call(sec.querySelectorAll(".content-subtitle, .content-desc, .divider-desc, .cvr-sub, .desc-label-header, .tm-sub, .ag-title, .ag-desc, .ba-cap, li"));
+    var all=Array.prototype.slice.call(sec.querySelectorAll(".content-subtitle, .content-desc, .divider-desc, .transition-sub, .cvr-sub, .desc-label-header, .tm-sub, .ag-title, .ag-desc, .ba-cap, li"));
     return all.filter(function(e){ return !all.some(function(o){ return o!==e&&o.contains(e); }); });
   }
   function isSubHead(e){ return e.classList.contains("desc-label-header")||e.classList.contains("ag-title")||!!e.querySelector(".desc-label-header"); }
@@ -828,7 +828,9 @@
         /* keep the eyebrow label if the page had one — a labeled transition shows as a nav child */
         var cs=tmp.querySelector(".content-slidesection");
         var eyeHTML=(cs&&cs.textContent.trim())?('<div class="content-slidesection">'+cs.innerHTML+'</div>'):"";
-        var inner=eyeHTML+'<p class="transition-title">'+title+'</p>';
+        /* carry an existing subtitle into the transition as .transition-sub (editable below) */
+        var exSub=subEls(sec)[0]; var subHTML=(exSub&&exSub.textContent.trim())?('<p class="transition-sub">'+exSub.innerHTML+'</p>'):"";
+        var inner=eyeHTML+'<p class="transition-title">'+title+'</p>'+subHTML;
         if(pi){ pi.classList.add("divider-page","transition"); pi.innerHTML=inner; }
         else { sec.innerHTML='<div class="panel-inner divider-page transition">'+inner+'</div>'; }
         return;
@@ -1192,6 +1194,23 @@
         setDirty();
       });
       sub.appendChild(box);
+    } else if(isTransition(primary)){
+      /* transition: a single composer for the optional subtext below the big title (.transition-sub).
+         Shows even when empty so you can type to create it; clearing it removes the element. */
+      any=true;
+      var thost=primary.querySelector(".divider-page.transition")||primary.querySelector(".panel-inner")||primary;
+      var tbox=el("div","sub-line sub-one"); tbox.contentEditable="true"; tbox.setAttribute("data-ph","Add subtext…");
+      var tsub0=thost.querySelector(".transition-sub");
+      tbox.innerHTML=tsub0?("<div>"+(tsub0.innerHTML||"<br>")+"</div>"):"";
+      tbox.addEventListener("input",function(){
+        var lines=readLines(tbox).filter(function(l){ return l.replace(/<[^>]+>|&nbsp;| |\s/g,"").length; });
+        var se=thost.querySelector(".transition-sub");
+        if(!lines.length){ if(se) se.parentNode.removeChild(se); setDirty(); return; }
+        if(!se){ se=cur.doc.createElement("p"); se.className="transition-sub"; var tt=thost.querySelector(".transition-title"); if(tt) tt.parentNode.insertBefore(se,tt.nextSibling); else thost.appendChild(se); }
+        se.innerHTML=lines.join("<br>");
+        setDirty();
+      });
+      sub.appendChild(tbox);
     } else {
       group.members.forEach(function(sec){
         var ses=subEls(sec); if(!ses.length) return;

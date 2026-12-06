@@ -192,12 +192,19 @@
       var visP = panels.filter(function (p) { return !p.classList.contains('dl-excluded') && getComputedStyle(p).display !== 'none'; });
       var sectionIdx = {}, divId = {}, si = -1;
       visP.forEach(function (p) { if (p.querySelector('.divider-page') || p.id === 'cover') { si++; divId[p.id] = true; } sectionIdx[p.id] = si; });
+      /* agenda page (the panel right before the first section divider) ↔ that first divider: force
+         INSTANT (no smooth scroll) — computed from structure so it survives renumbering. */
+      var fdi = -1; for (var i = 0; i < visP.length; i++) { if (visP[i].id !== 'cover' && divId[visP[i].id]) { fdi = i; break; } }
+      var agId = fdi > 0 ? visP[fdi - 1].id : null, fdId = fdi >= 0 ? visP[fdi].id : null;
       function nearestId(top) { var best = null, bd = Infinity; visP.forEach(function (p) { var dd = Math.abs(p.offsetTop - top); if (dd < bd) { bd = dd; best = p.id; } }); return best; }
       var orig = main.scrollTo.bind(main);
       main.scrollTo = function (opt) {
         try {
           if (opt && typeof opt.top === 'number') {
             var from = nearestId(main.scrollTop), to = nearestId(opt.top);
+            if (from && to && ((from === agId && to === fdId) || (from === fdId && to === agId))) {
+              return orig({ top: opt.top, behavior: 'instant' });
+            }
             if (from && to && sectionIdx[from] === sectionIdx[to] && !divId[from] && !divId[to]) {
               return orig({ top: opt.top, behavior: 'instant' });
             }
@@ -619,6 +626,11 @@
       var m = html.match(/^(Finding #[12]:[^.]*\.)/);
       if (m) p.innerHTML = '<strong>' + m[1] + '</strong>' + html.slice(m[1].length);
     });
+    /* Agenda slide (slide-3): use the project name as the title instead of the default "What's inside".
+       Save-proof; guarded on the default text, so renaming it in the deck-narrative tool still sticks. */
+    [].forEach.call(document.querySelectorAll('.content-title'), function (t) {
+      if (/^what.?s inside$/i.test(t.textContent.trim())) t.textContent = 'WhatsApp Business, Paid Adoption Framework';
+    });
     /* Meta iRev stat: $43M headline (small /year unit) over the 0.015% sub-line. Save-proof —
        the bigstat/metrics slide is read-only in the tool, so direct HTML edits always revert. */
     [].forEach.call(document.querySelectorAll('.bigstat'), function (st) {
@@ -691,10 +703,10 @@
         wrap.className = 'split-top-img';
         var old = wrap.querySelector('.bullet-right, .split-img'); if (old) old.remove();
         var ROWS = [
-          ['01', 'Feature gap',      'Introduce new features or tools',                   [1, 1, 1, 1], 'Large'],
-          ['02', 'Awareness gap',    'Add targeted upsell or notifications',              [0, 1, 0, 1], 'Small'],
-          ['03', 'Certain tool gap', 'Fix certain tool activation steps',                 [1, 1, 0, 1], 'Medium'],
-          ['04', 'Journey gap',      'Fix fragmented navigation or overwhelming options', [1, 1, 0, 0], 'Medium']
+          ['01', 'Feature gap',   'Is a needed feature missing?',         [1, 1, 1, 1], 'Large'],
+          ['02', 'Awareness gap', 'Are users unaware it exists?',         [0, 1, 0, 1], 'Small'],
+          ['03', 'Step gap',      'Do users drop off at one specific step?', [1, 1, 0, 1], 'Medium'],
+          ['04', 'Journey gap',   'Do users drop off across many steps?',  [1, 1, 0, 0], 'Medium']
         ];
         function dot(on) { return '<td class="pa-xp-c"><i class="pa-xp-dot' + (on ? ' on' : '') + '"></i></td>'; }
         var body = ROWS.map(function (r, i) {

@@ -14,9 +14,9 @@
   var frame = $('deck');
   frame.src = D.src;
 
-  /* ---- per-slide user notes (persist in localStorage, keyed by deck + slide) ---- */
+  /* ---- editable speaker note: paste/edit text + "Update" replaces this slide's note (persist in localStorage) ---- */
   var myNote = $('myNote'), curNoteKey = null;
-  function noteKey(id) { return 'mynote::' + (D.title || D.src) + '::' + id; }
+  function ovKey(id) { return 'noteedit::' + (D.title || D.src) + '::' + id; }
   /* presenter mode: drive a standalone full-screen deck window (same browser) via BroadcastChannel */
   var presentCh; try { presentCh = new BroadcastChannel('deck-present'); } catch (e) {}
 
@@ -87,10 +87,14 @@
     $('kicker').textContent = n.kicker || '';
     $('kicker').style.display = n.kicker ? '' : 'none';
     $('nTitle').textContent = n.title || '';
+    // speaker note points — use the user's edited/pasted override if one exists for this slide
+    var ov = null; try { ov = localStorage.getItem(ovKey(k)); } catch (e) {}
+    var isOv = (ov !== null && ov.trim() !== '');
+    var pts = isOv ? ov.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean) : (n.points || []);
     var ul = $('nPoints'); ul.innerHTML = '';
-    (n.points || []).forEach(function (p, i) {
+    pts.forEach(function (p, i) {
       var li = document.createElement('li');
-      if (n.quiet && n.quiet.indexOf(i) >= 0) li.className = 'quiet';
+      if (!isOv && n.quiet && n.quiet.indexOf(i) >= 0) li.className = 'quiet';
       li.textContent = p; ul.appendChild(li);
     });
     var tg = $('nTags'); tg.innerHTML = '';
@@ -98,17 +102,19 @@
       var s = document.createElement('span'); s.className = 'tag'; s.textContent = t; tg.appendChild(s);
     });
     tg.style.display = (n.tags && n.tags.length) ? '' : 'none';
-    if (myNote) { curNoteKey = noteKey(k); try { myNote.value = localStorage.getItem(curNoteKey) || ''; } catch (e) { myNote.value = ''; } }
+    // fill the editor with the current note (the override if set, otherwise the built-in points)
+    if (myNote) { curNoteKey = ovKey(k); try { myNote.value = (ov !== null) ? ov : (n.points || []).join('\n\n'); } catch (e) { myNote.value = ''; } }
     $('prev').disabled = cur === 0;
     $('next').disabled = cur === STEPS.length - 1;
   }
-  // auto-save the user's note for the current slide as they type; Export downloads all notes as JSON
-  if (myNote) myNote.addEventListener('input', function () { if (curNoteKey) { try { localStorage.setItem(curNoteKey, myNote.value); } catch (e) {} } });
+  // "Update": replace THIS slide's note with the editor text (each line = one point), persisted in
+  // localStorage. Clearing the box + Update reverts the slide to its built-in note.
   (function () {
-    var btn = $('exportNotes'); if (!btn) return;
+    var btn = $('updateNote'); if (!btn || !myNote) return;
     btn.addEventListener('click', function () {
-      var out = {}; try { for (var i = 0; i < localStorage.length; i++) { var kk = localStorage.key(i); if (kk && kk.indexOf('mynote::') === 0) out[kk] = localStorage.getItem(kk); } } catch (e) {}
-      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' })); a.download = 'deck-notes.json'; a.click();
+      if (!curNoteKey) return;
+      try { if (myNote.value.trim() === '') localStorage.removeItem(curNoteKey); else localStorage.setItem(curNoteKey, myNote.value); } catch (e) {}
+      render(STEPS[cur]);
     });
   })();
 
