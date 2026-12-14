@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WhatsApp Manager — Modular config demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #F0F2F5; font-family: 'Commissioner', -apple-system, system-ui, sans-serif; overflow: hidden; }
+  .stage { position: fixed; inset: 0; }
+  .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity 0.55s ease; }
+  .stage iframe.show { opacity: 1; }
+  /* caption pill */
+  .cap {
+    position: fixed; left: 50%; top: 16px; transform: translateX(-50%); z-index: 10;
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.94); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    border: 1px solid #E4E6EB; border-radius: 999px; padding: 8px 16px;
+    box-shadow: 0 6px 22px rgba(20,40,55,0.10); font-size: 13px; color: #465A69; white-space: nowrap;
+  }
+  .cap .lead { letter-spacing: 0.02em; }
+  .cap b { color: #1C2B33; font-weight: 600; transition: opacity 0.25s ease; }
+  .cap .dots { display: flex; gap: 5px; margin-left: 4px; }
+  .cap .dot { width: 6px; height: 6px; border-radius: 50%; background: #C9D0D8; transition: background 0.3s ease, width 0.3s ease; }
+  .cap .dot.on { background: #1C2B33; width: 16px; border-radius: 3px; }
+</style>
+</head>
+<body>
+  <div class="stage"><iframe id="fa" title="config"></iframe><iframe id="fb" title="config"></iframe></div>
+  <script>
+    /* Auto-cycle through the config pages to demo how the same modular card system adapts to each
+       template type. Two iframes crossfade; the hidden one preloads the next page, then we swap. */
+    var ITEMS = [
+      { src: 'configuration.html', label: 'Marketing' },
+      { src: 'config-catalog.html', label: 'Catalog' }
+    ];
+    var A = document.getElementById('fa'), B = document.getElementById('fb');
+    var front = A, back = B, cur = 0;
+    A.src = ITEMS[0].src; A.classList.add('show');
+    var busy = false;
+    function step() {
+      if (busy) return; busy = true;
+      var next = (cur + 1) % ITEMS.length;
+      back.onload = function () {
+        back.classList.add('show'); front.classList.remove('show');
+        var t = front; front = back; back = t;
+        cur = next; busy = false;
+      };
+      back.src = ITEMS[next].src;
+    }
+    setInterval(step, 4200);
+  </script>
+</body>
+</html>

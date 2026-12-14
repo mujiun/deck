@@ -31,8 +31,9 @@
     // visualViewport.width = the TRUE visible width on iOS; innerWidth can be inflated by any
     // horizontal overflow, which would over-scale the deck and crop its right side.
     var vw = (window.visualViewport && window.visualViewport.width) || window.innerWidth || document.documentElement.clientWidth;
-    var content = Math.min(vw, 1120) - 40;
-    var tw = narrow ? (content - 8) : Math.min(480, Math.round(content * 0.46));
+    var content = vw - 40;                         // full width (no 1120 cap)
+    // desktop: phone : narr = 3 : 2 (24 = the .stage gap); narrow (phone): deck fills the column
+    var tw = narrow ? (content - 8) : Math.round((content - 24) * 3 / 5);
     tw = Math.max(240, Math.min(tw, content - 8));
     var scale = tw / BASE_W;
     screen.style.width = tw + 'px';

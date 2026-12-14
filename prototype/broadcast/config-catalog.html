@@ -345,6 +345,12 @@
     .btn-secondary { font-family: var(--title); font-size: 14px; font-weight: 500; color: var(--ink); background: var(--bg); border: 1px solid #d1d5db; border-radius: 4px; padding: 6px 16px; cursor: pointer; text-decoration: none; }
     .btn-secondary:hover { background: var(--surface); }
     .hidden { display: none !important; }
+    /* Catalog-format card: show the empty card shell first, then stagger its content in */
+    .cs-card.cs-fill > * { opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease; }
+    .cs-card.cs-fill.cs-in > * { opacity: 1; transform: none; }
+    .cs-card.cs-fill.cs-in > *:nth-child(2) { transition-delay: .07s; }
+    .cs-card.cs-fill.cs-in > *:nth-child(3) { transition-delay: .16s; }
+    .cs-card.cs-fill.cs-in > *:nth-child(4) { transition-delay: .25s; }
   </style>
   <style id="dn-hide-scrollbar">html{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}</style>
 </head>
@@ -616,6 +622,17 @@
   </div>
 
   <script>
+    /* Catalog-format card: reveal as an empty shell, then fill its content in (demos the modular card). */
+    (function () {
+      var card = null;
+      [].forEach.call(document.querySelectorAll('.cs-card'), function (c) {
+        var t = c.querySelector('.cs-title'); if (t && t.textContent.trim() === 'Catalog format') card = c;
+      });
+      if (!card) return;
+      card.classList.add('cs-fill');
+      function play() { card.classList.remove('cs-in'); void card.offsetWidth; setTimeout(function () { card.classList.add('cs-in'); }, 450); }
+      play();
+    })();
     function pickCs(opt) {
       var card = opt.closest(".cs-card");
       card.querySelectorAll(".cs-radio").forEach(function (r) { r.classList.remove("on"); });

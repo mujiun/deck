@@ -14,7 +14,7 @@
    nav. (Pairs with the title-targeted diagram injector at the bottom of this file.) ── */
 (function () {
   try {
-    if (!/paid-adoption|broadcast/i.test(location.pathname)) return;
+    if (!/whatsapp-business-onboarding|broadcast/i.test(location.pathname)) return;
     var panels = [].slice.call(document.querySelectorAll('section.panel[id]'));
     if (!panels.length) return;
     function clean(s) { return (s || '').replace(/\s+/g, ' ').trim().replace(/^\d+\s*[•·]\s*/, ''); }
@@ -44,7 +44,7 @@
     /* tag the 4 diagram slides by their STABLE original id (survives title/text edits,
        reorders, and the tool's reverts) so the injector below targets the tag, never the
        editable title. Done here while the old ids are still present (before the rename). */
-    var DIAG = { 'slide-33': 'pa-funnel', 'slide-6': 'pa-morph', 'slide-7b': 'pa-hl', 'slide-8': 'pa-final', 'slide-37': 'pa-explore', 'slide-39': 'pa-explore', 'slide-42': 'pa-explore2' };
+    var DIAG = { 'slide-33': 'pa-funnel', 'slide-6': 'pa-morph', 'slide-7b': 'pa-hl', 'slide-8': 'pa-final', 'slide-37': 'pa-explore', 'slide-39': 'pa-explore', 'slide-42': 'pa-explore2', 'slide-51': 'pa-trend' };
     pairs.forEach(function (x) { if (DIAG[x.old]) x.el.classList.add(DIAG[x.old]); });
     ['data-nav', 'data-nav-active'].forEach(function (attr) {
       [].forEach.call(document.querySelectorAll('[' + attr + ']'), function (el) {
@@ -79,6 +79,48 @@
       }
     });
   } catch (e) { /* cosmetic anchors must never break the deck */ }
+})();
+
+/* Cover title: split into two lines — line 1 white (.w), line 2 lighter grey (.g). The deck-narrative
+   tool flattens the title to plain text on Save, so re-apply here each load (keyed on the known
+   second-line phrases). Save-proof; both depth decks. */
+(function () {
+  try {
+    if (!/whatsapp-business-onboarding|broadcast/i.test(location.pathname)) return;
+    var SECONDS = ['Define & Scale', 'Design & Systematize', 'Design & Systemize'];
+    function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    [].forEach.call(document.querySelectorAll('#cover .cvr-title'), function (h) {
+      if (h.children.length) return;                 // already structured
+      var txt = (h.textContent || '').trim();
+      for (var i = 0; i < SECONDS.length; i++) {
+        var idx = txt.indexOf(SECONDS[i]);
+        if (idx > 0) {
+          h.innerHTML = '<span class="w">' + esc(txt.slice(0, idx).trim()) + '</span><span class="g">' + esc(txt.slice(idx).trim()) + '</span>';
+          return;
+        }
+      }
+    });
+  } catch (e) {}
+})();
+
+/* Broadcast deck: (1) the Design System embed defaults to its Overview page (#overview, not
+   #principles); (2) the "Modular structure" slide embeds the auto-cycling config-demo instead of a
+   single config page. Save-proof — the deck HTML reverts via the tool. */
+(function () {
+  try {
+    if (!/broadcast/i.test(location.pathname)) return;
+    [].forEach.call(document.querySelectorAll('iframe[src*="designsystem.html"]'), function (f) {
+      var src = f.getAttribute('src') || '';
+      var base = src.split('#')[0];
+      if (src !== base + '#overview') f.setAttribute('src', base + '#overview');
+    });
+    [].forEach.call(document.querySelectorAll('section.panel'), function (sec) {
+      var ct = sec.querySelector('.content-title');
+      if (!ct || ct.textContent.trim() !== 'Modular structure') return;
+      var f = sec.querySelector('iframe[src*="/broadcast/configuration.html"]');
+      if (f) f.setAttribute('src', f.getAttribute('src').replace('/configuration.html', '/config-demo.html'));
+    });
+  } catch (e) {}
 })();
 
 (function () {
@@ -349,7 +391,7 @@
     var projects = [
       ['overview.html', 'Overview'], ['account-tool.html', 'Account Table'],
       ['api-setup-flow.html', 'API Setup Flow'], ['Broadcast-tool-and-system.html', 'Broadcast Tool'],
-      ['bulk-reply-tool.html', 'Bulk Reply Inbox'], ['paid-adoption-framework.html', 'Paid Adoption Framework']
+      ['bulk-reply-tool.html', 'Bulk Reply Inbox'], ['WhatsApp-Business-onboarding.html', 'WhatsApp Business Onboarding']
     ];
     var here = (location.pathname.split('/').pop() || '').toLowerCase();
     var curProj = null;
@@ -477,7 +519,7 @@
   function build() {
     var TB = 'background:rgba(29,29,31,0.08);border-radius:8px;padding:12px 8px;text-align:center;font-size:14px;font-weight:500;color:var(--ink);';
     var TASKS = ['Account setup','Inbox','Broadcast','Business verification','Catalog','Flow','Utility','Authentication','Add phone number','Profile upgrade','Messaging ads','Chatbot','Automation','Audience list','Calling','Template'];
-    function head(cls) { return '<div' + (cls ? ' class="' + cls + '"' : '') + ' style="background:var(--accent);border-radius:8px;padding:12px 10px;text-align:center;color:#fff;"><div style="font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:0.5px;">Activation</div><div style="font-family:var(--font);font-size:12px;font-weight:500;color:rgba(255,255,255,0.85);line-height:1.3;">Send 1st message</div></div>'; }
+    function head(cls) { return '<div' + (cls ? ' class="' + cls + '"' : '') + ' style="background:var(--accent);border-radius:8px;padding:12px 10px;text-align:center;color:#fff;"><div style="font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:0.5px;">Onboarding</div><div style="font-family:var(--font);font-size:12px;font-weight:500;color:rgba(255,255,255,0.85);line-height:1.3;">Send 1st message</div></div>'; }
     function grey(t, extra) { return '<div style="' + TB + (extra || '') + '">' + t + '</div>'; }
     function card(inner, pad) { return '<div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:' + (pad || '48px 80px') + ';"><div style="display:flex;flex-direction:column;gap:8px;width:100%;max-width:1040px;">' + inner + '</div></div>'; }
     function funnel() {
@@ -492,7 +534,7 @@
       }
       var arw = '<div style="align-self:flex-start;padding-top:70px;font-family:var(--mono);font-size:18px;color:var(--ink3);">&#8594;</div>';
       // just the % + header box per stage (no placeholder stacks); side stages faded so Activation stands out.
-      var row = '<div class="dgm-row" style="display:flex;align-items:flex-start;gap:12px;width:100%;max-width:820px;">' + col('80','Sign up','Account, phone number creation',0) + arw + col('22','Activation','Send 1st message',0) + arw + col('9','Spending','Spend 1st dollar',0) + '</div>';
+      var row = '<div class="dgm-row" style="display:flex;align-items:flex-start;gap:12px;width:100%;max-width:820px;">' + col('80','Sign up','Account, phone number creation',0) + arw + col('22','Onboarding','Send 1st message',0) + arw + col('9','Conversion','Spend 1st dollar',0) + '</div>';
       return '<div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 60px;">' + row + '</div>';
     }
     function funnelTools() {
@@ -508,7 +550,7 @@
       var mid = ''; for (var i = 0; i < labels.length; i++) mid += '<div style="background:rgba(29,29,31,0.08);border-radius:8px;min-height:40px;display:flex;align-items:center;justify-content:center;padding:6px 10px;font-size:13px;font-weight:500;color:var(--ink);text-align:center;line-height:1.2;">' + labels[i] + '</div>';
       mid += '<div style="text-align:center;font-size:13px;color:var(--ink3);">10+ tools</div>';
       var arw = '<div style="align-self:flex-start;padding-top:70px;font-family:var(--mono);font-size:18px;color:var(--ink3);">&#8594;</div>';
-      var row = '<div class="dgm-row" style="display:flex;align-items:flex-start;gap:12px;width:100%;max-width:820px;">' + col('80', 'Sign up', 'Account, phone number creation', blank(2)) + arw + col('22', 'Activation', 'Send 1st message', mid) + arw + col('9', 'Spending', 'Spend 1st dollar', blank(2)) + '</div>';
+      var row = '<div class="dgm-row" style="display:flex;align-items:flex-start;gap:12px;width:100%;max-width:820px;">' + col('80', 'Sign up', 'Account, phone number creation', blank(2)) + arw + col('22', 'Onboarding', 'Send 1st message', mid) + arw + col('9', 'Conversion', 'Spend 1st dollar', blank(2)) + '</div>';
       return '<div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 60px;">' + row + '</div>';
     }
     function grid16() {
@@ -525,7 +567,7 @@
       var arw = '<div class="dgm10-arw" style="display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:22px;color:var(--ink);overflow:hidden;flex-shrink:0;">&#8594;</div>';
       var top = '<div class="dgm10-top" style="display:flex;gap:8px;">' + tt('Account setup') + arw + tt('Inbox') + arw + tt('Broadcast') + arw + tt('Business verification') + '</div>';
       var rest = ''; for (var i = 4; i < TASKS.length; i++) rest += grey(TASKS[i]);
-      var hd = '<div style="background:var(--accent);border-radius:8px;padding:12px 10px;text-align:center;color:#fff;"><div style="font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:0.5px;">Paid adoption journey</div></div>';
+      var hd = '<div style="background:var(--accent);border-radius:8px;padding:12px 10px;text-align:center;color:#fff;"><div style="font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:0.5px;">Onboarding</div><div style="font-family:var(--font);font-size:12px;font-weight:500;color:rgba(255,255,255,0.85);line-height:1.3;">4-task completion</div></div>';
       var inner = '<div class="dgm10" style="display:flex;flex-direction:column;gap:8px;width:100%;max-width:1040px;">' + hd + top + '<div class="dgm10-rest" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">' + rest + '</div></div>';
       return '<div style="flex:1;min-width:0;box-sizing:border-box;background:var(--surface);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 80px;">' + inner + '</div>';
     }
@@ -618,6 +660,27 @@
       else if (t === 'Service message') el.textContent = 'Inbox';
       else if (t === 'Marketing message') el.textContent = 'Broadcast';
     });
+    /* "Spending" → "Conversion" on leaf labels (SVG journey-map headers + before/after pills), deck-wide. Save-proof. */
+    [].forEach.call(document.querySelectorAll('svg text, div, span, p'), function (t) { if (!t.children.length && (t.textContent || '').trim() === 'Spending') t.textContent = 'Conversion'; });
+    /* Global phrase renames across any text (titles, agenda, nav labels). Save-proof — the tool
+       reverts the HTML, so re-apply on every load via a text-node walk (no markup touched). */
+    (function () {
+      var MAP = [['Day 1 adoption guide', 'Business onboarding guide'], ['Account table with insight', 'Partner insights tool'], [', for end businesses', ''], [', for partners', '']];
+      try {
+        var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+        while ((n = w.nextNode())) { for (var i = 0; i < MAP.length; i++) { if (n.nodeValue.indexOf(MAP[i][0]) >= 0) { nodes.push(n); break; } } }
+        nodes.forEach(function (nd) { MAP.forEach(function (p) { nd.nodeValue = nd.nodeValue.split(p[0]).join(p[1]); }); });
+      } catch (e) {}
+    })();
+    /* slide-16 two product-idea captions. Save-proof — the raw sub-<p> reverts via the tool. */
+    (function () {
+      var B = '<b style="color:var(--accent);font-weight:600;">';
+      [].forEach.call(document.querySelectorAll('p'), function (p) {
+        var t = (p.textContent || '').trim();
+        if (/^Help end businesses|^Guides /.test(t)) p.innerHTML = 'Guides ' + B + '500k+</b> businesses through 4 tasks on day one';
+        else if (/^Partners to|^Enables /.test(t)) p.innerHTML = 'Enables ' + B + '800+</b> partners to track 4-task completion of their clients';
+      });
+    })();
     /* Bold the lead sentence of the Finding #1 / #2 subtitles (e.g. "Finding #1: Activation is the
        blocker."). Save-proof; skips any subtitle already wrapped. */
     [].forEach.call(document.querySelectorAll('.content-subtitle'), function (p) {
@@ -626,10 +689,31 @@
       var m = html.match(/^(Finding #[12]:[^.]*\.)/);
       if (m) p.innerHTML = '<strong>' + m[1] + '</strong>' + html.slice(m[1].length);
     });
+    /* Keep the Tool-gap subtitle prose consistent with the renamed funnel stage
+       (Activation → Onboarding). Save-proof — content-subtitles revert via the tool. */
+    [].forEach.call(document.querySelectorAll('.content-subtitle'), function (p) {
+      if (p.innerHTML.indexOf('Activation was the blocker') >= 0) p.innerHTML = p.innerHTML.replace('Activation was the blocker', 'Onboarding was the blocker');
+    });
+    /* slide-12 transition-sub: bold "12 businesses" and reword/bold the "30-day journey". Save-proof. */
+    [].forEach.call(document.querySelectorAll('.transition-sub'), function (p) {
+      if (p.innerHTML.indexOf('12 businesses') < 0) return;
+      p.innerHTML = p.innerHTML
+        .replace('12 businesses', '<strong style="color:inherit;font-weight:600">12 businesses</strong>')
+        .replace('30-day journey', '<strong style="color:inherit;font-weight:600">30-day journey</strong>');
+    });
+    /* Bold the lead LABEL before a colon in subtitles written as "Label: detail" (e.g.
+       "Demand is real: 4 of 6 dropped users asked for step-by-step guidance."). Save-proof;
+       skips subtitles already wrapped (e.g. the Finding ones above). */
+    [].forEach.call(document.querySelectorAll('.content-subtitle, .content-desc'), function (p) {
+      var html = p.innerHTML;
+      if (html.charAt(0) === '<') return;
+      var m = html.match(/^([^:<>\n]{2,42}:)\s/);
+      if (m) p.innerHTML = '<strong style="color:inherit;font-weight:600">' + m[1] + '</strong>' + html.slice(m[1].length);
+    });
     /* Agenda slide (slide-3): use the project name as the title instead of the default "What's inside".
        Save-proof; guarded on the default text, so renaming it in the deck-narrative tool still sticks. */
     [].forEach.call(document.querySelectorAll('.content-title'), function (t) {
-      if (/^what.?s inside$/i.test(t.textContent.trim())) t.textContent = 'WhatsApp Business, Paid Adoption Framework';
+      if (/^what.?s inside$/i.test(t.textContent.trim())) t.textContent = 'Defined Onboarding for WhatsApp Business';
     });
     /* Meta iRev stat: $43M headline (small /year unit) over the 0.015% sub-line. Save-proof —
        the bigstat/metrics slide is read-only in the tool, so direct HTML edits always revert. */
@@ -637,8 +721,28 @@
       var lab = st.querySelector('.bs-label');
       if (!lab || lab.textContent.trim() !== 'Meta iRev') return;
       var num = st.querySelector('.bs-num'), goal = st.querySelector('.bs-goal');
-      if (num) num.innerHTML = '$43M<span class="bs-unit">/year</span>';
-      if (goal) goal.textContent = '0.015%';
+      if (num) num.innerHTML = '43M';
+      if (goal) goal.textContent = '0.015% of Meta iRev claimed';
+      lab.textContent = 'Annual incremental revenue';
+    });
+    /* "Ended the funnel regression": show the 3-year conversion trend 11% → 9% → 12% (2023/24/25)
+       as an arrow row, replacing the stat grid. Save-proof — the bigstat slide reverts via the tool. */
+    [].forEach.call(document.querySelectorAll('section.panel.pa-trend'), function (sec) {   // tagged by stable original id (slide-51) — survives title edits + tool reverts
+      var bs = sec.querySelector('.bigstats');
+      if (!bs) return;
+      var YEARS = [['11', '2023'], ['9', '2024'], ['12', '2025']];
+      // thin line arrow between data points
+      // arrow that STRETCHES to fill the gap: a flexible line + a fixed arrowhead (no distortion)
+      var arw = '<div style="flex:1 1 auto;align-self:center;display:flex;align-items:center;min-width:80px;margin:0 8px;"><div style="flex:1;height:1.1px;background:var(--ink3);"></div><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="var(--ink3)" stroke-width="1.1" style="margin-left:-1px;flex:0 0 auto;"><path d="M1 1l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+      var cols = YEARS.map(function (y) {   // left-aligned, 184px to match slide-29
+        return '<div class="bigstat" style="align-items:flex-start;text-align:left;">'
+          + '<div class="bs-num" style="font-size:184px;">' + y[0] + '<span class="bs-unit">%</span></div>'
+          + '<div class="bs-label" style="margin-top:-4px;">Conversion</div>'
+          + '<div class="bs-goal">In ' + y[1] + '</div></div>';   // mono sub, same style as slide-29's "Goal 5%"
+      });
+      bs.className = 'bigstats';   // flex:1 + min-height:0 → same vertical placement as slide-29; space-between = left-aligned spread
+      bs.setAttribute('style', 'flex:1;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:40px;');
+      bs.innerHTML = cols[0] + arw + cols[1] + arw + cols[2];
     });
     /* roadmap (slide-19): tighten the vertical gap between the task-bar rows (58px → 49px row
        pitch, i.e. ~8px gap for the 41px bars). Idempotent; only the labelled task bars. */
@@ -648,6 +752,34 @@
       var m = /top:\s*([\d.]+)px/.exec(st);
       if (m) d.style.top = (Math.round(parseFloat(m[1]) / 58) * 49) + 'px';
       d.style.height = '41px'; d.style.boxSizing = 'border-box';   /* match the Day 1 guide phasebar */
+    });
+    /* Page IA switcher — save-proof fixups (the deck-narrative tool reverts the HTML on Save):
+       (a) legacy: if the old 4 options survive, collapse to Layout #2 + Grouping #2 renamed;
+       (b) point the "Opinionated path" option's embed at activation-guide-opinionated.html.
+       Runs BEFORE the "land on first option" pass so the iframe follows the rewritten onclick. */
+    [].forEach.call(document.querySelectorAll('.tool-menu'), function (tm) {
+      var byName = {};
+      [].forEach.call(tm.querySelectorAll('.tm-item'), function (it) { var n = it.querySelector('.tm-name'); if (n) byName[n.textContent.trim()] = it; });
+      if (byName['Layout #1'] && byName['Layout #2'] && byName['Grouping #1'] && byName['Grouping #2']) {
+        byName['Layout #1'].remove(); byName['Grouping #1'].remove();
+        var l2 = byName['Layout #2'], ln = l2.querySelector('.tm-name'), ls = l2.querySelector('.tm-sub');
+        if (ln) ln.textContent = 'Opinionated path';
+        if (ls) ls.textContent = 'One guided path — fewer choices, best for new users and future task scale.';
+        var g2 = byName['Grouping #2'], gn = g2.querySelector('.tm-name'), gs = g2.querySelector('.tm-sub');
+        if (gn) gn.textContent = 'Flexible path';
+        if (gs) gs.textContent = 'Multiple options per task — more control for experienced users, but adds decision fatigue for new ones.';
+        byName['Opinionated path'] = l2;
+      }
+      var op = byName['Opinionated path'];
+      if (op) {
+        var oc = op.getAttribute('onclick') || '';
+        op.setAttribute('onclick', oc.replace(/activation-guide(?:-\w+)?\.html/, 'activation-guide-opinionated.html'));
+      }
+    });
+    /* Partner-tool switcher: drop the "Dashboard" option (keyed on its unique embed file). Save-proof;
+       runs before the "land on first" pass so the remaining first option leads. */
+    [].forEach.call(document.querySelectorAll('.tool-menu .tm-item'), function (it) {
+      if ((it.getAttribute('onclick') || '').indexOf('client-insight-dashboard.html') >= 0) it.remove();
     });
     /* switcher: always land on the FIRST option (active + its embed). The first option is the
        default — reorder in the deck-narrative tool to change which option leads. Save-proof. */
@@ -737,7 +869,7 @@
     document.querySelectorAll('.pa-dgm').forEach(function (el) { obs.observe(el); });
   }
   window.__paDgmMount = mount;
-  if (!/paid-adoption/i.test(location.pathname)) return;
+  if (!/whatsapp-business-onboarding/i.test(location.pathname)) return;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 })();
@@ -798,7 +930,7 @@
    p1 fade out the 80% / 9% columns + arrows → p2 collapse them so Activation widens to full →
    p3 the 16-tool grid drops in below and Activation moves up. Save-proof; replays on scroll-in. ── */
 (function () {
-  if (!/paid-adoption/i.test(location.pathname)) return;
+  if (!/whatsapp-business-onboarding/i.test(location.pathname)) return;
   function morphHTML() {
     /* classes only — NO inline layout styles, so the pm-p1/p2/p3 phase rules in shared.css can
        override flex/gap/width (inline styles would win over the cascade and break the collapse). */
@@ -806,10 +938,10 @@
     function boxEl(t, s) { return '<div class="pm-box"><div class="pm-box-t">' + t + '</div><div class="pm-box-s">' + s + '</div></div>'; }
     function numEl(n, mid) { return '<div class="pm-num' + (mid ? ' pm-num-mid' : '') + '">' + n + '<span>%</span></div>'; }
     function side(n, t, s) { return '<div class="pm-col pm-side">' + numEl(n) + boxEl(t, s) + '</div>'; }
-    var mid = '<div class="pm-col pm-mid">' + numEl('22', true) + boxEl('Activation', 'Send 1st message') + '</div>';
+    var mid = '<div class="pm-col pm-mid">' + numEl('22', true) + boxEl('Onboarding', 'Send 1st message') + '</div>';
     var arw = '<div class="pm-arw">&#8594;</div>';
     var tiles = ''; for (var i = 0; i < TASKS.length; i++) tiles += '<div class="pm-tile">' + TASKS[i] + '</div>';
-    var row = '<div class="pm-row">' + side('80', 'Sign up', 'Account, phone number creation') + arw + mid + arw + side('9', 'Spending', 'Spend 1st dollar') + '</div>';
+    var row = '<div class="pm-row">' + side('80', 'Sign up', 'Account, phone number creation') + arw + mid + arw + side('9', 'Conversion', 'Spend 1st dollar') + '</div>';
     return '<div class="split-img pm-split"><div class="pm-card"><div class="pm-wrap">' + row + '<div class="pm-grid">' + tiles + '</div></div></div></div>';
   }
   function mount() {
